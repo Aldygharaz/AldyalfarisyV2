@@ -7,12 +7,20 @@ export function useNavTheme(): 'light' | 'dark' {
     if (typeof window === 'undefined') return;
 
     const checkTheme = () => {
-      // Periksa elemen di posisi 40px dari atas (tengah navbar)
-      const el = document.elementFromPoint(window.innerWidth / 2, 40);
-      if (!el) return;
+      // Periksa section dengan tema gelap di posisi navbar (y=48px)
+      const navY = 48;
+      const darkSections = document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"]');
+      let isDark = false;
 
-      const darkSection = el.closest('[data-nav-theme="dark"]');
-      setTheme(darkSection ? 'dark' : 'light');
+      for (const section of darkSections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= navY && rect.bottom >= navY) {
+          isDark = true;
+          break;
+        }
+      }
+
+      setTheme(isDark ? 'dark' : 'light');
     };
 
     window.addEventListener('scroll', checkTheme, { passive: true });

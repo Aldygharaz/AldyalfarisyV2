@@ -195,10 +195,45 @@ export default function StoryDrawer({ project, onClose }: StoryDrawerProps) {
         .drawer-video-container {
           width: 100%;
           aspect-ratio: 16/9;
+          min-height: 280px;
           border-radius: 14px;
           overflow: hidden;
           background: #000;
           position: relative;
+          flex-shrink: 0;
+        }
+
+        @media (min-width: 768px) {
+          .drawer-video-container {
+            min-height: 310px;
+          }
+        }
+
+        .drawer-video-container video {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .drawer-story-block {
+          padding-top: 16px;
+          border-top: 1px solid var(--garis);
+        }
+
+        .drawer-story-title {
+          font-family: var(--font-display);
+          font-size: 17px;
+          font-weight: 600;
+          color: var(--tinta);
+          margin: 0 0 6px;
+        }
+
+        .drawer-story-text {
+          font-size: 15px;
+          color: var(--abu);
+          line-height: 1.6;
+          margin: 0;
         }
 
         .drawer-footer {
@@ -213,6 +248,7 @@ export default function StoryDrawer({ project, onClose }: StoryDrawerProps) {
         .drawer-footer .btn {
           flex: 1;
           justify-content: center;
+          white-space: nowrap;
         }
       `}</style>
 
@@ -267,37 +303,25 @@ export default function StoryDrawer({ project, onClose }: StoryDrawerProps) {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gap: 18, marginTop: 4 }}>
+          <div style={{ display: 'grid', gap: 20, marginTop: 8 }}>
             {project.situation && (
-              <div style={{ background: '#FFF1F2', padding: 16, borderRadius: 12, border: '1px solid #FFE4E6' }}>
-                <h4 style={{ fontSize: 13, fontWeight: 700, color: '#E11D48', marginBottom: 6 }}>
-                  1. {modalContent.headingSituation}
-                </h4>
-                <p style={{ fontSize: 14.5, color: '#4C0519', lineHeight: 1.55 }}>
-                  {project.situation}
-                </p>
+              <div className="drawer-story-block">
+                <h3 className="drawer-story-title">1. {modalContent.headingSituation}</h3>
+                <p className="drawer-story-text">{project.situation}</p>
               </div>
             )}
 
             {project.made && (
-              <div style={{ background: '#EFF6FF', padding: 16, borderRadius: 12, border: '1px solid #DBEAFE' }}>
-                <h4 style={{ fontSize: 13, fontWeight: 700, color: '#1D4ED8', marginBottom: 6 }}>
-                  2. {modalContent.headingMade}
-                </h4>
-                <p style={{ fontSize: 14.5, color: '#1E3A8A', lineHeight: 1.55 }}>
-                  {project.made}
-                </p>
+              <div className="drawer-story-block">
+                <h3 className="drawer-story-title">2. {modalContent.headingMade}</h3>
+                <p className="drawer-story-text">{project.made}</p>
               </div>
             )}
 
             {project.aftermath && (
-              <div style={{ background: '#F0FDF4', padding: 16, borderRadius: 12, border: '1px solid #DCFCE7' }}>
-                <h4 style={{ fontSize: 13, fontWeight: 700, color: '#16A34A', marginBottom: 6 }}>
-                  3. {modalContent.headingAftermath}
-                </h4>
-                <p style={{ fontSize: 14.5, color: '#14532D', lineHeight: 1.55 }}>
-                  {project.aftermath}
-                </p>
+              <div className="drawer-story-block">
+                <h3 className="drawer-story-title">3. {modalContent.headingAftermath}</h3>
+                <p className="drawer-story-text">{project.aftermath}</p>
               </div>
             )}
 

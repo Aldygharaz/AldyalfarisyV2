@@ -17,6 +17,7 @@ export default function FloatingWhatsApp() {
   const [pastHero, setPastHero] = useState(false);
   const [inMulaiSection, setInMulaiSection] = useState(false);
   const [overlayOpen, setOverlayOpen] = useState(false);
+  const [nearInteractive, setNearInteractive] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,6 +26,38 @@ export default function FloatingWhatsApp() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Periksa apakah tombol interaktif lain berada di 96px terbawah layar (mencegah tumpang tindih)
+  useEffect(() => {
+    const checkProximity = () => {
+      const bottomZone = window.innerHeight - 96;
+      const targets = document.querySelectorAll<HTMLElement>(
+        '.btn-try-live, .btn-story-outline, .package-cta-btn, .faq-wa-card, .order-btn-primary'
+      );
+      let overlap = false;
+      for (const el of targets) {
+        const rect = el.getBoundingClientRect();
+        if (
+          rect.top <= window.innerHeight &&
+          rect.bottom >= bottomZone &&
+          rect.right >= window.innerWidth - 120
+        ) {
+          overlap = true;
+          break;
+        }
+      }
+      setNearInteractive(overlap);
+    };
+
+    window.addEventListener('scroll', checkProximity, { passive: true });
+    window.addEventListener('resize', checkProximity, { passive: true });
+    checkProximity();
+
+    return () => {
+      window.removeEventListener('scroll', checkProximity);
+      window.removeEventListener('resize', checkProximity);
+    };
   }, []);
 
   // Sembunyikan saat section Mulai (#pesan) terlihat
@@ -78,7 +111,7 @@ export default function FloatingWhatsApp() {
     return () => observer.disconnect();
   }, []);
 
-  const visible = pastHero && !inMulaiSection && !overlayOpen;
+  const visible = pastHero && !inMulaiSection && !overlayOpen && !nearInteractive;
   const label = content[locale].floatingWa.label;
 
   return (

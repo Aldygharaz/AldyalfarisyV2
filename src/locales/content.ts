@@ -379,15 +379,11 @@ export const content = {
         {
           "id": "faq",
           "label": "Tanya Jawab"
-        },
-        {
-          "id": "pesan",
-          "label": "Mulai"
         }
       ],
       "identity": "Aldy Alfarisy, pembuat aplikasi dan website untuk usaha. Bandung, Indonesia.",
       "copyright": "© 2026 Aldy Alfarisy. Sokara.",
-      "navLabel": "Tautan cepat",
+      "navLabel": "Menu",
       "socialSoon": "Akun sosial lain menyusul."
     },
     "sidenav": [
@@ -602,7 +598,7 @@ export const content = {
       "subtitle": "Pilih saja, nggak perlu ngetik panjang. Di akhir, ringkasannya langsung terkirim ke WhatsApp saya.",
       "stepOf": "Langkah {n} dari 3",
       "stepDone": "Langkah {n} dari 3 selesai",
-      "usahaPicked": "Usaha: {label} (ubah)",
+      "usahaPicked": "Usaha: {label}",
       "doneLabel": "Ringkasan siap",
       "steps": [
         "Jenis usaha",
@@ -1068,15 +1064,11 @@ export const content = {
         {
           "id": "faq",
           "label": "FAQ"
-        },
-        {
-          "id": "pesan",
-          "label": "Get Started"
         }
       ],
       "identity": "Aldy Alfarisy, apps and websites for businesses. Bandung, Indonesia.",
       "copyright": "© 2026 Aldy Alfarisy. Sokara.",
-      "navLabel": "Quick links",
+      "navLabel": "Menu",
       "socialSoon": "More social accounts coming soon."
     },
     "sidenav": [
@@ -1291,7 +1283,7 @@ export const content = {
       "subtitle": "Just tap, no long typing. At the end, the summary goes straight to my WhatsApp.",
       "stepOf": "Step {n} of 3",
       "stepDone": "Step {n} of 3 done",
-      "usahaPicked": "Business: {label} (change)",
+      "usahaPicked": "Business: {label}",
       "doneLabel": "Summary ready",
       "steps": [
         "Business",

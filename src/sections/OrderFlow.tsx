@@ -103,7 +103,7 @@ export default function OrderFlow() {
 
   return (
     <section
-      className="section order-section"
+      className="order-section"
       id="pesan"
       data-nav-theme="dark"
       aria-labelledby="order-title"
@@ -114,6 +114,7 @@ export default function OrderFlow() {
       <style>{`
         .order-section {
           position: relative;
+          width: 100%;
           background: var(--malam);
           padding-top: 96px;
           padding-bottom: 96px;

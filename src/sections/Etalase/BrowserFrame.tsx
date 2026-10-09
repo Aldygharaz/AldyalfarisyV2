@@ -81,7 +81,7 @@ export default function BrowserFrame({
 
         .browser-url-pill {
           margin-left: 14px;
-          font-family: var(--font-mono);
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
           font-size: 12.5px;
           color: #9FB2D9;
           background: #16285A;
@@ -211,6 +211,7 @@ export default function BrowserFrame({
         </span>
 
         <video
+          key={id}
           ref={videoRef}
           playsInline
           loop

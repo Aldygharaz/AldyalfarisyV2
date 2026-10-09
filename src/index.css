@@ -62,7 +62,7 @@
 
     --font-display: 'Jost Variable', 'Jost', system-ui, sans-serif;
     --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   * {

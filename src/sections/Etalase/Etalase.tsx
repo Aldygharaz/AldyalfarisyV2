@@ -573,10 +573,14 @@ export default function Etalase() {
             width: 100%;
           }
           .stage-actions-col {
-            flex-direction: row;
+            flex-direction: column;
+            width: 100%;
+            gap: 10px;
           }
           .stage-actions-col .btn {
-            flex: 1;
+            width: 100%;
+            white-space: nowrap;
+            justify-content: center;
           }
           .etalase-arrow-btn {
             display: none;
@@ -647,6 +651,7 @@ export default function Etalase() {
             {/* Active Center Slide */}
             <div className="stage-center-frame">
               <BrowserFrame
+                key={activeProject.id}
                 id={activeProject.id}
                 domain={activeProject.domain}
                 poster={activeProject.poster}

@@ -164,13 +164,13 @@ export default function IntroHero() {
         .hero-portrait-panel img {
           position: absolute;
           left: 50%;
-          bottom: -40px;
+          bottom: 0;
           transform: translateX(-50%);
-          height: 560px;
-          object-fit: cover;
-          mix-blend-mode: multiply;
-          -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 12%);
-          mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%);
+          height: 100%;
+          max-height: 470px;
+          width: auto;
+          object-fit: contain;
+          pointer-events: none;
         }
 
         .hero-photo-caption {
@@ -257,7 +257,7 @@ export default function IntroHero() {
             <div className="hero-who">
               <span className="who-avatar-wrap">
                 <img
-                  src="/portrait.webp"
+                  src="/portrait-avatar.webp"
                   alt=""
                   width="44"
                   height="44"
@@ -311,7 +311,7 @@ export default function IntroHero() {
 
           <div className="hero-portrait-panel" aria-hidden="true">
             <img
-              src="/portrait.webp"
+              src="/portrait-cutout.webp"
               alt=""
               width="681"
               height="1024"

@@ -74,9 +74,11 @@ export default function About() {
           left: 50%;
           bottom: 0;
           transform: translateX(-50%);
-          height: 480px;
-          object-fit: cover;
-          mix-blend-mode: multiply;
+          height: 100%;
+          max-height: 440px;
+          width: auto;
+          object-fit: contain;
+          pointer-events: none;
         }
 
         /* Timeline Horizontal */
@@ -121,7 +123,8 @@ export default function About() {
             order: -1;
           }
           .about-photo-panel img {
-            height: 380px;
+            height: 100%;
+            max-height: 340px;
           }
           .about-title {
             font-size: 32px;
@@ -152,10 +155,10 @@ export default function About() {
 
           <div className="about-photo-panel" aria-hidden="true">
             <img
-              src="/portrait.webp"
+              src="/portrait-about.webp"
               alt=""
-              width="681"
-              height="1024"
+              width="480"
+              height="620"
               loading="lazy"
               decoding="async"
             />

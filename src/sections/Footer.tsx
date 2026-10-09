@@ -231,7 +231,7 @@ export default function Footer() {
 
           {/* Kolom 2: Tautan Bagian */}
           <div>
-            <h4 className="footer-col-title">{footer.navLabel}</h4>
+            <p className="footer-col-title">{footer.navLabel}</p>
             <ul className="footer-nav-list">
               {footer.links.map((link) => (
                 <li key={link.id}>
@@ -252,7 +252,7 @@ export default function Footer() {
 
           {/* Kolom 3: Sosial & Kontak */}
           <div>
-            <h4 className="footer-col-title">{locale === 'en' ? 'Social Media' : 'Media Sosial'}</h4>
+            <p className="footer-col-title">{locale === 'en' ? 'Social Media' : 'Media Sosial'}</p>
             <div className="footer-social-row">
               {activeSocials.map((soc) => (
                 <a

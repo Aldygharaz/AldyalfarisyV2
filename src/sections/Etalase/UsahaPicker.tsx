@@ -38,13 +38,23 @@ export default function UsahaPicker({
 
         .usaha-chips {
           display: flex;
-          flex-wrap: wrap;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
           gap: 8px;
-          justify-content: flex-end;
-          max-width: 620px;
+          justify-content: flex-start;
+          max-width: 100%;
+          padding: 4px 0;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .usaha-chips::-webkit-scrollbar {
+          display: none;
         }
 
         .usaha-chip {
+          white-space: nowrap;
+          flex-shrink: 0;
           font-size: 14px;
           font-weight: 500;
           padding: 8px 16px;
@@ -115,11 +125,9 @@ export default function UsahaPicker({
       <label className="usaha-label">{label}</label>
 
       {/* Desktop Chips */}
-      <div className="usaha-chips" role="radiogroup" aria-label={label}>
+      <div className="usaha-chips" aria-label={label}>
         <button
           type="button"
-          role="radio"
-          aria-checked={selectedSegment === null}
           aria-pressed={selectedSegment === null}
           className={`usaha-chip ${selectedSegment === null ? 'on' : ''}`}
           onClick={() => onSelectSegment(null)}
@@ -130,8 +138,6 @@ export default function UsahaPicker({
           <button
             key={seg.id}
             type="button"
-            role="radio"
-            aria-checked={selectedSegment === seg.id}
             aria-pressed={selectedSegment === seg.id}
             className={`usaha-chip ${selectedSegment === seg.id ? 'on' : ''}`}
             onClick={() => onSelectSegment(seg.id)}
