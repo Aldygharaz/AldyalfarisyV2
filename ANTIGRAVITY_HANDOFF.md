@@ -267,3 +267,13 @@ Hasil verifikasi: `tsc -b` dan `eslint .` bersih, 68 pemeriksaan smoke dan 14 pe
 1. Karena video sekarang diputar otomatis di HP, ketajaman dan ukuran video lebih berpengaruh dari sebelumnya. Saat rekam ulang (bagian 8.3 nomor 1), jaga mp4 di bawah sekitar 600 KB per video.
 2. Demo Accounting masih di `sokaraaccountingdemo.netlify.app`, sedangkan enam demo lain di subdomain `aldyalfarisy.my.id`. Pindahkan ke subdomain yang sama atau konfirmasi ke Aldy bahwa dibiarkan. Alamatnya ada di `src/sections/Work.tsx`.
 3. Enam mp4 dan `og-image.jpg` di laptop membawa label asal-file (C2PA, sekitar 6 KB per file) dari proses kirim file. Tidak berbahaya. Kalau Antigravity mengekspor ulang video, labelnya hilang dengan sendirinya.
+
+## 10. Putaran 4: rombak UI "Etalase" (Claude, 9 Oktober 2026)
+
+Bos belum mau rilis versi `revamp/fase-0-1` karena tampilannya kurang meyakinkan: grid Contoh Sistem terlalu ramai (Bos lebih suka slide kanan kiri versi lama), navbar kurang, dan HP tidak punya menu. Plan lengkap dan mockup sudah disiapkan. Yang perlu dibaca sebelum mulai:
+
+1. `docs/PLAN_ROMBAK_UI.md`: spesifikasi lengkap per bagian, teks baru ID dan EN, file yang diubah, tes, urutan fase A sampai F, dan keputusan Bos dengan pilihan bawaan.
+2. `docs/rombak-ui/mockup/index.html`: mockup statis arah visual (navbar, hero, Etalase, menu HP). Buka langsung di browser, lalu perkecil jendela ke lebar HP untuk versi HP. Ini acuan rasa dan tata letak, bukan kode produksi.
+3. `docs/rombak-ui/*.png`: screenshot mockup dan pembanding versi lama dan sekarang.
+
+Aturan: branch baru `revamp/ui-etalase` dari `revamp/fase-0-1`, lokal saja, tanpa push dan deploy. Kirim screenshot hasil fase B (navbar) dan C (Etalase) ke Bos sebelum lanjut. Semua tugas aset yang tertunda di bagian 9.3 (video dan poster 1280x720, POS Rupiah, domain Accounting) sekarang masuk fase E plan ini.

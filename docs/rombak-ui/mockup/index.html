@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup rombak UI</title>
+<style>
+@font-face{font-family:Jost;src:url(a/jost-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(a/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+:root{
+  --kertas:#F5F7FB; --putih:#FFFFFF; --tinta:#0F1B2D; --abu:#566275; --garis:#DDE4EE;
+  --biru:#1D4ED8; --biru-muda:#DCE6FA; --malam:#0B1736; --malam-2:#14244D; --malam-garis:#24365F;
+  --hijau:#22C55E; --wa:#1FAF5A;
+  --display:'Jost',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--kertas);color:var(--tinta);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--kertas) 82%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--garis)}
+.nav .wrap{display:flex;align-items:center;height:72px;gap:32px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:38px;height:38px;border-radius:10px;background:#141414;display:grid;place-items:center}
+.brand b{font-family:var(--display);font-weight:600;font-size:18px;display:block;line-height:1.1}
+.brand small{display:block;font-size:12.5px;color:var(--abu);line-height:1.2}
+.links{display:flex;gap:6px;margin:0 auto}
+.links a{font-size:15px;font-weight:500;color:var(--abu);padding:8px 14px;border-radius:999px}
+.links a.on{color:var(--tinta);background:var(--putih);box-shadow:0 0 0 1px var(--garis)}
+.right{display:flex;align-items:center;gap:14px}
+.lang{font-size:13px;font-weight:600;color:var(--abu);border:1px solid var(--garis);border-radius:999px;padding:6px 12px;background:var(--putih)}
+.lang span{color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;border-radius:999px;padding:12px 22px;white-space:nowrap}
+.btn-wa{background:var(--tinta);color:#fff}
+.btn-wa svg{width:18px;height:18px}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:7%;background:var(--biru)}
+.menu-btn{display:none}
+
+/* HERO */
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:48px;padding-bottom:48px}
+.hero h1{font-family:var(--display);font-weight:600;font-size:62px;line-height:1.04;letter-spacing:-.02em;max-width:15ch}
+.hero h1{text-wrap:balance}
+.hero p.lead{font-size:20px;color:var(--abu);margin-top:22px;max-width:32ch;line-height:1.5}
+.cta-row{display:flex;align-items:center;gap:24px;margin-top:32px}
+.btn-primary{background:var(--biru);color:#fff;padding:16px 26px;font-size:16px}
+.textlink{font-weight:600;color:var(--tinta);border-bottom:2px solid var(--biru);padding-bottom:2px}
+.reassure{margin-top:18px;font-size:14.5px;color:var(--abu)}
+.portrait{position:relative;height:470px;border-radius:28px;background:var(--biru-muda);overflow:hidden}
+.portrait{background:linear-gradient(180deg,#E3EBFB,#C9D8F7)}.portrait img{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);height:560px;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 78%,transparent 100%);}
+.portrait .cap{position:absolute;left:20px;bottom:20px;background:var(--putih);border-radius:16px;padding:12px 16px;font-size:14px;box-shadow:0 10px 30px -12px rgba(15,27,45,.25)}
+.portrait .cap b{font-family:var(--display);font-size:17px;display:block}
+.portrait .cap span{color:var(--abu)}
+.facts{display:flex;gap:40px;margin-top:40px;padding-top:24px;border-top:1px solid var(--garis);font-size:14.5px;color:var(--abu)}
+.facts b{display:block;color:var(--tinta);font-family:var(--display);font-size:19px;font-weight:600}
+
+/* ETALASE */
+.etalase{background:var(--malam);color:#fff;padding:88px 0 72px;overflow:hidden;position:relative}
+.etalase::before{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:radial-gradient(60% 70% at 50% 100%,rgba(29,78,216,.35),transparent 70%);pointer-events:none}
+.e-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.e-head h2{white-space:nowrap;font-family:var(--display);font-weight:600;font-size:48px;line-height:1.05;letter-spacing:-.015em}
+.e-head p{color:#AFC0DF;margin-top:12px;max-width:44ch}
+.usaha{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.usaha label{font-size:14px;color:#AFC0DF}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:620px}
+.chip{font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--malam-garis);color:#D7E1F5}
+.chip.on{background:#fff;color:var(--tinta);border-color:#fff}
+.situasi{margin-top:28px;font-size:15px;color:#D7E1F5;display:flex;gap:10px;align-items:center}
+.situasi i{width:8px;height:8px;border-radius:50%;background:#F59E0B;flex:none}
+.stage{position:relative;height:730px;margin-top:36px}
+.frame{position:absolute;top:0;width:860px;border-radius:16px;background:#1A2B55;padding:0;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);overflow:hidden}
+.frame .bar{height:38px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#0F1E43}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#2E4170}
+.frame .bar .url{margin-left:14px;font-size:12.5px;color:#9FB2D9;background:#16285A;border-radius:6px;padding:4px 12px;display:flex;align-items:center;gap:8px}
+.frame .bar .url em{font-style:normal;width:7px;height:7px;border-radius:50%;background:var(--hijau)}
+.frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.f-main{left:50%;transform:translateX(-50%);z-index:3}
+.f-prev,.f-next{transform:scale(.84);opacity:.38;z-index:1;filter:saturate(.6)}
+.f-prev{left:calc(50% - 430px - 760px)}
+.f-next{left:calc(50% + 430px - 100px)}
+.live{position:absolute;right:16px;top:54px;background:rgba(11,23,54,.82);border:1px solid var(--malam-garis);color:#fff;font-size:13px;border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:8px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--hijau);box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.info{position:absolute;top:556px;left:50%;transform:translateX(-50%);z-index:4;width:860px;display:grid;grid-template-columns:1.2fr 1fr auto;gap:32px;align-items:end}
+.info h3{font-family:var(--display);font-size:30px;font-weight:600;line-height:1.1}
+.info .sum{color:#C6D3EC;margin-top:6px}
+.info ul{list-style:none;font-size:15px;color:#D7E1F5;display:grid;gap:8px}
+.info li{display:flex;gap:10px;align-items:flex-start}
+.info li svg{flex:none;margin-top:3px}
+.acts{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.btn-try{background:#fff;color:var(--tinta);justify-content:center}
+.btn-story{border:1px solid var(--malam-garis);color:#fff;justify-content:center}
+.nav-row{width:860px;margin:0 auto;display:flex;align-items:center;gap:18px}
+.bars{display:flex;gap:6px;flex:1}
+.bars i{height:3px;flex:1;border-radius:3px;background:var(--malam-garis)}
+.bars i.on{background:#fff}
+.count{font-size:14px;color:#AFC0DF;min-width:64px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--malam-garis);display:grid;place-items:center;color:#fff}
+
+/* WA float (mobile only) */
+.wa-float{display:none}
+
+/* MOBILE */
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .nav .wrap{height:60px}
+  .links,.right .lang,.right .btn-wa{display:none}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--garis);background:var(--putih);border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;margin-left:auto}
+  .right{margin-left:auto}
+  .hero .wrap{grid-template-columns:1fr;padding-top:28px;padding-bottom:36px;gap:0}
+  .who{display:flex!important;align-items:center;gap:12px;margin-bottom:22px}
+  .who .ph{width:52px;height:52px;border-radius:50%;background:var(--biru-muda);overflow:hidden;position:relative;flex:none}
+  .who .ph img{position:absolute;height:150px;left:50%;top:-6px;transform:translateX(-50%);mix-blend-mode:multiply}
+  .who b{font-family:var(--display);font-weight:600;font-size:16px;display:block;line-height:1.2}
+  .who span{font-size:13.5px;color:var(--abu)}
+  .hero h1{font-size:40px}
+  .hero p.lead{font-size:17.5px;margin-top:16px}
+  .cta-row{flex-direction:column;align-items:stretch;gap:16px;margin-top:26px}
+  .btn-primary{justify-content:center}
+  .textlink{align-self:center}
+  .portrait{display:none}
+  .facts{gap:18px;flex-wrap:wrap;margin-top:28px}
+  .facts div{flex:1 1 40%}
+  .facts b{font-size:17px}
+  .etalase{padding:56px 0 48px}
+  .e-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .e-head h2{font-size:32px;white-space:normal}
+  .usaha{align-items:stretch;width:100%}
+  .select{display:flex!important;justify-content:space-between;align-items:center;border:1px solid var(--malam-garis);border-radius:14px;padding:13px 16px;font-weight:500;background:var(--malam-2)}
+  .chips{display:none}
+  .situasi{margin-top:16px;font-size:14px;align-items:flex-start}
+  .situasi i{margin-top:6px}
+  .stage{height:auto;display:flex;gap:12px;margin-top:22px;overflow:visible}
+  .card-m{flex:0 0 86%;background:var(--malam-2);border:1px solid var(--malam-garis);border-radius:20px;overflow:hidden}
+  .card-m.ghost{opacity:.45}
+  .frame{position:relative;width:100%;left:auto!important;transform:none!important;border-radius:0;box-shadow:none}
+  .f-prev,.f-next,.info.desk{display:none}
+  .frame .bar{height:30px}
+  .frame .bar .url{font-size:11px}
+  .live{top:42px;right:10px;font-size:12px}
+  .info{position:static;transform:none;width:auto;margin:0;padding:18px;grid-template-columns:1fr;gap:16px}
+  .info h3{font-size:24px}
+  .nav-row{width:auto;margin-top:22px}
+  .arrow{display:none}
+  .wa-float{display:flex;position:fixed;right:16px;bottom:16px;z-index:30;background:var(--wa);color:#fff;border-radius:999px;padding:13px 18px;font-weight:600;font-size:15px;align-items:center;gap:8px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
+  /* menu sheet */
+  .sheet{position:fixed;inset:0;z-index:50;background:var(--kertas);display:none;flex-direction:column;padding:0 18px 24px}
+  body.menu .sheet{display:flex}
+  .sheet .top{height:60px;display:flex;align-items:center}
+  .sheet .close{margin-left:auto;border:1px solid var(--garis);background:var(--putih);border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px}
+  .sheet nav{display:flex;flex-direction:column;margin-top:24px}
+  .sheet nav a{font-family:var(--display);font-size:30px;font-weight:600;padding:12px 0;border-bottom:1px solid var(--garis);display:flex;justify-content:space-between;align-items:center}
+  .sheet nav a span{font-family:var(--body);font-size:14px;font-weight:500;color:var(--abu)}
+  .sheet .bottom{margin-top:auto;display:grid;gap:14px}
+  .sheet .bottom .btn{justify-content:center;padding:16px}
+  .sheet .langrow{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--abu)}
+  .seg2{display:flex;border:1px solid var(--garis);border-radius:999px;overflow:hidden;background:#fff}
+  .seg2 b{padding:8px 16px;font-size:13px}
+  .seg2 b.on{background:var(--tinta);color:#fff}
+}
+.who,.select,.sheet{display:none}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap" style="position:relative">
+    <a class="brand" href="#">
+      <span class="mark"><svg width="22" height="22" viewBox="40 40 100 100"><path d="M116 60C116 60 71 60 71 77C71 90 100 80 100 91C100 110 63 110 63 110" stroke="#EAEAEA" stroke-width="16" stroke-linecap="square" fill="none"/></svg></span>
+      <span><b>Aldy Alfarisy</b><small>Sokara, aplikasi untuk usaha</small></span>
+    </a>
+    <nav class="links">
+      <a href="#" class="on">Contoh sistem</a><a href="#">Cara kerja</a><a href="#">Tentang saya</a><a href="#">Harga</a><a href="#">Tanya jawab</a>
+    </nav>
+    <div class="right">
+      <span class="lang"><span>ID</span> / EN</span>
+      <a class="btn btn-wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Tanya di WhatsApp</a>
+      <button class="menu-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    </div>
+    <span class="progress"></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="who"><span class="ph"><img src="a/portrait.webp" alt=""></span><span><b>Halo, saya Aldy.</b><span>Pembuat aplikasi dan website untuk usaha, Bandung</span></span></div>
+      <h1>Usaha Anda punya cara sendiri. <span class="l2">Aplikasinya yang ikut.</span></h1>
+      <p class="lead">Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda. Harga final jelas sebelum Anda bayar apa pun.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#">Tanya di WhatsApp</a>
+        <a class="textlink" href="#">Lihat contoh sistemnya</a>
+      </div>
+      <p class="reassure">Gratis ngobrol dulu. Kalau saya nggak bisa bantu, saya bilang.</p>
+      <div class="facts">
+        <div><b>7 sistem</b>bisa Anda coba sendiri</div>
+        <div><b>Usaha F&amp;B</b>pernah saya jalankan</div>
+        <div><b>Harga final</b>tertulis sebelum DP</div>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="a/portrait.webp" alt="">
+      <div class="cap"><b>Aldy Alfarisy</b><span>Bandung. Saya rancang dan uji sendiri setiap sistem.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="etalase">
+  <div class="wrap" style="position:relative">
+    <div class="e-head">
+      <div>
+        <h2>Sistem yang sudah saya buat</h2>
+        <p>Semuanya contoh sistem yang bisa Anda buka dan coba sekarang, langsung dari HP atau laptop.</p>
+      </div>
+      <div class="usaha">
+        <label>Usaha Anda</label>
+        <div class="chips">
+          <span class="chip">Semua</span><span class="chip">Toko &amp; minimarket</span><span class="chip">Kafe, resto &amp; F&amp;B</span><span class="chip">Klinik, spa &amp; salon</span><span class="chip">Distributor &amp; grosir</span><span class="chip">Sekolah &amp; kursus</span><span class="chip on">Brand &amp; toko online</span>
+        </div>
+        <div class="select"><span>Brand &amp; toko online</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></div>
+      </div>
+    </div>
+    <p class="situasi"><i></i>Yang sering terjadi di toko online: pesanan masuk lewat DM, gampang tercecer.</p>
+
+    <div class="stage">
+      
+      <div class="card-m">
+        <div class="frame f-main"><div class="bar"><i></i><i></i><i></i><span class="url"><em></em>kavana.aldyalfarisy.my.id</span></div><img src="a/Sokara-Kavana.jpg" alt=""><span class="live"><i></i>Bisa dicoba sekarang</span></div>
+        <div class="info mob">
+          <div><h3>KAVANA</h3><p class="sum">Toko online yang lengkap sampai pengiriman</p></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Dari daftar akun sampai nomor resi</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Kode promo dihitung akurat</li>
+          </ul>
+          <div class="acts"><a class="btn btn-try" href="#">Coba langsung</a><a class="btn btn-story" href="#">Baca ceritanya</a></div>
+        </div>
+      </div>
+      <div class="card-m ghost"><div class="frame f-next"><div class="bar"><i></i><i></i><i></i></div><img src="a/Sokara-pos-preview.jpg" alt=""></div></div>
+    </div>
+    <div class="nav-row">
+      <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg></span>
+      <div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="count">1 dari 7</span>
+      <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<a class="wa-float" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>WhatsApp</a>
+
+<div class="sheet">
+  <div class="top">
+    <a class="brand" href="#"><span class="mark"><svg width="22" height="22" viewBox="40 40 100 100"><path d="M116 60C116 60 71 60 71 77C71 90 100 80 100 91C100 110 63 110 63 110" stroke="#EAEAEA" stroke-width="16" stroke-linecap="square" fill="none"/></svg></span><span><b>Aldy Alfarisy</b><small>Sokara, aplikasi untuk usaha</small></span></a>
+    <button class="close">Tutup</button>
+  </div>
+  <nav>
+    <a href="#">Contoh sistem<span>7 bisa dicoba</span></a>
+    <a href="#">Cara kerja<span>4 langkah</span></a>
+    <a href="#">Tentang saya</a>
+    <a href="#">Harga<span>mulai Rp 499.000</span></a>
+    <a href="#">Tanya jawab</a>
+  </nav>
+  <div class="bottom">
+    <div class="langrow">Bahasa<span class="seg2"><b class="on">ID</b><b>EN</b></span></div>
+    <a class="btn btn-primary" href="#">Tanya di WhatsApp</a>
+    <a class="btn" style="justify-content:center;border:1px solid var(--garis);background:#fff" href="#">Kirim email</a>
+  </div>
+</div>
+<script>if(location.hash==='#menu')document.body.classList.add('menu');const f=document.querySelector('.wa-float');const u=()=>{f.style.opacity=scrollY>520?1:0};addEventListener('scroll',u);u();</script>
+</body>
+</html>
