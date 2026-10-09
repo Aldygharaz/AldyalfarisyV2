@@ -23,8 +23,8 @@ export const useScrollChrome = (
           scrollProgressRef.current.style.transform = `scaleX(${pct})`;
         }
 
-        // Back to top
-        backToTopRef.current?.classList.toggle('visible', scrollY > 480);
+        // Back to top (muncul setelah 2 layar)
+        backToTopRef.current?.classList.toggle('visible', scrollY > window.innerHeight * 1.8);
       });
     };
 

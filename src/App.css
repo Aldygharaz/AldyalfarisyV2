@@ -1032,36 +1032,38 @@ footer {
   color: var(--text-muted);
 }
 
-/* Tombol WhatsApp melayang: hanya di HP */
+/* Tombol WhatsApp melayang: hanya di HP (< 1024px), lingkaran 56px ikon saja */
 .floating-wa {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
+  right: 18px;
+  bottom: 18px;
   z-index: 70;
   display: none;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  width: 56px;
   height: 56px;
-  padding: 0 20px 0 16px;
-  border-radius: 100px;
-  background: #1FAF54;
+  border-radius: 50%;
+  background: #25D366;
   color: #ffffff;
-  font-weight: 600;
-  font-size: 16px;
   text-decoration: none;
-  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px -4px rgba(37, 211, 102, 0.45);
   transform: translateY(120%);
   opacity: 0;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
 }
 .floating-wa.is-visible {
   transform: translateY(0);
   opacity: 1;
 }
-@media (max-width: 767px) {
-  .floating-wa { display: inline-flex; }
-  /* Geser tombol kembali ke atas supaya tidak tertutup tombol WhatsApp */
-  .back-to-top { bottom: 84px; right: 20px; }
+@media (max-width: 1023px) {
+  .floating-wa {
+    display: inline-flex;
+  }
+  /* Tombol kembali ke atas disembunyikan di HP / tablet sesuai spesifikasi */
+  .back-to-top {
+    display: none !important;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .floating-wa { transition: none; }

@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import { Check, ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react';
+import { useMemo, useRef, useState, useEffect } from 'react';
+import { Check, ArrowLeft, ArrowRight, RotateCcw, Mail } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useSegment, type SegmentId } from '../context/SegmentContext';
 import { useOrder, type PackageId, type OrderStep } from '../context/OrderContext';
@@ -27,6 +27,14 @@ export default function OrderFlow() {
   const t = content[locale].orderFlow;
   const seg = content[locale].segments;
   const packs = content[locale].packages;
+  const contact = content[locale].contact;
+
+  // Jika usaha sudah dipilih di Etalase dan masih di langkah 1, langsung mulai di langkah 2
+  useEffect(() => {
+    if ((segment !== null || otherBusiness) && step === 1) {
+      setStep(2);
+    }
+  }, [segment, otherBusiness, step, setStep]);
 
   const kinds = useMemo(() => Object.fromEntries(t.needs.map((n) => [n.id, n.kind])), [t.needs]);
   const recommended = recommendPackage(needs, kinds);
@@ -84,7 +92,7 @@ export default function OrderFlow() {
     step === 4 ? t.doneLabel : completed > 0 ? t.stepDone.replace('{n}', String(completed)) : t.stepOf.replace('{n}', '1');
 
   const businessLabel = segment
-    ? seg.items.find((i) => i.id === segment)?.label
+    ? seg.items.find((i) => i.id === segment)?.label || ''
     : otherBusiness
       ? t.otherBusiness
       : '';
@@ -94,256 +102,705 @@ export default function OrderFlow() {
   const waUrl = buildOrderWaUrl({ locale, segment, needs, pkg, problem });
 
   return (
-    <section className="section order-section" id="pesan">
+    <section
+      className="section order-section"
+      id="pesan"
+      data-nav-theme="dark"
+      aria-labelledby="order-title"
+    >
+      {/* Anchor contact untuk link lama */}
+      <div id="contact" style={{ position: 'absolute', top: 0 }} />
+
       <style>{`
+        .order-section {
+          position: relative;
+          background: var(--malam);
+          padding-top: 96px;
+          padding-bottom: 96px;
+          color: #ffffff;
+        }
+
+        .order-layout {
+          display: grid;
+          gap: 48px;
+        }
+
+        @media (min-width: 960px) {
+          .order-layout {
+            grid-template-columns: 420px 1fr;
+            gap: 64px;
+            align-items: flex-start;
+          }
+        }
+
+        .order-intro-col {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .order-intro-col h2 {
+          font-family: var(--font-display);
+          font-size: 38px;
+          font-weight: 600;
+          line-height: 1.15;
+          color: #ffffff;
+          margin: 0;
+        }
+
+        .order-intro-desc {
+          font-size: 16px;
+          line-height: 1.6;
+          color: #AFC0DF;
+          margin: 0;
+        }
+
+        .order-email-box {
+          margin-top: 16px;
+          padding: 16px 20px;
+          border-radius: 14px;
+          border: 1px solid var(--malam-garis);
+          background: var(--malam-2);
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .order-email-box svg {
+          color: #AFC0DF;
+          flex-shrink: 0;
+        }
+
+        .order-email-label {
+          font-size: 13px;
+          color: #AFC0DF;
+          margin: 0;
+        }
+
+        .order-email-link {
+          font-size: 15px;
+          font-weight: 500;
+          color: #ffffff;
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+
+        .order-email-link:hover {
+          color: #60A5FA;
+        }
+
+        /* Kartu Pesan Latar Putih */
         .order-card {
           border-radius: 24px;
-          border: 1px solid var(--border-color);
-          background: var(--surface);
-          padding: 24px;
-          box-shadow: 0 24px 60px -36px rgba(15, 23, 42, 0.35);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: #ffffff;
+          color: var(--tinta);
+          padding: 28px 24px;
+          box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.5);
           scroll-margin-top: 96px;
         }
-        @media (min-width: 768px) { .order-card { padding: 36px 40px; } }
-        .order-progress-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
-        .order-progress-label { font-size: 14px; font-weight: 600; color: var(--accent-strong); }
-        .order-bar { height: 8px; border-radius: 100px; background: var(--surface-2); overflow: hidden; }
-        .order-bar-fill { height: 100%; border-radius: 100px; background: var(--accent-blue); transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-        .order-steps { display: flex; gap: 8px; margin: 14px 0 28px; flex-wrap: wrap; }
+
+        @media (min-width: 768px) {
+          .order-card {
+            padding: 36px 40px;
+          }
+        }
+
+        .order-progress-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 10px;
+        }
+
+        .order-progress-label {
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--biru);
+        }
+
+        .order-bar {
+          height: 6px;
+          border-radius: 100px;
+          background: #F1F5F9;
+          overflow: hidden;
+        }
+
+        .order-bar-fill {
+          height: 100%;
+          border-radius: 100px;
+          background: var(--biru);
+          transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .order-steps {
+          display: flex;
+          gap: 8px;
+          margin: 14px 0 28px;
+          flex-wrap: wrap;
+        }
+
         .order-step-chip {
-          display: inline-flex; align-items: center; gap: 6px;
-          font-size: 13px; padding: 6px 10px; border-radius: 100px;
-          background: var(--surface-2); color: var(--text-muted);
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 12px;
+          padding: 5px 10px;
+          border-radius: 100px;
+          background: #F1F5F9;
+          color: var(--abu);
         }
-        .order-step-chip.is-done { background: var(--accent-wash); color: var(--accent-strong); font-weight: 600; }
-        .order-step-chip.is-current { outline: 1.5px solid var(--accent-blue); color: var(--text); font-weight: 600; }
-        .order-q { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin: 0 0 6px; color: var(--text); }
-        .order-hint { font-size: 15px; color: var(--text-muted); margin: 0 0 18px; }
-        .order-options { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
-        @media (min-width: 768px) { .order-options { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        .order-step-chip.is-done {
+          background: var(--biru-muda);
+          color: var(--biru);
+          font-weight: 600;
+        }
+
+        .order-step-chip.is-current {
+          outline: 1.5px solid var(--biru);
+          color: var(--tinta);
+          font-weight: 600;
+        }
+
+        .order-picked-badge {
+          display: inline-flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          padding: 10px 14px;
+          margin-bottom: 18px;
+          border-radius: 10px;
+          background: var(--biru-muda);
+          color: var(--biru);
+          font-size: 14px;
+          font-weight: 500;
+        }
+
+        .order-picked-change-btn {
+          background: none;
+          border: none;
+          color: var(--biru);
+          font-size: 13px;
+          font-weight: 600;
+          text-decoration: underline;
+          cursor: pointer;
+          padding: 2px 6px;
+        }
+
+        .order-q {
+          font-family: var(--font-display);
+          font-size: 22px;
+          font-weight: 600;
+          margin: 0 0 6px;
+          color: var(--tinta);
+        }
+
+        .order-hint {
+          font-size: 14px;
+          color: var(--abu);
+          margin: 0 0 18px;
+        }
+
+        .order-options {
+          display: grid;
+          gap: 10px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          margin-top: 18px;
+        }
+
+        @media (min-width: 768px) {
+          .order-options {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+
         .order-opt {
-          display: flex; align-items: center; justify-content: space-between; gap: 10px;
-          min-height: 56px; padding: 12px 14px; border-radius: 14px;
-          border: 1px solid var(--border-color); background: var(--bg); color: var(--text);
-          font-size: 16px; font-weight: 500; text-align: left; cursor: pointer; line-height: 1.3;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          min-height: 52px;
+          padding: 10px 14px;
+          border-radius: 12px;
+          border: 1px solid var(--garis);
+          background: #ffffff;
+          color: var(--tinta);
+          font-size: 15px;
+          font-weight: 500;
+          text-align: left;
+          cursor: pointer;
+          line-height: 1.3;
           transition: border-color 0.2s ease, background 0.2s ease;
         }
-        .order-opt:hover { border-color: var(--accent-blue); }
-        .order-opt:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
-        .order-opt[aria-pressed='true'] { border-color: var(--accent-blue); background: var(--accent-wash); font-weight: 600; }
-        .order-opt-check { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--border-color); }
-        .order-opt[aria-pressed='true'] .order-opt-check { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
-        .order-pkgs { display: grid; gap: 12px; margin-top: 18px; }
-        @media (min-width: 900px) { .order-pkgs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        .order-opt:hover {
+          border-color: var(--biru);
+        }
+
+        .order-opt:focus-visible {
+          outline: 2px solid var(--biru);
+          outline-offset: 2px;
+        }
+
+        .order-opt[aria-pressed='true'] {
+          border-color: var(--biru);
+          background: var(--biru-muda);
+          font-weight: 600;
+        }
+
+        .order-opt-check {
+          flex-shrink: 0;
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          border: 1.5px solid var(--garis);
+        }
+
+        .order-opt[aria-pressed='true'] .order-opt-check {
+          background: var(--biru);
+          border-color: var(--biru);
+          color: #fff;
+        }
+
+        .order-pkgs {
+          display: grid;
+          gap: 12px;
+          margin-top: 18px;
+        }
+
+        @media (min-width: 900px) {
+          .order-pkgs {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+
         .order-pkg {
-          position: relative; display: flex; flex-direction: column; gap: 6px; text-align: left;
-          padding: 18px 16px; border-radius: 16px; border: 1px solid var(--border-color);
-          background: var(--bg); color: var(--text); cursor: pointer; min-height: 120px;
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          text-align: left;
+          padding: 18px 16px;
+          border-radius: 14px;
+          border: 1px solid var(--garis);
+          background: #ffffff;
+          color: var(--tinta);
+          cursor: pointer;
+          min-height: 110px;
           transition: border-color 0.2s ease, background 0.2s ease;
         }
-        .order-pkg:hover { border-color: var(--accent-blue); }
-        .order-pkg[aria-pressed='true'] { border: 2px solid var(--accent-blue); background: var(--accent-wash); }
-        .order-pkg-name { font-weight: 700; font-size: 18px; }
-        .order-pkg-price { font-size: 15px; color: var(--text-muted); }
-        .order-pkg-rec { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 100px; background: var(--accent-blue); color: #fff; }
-        .order-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
-        .order-back { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 6px; font-size: 15px; font-weight: 500; color: var(--text-muted); background: none; border: none; cursor: pointer; }
-        .order-back:hover { color: var(--text); }
-        .order-next[disabled] { opacity: 0.4; cursor: not-allowed; }
-        .order-summary { border-radius: 16px; background: var(--bg); border: 1px solid var(--border-color); }
-        .order-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 16px; border-bottom: 1px solid var(--border-color); }
-        .order-row:last-child { border-bottom: none; }
-        .order-row-label { font-size: 13px; color: var(--text-muted); grid-column: 1 / 2; }
-        .order-row-value { font-size: 16px; font-weight: 600; color: var(--text); grid-column: 1 / 2; line-height: 1.4; }
-        .order-row-edit { grid-column: 2 / 3; grid-row: 1 / 3; align-self: center; font-size: 14px; font-weight: 500; color: var(--accent-blue); background: none; border: none; cursor: pointer; min-height: 44px; padding: 0 4px; }
-        .order-label { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin: 22px 0 8px; }
-        .order-textarea {
-          width: 100%; min-height: 84px; padding: 12px 14px; border-radius: 14px;
-          border: 1px solid var(--border-color); background: var(--bg); color: var(--text);
-          font-family: var(--font-body); font-size: 16px; line-height: 1.5; resize: vertical;
+
+        .order-pkg:hover {
+          border-color: var(--biru);
         }
-        .order-textarea:focus { outline: 2px solid var(--accent-blue); outline-offset: 1px; border-color: transparent; }
-        .order-send { margin-top: 18px; width: 100%; justify-content: center; min-height: 54px; font-size: 17px; }
-        @media (min-width: 768px) { .order-send { width: auto; } }
-        .order-note { font-size: 14px; color: var(--text-muted); margin: 12px 0 0; }
-        .order-restart { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; color: var(--text-muted); background: none; border: none; cursor: pointer; min-height: 44px; padding: 0; }
+
+        .order-pkg[aria-pressed='true'] {
+          border: 2px solid var(--biru);
+          background: var(--biru-muda);
+        }
+
+        .order-pkg-name {
+          font-weight: 600;
+          font-size: 17px;
+          color: var(--tinta);
+        }
+
+        .order-pkg-price {
+          font-size: 14px;
+          color: var(--abu);
+        }
+
+        .order-pkg-rec {
+          align-self: flex-start;
+          font-size: 11px;
+          font-weight: 600;
+          padding: 3px 8px;
+          border-radius: 100px;
+          background: var(--biru);
+          color: #fff;
+        }
+
+        .order-nav {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          margin-top: 24px;
+          flex-wrap: wrap;
+        }
+
+        .order-back {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          min-height: 44px;
+          padding: 0 4px;
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--abu);
+          background: none;
+          border: none;
+          cursor: pointer;
+        }
+
+        .order-back:hover {
+          color: var(--tinta);
+        }
+
+        .order-next[disabled] {
+          opacity: 0.4;
+          cursor: not-allowed;
+        }
+
+        .order-summary {
+          border-radius: 14px;
+          background: var(--kertas);
+          border: 1px solid var(--garis);
+        }
+
+        .order-row {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 4px 12px;
+          padding: 12px 16px;
+          border-bottom: 1px solid var(--garis);
+        }
+
+        .order-row:last-child {
+          border-bottom: none;
+        }
+
+        .order-row-label {
+          font-size: 12px;
+          color: var(--abu);
+          grid-column: 1 / 2;
+        }
+
+        .order-row-value {
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--tinta);
+          grid-column: 1 / 2;
+          line-height: 1.4;
+        }
+
+        .order-row-edit {
+          grid-column: 2 / 3;
+          grid-row: 1 / 3;
+          align-self: center;
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--biru);
+          background: none;
+          border: none;
+          cursor: pointer;
+          min-height: 40px;
+          padding: 0 4px;
+        }
+
+        .order-label {
+          display: block;
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--tinta);
+          margin: 20px 0 8px;
+        }
+
+        .order-textarea {
+          width: 100%;
+          min-height: 80px;
+          padding: 12px 14px;
+          border-radius: 12px;
+          border: 1px solid var(--garis);
+          background: var(--kertas);
+          color: var(--tinta);
+          font-family: var(--font-body);
+          font-size: 15px;
+          line-height: 1.5;
+          resize: vertical;
+        }
+
+        .order-textarea:focus {
+          outline: 2px solid var(--biru);
+          outline-offset: 1px;
+          border-color: transparent;
+        }
+
+        .order-send {
+          margin-top: 18px;
+          width: 100%;
+          justify-content: center;
+          min-height: 50px;
+          font-size: 16px;
+        }
+
+        @media (min-width: 768px) {
+          .order-send {
+            width: auto;
+          }
+        }
+
+        .order-note {
+          font-size: 13px;
+          color: var(--abu);
+          margin: 12px 0 0;
+          line-height: 1.45;
+        }
+
+        .order-restart {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          margin-top: 14px;
+          font-size: 13px;
+          color: var(--abu);
+          background: none;
+          border: none;
+          cursor: pointer;
+          min-height: 40px;
+          padding: 0;
+        }
+
+        .order-restart:hover {
+          color: var(--tinta);
+        }
       `}</style>
 
-      <div className="section-head reveal">
-        <span className="eyebrow">{t.eyebrow}</span>
-        <h2>{t.title}</h2>
-        <p className="section-sub">{t.subtitle}</p>
-      </div>
-
-      <div className="order-card" ref={panelRef}>
-        <div className="order-progress-top">
-          <span className="order-progress-label" aria-live="polite">{progressLabel}</span>
-        </div>
-        <div
-          className="order-bar"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={3}
-          aria-valuenow={completed}
-          aria-label={progressLabel}
-        >
-          <div className="order-bar-fill" style={{ width: `${(completed / 3) * 100}%` }} />
-        </div>
-        <div className="order-steps">
-          {t.steps.map((label, i) => {
-            const n = i + 1;
-            const done = completed >= n;
-            const current = step === n;
-            return (
-              <span key={label} className={`order-step-chip ${done ? 'is-done' : ''} ${current ? 'is-current' : ''}`}>
-                {done ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <span aria-hidden="true">{n}</span>}
-                {label}
-              </span>
-            );
-          })}
-        </div>
-
-        {step === 1 && (
-          <div>
-            <p className="order-q">{t.q1}</p>
-            <div className="order-options">
-              {seg.items.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="order-opt"
-                  aria-pressed={segment === item.id}
-                  onClick={() => chooseBusiness(item.id as SegmentId)}
+      <div className="wrap">
+        <div className="order-layout">
+          {/* Kolom Kiri: Copy ajakan & Email */}
+          <div className="order-intro-col">
+            <h2 id="order-title">{contact.headline}</h2>
+            <p className="order-intro-desc">{contact.supporting}</p>
+            <div className="order-email-box">
+              <Mail className="w-5 h-5" aria-hidden="true" />
+              <div>
+                <p className="order-email-label">{contact.emailLabel}</p>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="order-email-link"
+                  onClick={() => track('email_click', { location: 'pesan' })}
                 >
-                  <span>{item.label}</span>
-                  <span className="order-opt-check" aria-hidden="true">{segment === item.id && <Check className="w-3.5 h-3.5" />}</span>
-                </button>
-              ))}
-              <button
-                type="button"
-                className="order-opt"
-                aria-pressed={otherBusiness}
-                onClick={() => chooseBusiness('lain')}
-              >
-                <span>{t.otherBusiness}</span>
-                <span className="order-opt-check" aria-hidden="true">{otherBusiness && <Check className="w-3.5 h-3.5" />}</span>
-              </button>
+                  {contact.email}
+                </a>
+              </div>
             </div>
           </div>
-        )}
 
-        {step === 2 && (
-          <div>
-            <p className="order-q">{t.q2}</p>
-            <p className="order-hint">{t.q2hint}</p>
-            <div className="order-options">
-              {orderedNeeds.map((n) => {
-                const on = needs.includes(n.id);
+          {/* Kolom Kanan: Kartu Pesan dalam 3 Langkah */}
+          <div className="order-card" ref={panelRef}>
+            <div className="order-progress-top">
+              <span className="order-progress-label" aria-live="polite">{progressLabel}</span>
+            </div>
+            <div
+              className="order-bar"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={3}
+              aria-valuenow={completed}
+              aria-label={progressLabel}
+            >
+              <div className="order-bar-fill" style={{ width: `${(completed / 3) * 100}%` }} />
+            </div>
+            <div className="order-steps">
+              {t.steps.map((label, i) => {
+                const n = i + 1;
+                const done = completed >= n;
+                const current = step === n;
                 return (
-                  <button key={n.id} type="button" className="order-opt" aria-pressed={on} onClick={() => toggleNeed(n.id)}>
-                    <span>{n.label}</span>
-                    <span className="order-opt-check" aria-hidden="true">{on && <Check className="w-3.5 h-3.5" />}</span>
-                  </button>
+                  <span key={label} className={`order-step-chip ${done ? 'is-done' : ''} ${current ? 'is-current' : ''}`}>
+                    {done ? <Check className="w-3 h-3" aria-hidden="true" /> : <span aria-hidden="true">{n}</span>}
+                    {label}
+                  </span>
                 );
               })}
             </div>
-            <div className="order-nav">
-              <button type="button" className="order-back" onClick={() => goTo(1)}>
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" /> {t.back}
-              </button>
-              <button
-                type="button"
-                className="btn btn-primary order-next"
-                disabled={needs.length === 0}
-                onClick={() => goTo(pkg ? 4 : 3)}
-              >
-                {t.next} <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        )}
 
-        {step === 3 && (
-          <div>
-            <p className="order-q">{t.q3}</p>
-            <div className="order-pkgs">
-              {packs.items.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  className="order-pkg"
-                  aria-pressed={pkg === p.id}
-                  onClick={() => choosePackage(p.id as PackageId)}
+            {/* Langkah 1: Pilih Jenis Usaha */}
+            {step === 1 && (
+              <div>
+                <p className="order-q">{t.q1}</p>
+                <div className="order-options">
+                  {seg.items.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="order-opt"
+                      aria-pressed={segment === item.id}
+                      onClick={() => chooseBusiness(item.id as SegmentId)}
+                    >
+                      <span>{item.label}</span>
+                      <span className="order-opt-check" aria-hidden="true">
+                        {segment === item.id && <Check className="w-3 h-3" />}
+                      </span>
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className="order-opt"
+                    aria-pressed={otherBusiness}
+                    onClick={() => chooseBusiness('lain')}
+                  >
+                    <span>{t.otherBusiness}</span>
+                    <span className="order-opt-check" aria-hidden="true">
+                      {otherBusiness && <Check className="w-3 h-3" />}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Langkah 2: Pilih Kebutuhan */}
+            {step === 2 && (
+              <div>
+                {(segment || otherBusiness) && (
+                  <div className="order-picked-badge">
+                    <span>{t.usahaPicked.replace('{label}', businessLabel)}</span>
+                    <button
+                      type="button"
+                      className="order-picked-change-btn"
+                      onClick={() => goTo(1)}
+                    >
+                      {t.change}
+                    </button>
+                  </div>
+                )}
+                <p className="order-q">{t.q2}</p>
+                <p className="order-hint">{t.q2hint}</p>
+                <div className="order-options">
+                  {orderedNeeds.map((n) => {
+                    const on = needs.includes(n.id);
+                    return (
+                      <button
+                        key={n.id}
+                        type="button"
+                        className="order-opt"
+                        aria-pressed={on}
+                        onClick={() => toggleNeed(n.id)}
+                      >
+                        <span>{n.label}</span>
+                        <span className="order-opt-check" aria-hidden="true">
+                          {on && <Check className="w-3 h-3" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="order-nav">
+                  <button type="button" className="order-back" onClick={() => goTo(1)}>
+                    <ArrowLeft className="w-4 h-4" aria-hidden="true" /> {t.back}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary order-next"
+                    disabled={needs.length === 0}
+                    onClick={() => goTo(pkg ? 4 : 3)}
+                  >
+                    {t.next} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Langkah 3: Pilih Paket */}
+            {step === 3 && (
+              <div>
+                <p className="order-q">{t.q3}</p>
+                <div className="order-pkgs">
+                  {packs.items.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className="order-pkg"
+                      aria-pressed={pkg === p.id}
+                      onClick={() => choosePackage(p.id as PackageId)}
+                    >
+                      {recommended === p.id && <span className="order-pkg-rec">{t.recommended}</span>}
+                      <span className="order-pkg-name">{p.name}</span>
+                      <span className="order-pkg-price">
+                        {p.price ? `${packs.from} ${p.price}` : packs.contactPrice}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <div className="order-nav">
+                  <button type="button" className="order-back" onClick={() => goTo(2)}>
+                    <ArrowLeft className="w-4 h-4" aria-hidden="true" /> {t.back}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Langkah 4: Ringkasan */}
+            {step === 4 && (
+              <div>
+                <p className="order-q">{t.summaryTitle}</p>
+                <div className="order-summary" style={{ marginTop: 16 }}>
+                  <div className="order-row">
+                    <span className="order-row-label">{t.summaryBusiness}</span>
+                    <span className="order-row-value">{businessLabel}</span>
+                    <button type="button" className="order-row-edit" onClick={() => goTo(1)}>
+                      {t.change}
+                    </button>
+                  </div>
+                  <div className="order-row">
+                    <span className="order-row-label">{t.summaryNeeds}</span>
+                    <span className="order-row-value">{needLabels}</span>
+                    <button type="button" className="order-row-edit" onClick={() => goTo(2)}>
+                      {t.change}
+                    </button>
+                  </div>
+                  <div className="order-row">
+                    <span className="order-row-label">{t.summaryPackage}</span>
+                    <span className="order-row-value">
+                      {pkgItem
+                        ? `${pkgItem.name} · ${pkgItem.price ? `${packs.from} ${pkgItem.price}` : packs.contactPriceShort}`
+                        : ''}
+                    </span>
+                    <button type="button" className="order-row-edit" onClick={() => goTo(3)}>
+                      {t.change}
+                    </button>
+                  </div>
+                </div>
+
+                <label className="order-label" htmlFor="order-problem">
+                  {t.problemLabel}
+                </label>
+                <textarea
+                  id="order-problem"
+                  className="order-textarea"
+                  maxLength={300}
+                  placeholder={t.problemPlaceholder}
+                  value={problem}
+                  onChange={(e) => setProblem(e.target.value)}
+                />
+
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary order-send"
+                  onClick={() =>
+                    track('order_submit', {
+                      segment: segment ?? 'lain',
+                      package: pkg ?? 'belum',
+                    })
+                  }
                 >
-                  {recommended === p.id && <span className="order-pkg-rec">{t.recommended}</span>}
-                  <span className="order-pkg-name">{p.name}</span>
-                  <span className="order-pkg-price">
-                    {p.price ? `${packs.from} ${p.price}` : packs.contactPrice}
-                  </span>
+                  {t.send}
+                </a>
+                <p className="order-note">{t.sendNote}</p>
+                <button type="button" className="order-restart" onClick={restart}>
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> {t.restart}
                 </button>
-              ))}
-            </div>
-            <div className="order-nav">
-              <button type="button" className="order-back" onClick={() => goTo(2)}>
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" /> {t.back}
-              </button>
-            </div>
+              </div>
+            )}
           </div>
-        )}
-
-        {step === 4 && (
-          <div>
-            <p className="order-q">{t.summaryTitle}</p>
-            <div className="order-summary" style={{ marginTop: 16 }}>
-              <div className="order-row">
-                <span className="order-row-label">{t.summaryBusiness}</span>
-                <span className="order-row-value">{businessLabel}</span>
-                <button type="button" className="order-row-edit" onClick={() => goTo(1)}>{t.change}</button>
-              </div>
-              <div className="order-row">
-                <span className="order-row-label">{t.summaryNeeds}</span>
-                <span className="order-row-value">{needLabels}</span>
-                <button type="button" className="order-row-edit" onClick={() => goTo(2)}>{t.change}</button>
-              </div>
-              <div className="order-row">
-                <span className="order-row-label">{t.summaryPackage}</span>
-                <span className="order-row-value">
-                  {pkgItem ? `${pkgItem.name} · ${pkgItem.price ? `${packs.from} ${pkgItem.price}` : packs.contactPriceShort}` : ''}
-                </span>
-                <button type="button" className="order-row-edit" onClick={() => goTo(3)}>{t.change}</button>
-              </div>
-            </div>
-
-            <label className="order-label" htmlFor="order-problem">{t.problemLabel}</label>
-            <textarea
-              id="order-problem"
-              className="order-textarea"
-              maxLength={300}
-              placeholder={t.problemPlaceholder}
-              value={problem}
-              onChange={(e) => setProblem(e.target.value)}
-            />
-
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary order-send"
-              onClick={() =>
-                track('order_submit', {
-                  segment: segment ?? 'lain',
-                  package: pkg ?? 'belum',
-                })
-              }
-            >
-              {t.send}
-            </a>
-            <p className="order-note">{t.sendNote}</p>
-            <button type="button" className="order-restart" onClick={restart}>
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> {t.restart}
-            </button>
-          </div>
-        )}
+        </div>
       </div>
     </section>
   );

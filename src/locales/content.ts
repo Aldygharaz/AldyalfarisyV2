@@ -41,20 +41,25 @@ export const content = {
       "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20aplikasi%20atau%20website%20untuk%20usaha%20saya.%20(web-umum)"
     },
     "hero": {
-      "eyebrow": "APLIKASI DAN WEBSITE UNTUK USAHA",
       "headline1": "Usaha Anda punya cara sendiri.",
       "headline2": "Aplikasinya yang ikut.",
       "offer": "Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda. Harga final jelas sebelum Anda bayar apa pun.",
       "ctaPrimary": "Tanya di WhatsApp",
-      "ctaSecondary": "Lihat contoh untuk usaha saya",
-      "reassurance": "Gratis ngobrol dulu, tanpa kewajiban. Kalau saya nggak bisa bantu, saya bilang.",
-      "trust": [
-        "Pernah punya usaha F&B sendiri",
-        "Sarjana Ekonomi Universitas Diponegoro",
-        "7 contoh sistem yang bisa Anda coba sendiri"
+      "ctaSecondary": "Lihat contoh sistemnya",
+      "reassurance": "Gratis ngobrol dulu. Kalau saya nggak bisa bantu, saya bilang.",
+      "facts": [
+        { "title": "7 sistem", "desc": "bisa Anda coba sendiri" },
+        { "title": "Usaha F&B", "desc": "pernah saya jalankan" },
+        { "title": "Harga final", "desc": "tertulis sebelum DP" }
       ],
-      "priceLink": "Lihat paket dan harga",
-      "byline": "Aldy Alfarisy, pembuat Sokara",
+      "hello": {
+        "title": "Halo, saya Aldy.",
+        "desc": "Pembuat aplikasi dan website untuk usaha, Bandung"
+      },
+      "photoCaption": {
+        "name": "Aldy Alfarisy",
+        "desc": "Bandung. Saya rancang dan uji sendiri setiap sistem."
+      },
       "portraitAlt": "Aldy Alfarisy, pembuat aplikasi dan website untuk usaha"
     },
     "work": {
@@ -246,13 +251,12 @@ export const content = {
     },
     "about": {
       "eyebrow": "Tentang Saya",
-      "titlePart1": "Saya pernah ",
-      "titlePart2": "di posisi",
-      "titlePart3": "Anda.",
+      "title": "Saya pernah di posisi Anda.",
       "p1": "Tahun 2019, saya buka usaha F&B sendiri. Dari nol.",
       "p2": "Saya tahu rasanya ngitung kas tutup yang sering nggak pas. Nyusun jadwal karyawan sambil takut ada yang keluar. Pulang malam tanpa tahu hari itu untung atau nggak.",
-      "p3": "Waktu itu saya nggak nemu alat yang pas untuk bisnis sekecil punya saya.",
-      "p4": "Setelahnya saya belajar ekonomi, lalu jadi analis data. Dari situ kelihatan polanya sama di banyak bisnis: masalahnya sering bukan di orangnya, tapi di alat yang dipakai. Sekarang saya yang bikin alatnya.",
+      "p3": "Setelahnya saya belajar ekonomi, lalu jadi analis data untuk berbagai bisnis. Dari situ kelihatan polanya sama: masalahnya sering bukan di orangnya, tapi di alat yang dipakai. Sekarang saya yang bikin alatnya.",
+      "signature": "Aldy Alfarisy",
+      "signatureRole": "Pembuat Sokara",
       "timelineHeading": "PERJALANAN",
       "timeline": [
         {
@@ -264,36 +268,12 @@ export const content = {
           "desc": "Lulus Sarjana Ekonomi, Universitas Diponegoro"
         },
         {
-          "year": "2024",
-          "desc": "Analisis data transaksi dan arus kas bisnis"
+          "year": "2023",
+          "desc": "Mulai mengerjakan analisis data dan dashboard untuk klien freelance"
         },
         {
           "year": "2026",
-          "desc": "Mendirikan Sokara, bikin sistem untuk pemilik bisnis"
-        }
-      ],
-      "roleRow": "PEMBUAT APLIKASI DAN WEBSITE UNTUK USAHA",
-      "vitalsHeader": "Data Diri",
-      "vitals": [
-        {
-          "label": "PERAN",
-          "content": "Pembuat aplikasi dan website untuk usaha, Sokara"
-        },
-        {
-          "label": "PENGALAMAN",
-          "content": "Pemilik usaha F&B (2019), analis data (2024)"
-        },
-        {
-          "label": "PENDIDIKAN",
-          "content": "Sarjana Ekonomi, Universitas Diponegoro (2022)"
-        },
-        {
-          "label": "LOKASI",
-          "content": "Bandung, Jawa Barat"
-        },
-        {
-          "label": "YANG SAYA KERJAKAN",
-          "content": "Sistem kasir, pembukuan, booking, jadwal karyawan, sistem sekolah, toko online, dan website usaha"
+          "desc": "Mendirikan Sokara"
         }
       ],
       "portraitAlt": "Aldy Alfarisy, pembuat aplikasi dan website untuk usaha"
@@ -301,6 +281,8 @@ export const content = {
     "faq": {
       "eyebrow": "Pertanyaan Umum",
       "title": "Pertanyaan yang sering muncul",
+      "ask": "Pertanyaan Anda nggak ada? Tanya langsung.",
+      "showAll": "Lihat semua pertanyaan ({n})",
       "groups": [
         {
           "title": "Harga dan pembayaran",
@@ -383,16 +365,24 @@ export const content = {
           "label": "Contoh Sistem"
         },
         {
-          "id": "paket",
-          "label": "Paket dan Harga"
+          "id": "process",
+          "label": "Cara Kerja"
         },
         {
-          "id": "pesan",
-          "label": "Pesan"
+          "id": "about",
+          "label": "Tentang Saya"
+        },
+        {
+          "id": "paket",
+          "label": "Harga"
         },
         {
           "id": "faq",
-          "label": "Pertanyaan Umum"
+          "label": "Tanya Jawab"
+        },
+        {
+          "id": "pesan",
+          "label": "Mulai"
         }
       ],
       "identity": "Aldy Alfarisy, pembuat aplikasi dan website untuk usaha. Bandung, Indonesia.",
@@ -545,7 +535,10 @@ export const content = {
       "contactPriceShort": "harga dibahas di chat",
       "choose": "Pilih paket ini",
       "example": "Lihat contoh website",
+      "seeAll": "Lihat semua yang termasuk",
       "middleTag": "Untuk satu masalah utama",
+      "payLine": "Cara bayar: DP baru diminta setelah gambaran solusi dan harga final disepakati. Kalau berhenti di tengah jalan, bagian yang belum dikerjakan dikembalikan.",
+      "payDetail": "Detail cara bayar",
       "payTitle": "Cara bayar",
       "payText": "DP dulu. DP baru diminta setelah gambaran solusi, ruang lingkup, dan harga final disepakati. Besaran DP dan pelunasannya saya jelaskan di chat. Kalau di tengah jalan Anda memutuskan berhenti, bagian yang belum dikerjakan dikembalikan dan yang sudah dikerjakan dihitung apa adanya. Aturannya ditulis di kesepakatan.",
       "items": [
@@ -609,6 +602,7 @@ export const content = {
       "subtitle": "Pilih saja, nggak perlu ngetik panjang. Di akhir, ringkasannya langsung terkirim ke WhatsApp saya.",
       "stepOf": "Langkah {n} dari 3",
       "stepDone": "Langkah {n} dari 3 selesai",
+      "usahaPicked": "Usaha: {label} (ubah)",
       "doneLabel": "Ringkasan siap",
       "steps": [
         "Jenis usaha",
@@ -736,20 +730,25 @@ export const content = {
       "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I%20run%20a%20business.%20I'd%20like%20to%20ask%20about%20an%20app%20or%20website%20for%20it.%20(web-general)"
     },
     "hero": {
-      "eyebrow": "APPS AND WEBSITES FOR BUSINESSES",
       "headline1": "Your business has its own way.",
       "headline2": "The app should follow it.",
       "offer": "I build apps and websites that follow how your business already works. The final price is clear before you pay anything.",
       "ctaPrimary": "Ask on WhatsApp",
-      "ctaSecondary": "See samples for my business",
-      "reassurance": "Free to talk first, no strings attached. If I can't help, I'll say so.",
-      "trust": [
-        "Ran my own F&B business",
-        "Economics degree, Universitas Diponegoro",
-        "7 sample systems you can try yourself"
+      "ctaSecondary": "See the sample systems",
+      "reassurance": "Talking first is free. If I can't help, I'll say so.",
+      "facts": [
+        { "title": "7 systems", "desc": "you can try yourself" },
+        { "title": "An F&B business", "desc": "I used to run" },
+        { "title": "Final price", "desc": "in writing before the deposit" }
       ],
-      "priceLink": "See packages and pricing",
-      "byline": "Aldy Alfarisy, builder of Sokara",
+      "hello": {
+        "title": "Hi, I'm Aldy.",
+        "desc": "I build apps and websites for businesses, Bandung"
+      },
+      "photoCaption": {
+        "name": "Aldy Alfarisy",
+        "desc": "Bandung. I design and test every system myself."
+      },
       "portraitAlt": "Aldy Alfarisy, builder of apps and websites for businesses"
     },
     "work": {
@@ -941,13 +940,12 @@ export const content = {
     },
     "about": {
       "eyebrow": "About Me",
-      "titlePart1": "I've been ",
-      "titlePart2": "where you",
-      "titlePart3": "are.",
+      "title": "I've been where you are.",
       "p1": "In 2019, I opened my own food and beverage business, from scratch.",
       "p2": "I know what it's like to count closing cash that so often doesn't add up. To build staff schedules while worrying someone will quit. To go home late without knowing whether the day made money.",
-      "p3": "Back then, I couldn't find a tool that fit a business as small as mine.",
-      "p4": "After that I studied economics and worked as a data analyst. From there I saw the same pattern in many businesses: the problem is often not the people, but the tools they use. Now I build those tools.",
+      "p3": "After that I studied economics and worked as a data analyst for various businesses. From there I saw the same pattern: the problem is often not the people, but the tools they use. Now I build those tools.",
+      "signature": "Aldy Alfarisy",
+      "signatureRole": "Founder of Sokara",
       "timelineHeading": "CAREER TIMELINE",
       "timeline": [
         {
@@ -959,36 +957,12 @@ export const content = {
           "desc": "Graduated with a Bachelor of Economics, Diponegoro University"
         },
         {
-          "year": "2024",
-          "desc": "Analyzed transaction data and business cash flow"
+          "year": "2023",
+          "desc": "Started doing data analysis and dashboards for freelance clients"
         },
         {
           "year": "2026",
-          "desc": "Founded Sokara, building systems for business owners"
-        }
-      ],
-      "roleRow": "APPS AND WEBSITES FOR BUSINESSES",
-      "vitalsHeader": "Quick facts",
-      "vitals": [
-        {
-          "label": "ROLE",
-          "content": "Apps and websites for businesses, Sokara"
-        },
-        {
-          "label": "EXPERIENCE",
-          "content": "Food and beverage business owner (2019), data analyst (2024)"
-        },
-        {
-          "label": "EDUCATION",
-          "content": "Bachelor of Economics, Diponegoro University (2022)"
-        },
-        {
-          "label": "LOCATION",
-          "content": "Bandung, West Java"
-        },
-        {
-          "label": "WHAT I TAKE ON",
-          "content": "Point of sale, bookkeeping, bookings, staff scheduling, school systems, online stores, and business websites"
+          "desc": "Founded Sokara"
         }
       ],
       "portraitAlt": "Aldy Alfarisy, builder of apps and websites for businesses"
@@ -996,6 +970,8 @@ export const content = {
     "faq": {
       "eyebrow": "FAQ",
       "title": "Questions people often ask",
+      "ask": "Don't see your question? Just ask.",
+      "showAll": "See all questions ({n})",
       "groups": [
         {
           "title": "Price and payment",
@@ -1078,16 +1054,24 @@ export const content = {
           "label": "Sample Systems"
         },
         {
+          "id": "process",
+          "label": "How It Works"
+        },
+        {
+          "id": "about",
+          "label": "About Me"
+        },
+        {
           "id": "paket",
           "label": "Pricing"
         },
         {
-          "id": "pesan",
-          "label": "Order"
-        },
-        {
           "id": "faq",
           "label": "FAQ"
+        },
+        {
+          "id": "pesan",
+          "label": "Get Started"
         }
       ],
       "identity": "Aldy Alfarisy, apps and websites for businesses. Bandung, Indonesia.",
@@ -1240,7 +1224,10 @@ export const content = {
       "contactPriceShort": "price discussed in chat",
       "choose": "Choose this package",
       "example": "See a sample website",
+      "seeAll": "See everything included",
       "middleTag": "For one main problem",
+      "payLine": "Payment: the deposit is only requested after the proposed solution and final price are agreed. If you stop midway, the unfinished part is refunded.",
+      "payDetail": "Payment details",
       "payTitle": "How payment works",
       "payText": "Deposit first. I only ask for the deposit after the solution sketch, the scope, and the final price are agreed. I explain the deposit amount and the remaining payment in chat. If you decide to stop partway, the part not yet done is refunded and the part already done is counted as it is. The rules are written into the agreement.",
       "items": [
@@ -1304,6 +1291,7 @@ export const content = {
       "subtitle": "Just tap, no long typing. At the end, the summary goes straight to my WhatsApp.",
       "stepOf": "Step {n} of 3",
       "stepDone": "Step {n} of 3 done",
+      "usahaPicked": "Business: {label} (change)",
       "doneLabel": "Summary ready",
       "steps": [
         "Business",

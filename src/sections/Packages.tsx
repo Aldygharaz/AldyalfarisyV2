@@ -1,4 +1,5 @@
-import { Check, Wallet, ArrowUpRight, Calculator, Handshake } from 'lucide-react';
+import { useState } from 'react';
+import { Check, ArrowUpRight, ChevronDown, ChevronUp, Calculator, Wallet, Handshake } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useOrder, type PackageId } from '../context/OrderContext';
 import { useSegment } from '../context/SegmentContext';
@@ -14,223 +15,565 @@ export default function Packages() {
   const { segment } = useSegment();
   const t = content[locale].packages;
 
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
+  const [showPayDetail, setShowPayDetail] = useState(false);
+  const [showFirstClientDetail, setShowFirstClientDetail] = useState(false);
+
+  const toggleCardFeatures = (id: string) => {
+    setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   const choose = (id: PackageId) => {
     onPackageChosen(id, segment !== null || otherBusiness);
     track('package_select', { package: id, location: 'packages' });
     scrollToSection('pesan');
   };
 
+  // Extract first sentence of firstClient text
+  const firstClientText = t.firstClient.text;
+  const dotIndex = firstClientText.indexOf('.');
+  const firstClientShort = dotIndex !== -1 ? firstClientText.slice(0, dotIndex + 1) : firstClientText;
+  const firstClientRemaining = dotIndex !== -1 ? firstClientText.slice(dotIndex + 1).trim() : '';
+
   return (
-    <section className="section section-band pkg-section" id="paket">
+    <section className="section pkg-section" id="paket" aria-labelledby="packages-title">
       <style>{`
+        .pkg-section {
+          padding-top: 88px;
+          padding-bottom: 88px;
+          background: var(--kertas);
+        }
+
+        .pkg-header {
+          margin-bottom: 48px;
+        }
+
+        .pkg-header h2 {
+          font-family: var(--font-display);
+          font-size: 38px;
+          font-weight: 600;
+          color: var(--tinta);
+          line-height: 1.15;
+          margin: 0;
+        }
+
+        .pkg-header p {
+          color: var(--abu);
+          font-size: 17px;
+          margin-top: 10px;
+          max-width: 54ch;
+        }
+
         .pkg-grid {
           display: grid;
           gap: 20px;
+          align-items: stretch;
         }
+
         @media (min-width: 900px) {
-          .pkg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+          .pkg-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
         }
+
         .pkg-card {
           position: relative;
           display: flex;
           flex-direction: column;
-          padding: 28px 24px 24px;
+          padding: 32px 26px 26px;
           border-radius: 20px;
-          border: 1px solid var(--border-color);
-          background: var(--surface);
+          border: 1px solid var(--garis);
+          background: var(--putih);
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
+
         .pkg-card.is-middle {
-          border: 2px solid var(--accent-blue);
-          box-shadow: 0 24px 48px -24px rgba(29, 78, 216, 0.35);
+          border: 2px solid var(--biru);
+          box-shadow: 0 16px 36px -12px rgba(29, 78, 216, 0.18);
         }
-        .pkg-card.is-selected { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+
+        .pkg-card.is-selected {
+          outline: 3px solid var(--biru-muda);
+          outline-offset: 2px;
+        }
+
         .pkg-tag {
           position: absolute;
           top: -13px;
           left: 24px;
           padding: 4px 12px;
           border-radius: 100px;
-          background: var(--accent-blue);
+          background: var(--biru);
           color: #fff;
           font-size: 12px;
           font-weight: 600;
           letter-spacing: 0.02em;
         }
-        .pkg-name { font-size: 22px; margin: 0 0 8px; }
-        .pkg-desc { font-size: 16px; line-height: 1.55; color: var(--text-muted); margin: 0 0 20px; }
-        .pkg-price-box {
-          padding: 14px 16px;
-          border-radius: 14px;
-          background: var(--surface-2);
-          margin-bottom: 20px;
+
+        .pkg-name {
+          font-family: var(--font-display);
+          font-size: 24px;
+          font-weight: 600;
+          color: var(--tinta);
+          margin: 0 0 8px;
         }
-        .pkg-from { font-size: 13px; color: var(--text-muted); margin: 0; }
-        .pkg-price { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--text); margin: 0; line-height: 1.2; }
-        .pkg-contact { font-size: 17px; font-weight: 600; color: var(--text); margin: 4px 0; line-height: 1.35; }
-        .pkg-features { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; }
-        .pkg-features li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: var(--text); }
-        .pkg-check { flex-shrink: 0; margin-top: 3px; color: var(--accent-blue); }
-        .pkg-actions { margin-top: auto; display: grid; gap: 10px; }
-        .pkg-actions .btn { width: 100%; justify-content: center; }
+
+        .pkg-desc {
+          font-size: 15px;
+          line-height: 1.5;
+          color: var(--abu);
+          margin: 0 0 20px;
+          min-height: 44px;
+        }
+
+        .pkg-price-box {
+          padding: 14px 18px;
+          border-radius: 14px;
+          background: var(--kertas);
+          border: 1px solid var(--garis);
+          margin-bottom: 22px;
+        }
+
+        .pkg-from {
+          font-size: 13px;
+          color: var(--abu);
+          margin: 0;
+        }
+
+        .pkg-price {
+          font-family: var(--font-display);
+          font-size: 30px;
+          font-weight: 700;
+          color: var(--tinta);
+          margin: 0;
+          line-height: 1.2;
+        }
+
+        .pkg-contact {
+          font-size: 17px;
+          font-weight: 600;
+          color: var(--tinta);
+          margin: 4px 0;
+          line-height: 1.35;
+        }
+
+        .pkg-features {
+          list-style: none;
+          padding: 0;
+          margin: 0 0 16px;
+          display: grid;
+          gap: 12px;
+        }
+
+        .pkg-features li {
+          display: flex;
+          gap: 10px;
+          align-items: flex-start;
+          font-size: 15px;
+          line-height: 1.45;
+          color: var(--tinta);
+        }
+
+        .pkg-check {
+          flex-shrink: 0;
+          margin-top: 3px;
+          color: var(--biru);
+        }
+
+        .pkg-see-all-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--biru);
+          background: none;
+          border: none;
+          padding: 4px 0;
+          cursor: pointer;
+          margin-bottom: 24px;
+          text-align: left;
+        }
+
+        .pkg-see-all-btn:hover {
+          text-decoration: underline;
+        }
+
+        .pkg-actions {
+          margin-top: auto;
+          display: grid;
+          gap: 10px;
+        }
+
+        .pkg-actions .btn {
+          width: 100%;
+          justify-content: center;
+        }
+
         .pkg-example {
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 6px;
           min-height: 44px;
-          font-size: 15px;
+          font-size: 14px;
           font-weight: 500;
-          color: var(--accent-blue);
+          color: var(--biru);
           text-decoration: underline;
           text-underline-offset: 4px;
         }
-        .pkg-info {
+
+        /* Combined Payment & Drivers Banner */
+        .pkg-pay-box {
           margin-top: 24px;
-          display: grid;
-          gap: 20px;
+          padding: 20px 24px;
+          border-radius: 16px;
+          border: 1px solid var(--garis);
+          background: var(--putih);
         }
-        @media (min-width: 900px) {
-          .pkg-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        .pkg-note {
-          display: flex;
-          gap: 16px;
-          align-items: flex-start;
-          padding: 24px;
-          border-radius: 18px;
-          border: 1px dashed var(--border-color);
-          background: var(--surface);
-        }
-        .pkg-note-icon {
-          flex-shrink: 0;
-          width: 44px;
-          height: 44px;
-          border-radius: 12px;
-          display: grid;
-          place-items: center;
-          background: var(--accent-wash);
-          color: var(--accent-blue);
-        }
-        .pkg-note-title { font-weight: 600; font-size: 17px; margin: 0 0 8px; color: var(--text); }
-        .pkg-note-text { font-size: 16px; line-height: 1.55; margin: 0; color: var(--text-muted); }
-        .pkg-first {
-          margin-top: 20px;
+
+        .pkg-pay-main {
           display: flex;
           flex-direction: column;
+          gap: 12px;
+        }
+
+        @media (min-width: 768px) {
+          .pkg-pay-main {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+          }
+        }
+
+        .pkg-pay-line {
+          font-size: 15px;
+          line-height: 1.5;
+          color: var(--tinta);
+          margin: 0;
+          flex: 1;
+        }
+
+        .pkg-pay-toggle {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--biru);
+          background: none;
+          border: none;
+          cursor: pointer;
+          white-space: nowrap;
+          padding: 6px 0;
+        }
+
+        .pkg-pay-toggle:hover {
+          text-decoration: underline;
+        }
+
+        .pkg-pay-details {
+          margin-top: 20px;
+          padding-top: 20px;
+          border-top: 1px solid var(--garis);
+          display: grid;
           gap: 20px;
-          padding: 24px;
-          border-radius: 18px;
-          border: 1px solid color-mix(in srgb, var(--accent-blue) 28%, transparent);
-          background: var(--accent-wash);
         }
-        .pkg-first-body { display: flex; gap: 16px; align-items: flex-start; }
-        .pkg-first .btn { width: 100%; justify-content: center; }
+
         @media (min-width: 900px) {
-          .pkg-first { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
-          .pkg-first .btn { width: auto; flex-shrink: 0; }
+          .pkg-pay-details {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+          }
         }
-        .pkg-drivers { list-style: disc; padding-left: 20px; margin: 0 0 12px; display: grid; gap: 4px; font-size: 16px; line-height: 1.5; color: var(--text); }
+
+        .pkg-detail-block {
+          display: flex;
+          gap: 14px;
+          align-items: flex-start;
+        }
+
+        .pkg-detail-icon {
+          flex-shrink: 0;
+          width: 38px;
+          height: 38px;
+          border-radius: 10px;
+          display: grid;
+          place-items: center;
+          background: var(--biru-muda);
+          color: var(--biru);
+        }
+
+        .pkg-detail-title {
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--tinta);
+          margin: 0 0 6px;
+        }
+
+        .pkg-detail-text {
+          font-size: 14px;
+          line-height: 1.55;
+          color: var(--abu);
+          margin: 0;
+        }
+
+        .pkg-drivers-list {
+          list-style: disc;
+          padding-left: 18px;
+          margin: 0 0 8px;
+          display: grid;
+          gap: 4px;
+          font-size: 14px;
+          color: var(--tinta);
+        }
+
+        /* First client thin ribbon */
+        .pkg-ribbon {
+          margin-top: 16px;
+          padding: 16px 20px;
+          border-radius: 16px;
+          border: 1px solid color-mix(in srgb, var(--biru) 24%, var(--garis));
+          background: var(--biru-muda);
+        }
+
+        .pkg-ribbon-head {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        @media (min-width: 860px) {
+          .pkg-ribbon-head {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+          }
+        }
+
+        .pkg-ribbon-left {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex: 1;
+        }
+
+        .pkg-ribbon-icon {
+          flex-shrink: 0;
+          width: 36px;
+          height: 36px;
+          border-radius: 10px;
+          background: var(--putih);
+          color: var(--biru);
+          display: grid;
+          place-items: center;
+        }
+
+        .pkg-ribbon-title {
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--tinta);
+          margin: 0;
+        }
+
+        .pkg-ribbon-desc {
+          font-size: 14px;
+          color: var(--abu);
+          margin: 2px 0 0;
+          line-height: 1.4;
+        }
+
+        .pkg-ribbon-actions {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+
+        .pkg-ribbon-details {
+          margin-top: 14px;
+          padding-top: 14px;
+          border-top: 1px solid color-mix(in srgb, var(--biru) 20%, transparent);
+          font-size: 14px;
+          line-height: 1.55;
+          color: var(--tinta);
+        }
       `}</style>
 
-      <div className="section-head reveal">
-        <span className="eyebrow">{t.eyebrow}</span>
-        <h2>{t.title}</h2>
-        <p className="section-sub">{t.subtitle}</p>
-      </div>
+      <div className="wrap">
+        <div className="pkg-header">
+          <h2 id="packages-title">{t.title}</h2>
+          <p>{t.subtitle}</p>
+        </div>
 
-      <div className="pkg-grid">
-        {t.items.map((item, idx) => {
-          const isMiddle = idx === 1;
-          return (
-            <article
-              key={item.id}
-              className={`pkg-card ${isMiddle ? 'is-middle' : ''} ${pkg === item.id ? 'is-selected' : ''}`}
-            >
-              {isMiddle && <span className="pkg-tag">{t.middleTag}</span>}
-              <h3 className="pkg-name">{item.name}</h3>
-              <p className="pkg-desc">{item.desc}</p>
-              <div className="pkg-price-box">
-                {item.price ? (
-                  <>
-                    <p className="pkg-from">{t.from}</p>
-                    <p className="pkg-price">{item.price}</p>
-                  </>
-                ) : (
-                  <p className="pkg-contact">{t.contactPrice}</p>
+        <div className="pkg-grid">
+          {t.items.map((item, idx) => {
+            const isMiddle = idx === 1;
+            const isExpanded = !!expandedCards[item.id];
+            const visibleFeatures = isExpanded ? item.features : item.features.slice(0, 4);
+            const hasMore = item.features.length > 4;
+
+            return (
+              <article
+                key={item.id}
+                className={`pkg-card ${isMiddle ? 'is-middle' : ''} ${pkg === item.id ? 'is-selected' : ''}`}
+              >
+                {isMiddle && <span className="pkg-tag">{t.middleTag}</span>}
+                <h3 className="pkg-name">{item.name}</h3>
+                <p className="pkg-desc">{item.desc}</p>
+                <div className="pkg-price-box">
+                  {item.price ? (
+                    <>
+                      <p className="pkg-from">{t.from}</p>
+                      <p className="pkg-price">{item.price}</p>
+                    </>
+                  ) : (
+                    <p className="pkg-contact">{t.contactPrice}</p>
+                  )}
+                </div>
+
+                <ul className="pkg-features">
+                  {visibleFeatures.map((f) => (
+                    <li key={f}>
+                      <Check className="pkg-check w-4 h-4" aria-hidden="true" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {hasMore && (
+                  <button
+                    type="button"
+                    className="pkg-see-all-btn"
+                    onClick={() => toggleCardFeatures(item.id)}
+                    aria-expanded={isExpanded}
+                  >
+                    <span>{t.seeAll}</span>
+                    {isExpanded ? (
+                      <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </button>
                 )}
+
+                <div className="pkg-actions">
+                  <button
+                    type="button"
+                    className={`btn ${isMiddle ? 'btn-primary' : 'btn-ghost'}`}
+                    onClick={() => choose(item.id as PackageId)}
+                  >
+                    {t.choose}
+                  </button>
+                  {item.id === 'website' && (
+                    <a className="pkg-example" href={SAMPLE_WEBSITE_URL} target="_blank" rel="noopener noreferrer">
+                      {t.example} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Combined payment line + drivers disclosure */}
+        <div className="pkg-pay-box">
+          <div className="pkg-pay-main">
+            <p className="pkg-pay-line">{t.payLine}</p>
+            <button
+              type="button"
+              className="pkg-pay-toggle"
+              onClick={() => setShowPayDetail((prev) => !prev)}
+              aria-expanded={showPayDetail}
+            >
+              <span>{t.payDetail}</span>
+              {showPayDetail ? (
+                <ChevronUp className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+
+          {showPayDetail && (
+            <div className="pkg-pay-details">
+              <div className="pkg-detail-block">
+                <span className="pkg-detail-icon" aria-hidden="true">
+                  <Calculator className="w-4 h-4" />
+                </span>
+                <div>
+                  <h4 className="pkg-detail-title">{t.driversTitle}</h4>
+                  <ul className="pkg-drivers-list">
+                    {t.drivers.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
+                  <p className="pkg-detail-text">{t.driversNote}</p>
+                </div>
               </div>
-              <ul className="pkg-features">
-                {item.features.map((f) => (
-                  <li key={f}>
-                    <Check className="pkg-check w-4 h-4" aria-hidden="true" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="pkg-actions">
+
+              <div className="pkg-detail-block">
+                <span className="pkg-detail-icon" aria-hidden="true">
+                  <Wallet className="w-4 h-4" />
+                </span>
+                <div>
+                  <h4 className="pkg-detail-title">{t.payTitle}</h4>
+                  <p className="pkg-detail-text">{t.payText}</p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Thin Ribbon: Program Klien Pertama */}
+        <div className="pkg-ribbon">
+          <div className="pkg-ribbon-head">
+            <div className="pkg-ribbon-left">
+              <span className="pkg-ribbon-icon" aria-hidden="true">
+                <Handshake className="w-4 h-4" />
+              </span>
+              <div>
+                <h4 className="pkg-ribbon-title">{t.firstClient.title}</h4>
+                <p className="pkg-ribbon-desc">{firstClientShort}</p>
+              </div>
+            </div>
+
+            <div className="pkg-ribbon-actions">
+              {firstClientRemaining && (
                 <button
                   type="button"
-                  className={`btn ${isMiddle ? 'btn-primary' : 'btn-ghost'}`}
-                  onClick={() => choose(item.id as PackageId)}
+                  className="pkg-pay-toggle"
+                  onClick={() => setShowFirstClientDetail((prev) => !prev)}
+                  aria-expanded={showFirstClientDetail}
                 >
-                  {t.choose}
+                  <span>{showFirstClientDetail ? 'Tutup' : 'Detail'}</span>
+                  {showFirstClientDetail ? (
+                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
                 </button>
-                {item.id === 'website' && (
-                  <a className="pkg-example" href={SAMPLE_WEBSITE_URL} target="_blank" rel="noopener noreferrer">
-                    {t.example} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
+              )}
+              <a
+                href={`https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(t.firstClient.waText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary btn-sm"
+                onClick={() => track('wa_click', { location: 'first_client' })}
+              >
+                {t.firstClient.button}
+              </a>
+            </div>
+          </div>
 
-      <div className="pkg-info reveal">
-        <div className="pkg-note">
-          <span className="pkg-note-icon" aria-hidden="true">
-            <Calculator className="w-5 h-5" />
-          </span>
-          <div>
-            <p className="pkg-note-title">{t.driversTitle}</p>
-            <ul className="pkg-drivers">
-              {t.drivers.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-            <p className="pkg-note-text">{t.driversNote}</p>
-          </div>
+          {showFirstClientDetail && firstClientRemaining && (
+            <div className="pkg-ribbon-details">
+              <p style={{ margin: 0 }}>{firstClientRemaining}</p>
+            </div>
+          )}
         </div>
-        <div className="pkg-note">
-          <span className="pkg-note-icon" aria-hidden="true">
-            <Wallet className="w-5 h-5" />
-          </span>
-          <div>
-            <p className="pkg-note-title">{t.payTitle}</p>
-            <p className="pkg-note-text">{t.payText}</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="pkg-first reveal">
-        <div className="pkg-first-body">
-          <span className="pkg-note-icon" aria-hidden="true" style={{ background: 'var(--surface)' }}>
-            <Handshake className="w-5 h-5" />
-          </span>
-          <div>
-            <p className="pkg-note-title">{t.firstClient.title}</p>
-            <p className="pkg-note-text">{t.firstClient.text}</p>
-          </div>
-        </div>
-        <a
-          href={`https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(t.firstClient.waText)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary"
-          onClick={() => track('wa_click', { location: 'first_client' })}
-        >
-          {t.firstClient.button}
-        </a>
       </div>
     </section>
   );
