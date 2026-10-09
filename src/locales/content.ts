@@ -3,21 +3,40 @@ export type Locale = 'id' | 'en';
 export const content = {
   "id": {
     "nav": {
+      "brandName": "Aldy Alfarisy",
+      "brandSub": "Sokara, aplikasi untuk usaha",
       "links": [
         {
           "id": "work",
-          "label": "Contoh Sistem"
+          "label": "Contoh sistem",
+          "hint": "7 bisa dicoba"
+        },
+        {
+          "id": "process",
+          "label": "Cara kerja",
+          "hint": "4 langkah"
+        },
+        {
+          "id": "about",
+          "label": "Tentang saya",
+          "hint": ""
         },
         {
           "id": "paket",
-          "label": "Harga"
+          "label": "Harga",
+          "hint": "mulai Rp 499.000"
         },
         {
           "id": "faq",
-          "label": "Pertanyaan"
+          "label": "Tanya jawab",
+          "hint": ""
         }
       ],
-      "contact": "Kontak",
+      "menu": "Menu",
+      "close": "Tutup",
+      "language": "Bahasa",
+      "email": "Kirim email",
+      "emailUrl": "mailto:aldyalfarisy24@gmail.com",
       "cta": "Tanya di WhatsApp",
       "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20aplikasi%20atau%20website%20untuk%20usaha%20saya.%20(web-umum)"
     },
@@ -667,21 +686,40 @@ export const content = {
   },
   "en": {
     "nav": {
+      "brandName": "Aldy Alfarisy",
+      "brandSub": "Sokara, apps for businesses",
       "links": [
         {
           "id": "work",
-          "label": "Sample Systems"
+          "label": "Sample systems",
+          "hint": "7 to try"
+        },
+        {
+          "id": "process",
+          "label": "How it works",
+          "hint": "4 steps"
+        },
+        {
+          "id": "about",
+          "label": "About me",
+          "hint": ""
         },
         {
           "id": "paket",
-          "label": "Pricing"
+          "label": "Pricing",
+          "hint": "from Rp 499,000"
         },
         {
           "id": "faq",
-          "label": "FAQ"
+          "label": "FAQ",
+          "hint": ""
         }
       ],
-      "contact": "Contact",
+      "menu": "Menu",
+      "close": "Close",
+      "language": "Language",
+      "email": "Send an email",
+      "emailUrl": "mailto:aldyalfarisy24@gmail.com",
       "cta": "Ask on WhatsApp",
       "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I%20run%20a%20business.%20I'd%20like%20to%20ask%20about%20an%20app%20or%20website%20for%20it.%20(web-general)"
     },

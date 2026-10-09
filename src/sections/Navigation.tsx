@@ -1,15 +1,62 @@
-import React, { forwardRef } from 'react';
-import LanguageToggle from '../components/LanguageToggle';
+import { forwardRef, useState, useEffect, useRef, type MouseEvent } from 'react';
+import { Menu, MessageCircle } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { track } from '../lib/analytics';
+import { useActiveSection } from '../hooks/useActiveSection';
+import { useNavTheme } from '../hooks/useNavTheme';
+import MobileMenu from '../components/MobileMenu';
 
-const Navigation = forwardRef<HTMLElement>((_, ref) => {
-  const { locale } = useLocale();
+const SECTION_IDS = ['work', 'process', 'about', 'paket', 'faq'];
+
+const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
+  const { locale, toggleLocale } = useLocale();
   const nav = content[locale].nav;
+  const activeSection = useActiveSection(SECTION_IDS);
+  const navTheme = useNavTheme();
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [hiddenOnMobile, setHiddenOnMobile] = useState(false);
+
+  const lastScrollY = useRef(0);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const totalH = document.documentElement.scrollHeight - window.innerHeight;
+      const prog = totalH > 0 ? (y / totalH) * 100 : 0;
+      setScrollProgress(Math.min(100, Math.max(0, prog)));
+
+      // Logic sembunyi navbar di HP saat scroll ke bawah
+      if (window.innerWidth < 1024) {
+        if (y <= 120) {
+          setHiddenOnMobile(false);
+        } else if (y > lastScrollY.current + 8) {
+          setHiddenOnMobile(true);
+        } else if (y < lastScrollY.current - 8) {
+          setHiddenOnMobile(false);
+        }
+      } else {
+        setHiddenOnMobile(false);
+      }
+
+      lastScrollY.current = y;
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
+    scrollToSectionId(targetId);
+  };
+
+  const scrollToSectionId = (targetId: string) => {
     const lenis = (window as unknown as { lenis?: { scrollTo: (target: string | HTMLElement, opts?: { duration?: number }) => void } }).lenis;
     if (lenis) {
       lenis.scrollTo(`#${targetId}`, { duration: 1.2 });
@@ -21,231 +68,347 @@ const Navigation = forwardRef<HTMLElement>((_, ref) => {
     }
   };
 
+  const handleMobileSelect = (id: string) => {
+    setMenuOpen(false);
+    setTimeout(() => {
+      scrollToSectionId(id);
+    }, 250);
+  };
+
+  const handleCloseMenu = () => {
+    setMenuOpen(false);
+    menuButtonRef.current?.focus();
+  };
+
   return (
-    <header ref={ref} className="nav-wrapper transition-all duration-300" id="nav">
-      <style>{`
-        .nav-wrapper {
-          position: fixed;
-          top: 16px;
-          left: 16px;
-          right: 16px;
-          z-index: 50;
-          display: flex;
-          justify-content: center;
-          pointer-events: none;
-        }
-        
-        .nav-pill {
-          pointer-events: auto;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          width: 100%;
-          max-width: 1400px;
-          background: color-mix(in srgb, var(--surface) 45%, transparent);
-          backdrop-filter: blur(32px) saturate(180%);
-          -webkit-backdrop-filter: blur(32px) saturate(180%);
-          border: 1px solid color-mix(in srgb, var(--border-color) 40%, transparent);
-          border-radius: 100px;
-          padding: 10px 16px 10px 32px;
-          box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.05), inset 0 0 0 1px color-mix(in srgb, var(--surface) 20%, transparent);
-          transition: all 0.3s ease;
-        }
-
-        .nav-wrapper.scrolled .nav-pill {
-          background: color-mix(in srgb, var(--surface) 70%, transparent);
-          box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.08), inset 0 0 0 1px color-mix(in srgb, var(--border-color) 40%, transparent);
-        }
-
-        .nav-left {
-          flex: 1;
-          display: flex;
-          justify-content: flex-start;
-          align-items: center;
-        }
-
-        .logo {
-          display: flex;
-          align-items: center;
-          min-height: 44px;
-          text-decoration: none;
-          gap: 8px;
-        }
-        
-        .logo img {
-          height: 44px;
-          width: auto;
-        }
-
-        .logo-dark { display: none; }
-        .logo-light { display: block; }
-        
-        .dark .logo-dark { display: block; }
-        .dark .logo-light { display: none; }
-
-        .nav-center {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 32px;
-        }
-
-        .nav-link,
-        .nav-login {
-          display: inline-flex;
-          align-items: center;
-          min-height: 40px;
-          padding: 0 4px;
-        }
-
-        .nav-link {
-          font-size: 14px;
-          font-weight: 500;
-          color: var(--text-muted);
-          text-decoration: none;
-          transition: color 0.2s ease;
-        }
-
-        .nav-link:hover,
-        .nav-link:focus-visible {
-          color: var(--text);
-        }
-        .nav-link:focus-visible,
-        .nav-login:focus-visible,
-        .logo:focus-visible {
-          outline: 2px solid var(--accent-blue);
-          outline-offset: 4px;
-          border-radius: 6px;
-        }
-
-        .nav-right {
-          flex: 1;
-          display: flex;
-          justify-content: flex-end;
-          align-items: center;
-          gap: 16px;
-        }
-
-        .nav-login {
-          font-size: 14px;
-          font-weight: 500;
-          color: var(--text-muted);
-          text-decoration: none;
-          transition: color 0.2s ease;
-        }
-        .nav-login:hover,
-        .nav-login:focus-visible {
-          color: var(--text);
-        }
-
-        .nav-cta {
-          background: var(--text);
-          color: var(--bg) !important;
-          font-size: 13px;
-          font-weight: 500;
-          padding: 10px 20px;
-          border-radius: 100px;
-          text-decoration: none;
-          white-space: nowrap;
-          transition: transform 0.2s, background 0.2s;
-        }
-
-        .nav-cta:hover,
-        .nav-cta:focus-visible {
-          background: var(--text-muted);
-          outline: 2px solid var(--accent-blue);
-          outline-offset: 2px;
-        }
-
-        @media (max-width: 1024px) {
-          .nav-center {
-            display: none;
+    <>
+      <header
+        ref={ref}
+        id="nav"
+        className={`main-nav-bar ${navTheme === 'dark' ? 'is-dark' : 'is-light'} ${
+          hiddenOnMobile ? 'is-hidden-mobile' : ''
+        }`}
+      >
+        <style>{`
+          .main-nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            height: 72px;
+            transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
           }
-          .nav-pill {
-            padding: 10px 16px 10px 24px;
-          }
-        }
 
-        @media (max-width: 640px) {
-          .nav-pill {
-            padding: 6px 10px 6px 14px;
+          .main-nav-bar.is-light {
+            background: color-mix(in srgb, var(--kertas) 82%, transparent);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--garis);
+            color: var(--tinta);
           }
-          .logo img {
-            height: 32px;
+
+          .main-nav-bar.is-dark {
+            background: color-mix(in srgb, var(--malam) 82%, transparent);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--malam-garis);
+            color: #ffffff;
           }
-          .nav-login {
-            display: none;
+
+          @media (max-width: 1023px) {
+            .main-nav-bar {
+              height: 60px;
+            }
+            .main-nav-bar.is-hidden-mobile {
+              transform: translateY(-100%);
+            }
           }
+
+          .nav-inner {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            position: relative;
+            gap: 24px;
+          }
+
+          .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            flex-shrink: 0;
+          }
+
+          .nav-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #141414;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+          }
+
+          .nav-brand-text b {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 18px;
+            display: block;
+            line-height: 1.1;
+          }
+
+          .nav-brand-text small {
+            display: block;
+            font-size: 12.5px;
+            color: var(--abu);
+            line-height: 1.2;
+          }
+
+          .main-nav-bar.is-dark .nav-brand-text small {
+            color: #9FB2D9;
+          }
+
+          .nav-links-center {
+            display: flex;
+            gap: 6px;
+            margin: 0 auto;
+          }
+
+          @media (max-width: 1023px) {
+            .nav-links-center {
+              display: none;
+            }
+          }
+
+          .nav-item-link {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--abu);
+            padding: 8px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+          }
+
+          .main-nav-bar.is-dark .nav-item-link {
+            color: #AFC0DF;
+          }
+
+          .main-nav-bar.is-light .nav-item-link.on {
+            color: var(--tinta);
+            background: var(--putih);
+            box-shadow: 0 0 0 1px var(--garis);
+          }
+
+          .main-nav-bar.is-dark .nav-item-link.on {
+            color: #ffffff;
+            background: var(--malam-2);
+            box-shadow: 0 0 0 1px var(--malam-garis);
+          }
+
           .nav-right {
-            gap: 8px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-left: auto;
+            flex-shrink: 0;
           }
-          .nav-cta {
+
+          .nav-lang-pill {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--abu);
+            border: 1px solid var(--garis);
+            border-radius: 999px;
+            padding: 6px 12px;
+            background: var(--putih);
+            cursor: pointer;
+            transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
-            min-height: 44px;
-            padding: 0 14px;
-            font-size: 13px;
+            gap: 4px;
           }
-        }
-      `}</style>
 
-      <div className="nav-pill">
-        <div className="nav-left">
+          .main-nav-bar.is-dark .nav-lang-pill {
+            background: var(--malam-2);
+            border-color: var(--malam-garis);
+            color: #9FB2D9;
+          }
+
+          .nav-lang-pill span.is-active {
+            color: var(--tinta);
+            font-weight: 700;
+          }
+
+          .main-nav-bar.is-dark .nav-lang-pill span.is-active {
+            color: #ffffff;
+          }
+
+          .nav-cta-wa {
+            background: var(--tinta);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 999px;
+            padding: 10px 20px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+          }
+
+          .main-nav-bar.is-dark .nav-cta-wa {
+            background: var(--biru);
+          }
+
+          .nav-cta-wa:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+          }
+
+          .nav-menu-toggle {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--garis);
+            background: var(--putih);
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--tinta);
+            cursor: pointer;
+            min-height: 44px;
+          }
+
+          .main-nav-bar.is-dark .nav-menu-toggle {
+            background: var(--malam-2);
+            border-color: var(--malam-garis);
+            color: #ffffff;
+          }
+
+          @media (max-width: 1023px) {
+            .nav-lang-pill, .nav-cta-wa {
+              display: none;
+            }
+            .nav-menu-toggle {
+              display: inline-flex;
+            }
+          }
+
+          .nav-bottom-progress {
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            height: 2px;
+            background: var(--biru);
+            transition: width 0.1s linear;
+          }
+        `}</style>
+
+        <div className="wrap nav-inner">
           <a
             href="#"
-            className="logo"
+            className="nav-brand"
             onClick={(e) => {
               e.preventDefault();
-              const lenis = (window as unknown as { lenis?: { scrollTo: (target: number, opts?: { duration?: number }) => void } }).lenis;
-              if (lenis) {
-                lenis.scrollTo(0, { duration: 1.2 });
-              } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }
+              window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
-            <img src="/sokara-horizontal-light-bg.svg" alt="Sokara" className="logo-light" />
-            <img src="/sokara-horizontal-dark-bg.svg" alt="Sokara" className="logo-dark" />
+            <span className="nav-mark">
+              <svg width="22" height="22" viewBox="40 40 100 100">
+                <path
+                  d="M116 60C116 60 71 60 71 77C71 90 100 80 100 91C100 110 63 110 63 110"
+                  stroke="#EAEAEA"
+                  strokeWidth="16"
+                  strokeLinecap="square"
+                  fill="none"
+                />
+              </svg>
+            </span>
+            <span className="nav-brand-text">
+              <b>{nav.brandName}</b>
+              <small>{nav.brandSub}</small>
+            </span>
           </a>
-        </div>
 
-        <nav className="nav-center" aria-label={locale === 'en' ? 'Main navigation' : 'Navigasi utama'}>
-          {nav.links.map(({ id, label }) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className="nav-link"
-              onClick={(e) => handleNavClick(e, id)}
+          <nav className="nav-links-center">
+            {nav.links.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className={`nav-item-link ${isActive ? 'on' : ''}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  onClick={(e) => handleNavClick(e, link.id)}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="nav-right">
+            <button
+              type="button"
+              className="nav-lang-pill"
+              onClick={toggleLocale}
+              aria-label={`Toggle language. Current: ${locale.toUpperCase()}`}
             >
-              {label}
-            </a>
-          ))}
-        </nav>
+              <span className={locale === 'id' ? 'is-active' : ''}>ID</span>
+              <span>/</span>
+              <span className={locale === 'en' ? 'is-active' : ''}>EN</span>
+            </button>
 
-        <div className="nav-right">
-          <div style={{ margin: '0 4px' }}>
-            <LanguageToggle />
+            <a
+              className="nav-cta-wa"
+              href={nav.waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('wa_click', { location: 'nav' })}
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>{nav.cta}</span>
+            </a>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="nav-menu-toggle"
+              onClick={() => {
+                setMenuOpen(true);
+                track('menu_open');
+              }}
+              aria-label={nav.menu}
+            >
+              <Menu className="w-4 h-4" />
+              <span>{nav.menu}</span>
+            </button>
           </div>
-          <a
-            href="#contact"
-            className="nav-login"
-            onClick={(e) => handleNavClick(e, 'contact')}
-          >
-            {nav.contact}
-          </a>
-          <a
-            href={nav.waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-cta magnetic"
-            onClick={() => track('wa_click', { location: 'nav' })}
-          >
-            {nav.cta}
-          </a>
+
+          <span
+            className="nav-bottom-progress"
+            style={{ width: `${scrollProgress}%` }}
+          />
         </div>
-      </div>
-    </header>
+      </header>
+
+      <MobileMenu
+        isOpen={menuOpen}
+        onClose={handleCloseMenu}
+        activeId={activeSection}
+        onSelectSection={handleMobileSelect}
+      />
+    </>
   );
 });
+
+Navigation.displayName = 'Navigation';
 
 export default Navigation;

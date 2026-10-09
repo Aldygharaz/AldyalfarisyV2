@@ -17,7 +17,9 @@ export type TrackEvent =
   | 'story_open'
   | 'package_select'
   | 'order_step'
-  | 'order_submit';
+  | 'order_submit'
+  | 'slide_change'
+  | 'menu_open';
 
 const isLocalHost = () =>
   ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) ||
