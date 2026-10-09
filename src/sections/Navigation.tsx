@@ -357,7 +357,7 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
           <div className="nav-right">
             <button
               type="button"
-              className="nav-lang-pill"
+              className="nav-lang-pill lang-btn"
               onClick={toggleLocale}
               aria-label={`Toggle language. Current: ${locale.toUpperCase()}`}
             >

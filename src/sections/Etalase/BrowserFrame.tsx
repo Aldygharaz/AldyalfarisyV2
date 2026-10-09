@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 interface BrowserFrameProps {
+  id?: string;
   domain: string;
   poster: string;
   videoWebm: string;
@@ -13,6 +14,7 @@ interface BrowserFrameProps {
 }
 
 export default function BrowserFrame({
+  id,
   domain,
   poster,
   videoWebm,
@@ -47,7 +49,7 @@ export default function BrowserFrame({
   }, [isActive, isSectionVisible]);
 
   return (
-    <div className="browser-frame-container">
+    <div className="browser-frame-container" data-project-id={id}>
       <style>{`
         .browser-frame-container {
           position: relative;

@@ -134,6 +134,9 @@ export default function Footer() {
           color: #AFC0DF;
           text-decoration: none;
           transition: color 0.18s ease;
+          min-height: 28px;
+          display: inline-flex;
+          align-items: center;
         }
 
         .footer-nav-link:hover {
@@ -163,6 +166,16 @@ export default function Footer() {
           background: #ffffff;
           color: var(--tinta);
           border-color: #ffffff;
+        }
+
+        @media (max-width: 1024px) {
+          .footer-nav-link {
+            min-height: 44px;
+          }
+          .footer-social-btn {
+            width: 44px;
+            height: 44px;
+          }
         }
 
         .footer-social-soon {

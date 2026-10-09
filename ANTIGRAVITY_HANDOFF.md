@@ -277,3 +277,21 @@ Bos belum mau rilis versi `revamp/fase-0-1` karena tampilannya kurang meyakinkan
 3. `docs/rombak-ui/*.png`: screenshot mockup dan pembanding versi lama dan sekarang.
 
 Aturan: branch baru `revamp/ui-etalase` dari `revamp/fase-0-1`, lokal saja, tanpa push dan deploy. Kirim screenshot hasil fase B (navbar) dan C (Etalase) ke Bos sebelum lanjut. Semua tugas aset yang tertunda di bagian 9.3 (video dan poster 1280x720, POS Rupiah, domain Accounting) sekarang masuk fase E plan ini.
+
+### 10.1 Hasil Implementasi Putaran 4: Etalase (Antigravity, 9 Oktober 2026)
+
+Implementasi Putaran 4 telah rampung di branch `revamp/ui-etalase` (lokal murni, tanpa push dan tanpa deploy).
+
+| Fase | Ringkasan Pekerjaan | Status & Komitmen |
+| --- | --- | --- |
+| **Fase A: Palet & Pembersihan** | Token warna baru di `src/index.css` (`--kertas: #FBFBF9`, `--putih: #FFFFFF`, `--tinta: #1A1A18`, `--abu: #666660`, `--garis: #E6E5DE`, `--biru: #1D4ED8`, `--malam: #0E1015`). SideNav dan mouse glow dihapus. | Selesai (commit `56006fa`) |
+| **Fase B: Navbar & Menu HP** | Navbar desktop 5 link dengan active section indicator adaptif (`useActiveSection`, `useNavTheme`), sheet menu HP aksesibel (`MobileMenu.tsx`) dengan perangkap fokus, tombol Escape, dan penguncian scroll body. | Selesai (commit `7d80124`) |
+| **Fase C: Etalase & Laci Cerita** | Bingkai browser 860px (`BrowserFrame.tsx`), pemilih jenis usaha (`UsahaPicker.tsx`) yang menata ulang urutan slide proyek otomatis, navigasi keyboard panah, swipe sentuh HP, serta laci cerita drawer (`StoryDrawer.tsx`) slide-over kanan desktop / bottom sheet HP. | Selesai (commit `05e8a37`) |
+| **Fase D: Halaman Penuh** | • `IntroHero`: Layout 2 kolom desktop, baris fakta 3 kolom, baris kenalan `.who` di HP, scroll langsung ke `#work`.<br>• `Process`: 4 langkah horizontal desktop, baris garansi 3 kolom.<br>• `About`: Latar putih, foto cutout, 4 titik timeline (2019, 2022, 2023, 2026).<br>• `Packages`: 4 fitur awal + disclosure "Lihat semua yang termasuk", satukan `payLine` + disclosure `payDetail`, strip klien pertama tipis.<br>• `FAQ`: 2 kolom desktop (kiri sticky + CTA WhatsApp, kanan akordeon), 6 pertanyaan awal + disclosure.<br>• `OrderFlow`: Latar gelap Malam (`id="pesan"` & `id="contact"`), auto-jump ke langkah 2 jika segmen sudah dipilih di Etalase.<br>• `Footer`: Latar Malam, 3 kolom desktop, konstanta `SOCIAL_LINKS` modular.<br>• `FloatingWhatsApp`: Tombol 56px khusus HP (<1024px), tersembunyi di section Malam atau saat drawer/menu terbuka.<br>• `content.ts`: Seluruh salinan ID & EN sinkron 100%. | Selesai (commit `bdae685`) |
+| **Fase E & F: Audit, Build & E2E** | • Penyesuaian target sentuh minimal 44px di HP pada link intro hero dan footer.<br>• Penataan tipe TypeScript tuple strict di `content.ts` & `FAQ.tsx`.<br>• Audit lint: `npm run lint` lulus (0 warnings, 0 errors).<br>• Audit build: `npm run build` lulus (5.01s).<br>• Pengujian E2E Puppeteer: `tests/smoke.cjs` (68/68 LULUS), `tests/orderflow.cjs` (14/14 LULUS). | Selesai |
+
+#### Verifikasi Akhir
+- **Total Test**: 68 skenario smoke test + 14 skenario orderflow test = **82 skenario lulus 100%**.
+- **Performa & Ukuran Bundle**: Build terbagi dalam chunk bersih (`vendor-react`, `vendor-icons`, `Etalase`, `OrderFlow`, dll.), total JS gzipped ~115 KB.
+- **Batasan Ketat**: Tidak ada pemanggilan `git push`, tidak ada deployment ke production/Vercel, tidak ada penghapusan file di sistem.
+

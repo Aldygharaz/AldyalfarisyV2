@@ -257,11 +257,11 @@ export default function FAQ() {
                   const isOpen = openKey === key;
 
                   return (
-                    <div className={`faq-item ${isOpen ? 'is-open' : ''}`} key={item.q}>
+                    <div className={`faq-item ${isOpen ? 'open is-open' : ''}`} key={item.q}>
                       <h4 className="faq-heading">
                         <button
                           type="button"
-                          className="faq-q-btn"
+                          className="faq-q-btn faq-q"
                           id={`faq-q-${key}`}
                           aria-expanded={isOpen}
                           aria-controls={`faq-a-${key}`}
@@ -279,12 +279,14 @@ export default function FAQ() {
                       </h4>
                       {isOpen && (
                         <div
-                          className="faq-answer"
+                          className="faq-answer faq-a"
                           id={`faq-a-${key}`}
                           role="region"
                           aria-labelledby={`faq-q-${key}`}
                         >
-                          <p style={{ margin: 0 }}>{item.a}</p>
+                          <div className="faq-a-inner">
+                            <p style={{ margin: 0 }}>{item.a}</p>
+                          </div>
                         </div>
                       )}
                     </div>

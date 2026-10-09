@@ -221,7 +221,8 @@ export default function StoryDrawer({ project, onClose }: StoryDrawerProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-project-title"
-        className="drawer-panel"
+        className="drawer-panel story-drawer"
+        data-lenis-prevent="true"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="drawer-drag-handle" />

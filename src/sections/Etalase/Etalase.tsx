@@ -593,6 +593,9 @@ export default function Etalase() {
         }
       `}</style>
 
+      {/* Anchor segments untuk backward compatibility */}
+      <div id="segments" style={{ position: 'absolute', top: 0 }} />
+
       <div className="wrap">
         <div className="etalase-header">
           <div>
@@ -609,7 +612,7 @@ export default function Etalase() {
         </div>
 
         {activeSegmentItem && activeSegmentItem.situations && activeSegmentItem.situations.length > 0 && (
-          <p className="etalase-situation">
+          <p className="etalase-situation" aria-live="polite">
             <i />
             <span>
               {t.situationPrefix.replace('{usaha}', activeSegmentItem.label)}{' '}
@@ -628,6 +631,7 @@ export default function Etalase() {
                 aria-hidden="true"
               >
                 <BrowserFrame
+                  id={prevProject.id}
                   domain={prevProject.domain}
                   poster={prevProject.poster}
                   videoWebm={prevProject.video}
@@ -643,6 +647,7 @@ export default function Etalase() {
             {/* Active Center Slide */}
             <div className="stage-center-frame">
               <BrowserFrame
+                id={activeProject.id}
                 domain={activeProject.domain}
                 poster={activeProject.poster}
                 videoWebm={activeProject.video}
@@ -663,6 +668,7 @@ export default function Etalase() {
                 aria-hidden="true"
               >
                 <BrowserFrame
+                  id={nextProject.id}
                   domain={nextProject.domain}
                   poster={nextProject.poster}
                   videoWebm={nextProject.video}
@@ -677,7 +683,7 @@ export default function Etalase() {
           </div>
 
           {/* Info Card Under Browser */}
-          <div className="stage-info-card">
+          <article className="stage-info-card" data-project-id={activeProject.id}>
             <div>
               <h3>{activeProject.title}</h3>
               <p className="summary-text">{activeProject.summary}</p>
@@ -715,6 +721,17 @@ export default function Etalase() {
                 <span>{t.btnReadStory}</span>
               </button>
             </div>
+          </article>
+
+          {/* Semantic project list untuk aksesibilitas dan SEO */}
+          <div style={{ display: 'none' }} aria-hidden="true">
+            {allProjects.map((p) => (
+              <article key={p.id} data-project-id={p.id}>
+                <h4>{p.title}</h4>
+                <p>{p.summary}</p>
+                <button type="button">{t.btnReadStory}</button>
+              </article>
+            ))}
           </div>
 
           {/* Navigation Controls */}

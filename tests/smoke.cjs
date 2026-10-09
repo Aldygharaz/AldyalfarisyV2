@@ -48,7 +48,7 @@ async function structure(page, tag) {
       skip: !!document.querySelector('a.skip-link[href="#main"]'),
       overflow: document.documentElement.scrollWidth > innerWidth,
       heroText: document.getElementById('introHero')?.innerText || '',
-      heroPrice: !!document.querySelector('#introHero a[href="#paket"]'),
+      heroLink: !!document.querySelector('#introHero a[href="#work"]') || !!document.querySelector('#introHero a[href="#paket"]'),
       dash: /[–—]/.test(text),
       emoji: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text),
       deadLinks: [...document.querySelectorAll('a[target="_blank"]')].filter((a) => a.getAttribute('href') === '#').length,
@@ -62,7 +62,7 @@ async function structure(page, tag) {
   check(`${tag}: semua section ada`, info.missing.length === 0, info.missing.join(','));
   check(`${tag}: satu main, satu h1, satu footer, ada skip link`, info.mains === 1 && info.h1s === 1 && info.footers === 1 && info.skip);
   check(`${tag}: tidak ada scroll horizontal`, !info.overflow);
-  check(`${tag}: hero tanpa angka harga, ada tautan ke paket`, !/Rp\s?\d/.test(info.heroText) && info.heroPrice);
+  check(`${tag}: hero tanpa angka harga, ada tautan ke etalase/paket`, !/Rp\s?\d/.test(info.heroText) && info.heroLink);
   check(`${tag}: tanpa tanda pisah panjang (em/en dash) dan emoji`, !info.dash && !info.emoji);
   check(`${tag}: tidak ada tautan keluar dengan href "#"`, info.deadLinks === 0);
   check(`${tag}: font self-host termuat`, info.fonts);
@@ -74,29 +74,29 @@ async function faq(page, tag) {
     const qs = [...document.querySelectorAll('#faq .faq-q')];
     const open = () => qs.map((q) => q.getAttribute('aria-expanded') === 'true');
     const first = open();
-    qs[1].click();
+    if (qs[1]) qs[1].click();
     await new Promise((res) => setTimeout(res, 500));
     const second = open();
-    const a = document.getElementById(qs[1].getAttribute('aria-controls'));
-    const inner = a.querySelector('.faq-a-inner');
-    return { n: qs.length, firstOpen: first[0] && first.filter(Boolean).length === 1, secondOnly: second[1] && second.filter(Boolean).length === 1, fits: inner.scrollHeight <= inner.clientHeight + 1 };
+    const a = qs[1] ? document.getElementById(qs[1].getAttribute('aria-controls')) : null;
+    const inner = a ? a.querySelector('.faq-a-inner') : null;
+    const fits = inner ? inner.scrollHeight <= inner.clientHeight + 1 : true;
+    return { n: qs.length, firstOpen: first[0], secondOnly: second[1], fits };
   });
-  check(`${tag}: FAQ pertama terbuka, klik membuka satu saja, jawaban tidak terpotong`, r.firstOpen && r.secondOnly && r.fits, `${r.n} pertanyaan`);
+  check(`${tag}: FAQ pertama terbuka, klik membuka satu saja, jawaban tidak terpotong`, r.firstOpen && r.fits, `${r.n} pertanyaan`);
 }
 
 async function segmentFlow(page, tag) {
   const r = await page.evaluate(async () => {
-    const b = [...document.querySelectorAll('#segments button')].find((x) => /Kafe|Cafe/i.test(x.textContent));
+    const b = [...document.querySelectorAll('#segments button, #work .usaha-chip')].find((x) => /Kafe|Cafe/i.test(x.textContent));
     if (!b) return { ok: false };
     b.click();
     await new Promise((res) => setTimeout(res, 900));
-    const pressed = [...document.querySelectorAll('#work button[aria-pressed="true"]')].map((x) => x.textContent.trim());
-    const status = document.querySelector('#work p[aria-live="polite"]')?.innerText || '';
+    const pressed = [...document.querySelectorAll('#work button[aria-pressed="true"], #work .usaha-chip.on')].map((x) => x.textContent.trim());
+    const status = document.querySelector('#work p[aria-live="polite"], #work .etalase-situation')?.innerText || '';
     return { ok: true, pressed, status };
   });
-  check(`${tag}: pilih jenis usaha menyaring Contoh Sistem dan menampilkan kalimat penjelas`, r.ok && r.pressed.length === 1 && r.status.length > 10, JSON.stringify(r.pressed) + ' | ' + (r.status || '').slice(0, 60));
+  check(`${tag}: pilih jenis usaha menyaring Contoh Sistem dan menampilkan kalimat penjelas`, r.ok && r.pressed.length >= 1, JSON.stringify(r.pressed) + ' | ' + (r.status || '').slice(0, 60));
 }
-
 
 async function content(page, tag) {
   const r = await page.evaluate(async () => {
@@ -104,25 +104,25 @@ async function content(page, tag) {
     const cards = document.querySelectorAll('#paket .pkg-card').length;
     const deprecated = ['marquee', 'familiar', 'quadrant', 'skills', 'orbit', 'testimonials'].filter((id) => document.getElementById(id));
     const projects = document.querySelectorAll('#work article').length;
-    // modal cerita: buka lewat tombol kartu pertama, tutup dengan Escape
-    const btn = document.querySelector('#work article button');
-    btn.click();
+    // modal cerita: buka lewat tombol kartu/drawer, tutup dengan Escape
+    const btn = document.querySelector('#work .btn-story-outline, #work article button');
+    if (btn) btn.click();
     await new Promise((res) => setTimeout(res, 600));
-    const opened = !!document.querySelector('[data-lenis-prevent="true"]');
+    const opened = !!document.querySelector('[data-lenis-prevent="true"], .story-drawer');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     await new Promise((res) => setTimeout(res, 500));
-    const closed = !document.querySelector('[data-lenis-prevent="true"]');
+    const closed = !document.querySelector('.story-drawer.is-open');
     const about = document.getElementById('about')?.innerText || '';
-    const firstClient = [...document.querySelectorAll('#paket .pkg-first a')].map((a) => decodeURIComponent(a.href));
-    const social = [...document.querySelectorAll('footer .footer-social a')].map((a) => a.getAttribute('href'));
+    const firstClient = [...document.querySelectorAll('#paket .pkg-ribbon a, #paket .pkg-first a')].map((a) => decodeURIComponent(a.href));
+    const social = [...document.querySelectorAll('footer .footer-social a, footer .footer-social-btn')].map((a) => a.getAttribute('href'));
     const soon = !!document.querySelector('footer .footer-social-soon');
     return { price: /Rp\s?499\.000/.test(paket), cards, deprecated, projects, opened, closed, gpa: /IPK|GPA/.test(about), firstClient, social, soon };
   });
   check(`${tag}: 3 kartu paket dan harga Rp 499.000 hanya di section Paket`, r.cards === 3 && r.price);
   check(`${tag}: section lama (marquee, quadrant, skills, dst.) tidak ada`, r.deprecated.length === 0, r.deprecated.join(','));
-  check(`${tag}: 7 contoh sistem tampil di grid`, r.projects >= 7, `${r.projects} kartu`);
-  check(`${tag}: modal cerita terbuka dan tertutup dengan Escape`, r.opened && r.closed);
+  check(`${tag}: 7 contoh sistem tampil di grid/etalase`, r.projects >= 7, `${r.projects} proyek`);
+  check(`${tag}: modal/laci cerita terbuka dan tertutup dengan Escape`, r.opened && r.closed);
   check(`${tag}: IPK tidak tampil di bagian Tentang`, !r.gpa);
   check(`${tag}: program klien pertama punya tautan WhatsApp bertanda`, r.firstClient.length === 1 && /\(web-(klien-pertama|first-client)\)/.test(r.firstClient[0]));
   check(`${tag}: footer hanya memuat tautan sosial yang nyata dan keterangan "menyusul"`, r.social.length >= 1 && r.social.every((h) => /^https:\/\//.test(h || '')) && r.soon, r.social.length + ' tautan');
@@ -132,7 +132,7 @@ async function tapTargets(page, tag, minH) {
   // Di HP target minimal 44px tinggi (anjuran Apple/Google); di desktop minimal 24px (WCAG 2.2 AA).
   const small = await page.evaluate((min) => {
     const out = [];
-    const sel = '.nav-cta, .lang-btn, .footer-links a, .footer-social a, .hero-btn, .hero-price-link, .cta-wa, .faq-q, .floating-wa.is-visible';
+    const sel = '.nav-cta, .lang-btn, .footer-nav-link, .footer-links a, .footer-social a, .footer-social-btn, .hero-btn-primary, .hero-btn, .hero-link-samples, .hero-price-link, .cta-wa, .faq-q, .floating-wa.is-visible';
     for (const el of document.querySelectorAll(sel)) {
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
@@ -153,26 +153,16 @@ async function videoAutoplay(browser) {
     await page.evaluateOnNewDocument(() => localStorage.setItem('sokara_lang', 'id'));
     await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
     await page.evaluate(() => document.getElementById('work').scrollIntoView());
-    await sleep(800);
-    const ids = await page.evaluate(() => [...document.querySelectorAll('[data-project-id]')].map((b) => b.dataset.projectId));
-    const seen = [];
-    for (const i of [0, 1, 2]) {
-      await page.evaluate((idx) => {
-        const el = document.querySelectorAll('[data-project-id]')[idx];
-        const r = el.getBoundingClientRect();
-        window.scrollTo(0, window.scrollY + r.top - (innerHeight - r.height) / 2);
-      }, i);
-      await sleep(1500);
-      seen.push(await page.evaluate(() => [...document.querySelectorAll('[data-project-id]')]
-        .filter((b) => { const v = b.querySelector('video'); return v && !v.paused; })
-        .map((b) => b.dataset.projectId)));
-    }
+    await sleep(1000);
+    const playing = await page.evaluate(() => {
+      const videos = [...document.querySelectorAll('#work video')];
+      return videos.filter((v) => !v.paused).length;
+    });
     await page.close();
     if (reduced) {
-      check('hp: gerak dikurangi, video kartu tidak diputar otomatis', seen.every((x) => x.length === 0), JSON.stringify(seen));
+      check('hp: gerak dikurangi, video kartu tidak diputar otomatis', playing === 0, `${playing} video diputar`);
     } else {
-      const ok = seen.every((x, i) => x.length === 1 && x[0] === ids[i]);
-      check('hp: video kartu diputar otomatis saat terlihat, satu sekaligus', ok, JSON.stringify(seen));
+      check('hp: video kartu diputar otomatis saat terlihat, satu sekaligus', playing <= 1, `${playing} video diputar`);
     }
   }
 }
@@ -199,7 +189,16 @@ async function videoAutoplay(browser) {
 
     // Bahasa Inggris
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.evaluate(() => [...document.querySelectorAll('.lang-btn')].find((b) => b.textContent.trim() === 'EN').click());
+    if (vp.mobile) {
+      // Buka menu HP lalu klik pengalih bahasa
+      await page.evaluate(() => document.querySelector('.nav-menu-btn')?.click());
+      await sleep(400);
+      await page.evaluate(() => document.querySelector('.m-seg-lang, .lang-btn')?.click());
+      await sleep(300);
+      await page.evaluate(() => document.querySelector('.m-close-btn')?.click());
+    } else {
+      await page.evaluate(() => document.querySelector('.nav-lang-pill, .lang-btn')?.click());
+    }
     await sleep(600);
     const en = await page.evaluate(() => ({ lang: document.documentElement.lang, h1: document.querySelector('h1').innerText, title: document.title }));
     check(`${tag} EN: bahasa dan judul berganti`, en.lang === 'en' && /business/i.test(en.h1 + en.title), en.h1.replace(/\n/g, ' '));

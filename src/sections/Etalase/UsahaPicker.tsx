@@ -120,6 +120,7 @@ export default function UsahaPicker({
           type="button"
           role="radio"
           aria-checked={selectedSegment === null}
+          aria-pressed={selectedSegment === null}
           className={`usaha-chip ${selectedSegment === null ? 'on' : ''}`}
           onClick={() => onSelectSegment(null)}
         >
@@ -131,6 +132,7 @@ export default function UsahaPicker({
             type="button"
             role="radio"
             aria-checked={selectedSegment === seg.id}
+            aria-pressed={selectedSegment === seg.id}
             className={`usaha-chip ${selectedSegment === seg.id ? 'on' : ''}`}
             onClick={() => onSelectSegment(seg.id)}
           >

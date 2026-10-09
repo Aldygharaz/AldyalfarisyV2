@@ -230,6 +230,9 @@ export default function IntroHero() {
           }
           .hero-link-samples {
             align-self: center;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
           }
           .hero-portrait-panel {
             display: none;
