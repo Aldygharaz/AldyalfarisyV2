@@ -3,7 +3,6 @@ import { Suspense, lazy } from 'react';
 import './App.css';
 import Navigation from './sections/Navigation';
 import IntroHero from './sections/IntroHero';
-import Segments from './sections/Segments';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import { SegmentProvider } from './context/SegmentContext';
 import { OrderProvider } from './context/OrderContext';
@@ -13,7 +12,7 @@ import { useScrollReveal } from './hooks/useScrollReveal';
 import { useMagneticHover } from './hooks/useMagneticHover';
 
 // Lazy loaded components for below-the-fold content
-const Work = lazy(() => import('./sections/Work'));
+const Etalase = lazy(() => import('./sections/Etalase/Etalase'));
 const Packages = lazy(() => import('./sections/Packages'));
 const OrderFlow = lazy(() => import('./sections/OrderFlow'));
 const Process = lazy(() => import('./sections/Process'));
@@ -66,9 +65,8 @@ function App() {
       <Navigation ref={navRef} />
       <main id="main" tabIndex={-1}>
         <IntroHero />
-        <Segments />
         <Suspense fallback={<div style={{ padding: '100px 0', textAlign: 'center', color: 'var(--text-muted)' }}>{locale === 'en' ? 'Loading next section...' : 'Memuat bagian selanjutnya...'}</div>}>
-          <Work />
+          <Etalase />
           <Process />
           <Packages />
           <OrderFlow />

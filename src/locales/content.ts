@@ -60,17 +60,29 @@ export const content = {
     "work": {
       "eyebrow": "Contoh Sistem",
       "title": "Sistem yang sudah saya buat",
-      "subtitle": "Ini contoh sistem, bukan hasil kerja untuk klien. Semuanya bisa Anda coba sendiri dan nilai langsung.",
+      "subtitle": "Semuanya contoh sistem yang bisa Anda buka dan coba sekarang, langsung dari HP atau laptop.",
       "cardLabel": "Contoh sistem, bisa dicoba langsung",
+      "usahaLabel": "Usaha Anda",
+      "allBusinesses": "Semua",
+      "situationPrefix": "Yang sering terjadi di {usaha}:",
+      "matchBadge": "Cocok untuk usaha Anda",
+      "liveBadge": "Bisa dicoba sekarang",
+      "counter": "{n} dari {total}",
+      "prev": "Sebelumnya",
+      "next": "Berikutnya",
+      "notListed": "Usaha Anda nggak ada di daftar? Ceritakan cara kerjanya, nanti saya kasih gambaran sistemnya.",
+      "askWhatsapp": "Tanya di WhatsApp",
       "btnReadStory": "Baca ceritanya",
       "btnTryLive": "Coba langsung",
       "modal": {
-        "headingSituation": "Situasi yang sering terjadi",
+        "headingSituation": "Yang sering terjadi",
         "headingMade": "Yang saya buat",
         "headingAftermath": "Setelah sistemnya jalan",
         "headingSuitable": "Cocok untuk",
         "headingTryLive": "Coba langsung",
-        "headingTech": "Untuk yang penasaran"
+        "headingTech": "Untuk yang penasaran",
+        "askThis": "Tanya soal sistem ini",
+        "waText": "Halo Aldy, saya lihat contoh {nama} di web Anda. Saya mau tanya untuk usaha saya. (web-cerita-{id})"
       },
       "projects": {
         "pos": {
@@ -743,17 +755,29 @@ export const content = {
     "work": {
       "eyebrow": "Sample Systems",
       "title": "Systems I've built",
-      "subtitle": "These are sample systems, not work done for clients. You can try each one yourself and judge directly.",
-      "cardLabel": "Sample system, try it live",
+      "subtitle": "These are all sample systems you can open and try right now, on your phone or laptop.",
+      "cardLabel": "Sample system, you can try directly",
+      "usahaLabel": "Your business",
+      "allBusinesses": "All",
+      "situationPrefix": "What often happens in {usaha}:",
+      "matchBadge": "A fit for your business",
+      "liveBadge": "Try it now",
+      "counter": "{n} of {total}",
+      "prev": "Previous",
+      "next": "Next",
+      "notListed": "Business not on the list? Tell me how it runs and I'll sketch the system for you.",
+      "askWhatsapp": "Ask on WhatsApp",
       "btnReadStory": "Read the story",
-      "btnTryLive": "Try it live",
+      "btnTryLive": "Try live",
       "modal": {
-        "headingSituation": "A situation that often happens",
+        "headingSituation": "What often happens",
         "headingMade": "What I built",
-        "headingAftermath": "Once it is running",
-        "headingSuitable": "Good for",
-        "headingTryLive": "Try it live",
-        "headingTech": "For the curious"
+        "headingAftermath": "After the system is running",
+        "headingSuitable": "Suitable for",
+        "headingTryLive": "Try live",
+        "headingTech": "For the curious",
+        "askThis": "Ask about this system",
+        "waText": "Hi Aldy, I saw the {nama} sample on your website. I'd like to ask about it for my business. (web-story-{id})"
       },
       "projects": {
         "pos": {

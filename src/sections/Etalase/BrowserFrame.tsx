@@ -1,0 +1,226 @@
+import { useEffect, useRef } from 'react';
+
+interface BrowserFrameProps {
+  domain: string;
+  poster: string;
+  videoWebm: string;
+  videoMp4: string;
+  isActive: boolean;
+  isSectionVisible: boolean;
+  matchBadge?: string | null;
+  liveBadge: string;
+  title: string;
+}
+
+export default function BrowserFrame({
+  domain,
+  poster,
+  videoWebm,
+  videoMp4,
+  isActive,
+  isSectionVisible,
+  matchBadge,
+  liveBadge,
+  title,
+}: BrowserFrameProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Periksa preferensi reduced motion
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (isActive && isSectionVisible && !reducedMotion) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+      if (!isActive) {
+        try {
+          video.currentTime = 0;
+        } catch {
+          // Abaikan error reset waktu playback
+        }
+      }
+    }
+  }, [isActive, isSectionVisible]);
+
+  return (
+    <div className="browser-frame-container">
+      <style>{`
+        .browser-frame-container {
+          position: relative;
+          width: 100%;
+          border-radius: 16px;
+          background: var(--malam-2);
+          overflow: hidden;
+          box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+          border: 1px solid var(--malam-garis);
+        }
+
+        .browser-top-bar {
+          height: 38px;
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          padding: 0 14px;
+          background: #0F1E43;
+          border-bottom: 1px solid var(--malam-garis);
+          user-select: none;
+        }
+
+        .browser-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #2E4170;
+        }
+
+        .browser-url-pill {
+          margin-left: 14px;
+          font-family: var(--font-mono);
+          font-size: 12.5px;
+          color: #9FB2D9;
+          background: #16285A;
+          border-radius: 6px;
+          padding: 4px 12px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          max-width: calc(100% - 100px);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .browser-url-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--hijau);
+          flex-shrink: 0;
+        }
+
+        .browser-screen {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16/9;
+          background: #000;
+          overflow: hidden;
+        }
+
+        .browser-screen video {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .browser-badge-live {
+          position: absolute;
+          right: 14px;
+          top: 14px;
+          background: rgba(11, 23, 54, 0.85);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          border: 1px solid var(--malam-garis);
+          color: #ffffff;
+          font-size: 12.5px;
+          font-weight: 500;
+          border-radius: 999px;
+          padding: 5px 12px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          pointer-events: none;
+          z-index: 2;
+        }
+
+        .browser-badge-live i {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--hijau);
+          box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+          display: inline-block;
+        }
+
+        .browser-badge-match {
+          position: absolute;
+          left: 14px;
+          top: 14px;
+          background: rgba(29, 78, 216, 0.9);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          color: #ffffff;
+          font-size: 12px;
+          font-weight: 600;
+          border-radius: 999px;
+          padding: 5px 12px;
+          pointer-events: none;
+          z-index: 2;
+        }
+
+        @media (max-width: 760px) {
+          .browser-top-bar {
+            height: 30px;
+            padding: 0 10px;
+          }
+          .browser-url-pill {
+            font-size: 11px;
+            padding: 2px 8px;
+          }
+          .browser-badge-live {
+            top: 10px;
+            right: 10px;
+            font-size: 11px;
+            padding: 4px 10px;
+          }
+          .browser-badge-match {
+            top: 10px;
+            left: 10px;
+            font-size: 11px;
+            padding: 4px 10px;
+          }
+        }
+      `}</style>
+
+      <div className="browser-top-bar">
+        <span className="browser-dot" />
+        <span className="browser-dot" />
+        <span className="browser-dot" />
+        <div className="browser-url-pill">
+          <span className="browser-url-dot" />
+          <span>{domain}</span>
+        </div>
+      </div>
+
+      <div className="browser-screen">
+        {matchBadge && (
+          <span className="browser-badge-match">
+            {matchBadge}
+          </span>
+        )}
+        <span className="browser-badge-live">
+          <i />
+          <span>{liveBadge}</span>
+        </span>
+
+        <video
+          ref={videoRef}
+          playsInline
+          loop
+          muted
+          preload="none"
+          poster={poster}
+          aria-label={title}
+        >
+          <source src={videoWebm} type="video/webm" />
+          <source src={videoMp4} type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  );
+}
