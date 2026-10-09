@@ -5,105 +5,64 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 210 30% 10%;
+    --foreground: 215 48% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 210 30% 10%;
+    --card-foreground: 215 48% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 210 30% 10%;
-    --primary: 214 65% 51%;
+    --popover-foreground: 215 48% 12%;
+    --primary: 224 76% 48%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 210 30% 10%;
-    --muted: 210 30% 96%;
-    --muted-foreground: 215 18% 35%;
-    --accent: 214 65% 51%;
+    --secondary: 217 33% 97%;
+    --secondary-foreground: 215 48% 12%;
+    --muted: 217 33% 97%;
+    --muted-foreground: 218 16% 40%;
+    --accent: 224 76% 48%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 210 30% 88%;
-    --input: 210 30% 88%;
-    --ring: 214 65% 51%;
+    --border: 215 32% 90%;
+    --input: 215 32% 90%;
+    --ring: 224 76% 48%;
     --radius: 0.75rem;
 
-    /* Portfolio custom colors */
-    --bg: #F7FAFD;
-    --surface: #FFFFFF;
-    --surface-2: #EEF4FA;
-    --border-color: #DCE7F2;
-    --accent-blue: #1D4ED8;
+    /* Design Tokens: "Etalase" */
+    --kertas: #F5F7FB;
+    --putih: #FFFFFF;
+    --tinta: #0F1B2D;
+    --abu: #566275;
+    --garis: #DDE4EE;
+    --biru: #1D4ED8;
+    --biru-muda: #DCE6FA;
+    --malam: #0B1736;
+    --malam-2: #14244D;
+    --malam-garis: #24365F;
+    --hijau: #22C55E;
+    --wa: #1FAF5A;
+
+    /* Compatibility Mappings */
+    --bg: var(--kertas);
+    --surface: var(--putih);
+    --surface-2: var(--biru-muda);
+    --border-color: var(--garis);
+    --accent-blue: var(--biru);
     --accent-strong: #1E3A8A;
     --accent-soft: #2563EB;
     --accent-wash: #EFF6FF;
-    --text: #000000;
-    --text-muted: #111827;
-    --success-text: #34C759;
-    --maxw: 1120px;
-
-    /* Quadrant colors */
-    --q-blue: #2648B0;
-    --q-blue-bg: #DCE5FC;
-    --q-blue-text: #16204A;
-    --q-pink: #B02D63;
-    --q-pink-bg: #F8DCE9;
-    --q-pink-text: #4A1226;
-    --q-amber: #96591A;
-    --q-amber-bg: #F5E4C2;
-    --q-amber-text: #3D2708;
-    --q-green: #14785A;
-    --q-green-bg: #CFF3E3;
-    --q-green-text: #0B3324;
-    --q-off-bg: #E8ECF3;
-    --q-off-icon-bg: #DCE2EB;
-    --q-off-icon-color: #334155;
-    --q-off-label: #334155;
-    --q-off-heading: #0F172A;
-    --q-off-body: #1E293B;
+    --text: var(--tinta);
+    --text-muted: var(--abu);
+    --success-text: var(--hijau);
+    --maxw: 1240px;
 
     /* Intro hero */
-    --intro-bg: #E4E4E4;
-    --intro-bg-2: #F7FAFD;
-    --intro-text: #000000;
-    --intro-muted: #334155;
-    --intro-line: rgba(10,23,48,0.14);
+    --intro-bg: var(--kertas);
+    --intro-bg-2: var(--biru-muda);
+    --intro-text: var(--tinta);
+    --intro-muted: var(--abu);
+    --intro-line: var(--garis);
 
     --font-display: 'Jost Variable', 'Jost', system-ui, sans-serif;
-    --font-serif: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
     --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
-  }
-
-  .dark {
-    /* Base */
-    --background: 220 7% 13%;
-    --foreground: 220 13% 95%;
-    
-    /* Portfolio custom colors (Discord Dark Theme Palette) */
-    --bg: #1E1F22;             /* bg-base */
-    --surface: #313338;        /* bg-canvas */
-    --surface-2: #383A40;      /* bg-elevated */
-    --border-color: #3F4147;    /* Divider / Card border */
-    --accent-blue: #0984E3;     /* Electron Blue (utama) */
-    --accent-strong: #0097E6;   /* Hover / Active Electron Blue */
-    --accent-soft: #0984E3;     /* Accent soft */
-    --text: #F2F3F5;            /* Teks Primer */
-    --text-muted: #DBDEE1;      /* Teks Sekunder */
-    --accent-wash: rgba(9, 132, 227, 0.18);
-    --success-text: #23A559;    /* Positive numbers */
-    
-    /* Quadrant off-state */
-    --q-off-bg: #313338;
-    --q-off-icon-bg: #383A40;
-    --q-off-icon-color: #DBDEE1;
-    --q-off-label: #DBDEE1;
-    --q-off-heading: #FFFFFF;
-    --q-off-body: #F2F3F5;
-
-    /* Intro hero */
-    --intro-bg: #18191C;
-    --intro-bg-2: #1E1F22;
-    --intro-text: #F2F3F5;
-    --intro-muted: #DBDEE1;
-    --intro-line: rgba(255, 255, 255, 0.06);
   }
 
   * {
@@ -115,7 +74,8 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-body);
-    line-height: 1.6;
+    font-size: 17px;
+    line-height: 1.55;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -123,21 +83,15 @@
 
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     margin: 0;
     letter-spacing: -0.02em;
     line-height: 1.2;
+    text-wrap: balance;
   }
 
   h1, h2 {
-    line-height: 1.15;
-  }
-
-  h1 em, h2 em, h3 em {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 700;
-    color: var(--accent-blue);
+    line-height: 1.1;
   }
 
   ::selection {

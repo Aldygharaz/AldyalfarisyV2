@@ -1,24 +1,16 @@
-/* ---------- Global ---------- */
-.global-mouse-glow {
-  position: fixed;
-  top: -250px;
-  left: -250px;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, rgba(37, 99, 235, 0.05) 45%, transparent 70%);
-  will-change: transform;
-  transform: translate3d(-999px, -999px, 0);
-  contain: strict;
+/* ---------- Global Container ---------- */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px;
 }
 
-@media (hover: none) {
-  .global-mouse-glow {
-    display: none;
+@media (max-width: 768px) {
+  .wrap {
+    padding: 0 18px;
   }
 }
+
 .section {
   max-width: var(--maxw);
   margin: 0 auto;

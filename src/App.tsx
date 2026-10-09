@@ -7,8 +7,6 @@ import Segments from './sections/Segments';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import { SegmentProvider } from './context/SegmentContext';
 import { OrderProvider } from './context/OrderContext';
-import SideNav from './components/SideNav';
-import { useMouseGlow } from './hooks/useMouseGlow';
 import { useLenisScroll } from './hooks/useLenisScroll';
 import { useScrollChrome } from './hooks/useScrollChrome';
 import { useScrollReveal } from './hooks/useScrollReveal';
@@ -30,10 +28,8 @@ function App() {
   const scrollProgressRef = useRef<HTMLDivElement>(null);
   const backToTopRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
   const { locale } = useLocale();
 
-  useMouseGlow(glowRef);
   const lenisRef = useLenisScroll();
   useScrollChrome(navRef, scrollProgressRef, backToTopRef);
   useScrollReveal();
@@ -54,7 +50,6 @@ function App() {
       <a href="#main" className="skip-link">
         {locale === 'en' ? 'Skip to main content' : 'Lewati ke konten utama'}
       </a>
-      <div ref={glowRef} className="global-mouse-glow" aria-hidden="true" />
       <style>{`
         html.lenis { height: auto; }
       `}</style>
@@ -67,8 +62,6 @@ function App() {
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
       </button>
-
-      <SideNav />
 
       <Navigation ref={navRef} />
       <main id="main" tabIndex={-1}>
