@@ -41,6 +41,8 @@ export default function UsahaPicker({
           max-width: 100%;
           padding: 4px 0;
           -webkit-overflow-scrolling: touch;
+          mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+          -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
         }
 
         .usaha-chips::-webkit-scrollbar {

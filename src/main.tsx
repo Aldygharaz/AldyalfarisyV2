@@ -1,5 +1,6 @@
-import { createRoot } from 'react-dom/client';
-import { ArrowLeft } from 'lucide-react';
+/* eslint-disable react-refresh/only-export-components */
+import { lazy, Suspense, useEffect } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { ThemeProvider } from './context/ThemeContext';
 import '@fontsource-variable/jost';
 import '@fontsource-variable/inter';
@@ -8,51 +9,107 @@ import './index.css';
 import App from './App.tsx';
 import ErrorBoundary from './ErrorBoundary.tsx';
 import { LocaleProvider } from './context/LocaleContext.tsx';
+import { ViewModeProvider } from './context/ViewModeContext.tsx';
+import { SegmentProvider } from './context/SegmentContext.tsx';
+import { OrderProvider } from './context/OrderContext.tsx';
 import { initAnalytics } from './lib/analytics';
-import { RouterProvider, useRouter } from './lib/router';
-import CaseStudyPage from './pages/CaseStudyPage';
-import { Section, Container } from './ui';
-import { Button } from './ui/Button';
+import { RouterProvider, useRouter, getRutePasangan } from './lib/router';
+import NotFoundPage from './pages/NotFoundPage.tsx';
+
+// R6: Lazy load CaseStudyPage agar tidak membengkakkan bundel utama
+const isCaseStudyRoute =
+  typeof window !== 'undefined' && window.location.pathname.includes('/contoh/');
+let LoadedCaseStudyPage: React.ComponentType<{ slug: string; locale: 'id' | 'en' }> | null = null;
+
+const LazyCaseStudy = lazy(() =>
+  import('./pages/CaseStudyPage').then((m) => {
+    LoadedCaseStudyPage = m.default;
+    return m;
+  })
+);
 
 initAnalytics();
 
 function RootRouter() {
-  const { route, navigate } = useRouter();
+  const { route } = useRouter();
 
   if (route.name === 'case-study') {
-    return <CaseStudyPage slug={route.slug} locale={route.locale} />;
+    if (LoadedCaseStudyPage) {
+      return <LoadedCaseStudyPage slug={route.slug} locale={route.locale} />;
+    }
+    return (
+      <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--kertas)' }} />}>
+        <LazyCaseStudy slug={route.slug} locale={route.locale} />
+      </Suspense>
+    );
   }
 
   if (route.name === 'not-found') {
-    const isEn = route.locale === 'en';
-    return (
-      <Section tone="kertas" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-        <Container style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '100px 20px', textAlign: 'center' }}>
-          <h1 style={{ fontSize: '56px', fontWeight: 800, margin: '0 0 16px', color: 'var(--tinta)' }}>404</h1>
-          <p style={{ color: 'var(--abu)', maxWidth: '440px', margin: '0 0 28px', fontSize: '17px', lineHeight: 1.6 }}>
-            {isEn ? 'The page you are looking for does not exist.' : 'Halaman yang Anda cari tidak ditemukan.'}
-          </p>
-          <Button variant="utama" size="normal" onClick={() => navigate(isEn ? '/en' : '/')}>
-            <ArrowLeft size={16} />
-            <span>{isEn ? 'Back to Home' : 'Kembali ke Beranda'}</span>
-          </Button>
-        </Container>
-      </Section>
-    );
+    return <NotFoundPage locale={route.locale} />;
   }
 
   return <App />;
 }
 
+function RootApp() {
+  const { route, path, navigate } = useRouter();
+
+  // R6: Pasang penanda siap setelah hidrasi & lazy render selesai
+  useEffect(() => {
+    document.documentElement.dataset.siap = '1';
+  }, []);
+
+  const handleToggleLocale = (targetLocale?: 'id' | 'en') => {
+    const nextLocale = targetLocale || (route.locale === 'id' ? 'en' : 'id');
+    try {
+      localStorage.setItem('sokara_lang', nextLocale);
+    } catch {
+      // ignore
+    }
+    if (targetLocale && targetLocale === route.locale) return;
+    const currentFull = path + (typeof window !== 'undefined' ? window.location.hash : '');
+    const targetUrl = getRutePasangan(currentFull);
+    navigate(targetUrl);
+  };
+
+  return (
+    <LocaleProvider routeLocale={route.locale} onToggleLocale={handleToggleLocale}>
+      <ViewModeProvider>
+        <SegmentProvider>
+          <OrderProvider>
+            <RootRouter />
+          </OrderProvider>
+        </SegmentProvider>
+      </ViewModeProvider>
+    </LocaleProvider>
+  );
+}
+
 const rootEl = document.getElementById('root')!;
-createRoot(rootEl).render(
+const appTree = (
   <ErrorBoundary>
     <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false}>
       <RouterProvider>
-        <LocaleProvider>
-          <RootRouter />
-        </LocaleProvider>
+        <RootApp />
       </RouterProvider>
     </ThemeProvider>
   </ErrorBoundary>
 );
+
+// R6: Pakai hydrateRoot jika sudah ada konten hasil prerender SSR
+function startHydration() {
+  if (rootEl.hasChildNodes()) {
+    hydrateRoot(rootEl, appTree);
+  } else {
+    createRoot(rootEl).render(appTree);
+  }
+}
+
+if (isCaseStudyRoute && rootEl.hasChildNodes()) {
+  import('./pages/CaseStudyPage').then((m) => {
+    LoadedCaseStudyPage = m.default;
+    startHydration();
+  });
+} else {
+  startHydration();
+}

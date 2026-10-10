@@ -1,3 +1,4 @@
+import { getDemoBySlug } from './demos';
 
 export interface ScreenNote {
   x: number; // Persentase X 0-100
@@ -39,9 +40,17 @@ export interface CaseStudyData {
   related: string[]; // slugs
 }
 
+const posDemo = getDemoBySlug('kasir')!;
+const kavanaDemo = getDemoBySlug('toko-online')!;
+const accountingDemo = getDemoBySlug('pembukuan')!;
+const hrmsDemo = getDemoBySlug('absensi-gaji')!;
+const crmDemo = getDemoBySlug('pelanggan')!;
+const sanctuaryDemo = getDemoBySlug('booking-spa')!;
+const lmsDemo = getDemoBySlug('kelas-online')!;
+
 export const CASE_STUDIES: Record<string, CaseStudyData> = {
   kasir: {
-    id: 'sokara-pos-evo',
+    id: posDemo.id,
     slug: 'kasir',
     demoKey: 'pos',
     title: { id: 'Kasir offline', en: 'Offline POS' },
@@ -55,11 +64,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'POS that keeps operating even without internet',
     },
     businessType: { id: 'Toko dan Minimarket', en: 'Retail & Supermarket' },
-    videoWebm: '/videos/pos.webm',
-    videoMp4: '/videos/pos.mp4',
-    poster: '/images/work/pos-hero.webp',
-    link: 'https://pos.aldyalfarisy.my.id/',
-    domain: 'pos.aldyalfarisy.my.id',
+    videoWebm: posDemo.video.webm,
+    videoMp4: posDemo.video.mp4,
+    poster: posDemo.gambar.utama,
+    link: posDemo.url,
+    domain: posDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
       id: 'Jam makan siang, antrean mengular. Terus internet putus. Kasir cuma bisa mandangin layar, pelanggan mulai gelisah, dan Anda berdiri di belakang sambil berharap sinyalnya balik.',
       en: 'Lunch rush, line out the door, then internet dies. The cashier stares at a frozen screen while customers get impatient and you hope the connection returns.',
@@ -87,44 +96,9 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     stack: ['React 19', 'Zustand', 'IndexedDB', 'PWA', 'Tailwind CSS'],
     metrics: {
       id: ['Scan langsung tercatat', 'Jalan tanpa internet', 'Tanpa nunggu server'],
-      en: ['Instant barcode entry', 'Runs 100% offline', 'Zero cloud latency'],
+      en: ['Scans go straight in', 'Works without internet', 'No waiting on a server'],
     },
-    screens: [
-      {
-        src: '/images/work/pos-hero.webp',
-        alt: { id: 'Layar kasir utama', en: 'Main POS cashier interface' },
-        caption: {
-          id: 'Layar transaksi dengan katalog sentuh dan keranjang cepat.',
-          en: 'Active checkout register with quick touch tiles and rapid cart.',
-        },
-        notes: [
-          { x: 30, y: 40, text: { id: 'Pilih produk 1 ketukan', en: '1-tap item selection' } },
-          { x: 80, y: 70, text: { id: 'Hitungan total otomatis akurat', en: 'Real-time totals calculation' } },
-        ],
-      },
-      {
-        src: '/images/work/pos-hero.webp',
-        alt: { id: 'Manajemen stok dan auto-fix', en: 'Stock overview and inventory quick fix' },
-        caption: {
-          id: 'Penyesuaian stok langsung tanpa meninggalkan transaksi.',
-          en: 'Instant stock adjustments without leaving the register screen.',
-        },
-        notes: [
-          { x: 65, y: 25, text: { id: 'Poka-yoke auto restock 1 klik', en: '1-click poka-yoke restock' } },
-        ],
-      },
-      {
-        src: '/images/work/pos-hero.webp',
-        alt: { id: 'Ringkasan penjualan harian', en: 'Daily sales closing summary' },
-        caption: {
-          id: 'Tutup kasir harian dengan rekap fisik uang dan non-tunai.',
-          en: 'Daily shift closure tallying cash and digital payments.',
-        },
-        notes: [
-          { x: 50, y: 55, text: { id: 'Rekap split pembayaran instan', en: 'Instant split payment totals' } },
-        ],
-      },
-    ],
+    screens: [],
     tryIt: {
       id: [
         'Ketik atau scan nama barang di keranjang belanja.',
@@ -134,13 +108,13 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: [
         'Search or scan an item directly into the register cart.',
         'Turn off your internet connection; transactions still complete smoothly.',
-        'Complete the checkout to see instant receipt generation.',
+        'Complete the checkout to see receipt generation.',
       ],
     },
     related: ['toko-online', 'pembukuan'],
   },
   'toko-online': {
-    id: 'kavana-lifestyle',
+    id: kavanaDemo.id,
     slug: 'toko-online',
     demoKey: 'kavana',
     title: { id: 'Toko online', en: 'Online store' },
@@ -154,11 +128,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'End-to-end commerce with realistic checkout & shipping',
     },
     businessType: { id: 'Brand dan Toko Online', en: 'E-Commerce Brands' },
-    videoWebm: '/videos/kavana.webm',
-    videoMp4: '/videos/kavana.mp4',
-    poster: '/images/work/kavana-hero.webp',
-    link: 'https://kavana.aldyalfarisy.my.id/',
-    domain: 'kavana.aldyalfarisy.my.id',
+    videoWebm: kavanaDemo.video.webm,
+    videoMp4: kavanaDemo.video.mp4,
+    poster: kavanaDemo.gambar.utama,
+    link: kavanaDemo.url,
+    domain: kavanaDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
       id: 'Banyak toko online contoh cuma berhenti di etalase. Barang bisa dipilih, tapi bayar dan kirimnya tidak lengkap. Jadi susah membayangkan rasanya menjalankan toko online yang sungguhan.',
       en: 'Most demo stores stop at catalog browsing. Missing payments, discounts, and dispatch workflows make it hard to evaluate real operations.',
@@ -188,42 +162,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       id: ['Dari daftar sampai kirim', 'Kode promo akurat', 'Bayar & resi disimulasikan'],
       en: ['End-to-end order flow', 'Accurate promo engine', 'Simulated payments & tracking'],
     },
-    screens: [
-      {
-        src: '/images/work/kavana-hero.webp',
-        alt: { id: 'Katalog etalase Kavana', en: 'Kavana store catalog' },
-        caption: {
-          id: 'Halaman beranda modern dengan filter kategori dan keranjang belanja dinamis.',
-          en: 'Clean store layout with instant category filtering and reactive shopping cart.',
-        },
-        notes: [
-          { x: 25, y: 35, text: { id: 'Kurasi produk unggulan', en: 'Curated lifestyle products' } },
-          { x: 85, y: 15, text: { id: 'Keranjang belanja drawer cepat', en: 'Fast cart drawer' } },
-        ],
-      },
-      {
-        src: '/images/work/kavana-hero.webp',
-        alt: { id: 'Formulir checkout dan promo', en: 'Checkout payment gateway simulator' },
-        caption: {
-          id: 'Alur checkout lengkap dengan validasi kupon dan simulasi Virtual Account.',
-          en: 'Full payment step with discount code deduction and VA simulator.',
-        },
-        notes: [
-          { x: 50, y: 60, text: { id: 'Kode promo KAVANA10 / GRATISONGKIR', en: 'Voucher engine evaluation' } },
-        ],
-      },
-      {
-        src: '/images/work/kavana-hero.webp',
-        alt: { id: 'Portal pesanan dan resi', en: 'Order dispatch status screen' },
-        caption: {
-          id: 'Pelacakan status pesanan dari lunas hingga dikirim kurir.',
-          en: 'Order lifecycle tracking from payment confirmed to courier dispatched.',
-        },
-        notes: [
-          { x: 45, y: 50, text: { id: 'Nomor resi & log histori otomatis', en: 'Automated airway bill & timeline' } },
-        ],
-      },
-    ],
+    screens: [],
     tryIt: {
       id: [
         'Pilih salah satu produk dan masukkan ke keranjang belanja.',
@@ -239,7 +178,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     related: ['kasir', 'pembukuan'],
   },
   pembukuan: {
-    id: 'sokara-accounting',
+    id: accountingDemo.id,
     slug: 'pembukuan',
     demoKey: 'accounting',
     title: { id: 'Pembukuan', en: 'Accounting' },
@@ -253,11 +192,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'Rigorous balance tracking with automatic anomaly defense',
     },
     businessType: { id: 'Distributor dan Grosir', en: 'Distributors & Wholesalers' },
-    videoWebm: '/videos/accounting.webm',
-    videoMp4: '/videos/accounting.mp4',
-    poster: '/images/work/accounting-hero.webp',
-    link: 'https://accounting.aldyalfarisy.my.id/',
-    domain: 'accounting.aldyalfarisy.my.id',
+    videoWebm: accountingDemo.video.webm,
+    videoMp4: accountingDemo.video.mp4,
+    poster: accountingDemo.gambar.utama,
+    link: accountingDemo.url,
+    domain: accountingDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
       id: 'Tutup buku. Angka kasir, gudang, dan catatan akuntan tidak ada yang sama. Semalaman mencari selisihnya, dan Anda mulai khawatir dengan hasilnya.',
       en: 'Month-end closing. Warehouse numbers, cashier totals, and accountant sheets disagree. Hunting discrepancies overnight causes endless anxiety.',
@@ -279,49 +218,15 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'React 19, Zustand 5, Decimal.js (PSAK standards), SHA-256 ledger chaining; client-side double entry balance validation.',
     },
     techDecision: {
-      id: 'Setiap entri buku besar divalidasi presisi desimal tanpa pembulatan mengambang javascript (IEEE 754) demi keakuratan mutlak.',
+      id: 'Setiap entri buku besar divalidasi presisi desimal tanpa pembulatan mengambang javascript (IEEE 754) supaya angka tidak bergeser karena pembulatan.',
       en: 'Every journal entry uses fixed-point decimal arithmetic to avoid JavaScript floating point errors.',
     },
     stack: ['React 19', 'Zustand 5', 'Decimal.js', 'SHA-256 Ledger', 'Tailwind CSS'],
     metrics: {
       id: ['Selisih ditolak seketika', 'Catatan terkunci aman', 'Lancar ribuan baris'],
-      en: ['Unbalanced journals blocked', 'Tamper-evident ledger', 'Smooth on 10,000+ entries'],
+      en: ['Unbalanced journals blocked', 'Tamper-evident ledger', 'Unbalanced entries are rejected'],
     },
-    screens: [
-      {
-        src: '/images/work/accounting-hero.webp',
-        alt: { id: 'Buku besar dan jurnal umum', en: 'General ledger journal view' },
-        caption: {
-          id: 'Daftar jurnal umum dengan pengecekan debit-kredit waktu-nyata.',
-          en: 'Real-time general journal balance validation with instant error flags.',
-        },
-        notes: [
-          { x: 35, y: 45, text: { id: 'Debit dan kredit seimbang otomatis', en: 'Strict balance verification' } },
-        ],
-      },
-      {
-        src: '/images/work/accounting-hero.webp',
-        alt: { id: 'Laporan laba rugi instan', en: 'Instant Profit and Loss report' },
-        caption: {
-          id: 'Kalkulasi laba kotor dan laba bersih tanpa proses batch semalaman.',
-          en: 'Instant gross and net profit summary without manual batch calculations.',
-        },
-        notes: [
-          { x: 70, y: 30, text: { id: 'Laba bersih terhitung instan', en: 'Net income live calculation' } },
-        ],
-      },
-      {
-        src: '/images/work/accounting-hero.webp',
-        alt: { id: 'Neraca saldo perusahaan', en: 'Trial balance ledger overview' },
-        caption: {
-          id: 'Rekonsiliasi akun kas, piutang, dan utang dalam satu tampilan.',
-          en: 'Cash, receivables, and payables reconciliation in one unified cockpit.',
-        },
-        notes: [
-          { x: 50, y: 70, text: { id: 'Rekonsiliasi kas dan bank', en: 'Bank & cash reconciliation' } },
-        ],
-      },
-    ],
+    screens: [],
     tryIt: {
       id: [
         'Buka menu Jurnal Umum dan buat transaksi baru.',
@@ -337,7 +242,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     related: ['kasir', 'pelanggan'],
   },
   'absensi-gaji': {
-    id: 'sokara-hrms',
+    id: hrmsDemo.id,
     slug: 'absensi-gaji',
     demoKey: 'hrms',
     title: { id: 'Absensi dan gaji', en: 'HR & Payroll' },
@@ -351,11 +256,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'Shift scheduling that prevents burnout and speeds up payroll',
     },
     businessType: { id: 'Resto, Kafe, dan Klinik', en: 'F&B, Clinics, Multi-shift Retail' },
-    videoWebm: '/videos/hrms.webm',
-    videoMp4: '/videos/hrms.mp4',
-    poster: '/images/work/hrms-hero.webp',
-    link: 'https://hrms.aldyalfarisy.my.id/',
-    domain: 'hrms.aldyalfarisy.my.id',
+    videoWebm: hrmsDemo.video.webm,
+    videoMp4: hrmsDemo.video.mp4,
+    poster: hrmsDemo.gambar.utama,
+    link: hrmsDemo.url,
+    domain: hrmsDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
       id: 'Menyusun shift itu rumit dan sering ada yang kecewa. Suatu hari karyawan andalan resign karena tiga minggu berturut-turut kebagian shift malam tanpa Anda sadari.',
       en: 'Scheduling shifts is tedious. Key team members quit after weeks of grueling night shifts that slipped under management radar.',
@@ -385,42 +290,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       id: ['Bereskan jadwal 1 klik', 'Deteksi kelelahan dini', 'Data aman saat offline'],
       en: ['1-click roster balancing', 'Fatigue warning system', 'Offline resilient cache'],
     },
-    screens: [
-      {
-        src: '/images/work/hrms-hero.webp',
-        alt: { id: 'Jadwal shift karyawan mingguan', en: 'Weekly employee shift matrix' },
-        caption: {
-          id: 'Matriks roster shift mingguan dengan indikator jam kerja adil.',
-          en: 'Weekly staff roster grid highlighting overtime distribution and shift fairness.',
-        },
-        notes: [
-          { x: 30, y: 40, text: { id: 'Tukar shift 1 klik antar staf', en: '1-click shift swap' } },
-          { x: 75, y: 30, text: { id: 'Peringatan batas jam kerja', en: 'Workload threshold alert' } },
-        ],
-      },
-      {
-        src: '/images/work/hrms-hero.webp',
-        alt: { id: 'Kalkulator gaji dan absensi', en: 'Automated payroll and wage breakdown' },
-        caption: {
-          id: 'Kalkulasi gaji pokok, tunjangan shift, dan potongan keterlambatan.',
-          en: 'Net wage generation incorporating shift differentials and attendance records.',
-        },
-        notes: [
-          { x: 60, y: 50, text: { id: 'Slip gaji terhitung otomatis', en: 'Instant payslip summary' } },
-        ],
-      },
-      {
-        src: '/images/work/hrms-hero.webp',
-        alt: { id: 'Pusat profil karyawan', en: 'Employee management portal' },
-        caption: {
-          id: 'Data kontak, penempatan cabang, dan histori shift karyawan.',
-          en: 'Staff profiles, branch allocations, and historical attendance timeline.',
-        },
-        notes: [
-          { x: 45, y: 65, text: { id: 'Kelola data tim terpusat', en: 'Centralized team registry' } },
-        ],
-      },
-    ],
+    screens: [],
     tryIt: {
       id: [
         'Buka tab Roster Shift dan coba geser shift seorang karyawan.',
@@ -436,7 +306,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     related: ['kasir', 'booking-spa'],
   },
   pelanggan: {
-    id: 'sokara-crm',
+    id: crmDemo.id,
     slug: 'pelanggan',
     demoKey: 'crm',
     title: { id: 'Pelanggan (CRM)', en: 'Customer CRM' },
@@ -450,11 +320,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'Visual sales pipeline cards with rapid milestone buttons',
     },
     businessType: { id: 'Distributor, B2B, dan Jasa', en: 'Distributors, B2B & Agencies' },
-    videoWebm: '/videos/crm.webm',
-    videoMp4: '/videos/crm.mp4',
-    poster: '/images/work/crm-hero.webp',
-    link: 'https://crm.aldyalfarisy.my.id/',
-    domain: 'crm.aldyalfarisy.my.id',
+    videoWebm: crmDemo.video.webm,
+    videoMp4: crmDemo.video.mp4,
+    poster: crmDemo.gambar.utama,
+    link: crmDemo.url,
+    domain: crmDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
       id: 'Tim penjualan enggan memperbarui data karena harus mengetik nominal besar satu demi satu. Lama-lama data basi, dan Anda tidak tahu kesepakatan mana yang sebenarnya hampir selesai.',
       en: 'Sales reps dislike updating software when entering numbers requires countless form fields. Deadlines stall and deal stages go unmonitored.',
@@ -481,44 +351,10 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     },
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Optimistic UI', 'Kanban'],
     metrics: {
-      id: ['Nominal tombol cepat', 'Geser kartu instan', 'Riwayat lengkap 1 layar'],
-      en: ['Quick-add value buttons', 'Instant drag updates', 'Unified interaction history'],
+      id: ['Nominal tombol cepat', 'Geser kartu langsung', 'Riwayat lengkap 1 layar'],
+      en: ['Quick-add value buttons', 'Direct drag updates', 'Unified interaction history'],
     },
-    screens: [
-      {
-        src: '/images/work/crm-hero.webp',
-        alt: { id: 'Papan pipeline penjualan kanban', en: 'Interactive sales Kanban pipeline' },
-        caption: {
-          id: 'Kolom prospek, penawaran, negosiasi, dan kesepakatan selesai.',
-          en: 'Deal columns: Lead, Discovery, Proposal, Negotiation, and Closed-Won.',
-        },
-        notes: [
-          { x: 30, y: 50, text: { id: 'Geser deal antar kolom tahap', en: 'Drag deals across pipeline stages' } },
-        ],
-      },
-      {
-        src: '/images/work/crm-hero.webp',
-        alt: { id: 'Kartu detail kontak prospek', en: 'Customer contact dossier' },
-        caption: {
-          id: 'Catatan kontak, nilai penawaran, dan riwayat obrolan WhatsApp.',
-          en: 'Contact background, contract potential value, and WhatsApp interaction log.',
-        },
-        notes: [
-          { x: 65, y: 40, text: { id: 'Tombol cepat nilai kesepakatan', en: 'Preset value increment buttons' } },
-        ],
-      },
-      {
-        src: '/images/work/crm-hero.webp',
-        alt: { id: 'Laporan konversi penjualan', en: 'Win rate & sales forecast dashboard' },
-        caption: {
-          id: 'Prakiraan pendapatan berdasarkan kesepakatan di tahap negosiasi.',
-          en: 'Revenue projection derived from active deals in final negotiation.',
-        },
-        notes: [
-          { x: 50, y: 65, text: { id: 'Prakiraan omzet bulan berjalan', en: 'Projected monthly cashflow' } },
-        ],
-      },
-    ],
+    screens: [],
     tryIt: {
       id: [
         'Geser salah satu kartu calon klien dari kolom "Penawaran" ke "Negosiasi".',
@@ -534,7 +370,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     related: ['pembukuan', 'toko-online'],
   },
   'booking-spa': {
-    id: 'sokara-sanctuary',
+    id: sanctuaryDemo.id,
     slug: 'booking-spa',
     demoKey: 'sanctuary',
     title: { id: 'Booking spa', en: 'Spa booking' },
@@ -548,11 +384,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'Conflict-free appointment scheduling for multi-resource services',
     },
     businessType: { id: 'Klinik, Salon, dan Spa', en: 'Clinics, Salons & Wellness Spas' },
-    videoWebm: '/videos/sanctuary.webm',
-    videoMp4: '/videos/sanctuary.mp4',
-    poster: '/images/work/sanctuary-hero.webp',
-    link: 'https://sanctuary.aldyalfarisy.my.id/',
-    domain: 'sanctuary.aldyalfarisy.my.id',
+    videoWebm: sanctuaryDemo.video.webm,
+    videoMp4: sanctuaryDemo.video.mp4,
+    poster: sanctuaryDemo.gambar.utama,
+    link: sanctuaryDemo.url,
+    domain: sanctuaryDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
       id: 'Terapis atau ruangan bentrok, tamu terpaksa menunggu lama. Saat ada tamu membatalkan janji mendadak, slot kosong terbuang begitu saja padahal ada orang lain yang mau.',
       en: 'Room overlaps force VIP guests to wait in lobbies. Late client cancellations leave treatment suites idle while waitlisted patrons miss out.',
@@ -563,7 +399,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     },
     aftermath: {
       id: 'Ruang perawatan beroperasi optimal tanpa ada tamu yang saling menunggu di kasir.',
-      en: 'Treatment suites run at peak occupancy with zero room friction or scheduling overlaps.',
+      en: 'Treatment suites run at peak occupancy and rooms and therapists are checked before a booking is saved.',
     },
     suitable: {
       id: 'Klinik kecantikan, spa, salon premium, studio yoga/fitness, pusat fisioterapi.',
@@ -575,64 +411,30 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     },
     techDecision: {
       id: 'Algoritma booking memeriksa irisan slot waktu terapis DAN ruangan sebelum mengonfirmasi jadwal.',
-      en: 'Booking algorithms run mathematical intersection sets across both staff and room availability to ensure zero double-booking.',
+      en: 'Booking algorithms run mathematical intersection sets across both staff and room availability to prevent double-booking.',
     },
     stack: ['React 19', 'TypeScript', 'Constraint Engine', 'Tailwind CSS'],
     metrics: {
       id: ['Bentrok dicegah awal', 'Antrean terisi otomatis', 'Jadwal staf tertata'],
-      en: ['Zero room overlap', 'Automated waitlist fills', 'Streamlined staff shifts'],
+      en: ['Rooms and therapists checked', 'Automated waitlist fills', 'Streamlined staff shifts'],
     },
-    screens: [
-      {
-        src: '/images/work/sanctuary-hero.webp',
-        alt: { id: 'Kalender jadwal reservasi klinik', en: 'Multi-resource appointment calendar' },
-        caption: {
-          id: 'Jadwal matriks ruangan dan terapis dalam garis waktu terintegrasi.',
-          en: 'Unified timeline view displaying therapist rosters and private suites side-by-side.',
-        },
-        notes: [
-          { x: 35, y: 40, text: { id: 'Ketersediaan ruangan & staf simultan', en: 'Simultaneous resource check' } },
-        ],
-      },
-      {
-        src: '/images/work/sanctuary-hero.webp',
-        alt: { id: 'Form reservasi tamu dan layanan', en: 'Guest reservation and treatment modal' },
-        caption: {
-          id: 'Pemilihan jenis perawatan, paket durasi, dan preferensi terapis.',
-          en: 'Treatment duration package setup and customer preference notes.',
-        },
-        notes: [
-          { x: 60, y: 55, text: { id: 'Validasi bentrok otomatis', en: 'Automated conflict defense' } },
-        ],
-      },
-      {
-        src: '/images/work/sanctuary-hero.webp',
-        alt: { id: 'Daftar tunggu antrean otomatis', en: 'Waitlist automated dispatch system' },
-        caption: {
-          id: 'Pengalihan slot otomatis saat ada pembatalan mendadak.',
-          en: 'Automated slot re-assignment when an existing appointment cancels.',
-        },
-        notes: [
-          { x: 50, y: 70, text: { id: 'Notifikasi ketersediaan slot', en: 'Instant waitlist notification' } },
-        ],
-      },
-    ],
+    screens: [],
     tryIt: {
       id: [
         'Pilih salah satu jadwal terapis yang tersedia di kalender.',
         'Coba buat janji baru pada jam yang sama di ruangan yang sudah terisi untuk melihat pencegahan bentrok.',
-        'Lihat konfirmasi booking instan yang rapi.',
+        'Lihat konfirmasi booking yang rapi.',
       ],
       en: [
         'Select an available time slot on the therapist calendar.',
         'Attempt to double-book an already occupied room to observe conflict prevention.',
-        'View the instant confirmed booking summary.',
+        'View the confirmed booking summary.',
       ],
     },
     related: ['absensi-gaji', 'pelanggan'],
   },
   'kelas-online': {
-    id: 'sokara-lms',
+    id: lmsDemo.id,
     slug: 'kelas-online',
     demoKey: 'lms',
     title: { id: 'Kelas online', en: 'Online academy' },
@@ -646,11 +448,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'E-learning system with client-side exam caching and multi-role portals',
     },
     businessType: { id: 'Sekolah dan Kursus', en: 'Schools, Tutors & Academies' },
-    videoWebm: '/videos/lms.webm',
-    videoMp4: '/videos/lms.mp4',
-    poster: '/images/work/lms-hero.webp',
-    link: 'https://lms.aldyalfarisy.my.id/',
-    domain: 'lms.aldyalfarisy.my.id',
+    videoWebm: lmsDemo.video.webm,
+    videoMp4: lmsDemo.video.mp4,
+    poster: lmsDemo.gambar.utama,
+    link: lmsDemo.url,
+    domain: lmsDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
       id: 'Saat ujian atau kuis online, koneksi siswa putus di tengah jalan dan semua jawaban yang sudah dikerjakan hilang. Siswa panik, guru kerepotan mengulang ujian.',
       en: 'During online quizzes, student connections drop and half-completed tests vanish. Students panic and teachers waste hours rescheduling.',
@@ -661,7 +463,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     },
     aftermath: {
       id: 'Pelaksanaan ujian berjalan tertib tanpa drama koneksi putus.',
-      en: 'Exam sessions run smoothly with zero data loss or connection panic.',
+      en: 'Exam sessions run smoothly and answers are saved on the device as you go.',
     },
     suitable: {
       id: 'Sekolah swasta, bimbingan belajar, kursus keterampilan, corporate training.',
@@ -678,43 +480,9 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     stack: ['React', 'TypeScript', 'PWA', 'IndexedDB', 'Tailwind CSS'],
     metrics: {
       id: ['Jawaban ujian tidak hilang', 'Empat peran terpisah', 'Materi video lancar'],
-      en: ['Zero quiz data loss', 'Four clean role tiers', 'Smooth lesson playback'],
+      en: ['Answers saved on device', 'Four clean role tiers', 'Smooth lesson playback'],
     },
-    screens: [
-      {
-        src: '/images/work/lms-hero.webp',
-        alt: { id: 'Dashboard materi kursus siswa', en: 'Student course syllabus interface' },
-        caption: {
-          id: 'Daftar modul belajar dengan pelacakan progres kelulusan materi.',
-          en: 'Lesson curriculum catalog showing module completion badges and certificates.',
-        },
-        notes: [
-          { x: 30, y: 40, text: { id: 'Progres belajar terinci', en: 'Granular lesson progress' } },
-        ],
-      },
-      {
-        src: '/images/work/lms-hero.webp',
-        alt: { id: 'Layar pengerjaan kuis ujian', en: 'Offline-resilient quiz runner' },
-        caption: {
-          id: 'Simulasi ujian online dengan penyimpanan jawaban otomatis tiap detik.',
-          en: 'Interactive quiz runner with second-by-second IndexedDB state retention.',
-        },
-        notes: [
-          { x: 70, y: 50, text: { id: 'Jawaban tersimpan di memori perangkat', en: 'Cached on-device answers' } },
-        ],
-      },
-      {
-        src: '/images/work/lms-hero.webp',
-        alt: { id: 'Portal rekap nilai guru', en: 'Instructor gradebook portal' },
-        caption: {
-          id: 'Rekap penilaian otomatis dan analisis butir soal.',
-          en: 'Automated grading ledger with difficulty distribution analysis.',
-        },
-        notes: [
-          { x: 50, y: 65, text: { id: 'Rekap nilai instan per kelas', en: 'Instant classroom score tallies' } },
-        ],
-      },
-    ],
+    screens: [],
     tryIt: {
       id: [
         'Buka salah satu modul kursus yang tersedia.',
@@ -724,7 +492,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: [
         'Open any available study course module.',
         'Launch the interactive quiz and submit multiple choice answers.',
-        'Notice the local auto-save status ensuring zero data loss.',
+        'Notice the local auto-save status keeping your progress safe.',
       ],
     },
     related: ['kasir', 'absensi-gaji'],

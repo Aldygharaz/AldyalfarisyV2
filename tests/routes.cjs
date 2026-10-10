@@ -106,6 +106,23 @@ function fetchRawHtml(urlPath) {
     check('Tombol Back kembali ke beranda', page.url().endsWith('/') || page.url().includes('4173'), page.url());
   }
 
+  // Uji klik remah roti dari /contoh/kasir (R2)
+  await page.goto(`${BASE}/contoh/kasir`, { waitUntil: 'networkidle0' });
+  await sleep(600);
+  const breadcrumbLinks = await page.$$('nav[aria-label="Breadcrumb"] a');
+  let clickedBreadcrumb = false;
+  for (const bLink of breadcrumbLinks) {
+    const text = await page.evaluate((el) => el.textContent.trim(), bLink);
+    if (/Contoh sistem|Live Systems/i.test(text)) {
+      await bLink.click();
+      clickedBreadcrumb = true;
+      break;
+    }
+  }
+  await sleep(800);
+  const landingH1 = await page.$eval('h1', (el) => el.innerText).catch(() => '');
+  check('Klik remah roti dari /contoh/kasir mendarat di beranda (h1 bukan 404)', clickedBreadcrumb && !/404/i.test(landingH1), landingH1);
+
   check('Tidak ada console error selama navigasi', consoleErrors.length === 0, consoleErrors.join(' | '));
 
   await browser.close();

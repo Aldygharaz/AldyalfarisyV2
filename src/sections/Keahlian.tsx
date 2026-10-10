@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 import {
   WifiOff,
   Calculator,
@@ -12,7 +12,7 @@ import {
 import { Section, Container, SectionHeader } from '../ui';
 import { useLocale } from '../context/LocaleContext';
 import { useViewMode } from '../context/ViewModeContext';
-import { useSegment } from '../context/SegmentContext';
+import { Link } from '../lib/router';
 
 interface CapabilityCard {
   id: string;
@@ -47,7 +47,7 @@ const CAPABILITIES: CapabilityCard[] = [
       en: 'Offline-first PWA, IndexedDB storage engine, background sync queue, optimistic UI updates.',
     },
     stack: ['React 19', 'Zustand', 'IndexedDB', 'TailwindCSS'],
-    poster: '/videos/Sokara-pos-preview-poster.webp',
+    poster: '/images/kasus/kasir/utama-800.webp',
     cols: 7,
     rows: 2,
   },
@@ -69,12 +69,12 @@ const CAPABILITIES: CapabilityCard[] = [
       en: 'Double-entry validation, Decimal.js precision math, SHA-256 cryptographic audit trail.',
     },
     stack: ['React 19', 'Zustand 5', 'Decimal.js', 'Web Crypto API'],
-    poster: '/videos/Sokara-accounting-poster.webp',
+    poster: '/images/kasus/pembukuan/utama-800.webp',
     cols: 5,
   },
   {
     id: 'booking',
-    slug: 'booking',
+    slug: 'booking-spa',
     projectId: 'sokara-sanctuary',
     icon: CalendarCheck,
     title: {
@@ -90,12 +90,12 @@ const CAPABILITIES: CapabilityCard[] = [
       en: 'Multi-resource availability validation, dynamic slot allocation, conflict-free state machine.',
     },
     stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
-    poster: '/videos/Sokara-sanctuary-poster.webp',
+    poster: '/images/kasus/booking-spa/utama-800.webp',
     cols: 5,
   },
   {
     id: 'store',
-    slug: 'toko',
+    slug: 'toko-online',
     projectId: 'kavana-lifestyle',
     icon: ShoppingBag,
     title: {
@@ -111,12 +111,12 @@ const CAPABILITIES: CapabilityCard[] = [
       en: 'Order price snapshots, server-side validation, WhatsApp checkout payload builder.',
     },
     stack: ['Next.js 16', 'TypeScript', 'Prisma ORM', 'SQLite'],
-    poster: '/videos/Sokara-Kavana-poster.webp',
+    poster: '/images/kasus/toko-online/utama-800.webp',
     cols: 4,
   },
   {
     id: 'hrms',
-    slug: 'absensi',
+    slug: 'absensi-gaji',
     projectId: 'sokara-hrms',
     icon: Users,
     title: {
@@ -132,12 +132,12 @@ const CAPABILITIES: CapabilityCard[] = [
       en: 'Role-based access control (RBAC), multi-tier wage calculator, shift scheduling matrix.',
     },
     stack: ['React', 'TypeScript', 'TailwindCSS'],
-    poster: '/videos/Sokara-hrms-poster.webp',
+    poster: '/images/kasus/absensi-gaji/utama-800.webp',
     cols: 4,
   },
   {
     id: 'lms',
-    slug: 'kelas',
+    slug: 'kelas-online',
     projectId: 'sokara-lms',
     icon: GraduationCap,
     title: {
@@ -153,7 +153,7 @@ const CAPABILITIES: CapabilityCard[] = [
       en: 'Granular lesson progress tracker, state persistence, instructor-student role hierarchy.',
     },
     stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
-    poster: '/videos/Sokara-lms-poster.webp',
+    poster: '/images/kasus/kelas-online/utama-800.webp',
     cols: 4,
   },
 ];
@@ -161,29 +161,19 @@ const CAPABILITIES: CapabilityCard[] = [
 export default function Keahlian() {
   const { locale } = useLocale();
   const { viewMode, setViewMode } = useViewMode();
-  const { setTargetProjectId } = useSegment();
-  const [isSwActive, setIsSwActive] = useState(false);
+  const isSwActive = useSyncExternalStore(
+    (onStoreChange) => {
+      if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return () => {};
+      navigator.serviceWorker.addEventListener('controllerchange', onStoreChange);
+      return () => navigator.serviceWorker.removeEventListener('controllerchange', onStoreChange);
+    },
+    () => typeof navigator !== 'undefined' && 'serviceWorker' in navigator && !!navigator.serviceWorker?.controller,
+    () => false
+  );
 
   const isTech = viewMode === 'teknis';
 
-  useEffect(() => {
-    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      if (navigator.serviceWorker.controller) {
-        setIsSwActive(true);
-      }
-      navigator.serviceWorker.ready
-        .then(() => setIsSwActive(true))
-        .catch(() => {});
-    }
-  }, []);
 
-  const handleOpenDemo = (projectId: string) => {
-    setTargetProjectId(projectId);
-    const el = document.getElementById('work');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <Section tone="putih" id="keahlian" className="keahlian-section" aria-labelledby="keahlian-title">
@@ -204,6 +194,17 @@ export default function Keahlian() {
           .bento-col-7 {
             grid-column: span 7;
             grid-row: span 2;
+            display: flex;
+            flex-direction: column;
+          }
+          .bento-col-7 .bento-poster-preview {
+            flex: 1;
+            min-height: 280px;
+          }
+          .bento-col-7 .bento-poster-preview img {
+            height: 100%;
+            object-fit: contain;
+            background: #0f172a;
           }
           .bento-col-5 {
             grid-column: span 5;
@@ -258,8 +259,8 @@ export default function Keahlian() {
           font-size: 14.5px;
           line-height: 1.55;
           color: var(--abu);
-          margin: 0 0 20px;
-          flex-grow: 1;
+          margin: 0 0 16px;
+          flex-grow: 0;
         }
 
         .bento-tech-desc {
@@ -267,7 +268,7 @@ export default function Keahlian() {
           line-height: 1.5;
           color: var(--tinta);
           margin: 0 0 16px;
-          flex-grow: 1;
+          flex-grow: 0;
           font-family: var(--font-mono);
           background: rgba(29, 78, 216, 0.05);
           padding: 8px 12px;
@@ -305,7 +306,8 @@ export default function Keahlian() {
         .bento-poster-preview img {
           width: 100%;
           height: 100%;
-          object-fit: cover;
+          object-fit: contain;
+          background: #0f172a;
           display: block;
           transition: transform 0.3s ease;
         }
@@ -459,14 +461,13 @@ export default function Keahlian() {
                 )}
 
                 <div className="bento-action-row">
-                  <button
-                    type="button"
+                  <Link
+                    href={locale === 'en' ? `/en/contoh/${cap.slug}` : `/contoh/${cap.slug}`}
                     className="bento-link-btn"
-                    onClick={() => handleOpenDemo(cap.projectId)}
                   >
                     <span>{locale === 'en' ? 'Try this example' : 'Lihat contohnya'}</span>
                     <ArrowRight size={15} />
-                  </button>
+                  </Link>
                 </div>
               </article>
             );
@@ -488,8 +489,8 @@ export default function Keahlian() {
             <Code size={16} />
             <span>
               {isTech
-                ? (locale === 'en' ? 'Switch to Owner Mode' : 'Ganti ke Mode Pemilik')
-                : (locale === 'en' ? 'View in Tech Mode' : 'Lihat dalam Mode Teknis')}
+                ? (locale === 'en' ? 'Switch to owner mode' : 'Ganti ke mode pemilik')
+                : (locale === 'en' ? 'View in tech mode' : 'Lihat dalam mode teknis')}
             </span>
           </button>
         </div>

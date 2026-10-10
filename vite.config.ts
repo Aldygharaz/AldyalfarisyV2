@@ -33,13 +33,15 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
+        globPatterns: ['**/*.{js,css,ico,png,svg,webp,woff2}'],
+        globIgnores: ['**/og/**', '**/og-image.jpg', '**/contoh-website/**', '**/images/kasus/**/utama.webp'],
+        navigateFallback: null,
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.pathname.startsWith('/images/') || url.pathname.startsWith('/videos/'),
+            urlPattern: ({ url }) => url.pathname.startsWith('/images/'),
             handler: 'StaleWhileRevalidate',
             options: {
-              cacheName: 'media-cache',
+              cacheName: 'images-cache',
               expiration: {
                 maxEntries: 40,
                 maxAgeSeconds: 60 * 60 * 24 * 30,

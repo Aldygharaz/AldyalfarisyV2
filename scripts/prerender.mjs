@@ -52,42 +52,64 @@ for (const url of ROUTES) {
   // Atur lang attribute
   pageHtml = pageHtml.replace('<html lang="id">', `<html lang="${rendered.lang}">`);
 
+  // React 19 hoists <link rel="preload"> to the start of renderToString output.
+  // Pindahkan tag link tersebut ke <head> agar #root bersih dimulai dari elemen komponen anak.
+  let rootHtml = rendered.html;
+  let hoistedLinks = '';
+  const matchLinks = rootHtml.match(/^(<link [^>]+>)+/);
+  if (matchLinks) {
+    hoistedLinks = matchLinks[0];
+    rootHtml = rootHtml.slice(hoistedLinks.length);
+  }
+
   // Sisipkan konten SSR ke dalam #root
   pageHtml = pageHtml.replace(
     '<div id="root"></div>',
-    `<div id="root">${rendered.html}</div>`
+    `<div id="root">${rootHtml}</div>`
   );
 
   // Perbarui tag metadata head
-  if (rendered.head) {
+  if (rendered.head || hoistedLinks) {
     // Hapus title & meta default agar tidak duplikat
-    pageHtml = pageHtml.replace(/<title>[\s\S]*?<\/title>/i, '');
-    pageHtml = pageHtml.replace(/<meta name="description"[\s\S]*?>/i, '');
-    pageHtml = pageHtml.replace(/<link rel="canonical"[\s\S]*?>/i, '');
-    pageHtml = pageHtml.replace(/<meta property="og:title"[\s\S]*?>/i, '');
-    pageHtml = pageHtml.replace(/<meta property="og:description"[\s\S]*?>/i, '');
-    pageHtml = pageHtml.replace(/<meta property="og:image"[\s\S]*?>/i, '');
-    pageHtml = pageHtml.replace(/<meta property="og:url"[\s\S]*?>/i, '');
-    pageHtml = pageHtml.replace(/<meta property="twitter:title"[\s\S]*?>/i, '');
-    pageHtml = pageHtml.replace(/<meta property="twitter:description"[\s\S]*?>/i, '');
-    pageHtml = pageHtml.replace(/<meta property="twitter:image"[\s\S]*?>/i, '');
+    if (rendered.head) {
+      pageHtml = pageHtml.replace(/<title>[\s\S]*?<\/title>/i, '');
+      pageHtml = pageHtml.replace(/<meta name="description"[\s\S]*?>/i, '');
+      pageHtml = pageHtml.replace(/<link rel="canonical"[\s\S]*?>/i, '');
+      pageHtml = pageHtml.replace(/<meta property="og:title"[\s\S]*?>/i, '');
+      pageHtml = pageHtml.replace(/<meta property="og:description"[\s\S]*?>/i, '');
+      pageHtml = pageHtml.replace(/<meta property="og:image"[\s\S]*?>/i, '');
+      pageHtml = pageHtml.replace(/<meta property="og:url"[\s\S]*?>/i, '');
+      pageHtml = pageHtml.replace(/<meta property="twitter:title"[\s\S]*?>/i, '');
+      pageHtml = pageHtml.replace(/<meta property="twitter:description"[\s\S]*?>/i, '');
+      pageHtml = pageHtml.replace(/<meta property="twitter:image"[\s\S]*?>/i, '');
+    }
 
-    // Sisipkan metadata baru sebelum </head>
-    pageHtml = pageHtml.replace('</head>', `${rendered.head}\n</head>`);
+    // Sisipkan metadata dan link hoisted baru sebelum </head>
+    const headInjection = [hoistedLinks, rendered.head].filter(Boolean).join('\n');
+    pageHtml = pageHtml.replace('</head>', `${headInjection}\n</head>`);
   }
 
   // Tentukan path output
   let outDir;
   if (url === '/') {
     outDir = path.join(root, 'dist');
+    fs.mkdirSync(outDir, { recursive: true });
+    const outFile = path.join(outDir, 'index.html');
+    fs.writeFileSync(outFile, pageHtml, 'utf-8');
+    console.log(`  ✓ ${url} -> ${outFile}`);
   } else {
-    outDir = path.join(root, 'dist', url.replace(/^\//, ''));
-  }
+    const cleanRelative = url.replace(/^\//, '');
+    outDir = path.join(root, 'dist', cleanRelative);
+    fs.mkdirSync(outDir, { recursive: true });
+    const outFile = path.join(outDir, 'index.html');
+    fs.writeFileSync(outFile, pageHtml, 'utf-8');
 
-  fs.mkdirSync(outDir, { recursive: true });
-  const outFile = path.join(outDir, 'index.html');
-  fs.writeFileSync(outFile, pageHtml, 'utf-8');
-  console.log(`  ✓ ${url} -> ${outFile}`);
+    // Buat juga file clean URL tanpa trailing slash agar vite preview & CDN tidak jatuh ke SPA fallback
+    const cleanHtmlFile = path.join(root, 'dist', `${cleanRelative}.html`);
+    fs.mkdirSync(path.dirname(cleanHtmlFile), { recursive: true });
+    fs.writeFileSync(cleanHtmlFile, pageHtml, 'utf-8');
+    console.log(`  ✓ ${url} -> ${outFile} & ${cleanHtmlFile}`);
+  }
 }
 
 // 4. Generate sitemap.xml
@@ -110,16 +132,30 @@ fs.writeFileSync(path.join(root, 'dist/sitemap.xml'), sitemapXml, 'utf-8');
 console.log('  ✓ dist/sitemap.xml dibuat');
 
 // 5. Buat 404 fallback page
-const notFoundHtml = template
-  .replace('<title>.*?</title>', '<title>Halaman Tidak Ditemukan — Aldy Alfarisy</title>')
-  .replace(
-    '<div id="root"></div>',
-    '<div id="root"><main style="min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px"><h1 style="font-size:36px;font-weight:700">404</h1><p style="color:#64748B;margin:12px 0 24px">Halaman yang Anda cari tidak ditemukan.</p><a href="/" style="background:#2563EB;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:600">Kembali ke Beranda</a></main></div>'
-  );
+const notFoundRendered = render('/contoh/tidak-ada', 'id');
+let notFoundRoot = notFoundRendered.html;
+let notFoundLinks = '';
+const match404Links = notFoundRoot.match(/^(<link [^>]+>)+/);
+if (match404Links) {
+  notFoundLinks = match404Links[0];
+  notFoundRoot = notFoundRoot.slice(notFoundLinks.length);
+}
+
+let notFoundHtml = template
+  .replace('<html lang="id">', `<html lang="${notFoundRendered.lang}">`)
+  .replace('<div id="root"></div>', `<div id="root">${notFoundRoot}</div>`);
+if (notFoundRendered.head || notFoundLinks) {
+  if (notFoundRendered.head) {
+    notFoundHtml = notFoundHtml.replace(/<title>[\s\S]*?<\/title>/i, '');
+  }
+  const notFoundHead = [notFoundLinks, notFoundRendered.head].filter(Boolean).join('\n');
+  notFoundHtml = notFoundHtml.replace('</head>', `${notFoundHead}\n</head>`);
+}
 fs.writeFileSync(path.join(root, 'dist/404.html'), notFoundHtml, 'utf-8');
 const notFoundDir = path.join(root, 'dist/contoh/tidak-ada');
 fs.mkdirSync(notFoundDir, { recursive: true });
 fs.writeFileSync(path.join(notFoundDir, 'index.html'), notFoundHtml, 'utf-8');
+fs.writeFileSync(path.join(root, 'dist/contoh/tidak-ada.html'), notFoundHtml, 'utf-8');
 console.log('  ✓ dist/404.html & dist/contoh/tidak-ada dibuat');
 
 console.log('✨ Prerender SSG Selesai 100%!');

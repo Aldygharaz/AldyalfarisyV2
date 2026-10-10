@@ -870,13 +870,31 @@ export const content = {
       "steps": [
         "Jenis usaha",
         "Kebutuhan",
-        "Paket"
+        "Waktu mulai"
       ],
       "q1": "Usaha Anda yang mana?",
       "otherBusiness": "Usaha lain",
       "q2": "Apa yang Anda butuhkan?",
       "q2hint": "Boleh pilih lebih dari satu.",
-      "q3": "Paket mana yang paling dekat?",
+      "q3": "Kapan mau mulai?",
+      "timingOptions": [
+        {
+          "id": "secepatnya",
+          "label": "Secepatnya",
+          "desc": "Butuh solusi segera"
+        },
+        {
+          "id": "bulan-ini",
+          "label": "Bulan ini",
+          "desc": "Dalam beberapa minggu ke depan"
+        },
+        {
+          "id": "lihat-lihat",
+          "label": "Masih lihat-lihat",
+          "desc": "Mau tahu gambaran dan estimasi dulu"
+        }
+      ],
+      "summaryTiming": "Waktu mulai",
       "recommended": "Disarankan dari pilihan Anda",
       "next": "Lanjut",
       "back": "Kembali",
@@ -1826,13 +1844,31 @@ export const content = {
       "steps": [
         "Business",
         "Needs",
-        "Package"
+        "Timing"
       ],
       "q1": "Which one is your business?",
       "otherBusiness": "Other business",
       "q2": "What do you need?",
       "q2hint": "You can pick more than one.",
-      "q3": "Which package is closest?",
+      "q3": "When do you want to start?",
+      "timingOptions": [
+        {
+          "id": "secepatnya",
+          "label": "As soon as possible",
+          "desc": "Need a solution right away"
+        },
+        {
+          "id": "bulan-ini",
+          "label": "This month",
+          "desc": "Within the next few weeks"
+        },
+        {
+          "id": "lihat-lihat",
+          "label": "Just browsing",
+          "desc": "Want to see an estimate and overview first"
+        }
+      ],
+      "summaryTiming": "Timing",
       "recommended": "Suggested from your choices",
       "next": "Next",
       "back": "Back",

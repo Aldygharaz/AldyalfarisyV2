@@ -45,7 +45,7 @@ export function Button({
   const content = (
     <>
       {icon && iconPosition === 'left' && <span className="inline-flex shrink-0 items-center justify-center">{icon}</span>}
-      <span>{children}</span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', whiteSpace: 'nowrap' }}>{children}</span>
       {icon && iconPosition === 'right' && <span className="inline-flex shrink-0 items-center justify-center">{icon}</span>}
     </>
   );

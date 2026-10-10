@@ -3,6 +3,7 @@ import { ExternalLink, X } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { track } from '../lib/analytics';
 import { getDemoById } from '../lib/demos';
+import { waUrl } from '../lib/kontak';
 import { Button } from './Button';
 import styles from './DemoEmbed.module.css';
 
@@ -105,7 +106,7 @@ export function DemoEmbed({ project, onClose, className = '' }: DemoEmbedProps) 
   const domainText = origin.replace(/^https?:\/\//, '');
 
   return (
-    <div className={`${styles.embed} ${className}`.trim()} role="dialog" aria-modal="true" aria-label={`Demo ${project.title}`}>
+    <div className={`${styles.embed} ${className}`.trim()} role="region" aria-label={`Demo ${project.title}`}>
       {/* Top Address & Actions Bar */}
       <div className={styles.bar}>
         <span className={styles.domain}>{domainText}</span>
@@ -266,11 +267,11 @@ export function DemoEmbed({ project, onClose, className = '' }: DemoEmbedProps) 
           <Button
             variant="wa"
             size="kecil"
-            href={`https://wa.me/6282215161044?text=${encodeURIComponent(
+            href={waUrl(
               isEn
                 ? `Hi Aldy, I tried the ${project.title} demo all the way through. I'd like a system like this for my business. (web-try-${project.id}-done)`
                 : `Halo Aldy, saya sudah mencoba demo ${project.title} sampai selesai. Saya mau sistem seperti ini untuk usaha saya. (web-coba-${project.id}-selesai)`
-            )}`}
+            )}
             target="_blank"
             rel="noopener noreferrer"
           >

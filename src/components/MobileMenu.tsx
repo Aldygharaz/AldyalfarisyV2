@@ -3,6 +3,7 @@ import { X, MessageCircle, Mail } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { track } from '../lib/analytics';
+import { TombolWA } from '../ui/TombolWA';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -211,7 +212,7 @@ export default function MobileMenu({ isOpen, onClose, activeId, onSelectSection 
 
       <div className="m-top">
         <a
-          href="#"
+          href={locale === 'en' ? '/en' : '/'}
           className="m-brand"
           onClick={(e) => {
             e.preventDefault();
@@ -254,7 +255,7 @@ export default function MobileMenu({ isOpen, onClose, activeId, onSelectSection 
           <a
             key={link.id}
             ref={idx === 0 ? firstLinkRef : undefined}
-            href={`#${link.id}`}
+            href={locale === 'en' ? `/en#${link.id}` : `/#${link.id}`}
             className={`m-link ${activeId === link.id ? 'on' : ''}`}
             onClick={(e) => {
               e.preventDefault();
@@ -281,17 +282,16 @@ export default function MobileMenu({ isOpen, onClose, activeId, onSelectSection 
           </button>
         </div>
 
-        <a
+        <TombolWA
+          asLink
+          sumber="menu"
           className="btn btn-primary"
           style={{ justifyContent: 'center', padding: '16px' }}
-          href={nav.waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
           onClick={() => track('wa_click', { location: 'menu' })}
         >
           <MessageCircle className="w-5 h-5" />
           <span>{nav.cta}</span>
-        </a>
+        </TombolWA>
 
         <a
           className="btn"

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import {
   Store,
   Utensils,
@@ -27,8 +27,9 @@ const SEGMENT_ICONS: Record<SegmentId, React.ComponentType<{ size?: number }>> =
 export default function Masalah() {
   const { locale } = useLocale();
   const { segment, setSegment, setTargetProjectId } = useSegment();
-  const [localSegment, setLocalSegment] = useState<SegmentId>(() => {
-    if (typeof window !== 'undefined') {
+  const storedSegment = useSyncExternalStore(
+    () => () => {},
+    () => {
       try {
         const stored = sessionStorage.getItem('sokara_masalah_segment');
         if (stored && ['toko', 'fnb', 'klinik', 'distributor', 'sekolah', 'online'].includes(stored)) {
@@ -37,16 +38,17 @@ export default function Masalah() {
       } catch {
         /* ignore */
       }
-    }
-    return 'toko';
-  });
+      return 'toko' as SegmentId;
+    },
+    () => 'toko' as SegmentId
+  );
   const [activeMoment, setActiveMoment] = useState(0);
   const momentsContainerRef = useRef<HTMLDivElement>(null);
 
   const t = content[locale].masalah;
   const segContent = content[locale].segments;
 
-  const currentSegment: SegmentId = segment || localSegment;
+  const currentSegment: SegmentId = segment || storedSegment;
   const SegmentIcon = SEGMENT_ICONS[currentSegment] || Store;
 
   const activeSegmentData = segContent.items.find((item) => item.id === currentSegment) || segContent.items[0];
@@ -78,7 +80,7 @@ export default function Masalah() {
 
   const handleSeeExample = (target: string) => {
     if (target === 'contoh-website') {
-      window.open('/contoh/kedai-kopi/', '_blank', 'noopener,noreferrer');
+      window.open('/contoh-website/kedai-kopi/', '_blank', 'noopener,noreferrer');
       return;
     }
     setTargetProjectId(target);
@@ -105,7 +107,6 @@ export default function Masalah() {
                 selected={isSelected}
                 onClick={() => {
                   setSegment(item.id as SegmentId);
-                  setLocalSegment(item.id as SegmentId);
                   try {
                     sessionStorage.setItem('sokara_masalah_segment', item.id);
                   } catch {
@@ -124,7 +125,7 @@ export default function Masalah() {
 
         <div className={styles.grid}>
           {/* Sticky left panel on desktop */}
-          <div className={styles.stickyPanel} aria-hidden="true">
+          <div className={styles.stickyPanel}>
             <div className={styles.panelHeader}>
               <div className={styles.segmentIconWrap}>
                 <SegmentIcon size={22} />
@@ -139,8 +140,10 @@ export default function Masalah() {
             <div className={styles.timeline}>
               <div className={styles.timelineLine} />
               {times.map((time, idx) => (
-                <div
+                <button
+                  type="button"
                   key={time}
+                  aria-label={`${locale === 'en' ? 'Time' : 'Pukul'} ${time}, ${activeSegmentData.situations[idx] || ''}`}
                   className={`${styles.timelinePoint} ${
                     idx === activeMoment ? styles.timelinePointActive : ''
                   }`}
@@ -151,7 +154,7 @@ export default function Masalah() {
                 >
                   <span className={styles.timelineDot} />
                   <span>{time}</span>
-                </div>
+                </button>
               ))}
             </div>
           </div>

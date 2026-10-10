@@ -2,20 +2,19 @@ import { useState, useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Check,
   MessageCircle,
-  ExternalLink,
   ChevronRight,
   Sparkles,
   Info,
 } from 'lucide-react';
 import { getCaseStudy, type CaseStudyData } from '../lib/caseStudies';
 import { Link, useRouter } from '../lib/router';
-import { Section, Container } from '../ui';
+import { Section, Container, TombolWA } from '../ui';
 import { Button } from '../ui/Button';
 import { DemoEmbed } from '../ui/DemoEmbed';
 import BrowserFrame from '../sections/Etalase/BrowserFrame';
-import { WA_PHONE } from '../lib/whatsapp';
 import Navigation from '../sections/Navigation';
 import Footer from '../sections/Footer';
 import WhatsAppModal from '../ui/WhatsAppModal';
@@ -33,7 +32,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
 
   useEffect(() => {
     if (caseData) {
-      const pageTitle = `${caseData.caseTitle[locale]} — Aldy Alfarisy`;
+      const pageTitle = `${caseData.caseTitle[locale]} | Aldy Alfarisy`;
       document.title = pageTitle;
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) {
@@ -69,31 +68,25 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
     .map((relSlug) => getCaseStudy(relSlug))
     .filter((d): d is CaseStudyData => !!d);
 
-  const waLeadText = isEn
-    ? `Hi Aldy, I just checked the ${caseData.title.en} example on your website. My business is ${caseData.businessType.en}. Can you build something similar for my business? (web-kasus-${caseData.slug})`
-    : `Halo Aldy, saya baru lihat contoh ${caseData.title.id} di web Anda. Usaha saya ${caseData.businessType.id}. Bisa dibuat yang mirip untuk usaha saya? (web-kasus-${caseData.slug})`;
-
-  const waUrl = `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(waLeadText)}`;
-
   return (
     <div className="case-study-root" style={{ background: 'var(--kertas)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Navigation />
 
       <main id="main" style={{ flex: 1 }}>
-        {/* HERO SECTION */}
-        <Section tone="putih" style={{ paddingTop: '40px', paddingBottom: '56px', borderBottom: '1px solid var(--garis)' }}>
+        {/* HERO SECTION (R3: padding-top memperhitungkan nav fixed) */}
+        <Section tone="putih" style={{ paddingTop: 'calc(var(--tinggi-nav, 72px) + 32px)', paddingBottom: '56px', borderBottom: '1px solid var(--garis)' }}>
           <Container>
             {/* Breadcrumb */}
-            <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: 'var(--abu)', marginBottom: '24px' }}>
-              <Link href={isEn ? '/en' : '/'} style={{ color: 'var(--abu)', textDecoration: 'none' }}>
+            <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: 'var(--abu)', marginBottom: '24px', minHeight: '44px' }}>
+              <Link href={isEn ? '/en' : '/'} style={{ color: 'var(--abu)', textDecoration: 'none', padding: '10px 8px', minHeight: '44px', minWidth: '44px', display: 'inline-flex', alignItems: 'center' }}>
                 {isEn ? 'Home' : 'Beranda'}
               </Link>
               <ChevronRight size={14} style={{ opacity: 0.6 }} />
-              <Link href={isEn ? '/en#work' : '/#work'} style={{ color: 'var(--abu)', textDecoration: 'none' }}>
+              <Link href={isEn ? '/en#work' : '/#work'} style={{ color: 'var(--abu)', textDecoration: 'none', padding: '10px 8px', minHeight: '44px', minWidth: '44px', display: 'inline-flex', alignItems: 'center' }}>
                 {isEn ? 'Live Systems' : 'Contoh sistem'}
               </Link>
               <ChevronRight size={14} style={{ opacity: 0.6 }} />
-              <span style={{ color: 'var(--tinta)', fontWeight: 500 }} aria-current="page">
+              <span style={{ color: 'var(--tinta)', fontWeight: 500, padding: '10px 4px', minHeight: '44px', display: 'inline-flex', alignItems: 'center' }} aria-current="page">
                 {caseData.title[locale]}
               </span>
             </nav>
@@ -107,7 +100,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                     gap: '6px',
                     background: 'var(--biru-muda)',
                     color: 'var(--biru)',
-                    fontSize: '12.5px',
+                    fontSize: '13px',
                     fontWeight: 600,
                     padding: '4px 12px',
                     borderRadius: '999px',
@@ -135,6 +128,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 {caseData.caseTitle[locale]}
               </h1>
 
+              {/* V34: Subjudul memakai role / kalimat ringkas yang tidak mengulang judul */}
               <p
                 style={{
                   fontSize: '17px',
@@ -144,31 +138,36 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                   maxWidth: '720px',
                 }}
               >
-                {caseData.summary[locale]}
+                {caseData.made[locale].split('.')[0] + '.'}
               </p>
 
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
-                <Button
-                  variant="utama"
-                  size="normal"
-                  onClick={() => setIsDemoOpen(true)}
-                  icon={<ExternalLink size={16} />}
-                  iconPosition="right"
-                >
-                  {isEn ? 'Try interactive demo' : 'Coba demonya di sini'}
-                </Button>
+              {/* B7 & B8: Aksi Utama */}
+              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+                <div>
+                  <Button
+                    variant="utama"
+                    size="normal"
+                    href={caseData.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    icon={<ArrowUpRight size={16} />}
+                    iconPosition="right"
+                  >
+                    {isEn ? 'Open demo' : 'Buka demonya'}
+                  </Button>
+                  <small style={{ fontSize: '13px', color: 'var(--abu)', display: 'block', marginTop: '6px' }}>
+                    {isEn ? 'Opens in a new tab. Sample data, safe to try.' : 'Terbuka di tab baru. Data contoh, aman dicoba.'}
+                  </small>
+                </div>
 
-                <Button
-                  variant="wa"
-                  size="normal"
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <TombolWA
+                  sumber={`kasus_${caseData.slug}`}
+                  demo={caseData.title[locale]}
                   icon={<MessageCircle size={16} />}
                   iconPosition="left"
                 >
                   {isEn ? 'Ask about this system' : 'Tanya soal sistem seperti ini'}
-                </Button>
+                </TombolWA>
               </div>
             </div>
           </Container>
@@ -209,11 +208,11 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
         </Section>
 
         {/* CERITA: SITUASI, YANG DIBUAT, HASIL */}
-        <Section tone="putih" style={{ padding: '64px 0' }}>
+        <Section tone="putih" style={{ padding: 'var(--ruang-bagian, 96px) 0' }}>
           <Container>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '40px' }}>
+            <div className="case-study-grid">
               {/* Kolom Kiri: 8 Kolom Pembahasan */}
-              <div style={{ gridColumn: 'span 8', display: 'flex', flexDirection: 'column', gap: '48px' }}>
+              <div className="case-study-main-col" style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
                 {/* 1. Situasi */}
                 <div>
                   <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
@@ -234,89 +233,91 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                   </p>
                 </div>
 
-                {/* 3. Tiga Layar Beranotasi */}
-                <div>
-                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 20px' }}>
-                    3. {isEn ? 'Interface Walkthrough' : 'Tangkapan layar sistem'}
-                  </h2>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-                    {caseData.screens.map((screen, idx) => (
-                      <div
-                        key={idx}
-                        style={{
-                          background: 'var(--kertas)',
-                          border: '1px solid var(--garis)',
-                          borderRadius: '12px',
-                          overflow: 'hidden',
-                          padding: '16px',
-                        }}
-                      >
-                        <div style={{ position: 'relative', borderRadius: '8px', overflow: 'hidden', background: '#000' }}>
-                          <img
-                            src={screen.src}
-                            alt={screen.alt[locale]}
-                            style={{ width: '100%', height: 'auto', display: 'block' }}
-                          />
-                          {/* Titik Anotasi Desktop */}
-                          {screen.notes.map((note, nIdx) => (
-                            <div
-                              key={nIdx}
-                              style={{
-                                position: 'absolute',
-                                left: `${note.x}%`,
-                                top: `${note.y}%`,
-                                transform: 'translate(-50%, -50%)',
-                                width: '26px',
-                                height: '26px',
-                                borderRadius: '50%',
-                                background: 'var(--biru)',
-                                color: '#ffffff',
-                                display: 'grid',
-                                placeItems: 'center',
-                                fontSize: '12px',
-                                fontWeight: 700,
-                                boxShadow: '0 0 0 4px rgba(255,255,255,0.85)',
-                                cursor: 'default',
-                              }}
-                              title={note.text[locale]}
-                            >
-                              {nIdx + 1}
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* Keterangan & Catatan Anotasi */}
-                        <div style={{ marginTop: '14px' }}>
-                          <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 8px' }}>
-                            {screen.caption[locale]}
-                          </p>
-                          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '6px' }}>
+                {/* 3. Layar Beranotasi (hanya tampil jika minimal ada 2 gambar berbeda, V33) */}
+                {caseData.screens && caseData.screens.length >= 2 && (
+                  <div>
+                    <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 20px' }}>
+                      3. {isEn ? 'Interface Walkthrough' : 'Tangkapan layar sistem'}
+                    </h2>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+                      {caseData.screens.map((screen, idx) => (
+                        <div
+                          key={idx}
+                          style={{
+                            background: 'var(--kertas)',
+                            border: '1px solid var(--garis)',
+                            borderRadius: '12px',
+                            overflow: 'hidden',
+                            padding: '16px',
+                          }}
+                        >
+                          <div style={{ position: 'relative', borderRadius: '8px', overflow: 'hidden', background: '#000' }}>
+                            <img
+                              src={screen.src}
+                              alt={screen.alt[locale]}
+                              style={{ width: '100%', height: 'auto', display: 'block' }}
+                            />
+                            {/* Titik Anotasi Desktop */}
                             {screen.notes.map((note, nIdx) => (
-                              <li key={nIdx} style={{ fontSize: '13px', color: 'var(--abu)', display: 'flex', gap: '8px', alignItems: 'center' }}>
-                                <span style={{ width: '18px', height: '18px', borderRadius: '50%', background: 'var(--biru)', color: '#fff', fontSize: '10.5px', fontWeight: 700, display: 'inline-grid', placeItems: 'center', flexShrink: 0 }}>
-                                  {nIdx + 1}
-                                </span>
-                                <span>{note.text[locale]}</span>
-                              </li>
+                              <div
+                                key={nIdx}
+                                style={{
+                                  position: 'absolute',
+                                  left: `${note.x}%`,
+                                  top: `${note.y}%`,
+                                  transform: 'translate(-50%, -50%)',
+                                  width: '26px',
+                                  height: '26px',
+                                  borderRadius: '50%',
+                                  background: 'var(--biru)',
+                                  color: '#ffffff',
+                                  display: 'grid',
+                                  placeItems: 'center',
+                                  fontSize: '13px',
+                                  fontWeight: 700,
+                                  boxShadow: '0 0 0 4px rgba(255,255,255,0.85)',
+                                  cursor: 'default',
+                                }}
+                                title={note.text[locale]}
+                              >
+                                {nIdx + 1}
+                              </div>
                             ))}
-                          </ul>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                          </div>
 
-                {/* 4. Setelahnya */}
+                          {/* Keterangan & Catatan Anotasi */}
+                          <div style={{ marginTop: '14px' }}>
+                            <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 8px' }}>
+                              {screen.caption[locale]}
+                            </p>
+                            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '6px' }}>
+                              {screen.notes.map((note, nIdx) => (
+                                <li key={nIdx} style={{ fontSize: '13px', color: 'var(--abu)', display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                  <span style={{ width: '18px', height: '18px', borderRadius: '50%', background: 'var(--biru)', color: '#fff', fontSize: '10.5px', fontWeight: 700, display: 'inline-grid', placeItems: 'center', flexShrink: 0 }}>
+                                    {nIdx + 1}
+                                  </span>
+                                  <span>{note.text[locale]}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Setelahnya */}
                 <div>
                   <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
-                    4. {isEn ? 'The Result' : 'Setelahnya'}
+                    {caseData.screens && caseData.screens.length >= 2 ? '4. ' : '3. '}{isEn ? 'The Result' : 'Setelahnya'}
                   </h2>
                   <p style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--abu)', margin: 0 }}>
                     {caseData.aftermath[locale]}
                   </p>
                 </div>
 
-                {/* 5. Cara Mencobanya */}
+                {/* Cara Mencobanya */}
                 <div style={{ background: 'var(--kertas)', border: '1px solid var(--garis)', borderRadius: '12px', padding: '24px' }}>
                   <h3 style={{ fontSize: '17px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Info size={18} style={{ color: 'var(--biru)' }} />
@@ -330,16 +331,23 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                     ))}
                   </ol>
                   <div style={{ marginTop: '18px' }}>
-                    <Button variant="utama" size="kecil" onClick={() => setIsDemoOpen(true)}>
-                      <ExternalLink size={14} />
-                      <span>{isEn ? 'Open Demo View' : 'Buka Demo Sekarang'}</span>
+                    <Button
+                      variant="utama"
+                      size="kecil"
+                      href={caseData.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      icon={<ArrowUpRight size={14} />}
+                      iconPosition="right"
+                    >
+                      <span>{isEn ? 'Open demo' : 'Buka demonya'}</span>
                     </Button>
                   </div>
                 </div>
               </div>
 
               {/* Kolom Kanan: 4 Kolom Detail Teknis & Spesifikasi */}
-              <div style={{ gridColumn: 'span 4', display: 'flex', flexDirection: 'column', gap: '28px' }}>
+              <div className="case-study-side-col" style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
                 {/* Metrik Keunggulan */}
                 <div style={{ background: 'var(--kertas)', border: '1px solid var(--garis)', borderRadius: '12px', padding: '20px' }}>
                   <h3 style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
@@ -378,7 +386,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                       <span
                         key={stk}
                         style={{
-                          fontSize: '12px',
+                          fontSize: '13px',
                           background: '#ffffff',
                           border: '1px solid var(--garis)',
                           padding: '3px 8px',
@@ -412,17 +420,15 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                       ? 'Discuss your workflow requirements directly with Aldy on WhatsApp.'
                       : 'Ceritakan alur kerja usaha Anda langsung ke Aldy di WhatsApp.'}
                   </p>
-                  <Button
-                    variant="utama"
+                  <TombolWA
+                    sumber={`kasus_bawah_${caseData.slug}`}
+                    demo={caseData.title[locale]}
                     size="kecil"
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     icon={<MessageCircle size={15} />}
                     iconPosition="left"
                   >
                     {isEn ? 'Chat on WhatsApp' : 'Tanya di WhatsApp'}
-                  </Button>
+                  </TombolWA>
                 </div>
               </div>
             </div>
@@ -431,12 +437,12 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
 
         {/* CONTOH SISTEM TERKAIT */}
         {relatedDemos.length > 0 && (
-          <Section tone="kertas" style={{ padding: '64px 0', borderTop: '1px solid var(--garis)' }}>
+          <Section tone="kertas" style={{ padding: 'var(--ruang-bagian, 96px) 0', borderTop: '1px solid var(--garis)' }}>
             <Container>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 24px' }}>
                 {isEn ? 'Other Systems You Might Explore' : 'Contoh sistem lain yang mirip'}
               </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
+              <div className="case-study-related-grid">
                 {relatedDemos.map((rel) => (
                   <div
                     key={rel.slug}
@@ -452,7 +458,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                     }}
                   >
                     <div>
-                      <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--biru)', letterSpacing: '0.04em' }}>
+                      <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--biru)', letterSpacing: '0.04em' }}>
                         {rel.businessType[locale]}
                       </span>
                       <h3 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--tinta)', margin: '6px 0 8px' }}>
@@ -473,6 +479,9 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                         fontWeight: 600,
                         color: 'var(--biru)',
                         textDecoration: 'none',
+                        minHeight: '44px',
+                        minWidth: '44px',
+                        padding: '10px 0',
                       }}
                     >
                       <span>{isEn ? 'View case study' : 'Baca studi kasus'}</span>
@@ -488,6 +497,48 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
 
       <Footer />
       <WhatsAppModal />
+
+      <style>{`
+        .case-study-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 32px;
+          width: 100%;
+        }
+        .case-study-main-col {
+          grid-column: span 1;
+          width: 100%;
+          min-width: 0;
+        }
+        .case-study-side-col {
+          grid-column: span 1;
+          width: 100%;
+          min-width: 0;
+        }
+        @media (min-width: 1024px) {
+          .case-study-grid {
+            grid-template-columns: repeat(12, 1fr);
+            gap: 40px;
+          }
+          .case-study-main-col {
+            grid-column: span 8;
+          }
+          .case-study-side-col {
+            grid-column: span 4;
+          }
+        }
+        .case-study-related-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 20px;
+          width: 100%;
+        }
+        @media (min-width: 640px) {
+          .case-study-related-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          }
+        }
+      `}</style>
     </div>
   );
 }

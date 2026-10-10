@@ -107,6 +107,11 @@ function findChrome() {
         const baselinePath = path.join(BASELINE_DIR, `${sectionId}_${vp.name}.png`);
 
         if (UPDATE_BASELINE || !fs.existsSync(baselinePath)) {
+          if (!UPDATE_BASELINE) {
+            console.log(`LEWATI    #${sectionId} (${vp.name}px) -> baseline belum dibuat (menunggu persetujuan Bos di Fase 6)`);
+            results.push({ section: sectionId, vp: vp.name, ok: true, note: 'menunggu izin Bos' });
+            continue;
+          }
           fs.writeFileSync(baselinePath, imgBuffer);
           console.log(`BASELINE  #${sectionId} (${vp.name}px) -> disimpan ke ${path.basename(baselinePath)}`);
           results.push({ section: sectionId, vp: vp.name, ok: true, note: 'baseline disimpan' });

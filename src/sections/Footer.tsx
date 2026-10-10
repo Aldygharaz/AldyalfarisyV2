@@ -1,10 +1,11 @@
 import { ArrowUp, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
-import { scrollToSection, buildWaUrl } from '../lib/whatsapp';
-import { Section, Container } from '../ui';
+import { Section, Container, TombolWA } from '../ui';
 import LanguageToggle from '../components/LanguageToggle';
-import { Link } from '../lib/router';
+import { Link, pergiKeBagian } from '../lib/router';
+import { DEMOS } from '../lib/demos';
+import { EMAIL } from '../lib/kontak';
 
 const SOCIAL_LINKS = [
   {
@@ -21,20 +22,9 @@ const SOCIAL_LINKS = [
   },
 ];
 
-const EXAMPLE_SYSTEMS = [
-  { id: 'sokara-pos-evo', label: { id: 'Kasir offline', en: 'Offline POS' }, slug: 'kasir' },
-  { id: 'kavana-lifestyle', label: { id: 'Toko online', en: 'Online store' }, slug: 'toko' },
-  { id: 'sokara-accounting', label: { id: 'Pembukuan', en: 'Accounting' }, slug: 'pembukuan' },
-  { id: 'sokara-hrms', label: { id: 'Absensi dan gaji', en: 'HR & Payroll' }, slug: 'absensi' },
-  { id: 'sokara-crm', label: { id: 'Pelanggan (CRM)', en: 'Customer CRM' }, slug: 'pelanggan' },
-  { id: 'sokara-sanctuary', label: { id: 'Booking spa', en: 'Spa booking' }, slug: 'booking' },
-  { id: 'sokara-lms', label: { id: 'Kelas online', en: 'Online academy' }, slug: 'kelas' },
-];
-
 export default function Footer() {
   const { locale } = useLocale();
   const footer = content[locale].footer;
-  const waUrl = buildWaUrl(locale, null);
 
   const menuItems = [
     { id: 'work', label: locale === 'en' ? 'Live demos' : 'Contoh sistem' },
@@ -203,6 +193,10 @@ export default function Footer() {
           align-items: center;
         }
 
+        .footer-desktop-title {
+          display: none;
+        }
+
         .footer-demos-list {
           margin-top: 12px;
           display: flex;
@@ -233,6 +227,10 @@ export default function Footer() {
 
           .footer-demos-summary {
             display: none;
+          }
+
+          .footer-desktop-title {
+            display: block;
           }
 
           .footer-demos-list {
@@ -285,11 +283,11 @@ export default function Footer() {
           {/* Kolom 1-5: Brand & Keterangan */}
           <div className="footer-col-brand">
             <a
-              href="#main"
+              href={locale === 'en' ? '/en#main' : '/#main'}
               className="footer-brand-header"
               onClick={(e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                pergiKeBagian('main', locale);
               }}
             >
               <div className="footer-mark" aria-hidden="true">
@@ -313,15 +311,14 @@ export default function Footer() {
                 ? 'I build apps and websites tailored to how your business actually runs. Bandung, Indonesia.'
                 : 'Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda. Bandung, Indonesia.'}
             </p>
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TombolWA
+              asLink
+              sumber="footer_brand"
               className="footer-wa-btn"
             >
               <MessageCircle size={16} />
               <span>{locale === 'en' ? 'Ask on WhatsApp' : 'Tanya di WhatsApp'}</span>
-            </a>
+            </TombolWA>
           </div>
 
           {/* Kolom 6-7: Menu */}
@@ -331,11 +328,11 @@ export default function Footer() {
               {menuItems.map((item) => (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={locale === 'en' ? `/en#${item.id}` : `/#${item.id}`}
                   className="footer-link"
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection(item.id);
+                    pergiKeBagian(item.id, locale);
                   }}
                 >
                   {item.label}
@@ -344,59 +341,42 @@ export default function Footer() {
             </nav>
           </div>
 
-          {/* Kolom 8-10: Contoh sistem */}
+          {/* Kolom 8-10: Contoh sistem (R5: Satu daftar saja) */}
           <div className="footer-col-demos">
-            <div className="footer-demos-details">
-              <p className="footer-col-title footer-demos-title-desktop" style={{ display: 'none' }}>
+            <details className="footer-demos-details" open>
+              <summary className="footer-demos-summary">
+                {locale === 'en' ? 'Live Systems (7)' : 'Contoh sistem (7)'}
+              </summary>
+              <p className="footer-col-title footer-desktop-title" style={{ margin: '0 0 16px' }}>
                 {locale === 'en' ? 'Live Systems' : 'Contoh sistem'}
               </p>
-              <details className="footer-mobile-details">
-                <summary className="footer-demos-summary">
-                  {locale === 'en' ? 'Live Systems (7)' : 'Contoh sistem (7)'}
-                </summary>
-                <div className="footer-demos-list">
-                  {EXAMPLE_SYSTEMS.map((demo) => (
-                    <Link
-                      key={demo.id}
-                      href={locale === 'en' ? `/en/contoh/${demo.slug}` : `/contoh/${demo.slug}`}
-                      className="footer-link"
-                    >
-                      {demo.label[locale]}
-                    </Link>
-                  ))}
-                </div>
-              </details>
-              <div className="footer-demos-list footer-desktop-only">
-                <p className="footer-col-title" style={{ margin: '0 0 16px' }}>
-                  {locale === 'en' ? 'Live Systems' : 'Contoh sistem'}
-                </p>
-                {EXAMPLE_SYSTEMS.map((demo) => (
+              <div className="footer-demos-list">
+                {DEMOS.map((demo) => (
                   <Link
                     key={demo.id}
                     href={locale === 'en' ? `/en/contoh/${demo.slug}` : `/contoh/${demo.slug}`}
                     className="footer-link"
                   >
-                    {demo.label[locale]}
+                    {demo.name[locale]}
                   </Link>
                 ))}
               </div>
-            </div>
+            </details>
           </div>
 
           {/* Kolom 11-12: Kontak */}
           <div className="footer-col-contact">
             <p className="footer-col-title">{locale === 'en' ? 'Contact' : 'Kontak'}</p>
             <div className="footer-links-col">
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TombolWA
+                asLink
+                sumber="footer_contact"
                 className="footer-link"
               >
                 WhatsApp
-              </a>
+              </TombolWA>
               <a
-                href="mailto:halo@aldyalfarisy.my.id"
+                href={`mailto:${EMAIL}`}
                 className="footer-link"
               >
                 Email

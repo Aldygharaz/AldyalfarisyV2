@@ -4,12 +4,12 @@ import { useLocale } from '../context/LocaleContext';
 import { useOrder, type PackageId } from '../context/OrderContext';
 import { useSegment } from '../context/SegmentContext';
 import { content } from '../locales/content';
-import { WA_PHONE, buildPackageWaUrl } from '../lib/whatsapp';
 import { track } from '../lib/analytics';
 import { Section } from '../ui/Section';
 import { Container } from '../ui/Container';
+import { TombolWA } from '../ui/TombolWA';
 
-const SAMPLE_WEBSITE_URL = '/contoh/kedai-kopi/';
+const SAMPLE_WEBSITE_URL = '/contoh-website/kedai-kopi/';
 
 export default function Packages() {
   const { locale } = useLocale();
@@ -437,6 +437,14 @@ export default function Packages() {
                   </div>
                 </div>
 
+                <div className="pkg-example-slot" style={{ minHeight: '28px', margin: '4px 0 10px' }}>
+                  {item.id === 'website' && (
+                    <a className="pkg-example" href={SAMPLE_WEBSITE_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '13.5px', fontWeight: 500, color: 'var(--biru)' }}>
+                      {t.example} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+
                 <ul className="pkg-features">
                   {visibleFeatures.map((f) => (
                     <li key={f}>
@@ -463,10 +471,9 @@ export default function Packages() {
                 )}
 
                 <div className="pkg-actions">
-                  <a
-                    href={buildPackageWaUrl(locale, item.id as PackageId, segment)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <TombolWA
+                    sumber={`package_${item.id}`}
+                    paket={item.name}
                     className={`btn ${isMiddle ? 'btn-primary' : 'btn-ghost'}`}
                     onClick={() => {
                       onPackageChosen(item.id as PackageId, segment !== null || otherBusiness);
@@ -475,12 +482,7 @@ export default function Packages() {
                     }}
                   >
                     {t.askPrice || 'Tanya harga paket ini'}
-                  </a>
-                  {item.id === 'website' && (
-                    <a className="pkg-example" href={SAMPLE_WEBSITE_URL} target="_blank" rel="noopener noreferrer">
-                      {t.example} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                    </a>
-                  )}
+                  </TombolWA>
                 </div>
               </article>
             );
@@ -565,15 +567,14 @@ export default function Packages() {
                   )}
                 </button>
               )}
-              <a
-                href={`https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(t.firstClient.waText)}`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TombolWA
+                sumber="first_client"
+                pesan={t.firstClient.waText}
                 className="btn btn-primary btn-sm"
                 onClick={() => track('wa_click', { location: 'first_client' })}
               >
                 {t.firstClient.button}
-              </a>
+              </TombolWA>
             </div>
           </div>
 

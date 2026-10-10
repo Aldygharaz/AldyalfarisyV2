@@ -7,6 +7,8 @@ import { useActiveSection } from '../hooks/useActiveSection';
 import { useNavTheme } from '../hooks/useNavTheme';
 import MobileMenu from '../components/MobileMenu';
 import { Container } from '../ui/Container';
+import { TombolWA } from '../ui/TombolWA';
+import { pergiKeBagian } from '../lib/router';
 
 const SECTION_IDS = ['work', 'keahlian', 'process', 'about', 'paket', 'faq'];
 
@@ -54,25 +56,13 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
 
   const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
-    scrollToSectionId(targetId);
-  };
-
-  const scrollToSectionId = (targetId: string) => {
-    const lenis = (window as unknown as { lenis?: { scrollTo: (target: string | HTMLElement, opts?: { duration?: number }) => void } }).lenis;
-    if (lenis) {
-      lenis.scrollTo(`#${targetId}`, { duration: 1.2 });
-    } else {
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+    pergiKeBagian(targetId, locale);
   };
 
   const handleMobileSelect = (id: string) => {
     setMenuOpen(false);
     setTimeout(() => {
-      scrollToSectionId(id);
+      pergiKeBagian(id, locale);
     }, 250);
   };
 
@@ -182,12 +172,21 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
 
           .nav-links-center {
             display: flex;
+            flex: 1 1 auto;
+            justify-content: center;
+            min-width: 0;
             gap: 6px;
             margin: 0 auto;
           }
 
           @media (max-width: 1080px) {
             .nav-links-center {
+              display: none;
+            }
+          }
+
+          @media (min-width: 1081px) and (max-width: 1279px) {
+            .nav-brand-text small {
               display: none;
             }
           }
@@ -199,6 +198,7 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
             color: var(--abu);
             padding: 8px 12px;
             text-decoration: none;
+            white-space: nowrap;
             transition: color 0.2s ease;
           }
 
@@ -332,11 +332,16 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
 
         <Container className="nav-inner">
           <a
-            href="#"
+            href={locale === 'en' ? '/en' : '/'}
             className="nav-brand"
             onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              if (typeof window !== 'undefined') {
+                const isHome = window.location.pathname === '/' || window.location.pathname === '/en';
+                if (isHome) {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }
             }}
           >
             <span className="nav-mark">
@@ -362,7 +367,7 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
               return (
                 <a
                   key={link.id}
-                  href={`#${link.id}`}
+                  href={locale === 'en' ? `/en#${link.id}` : `/#${link.id}`}
                   className={`nav-item-link ${isActive ? 'on' : ''}`}
                   aria-current={isActive ? 'true' : undefined}
                   onClick={(e) => handleNavClick(e, link.id)}
@@ -376,30 +381,29 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
           <div className="nav-right">
             <button
               type="button"
-              className="nav-lang-pill lang-btn"
+              className="nav-lang-pill"
               onClick={toggleLocale}
-              aria-label={`Toggle language. Current: ${locale.toUpperCase()}`}
+              aria-label={locale === 'id' ? 'Ganti bahasa, sekarang ID' : 'Switch language, currently EN'}
             >
               <span className={locale === 'id' ? 'is-active' : ''}>ID</span>
               <span>/</span>
               <span className={locale === 'en' ? 'is-active' : ''}>EN</span>
             </button>
 
-            <a
+            <TombolWA
+              asLink
+              sumber="nav"
               className="nav-cta-wa"
-              href={nav.waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               onClick={() => track('wa_click', { location: 'nav' })}
             >
               <MessageCircle className="w-4 h-4" />
               <span>{nav.cta}</span>
-            </a>
+            </TombolWA>
 
             <button
               ref={menuButtonRef}
               type="button"
-              className="nav-menu-toggle"
+              className="nav-menu-toggle nav-menu-btn"
               onClick={() => {
                 setMenuOpen(true);
                 track('menu_open');

@@ -1,10 +1,14 @@
 import { renderToString } from 'react-dom/server';
 import { ThemeProvider } from './context/ThemeContext';
 import { LocaleProvider } from './context/LocaleContext';
+import { ViewModeProvider } from './context/ViewModeContext';
+import { SegmentProvider } from './context/SegmentContext';
+import { OrderProvider } from './context/OrderContext';
 import { RouterProvider, parsePath } from './lib/router';
 import { getCaseStudy } from './lib/caseStudies';
 import App from './App';
 import CaseStudyPage from './pages/CaseStudyPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 export interface RenderResult {
   html: string;
@@ -32,7 +36,7 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
   if (route.name === 'case-study') {
     const caseData = getCaseStudy(route.slug);
     if (caseData) {
-      pageTitle = `${caseData.caseTitle[locale]} — Aldy Alfarisy`;
+      pageTitle = `${caseData.caseTitle[locale]} | Aldy Alfarisy`;
       pageDesc = caseData.summary[locale];
       ogImage = `https://www.aldyalfarisy.my.id/og/${caseData.slug}.png`;
     }
@@ -56,12 +60,20 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
     body = renderToString(
       <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false}>
         <RouterProvider initialPath={url}>
-          <LocaleProvider initialLocale={locale}>
-            {route.name === 'case-study' ? (
-              <CaseStudyPage slug={route.slug} locale={locale} />
-            ) : (
-              <App />
-            )}
+          <LocaleProvider initialLocale={locale} routeLocale={locale}>
+            <ViewModeProvider>
+              <SegmentProvider>
+                <OrderProvider>
+                  {route.name === 'case-study' ? (
+                    <CaseStudyPage slug={route.slug} locale={locale} />
+                  ) : route.name === 'not-found' ? (
+                    <NotFoundPage locale={locale} />
+                  ) : (
+                    <App />
+                  )}
+                </OrderProvider>
+              </SegmentProvider>
+            </ViewModeProvider>
           </LocaleProvider>
         </RouterProvider>
       </ThemeProvider>

@@ -61,6 +61,7 @@ export function Dialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
+        aria-label={title}
         className={`${styles.panel} ${variantClass} ${className}`.trim()}
       >
         <div className={styles.header}>

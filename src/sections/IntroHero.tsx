@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageCircle, ExternalLink, ArrowRight } from 'lucide-react';
+import { MessageCircle, ArrowRight } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { track } from '../lib/analytics';
@@ -8,11 +8,11 @@ import { Section } from '../ui/Section';
 import { Container } from '../ui/Container';
 import { Link } from '../lib/router';
 import { getAllCaseStudies } from '../lib/caseStudies';
+import { TombolWA } from '../ui/TombolWA';
 
 export default function IntroHero() {
   const { locale } = useLocale();
   const hero = content[locale].hero;
-  const nav = content[locale].nav;
   const isEn = locale === 'en';
 
   const caseStudies = getAllCaseStudies();
@@ -254,11 +254,21 @@ export default function IntroHero() {
         }
 
         .hero-browser-footer {
-          margin-top: 10px;
+          margin-top: 16px;
           display: flex;
           align-items: center;
-          justify-content: space-between;
+          justify-content: flex-start;
+          gap: 12px;
+          flex-wrap: wrap;
           padding: 0 4px;
+        }
+
+        @media (max-width: 640px) {
+          .hero-browser-footer {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+          }
         }
 
         .hero-caption-link {
@@ -276,18 +286,24 @@ export default function IntroHero() {
           text-decoration: underline;
         }
 
-        /* Overlapping photo card on bottom-left of frame */
+        /* Overlapping photo card on bottom-right of frame (V4) */
         .hero-overlap-card {
           position: absolute;
-          left: -24px;
-          bottom: 24px;
-          width: 160px;
+          right: -24px;
+          bottom: -24px;
+          width: 168px;
           background: #ffffff;
           border-radius: 16px;
           overflow: hidden;
           box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
           border: 1px solid var(--garis);
           z-index: 10;
+        }
+
+        @media (max-width: 1023px) {
+          .hero-overlap-card {
+            display: none;
+          }
         }
 
         .hero-overlap-photo {
@@ -318,7 +334,7 @@ export default function IntroHero() {
           margin: 2px 0 0;
         }
 
-        /* Full-bleed Proof Ribbon Below Hero */
+        /* Full-bleed Proof Ribbon Below Hero (V6) */
         .hero-proof-ribbon {
           width: 100%;
           background: #ffffff;
@@ -331,10 +347,12 @@ export default function IntroHero() {
         .hero-ribbon-inner {
           display: flex;
           align-items: center;
-          gap: 16px;
+          gap: 8px;
           overflow-x: auto;
           scrollbar-width: none;
           -webkit-overflow-scrolling: touch;
+          mask-image: linear-gradient(to right, black 85%, transparent 100%);
+          -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
         }
 
         .hero-ribbon-inner::-webkit-scrollbar {
@@ -347,6 +365,7 @@ export default function IntroHero() {
           color: var(--tinta);
           white-space: nowrap;
           flex-shrink: 0;
+          margin-right: 4px;
         }
 
         .hero-ribbon-chip {
@@ -355,7 +374,7 @@ export default function IntroHero() {
           gap: 6px;
           background: var(--kertas);
           border: 1px solid var(--garis);
-          padding: 10px 16px;
+          padding: 8px 12px;
           min-height: 44px;
           border-radius: 999px;
           font-size: 13px;
@@ -424,16 +443,15 @@ export default function IntroHero() {
             <p className="hero-lead">{hero.offer}</p>
 
             <div className="hero-cta-group">
-              <a
-                href={nav.waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TombolWA
+                asLink
+                sumber="hero"
                 className="hero-btn-primary"
                 onClick={() => track('wa_click', { location: 'hero' })}
               >
                 <MessageCircle size={18} />
                 <span>{hero.ctaPrimary}</span>
-              </a>
+              </TombolWA>
 
               <a
                 href="#work"
@@ -537,7 +555,7 @@ export default function IntroHero() {
                 className="hero-ribbon-chip"
               >
                 <span>{cs.title[locale]}</span>
-                <ExternalLink size={12} style={{ opacity: 0.6 }} />
+                <ArrowRight size={12} style={{ opacity: 0.6 }} />
               </Link>
             ))}
           </div>

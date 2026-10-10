@@ -2,12 +2,13 @@ import { useMemo, useRef, useState, useEffect } from 'react';
 import { Check, ArrowLeft, ArrowRight, RotateCcw, Mail } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useSegment, type SegmentId } from '../context/SegmentContext';
-import { useOrder, type PackageId, type OrderStep } from '../context/OrderContext';
+import { useOrder, type OrderStep } from '../context/OrderContext';
 import { content } from '../locales/content';
-import { buildOrderWaUrl, recommendPackage } from '../lib/whatsapp';
+import { buildOrderWaUrl } from '../lib/whatsapp';
 import { track } from '../lib/analytics';
 import { Section } from '../ui/Section';
 import { Container } from '../ui/Container';
+import { TombolWA } from '../ui/TombolWA';
 
 // Kebutuhan yang paling sering dicari tiap jenis usaha, ditampilkan paling depan.
 const SUGGESTED_NEEDS: Record<SegmentId, string[]> = {
@@ -22,7 +23,7 @@ const SUGGESTED_NEEDS: Record<SegmentId, string[]> = {
 export default function OrderFlow() {
   const { locale } = useLocale();
   const { segment, setSegment } = useSegment();
-  const { needs, toggleNeed, pkg, setPkg, otherBusiness, setOtherBusiness, step, setStep, reset } = useOrder();
+  const { needs, toggleNeed, pkg, timing, setTiming, otherBusiness, setOtherBusiness, step, setStep, reset } = useOrder();
   const [problem, setProblem] = useState('');
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -37,9 +38,6 @@ export default function OrderFlow() {
       setStep(2);
     }
   }, [segment, otherBusiness, step, setStep]);
-
-  const kinds = useMemo(() => Object.fromEntries(t.needs.map((n) => [n.id, n.kind])), [t.needs]);
-  const recommended = recommendPackage(needs, kinds);
 
   const orderedNeeds = useMemo(() => {
     const suggested = segment ? SUGGESTED_NEEDS[segment] : [];
@@ -72,13 +70,12 @@ export default function OrderFlow() {
       setSegment(id);
       setOtherBusiness(false);
     }
-    // Kalau kebutuhan dan paket sudah terisi (misalnya dari tombol "Ubah"), kembali ke ringkasan.
-    goTo(needs.length > 0 && pkg ? 4 : 2);
+    // Kalau kebutuhan dan waktu mulai sudah terisi (misalnya dari tombol "Ubah"), kembali ke ringkasan.
+    goTo(needs.length > 0 && timing ? 4 : 2);
   };
 
-  const choosePackage = (id: PackageId) => {
-    setPkg(id);
-    track('package_select', { package: id, location: 'order_flow' });
+  const chooseTiming = (tLabel: string) => {
+    setTiming(tLabel);
     goTo(4);
   };
 
@@ -101,7 +98,7 @@ export default function OrderFlow() {
   const needLabels = needs.map((id) => t.needs.find((n) => n.id === id)?.label).filter(Boolean).join(', ');
   const pkgItem = pkg ? packs.items.find((p) => p.id === pkg) : null;
 
-  const waUrl = buildOrderWaUrl({ locale, segment, needs, pkg, problem });
+  const waUrl = buildOrderWaUrl({ locale, segment, needs, pkg, problem, timing });
 
   return (
     <Section
@@ -700,7 +697,7 @@ export default function OrderFlow() {
                     type="button"
                     className="btn btn-primary order-next"
                     disabled={needs.length === 0}
-                    onClick={() => goTo(pkg ? 4 : 3)}
+                    onClick={() => goTo(timing ? 4 : 3)}
                   >
                     {t.next} <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -708,24 +705,26 @@ export default function OrderFlow() {
               </div>
             )}
 
-            {/* Langkah 3: Pilih Paket */}
+            {/* Langkah 3: Waktu Mulai */}
             {step === 3 && (
               <div>
                 <p className="order-q">{t.q3}</p>
                 <div className="order-pkgs">
-                  {packs.items.map((p) => (
+                  {(t.timingOptions || [
+                    { id: 'secepatnya', label: locale === 'en' ? 'As soon as possible' : 'Secepatnya', desc: locale === 'en' ? 'Need a solution right away' : 'Butuh solusi segera' },
+                    { id: 'bulan-ini', label: locale === 'en' ? 'This month' : 'Bulan ini', desc: locale === 'en' ? 'Within the next few weeks' : 'Dalam beberapa minggu ke depan' },
+                    { id: 'lihat-lihat', label: locale === 'en' ? 'Just browsing' : 'Masih lihat-lihat', desc: locale === 'en' ? 'Want to see an estimate and overview first' : 'Mau tahu gambaran dan estimasi dulu' }
+                  ]).map((item, idx) => (
                     <button
-                      key={p.id}
+                      key={item.id}
                       type="button"
                       className="order-pkg"
-                      aria-pressed={pkg === p.id}
-                      onClick={() => choosePackage(p.id as PackageId)}
+                      aria-pressed={timing === item.label}
+                      onClick={() => chooseTiming(item.label)}
                     >
-                      {recommended === p.id && <span className="order-pkg-rec">{t.recommended}</span>}
-                      <span className="order-pkg-name">{p.name}</span>
-                      <span className="order-pkg-price">
-                        {packs.contactPriceShort}
-                      </span>
+                      {idx === 0 && <span className="order-pkg-rec">{locale === 'en' ? 'Popular' : 'Banyak dipilih'}</span>}
+                      <span className="order-pkg-name">{item.label}</span>
+                      <span className="order-pkg-price">{item.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -757,14 +756,22 @@ export default function OrderFlow() {
                     </button>
                   </div>
                   <div className="order-row">
-                    <span className="order-row-label">{t.summaryPackage}</span>
+                    <span className="order-row-label">{t.summaryTiming || (locale === 'en' ? 'Timing' : 'Waktu mulai')}</span>
                     <span className="order-row-value">
-                      {pkgItem ? pkgItem.name : ''}
+                      {timing || (locale === 'en' ? 'As soon as possible' : 'Secepatnya')}
                     </span>
                     <button type="button" className="order-row-edit" onClick={() => goTo(3)}>
                       {t.change}
                     </button>
                   </div>
+                  {pkgItem && (
+                    <div className="order-row">
+                      <span className="order-row-label">{t.summaryPackage}</span>
+                      <span className="order-row-value">
+                        {pkgItem.name}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <label className="order-label" htmlFor="order-problem">
@@ -779,10 +786,10 @@ export default function OrderFlow() {
                   onChange={(e) => setProblem(e.target.value)}
                 />
 
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <TombolWA
+                  asLink
+                  sumber="order_flow"
+                  pesan={decodeURIComponent(waUrl.split('text=')[1] || '')}
                   className="btn btn-primary order-send"
                   onClick={() =>
                     track('order_submit', {
@@ -792,7 +799,7 @@ export default function OrderFlow() {
                   }
                 >
                   {t.send}
-                </a>
+                </TombolWA>
                 <p className="order-note">{t.sendNote}</p>
                 <button type="button" className="order-restart" onClick={restart}>
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> {t.restart}

@@ -4,9 +4,8 @@ import { useLocale } from '../../context/LocaleContext';
 import { content } from '../../locales/content';
 import { useSegment, type SegmentId } from '../../context/SegmentContext';
 import { useViewMode } from '../../context/ViewModeContext';
-import { SegmentedControl, Dialog, DemoEmbed, Section, Container } from '../../ui';
+import { SegmentedControl, Dialog, DemoEmbed, Section, Container, TombolWA } from '../../ui';
 import { track } from '../../lib/analytics';
-import { buildWaUrl } from '../../lib/whatsapp';
 import { checkDemos } from '../../lib/demoStatus';
 import { getDemoById } from '../../lib/demos';
 import { Link } from '../../lib/router';
@@ -47,19 +46,27 @@ export default function Etalase() {
   // 7 master projects
   const allProjects: ProjectData[] = useMemo(() => {
     const p = t.projects;
+    const posDemo = getDemoById('sokara-pos-evo')!;
+    const kavanaDemo = getDemoById('kavana-lifestyle')!;
+    const accountingDemo = getDemoById('sokara-accounting')!;
+    const hrmsDemo = getDemoById('sokara-hrms')!;
+    const crmDemo = getDemoById('sokara-crm')!;
+    const sanctuaryDemo = getDemoById('sokara-sanctuary')!;
+    const lmsDemo = getDemoById('sokara-lms')!;
+
     return [
       {
-        id: 'sokara-pos-evo',
+        id: posDemo.id,
         title: 'Sokara POS EVO',
-        domain: 'pos.aldyalfarisy.my.id',
+        domain: posDemo.origin.replace(/^https?:\/\//, ''),
         summary: p.pos.summary,
         role: p.pos.role,
         stack: ['React 19', 'Zustand', 'IndexedDB', 'TailwindCSS'],
         metrics: p.pos.metrics,
-        link: 'https://pos.aldyalfarisy.my.id/',
-        video: '/videos/Sokara-pos-preview.webm',
-        mp4: '/videos/Sokara-pos-preview.mp4',
-        poster: '/videos/Sokara-pos-preview-poster.webp',
+        link: posDemo.url,
+        video: posDemo.video.webm,
+        mp4: posDemo.video.mp4,
+        poster: posDemo.video.poster,
         situation: p.pos.situation,
         made: p.pos.made,
         aftermath: p.pos.aftermath,
@@ -68,17 +75,17 @@ export default function Etalase() {
         techDetails: p.pos.techDetails,
       },
       {
-        id: 'kavana-lifestyle',
+        id: kavanaDemo.id,
         title: 'KAVANA',
-        domain: 'kavana.aldyalfarisy.my.id',
+        domain: kavanaDemo.origin.replace(/^https?:\/\//, ''),
         summary: p.kavana.summary,
         role: p.kavana.role,
         stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Prisma ORM', 'SQLite', 'Recharts'],
         metrics: p.kavana.metrics,
-        link: 'https://kavana.aldyalfarisy.my.id/',
-        video: '/videos/Sokara-Kavana.webm',
-        mp4: '/videos/Sokara-Kavana.mp4',
-        poster: '/videos/Sokara-Kavana-poster.webp',
+        link: kavanaDemo.url,
+        video: kavanaDemo.video.webm,
+        mp4: kavanaDemo.video.mp4,
+        poster: kavanaDemo.video.poster,
         situation: p.kavana.situation,
         made: p.kavana.made,
         aftermath: p.kavana.aftermath,
@@ -87,17 +94,17 @@ export default function Etalase() {
         techDetails: p.kavana.techDetails,
       },
       {
-        id: 'sokara-accounting',
+        id: accountingDemo.id,
         title: 'Sokara Accounting',
-        domain: 'sokaraaccountingdemo.netlify.app',
+        domain: accountingDemo.origin.replace(/^https?:\/\//, ''),
         summary: p.accounting.summary,
         role: p.accounting.role,
         stack: ['React 19', 'Zustand 5', 'Decimal.js', 'SHA-256', 'Web Crypto API'],
         metrics: p.accounting.metrics,
-        link: 'https://sokaraaccountingdemo.netlify.app/',
-        video: '/videos/Sokara-accounting.webm',
-        mp4: '/videos/Sokara-accounting.mp4',
-        poster: '/videos/Sokara-accounting-poster.webp',
+        link: accountingDemo.url,
+        video: accountingDemo.video.webm,
+        mp4: accountingDemo.video.mp4,
+        poster: accountingDemo.video.poster,
         situation: p.accounting.situation,
         made: p.accounting.made,
         aftermath: p.accounting.aftermath,
@@ -106,17 +113,17 @@ export default function Etalase() {
         techDetails: p.accounting.techDetails,
       },
       {
-        id: 'sokara-hrms',
+        id: hrmsDemo.id,
         title: 'Sokara HRMS',
-        domain: 'hrms.aldyalfarisy.my.id',
+        domain: hrmsDemo.origin.replace(/^https?:\/\//, ''),
         summary: p.hrms.summary,
         role: p.hrms.role,
         stack: ['React 19', 'Zustand', 'IndexedDB', 'TailwindCSS'],
         metrics: p.hrms.metrics,
-        link: 'https://hrms.aldyalfarisy.my.id/',
-        video: '/videos/Sokara-HRMS.webm',
-        mp4: '/videos/Sokara-HRMS.mp4',
-        poster: '/videos/Sokara-HRMS-poster.webp',
+        link: hrmsDemo.url,
+        video: hrmsDemo.video.webm,
+        mp4: hrmsDemo.video.mp4,
+        poster: hrmsDemo.video.poster,
         situation: p.hrms.situation,
         made: p.hrms.made,
         aftermath: p.hrms.aftermath,
@@ -125,17 +132,17 @@ export default function Etalase() {
         techDetails: p.hrms.techDetails,
       },
       {
-        id: 'sokara-crm',
+        id: crmDemo.id,
         title: 'Sokara CRM',
-        domain: 'crm.aldyalfarisy.my.id',
+        domain: crmDemo.origin.replace(/^https?:\/\//, ''),
         summary: p.crm.summary,
         role: p.crm.role,
         stack: ['Next.js', 'dnd-kit', 'framer-motion', 'SWR'],
         metrics: p.crm.metrics,
-        link: 'https://crm.aldyalfarisy.my.id/',
-        video: '/videos/Sokara-CRM.webm',
-        mp4: '/videos/Sokara-CRM.mp4',
-        poster: '/videos/Sokara-CRM-poster.webp',
+        link: crmDemo.url,
+        video: crmDemo.video.webm,
+        mp4: crmDemo.video.mp4,
+        poster: crmDemo.video.poster,
         situation: p.crm.situation,
         made: p.crm.made,
         aftermath: p.crm.aftermath,
@@ -144,17 +151,17 @@ export default function Etalase() {
         techDetails: p.crm.techDetails,
       },
       {
-        id: 'sokara-sanctuary',
+        id: sanctuaryDemo.id,
         title: 'Sokara Sanctuary',
-        domain: 'spa.aldyalfarisy.my.id',
+        domain: sanctuaryDemo.origin.replace(/^https?:\/\//, ''),
         summary: p.sanctuary.summary,
         role: p.sanctuary.role,
         stack: ['WebGL', 'Zustand', 'Framer Motion'],
         metrics: p.sanctuary.metrics,
-        link: 'https://spa.aldyalfarisy.my.id/',
-        video: '/videos/Sokara-SPA.webm',
-        mp4: '/videos/Sokara-SPA.mp4',
-        poster: '/videos/Sokara-SPA-poster.webp',
+        link: sanctuaryDemo.url,
+        video: sanctuaryDemo.video.webm,
+        mp4: sanctuaryDemo.video.mp4,
+        poster: sanctuaryDemo.video.poster,
         situation: p.sanctuary.situation,
         made: p.sanctuary.made,
         aftermath: p.sanctuary.aftermath,
@@ -163,17 +170,17 @@ export default function Etalase() {
         techDetails: p.sanctuary.techDetails,
       },
       {
-        id: 'sokara-lms',
+        id: lmsDemo.id,
         title: 'Sokara LMS',
-        domain: 'lms.aldyalfarisy.my.id',
+        domain: lmsDemo.origin.replace(/^https?:\/\//, ''),
         summary: p.lms.summary,
         role: p.lms.role,
         stack: ['Hono', 'tRPC v11', 'React 19', 'Drizzle ORM', 'SQLite', 'PWA'],
         metrics: p.lms.metrics,
-        link: 'https://lms.aldyalfarisy.my.id/',
-        video: '/videos/Sokara-LMS.webm',
-        mp4: '/videos/Sokara-LMS.mp4',
-        poster: '/videos/Sokara-LMS-poster.webp',
+        link: lmsDemo.url,
+        video: lmsDemo.video.webm,
+        mp4: lmsDemo.video.mp4,
+        poster: lmsDemo.video.poster,
         situation: p.lms.situation,
         made: p.lms.made,
         aftermath: p.lms.aftermath,
@@ -288,8 +295,6 @@ export default function Etalase() {
   const counterText = t.counter
     .replace('{n}', String(currentIndex + 1))
     .replace('{total}', String(sortedProjects.length));
-
-  const notListedWaUrl = buildWaUrl(locale, null);
 
   return (
     <Section
@@ -463,10 +468,10 @@ export default function Etalase() {
 
         .tech-badge {
           display: inline-block;
-          font-size: 11.5px;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
+          font-size: 12px;
+          font-weight: 600;
+          text-transform: none;
+          letter-spacing: 0;
           color: #60A5FA;
           background: rgba(37, 99, 235, 0.2);
           padding: 3px 8px;
@@ -649,6 +654,20 @@ export default function Etalase() {
         }
 
         /* Responsive Breakpoints */
+        @media (max-width: 1279px) {
+          .etalase-controls-row {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+          }
+          .etalase-picker-wrap {
+            width: 100%;
+          }
+          .etalase-view-mode-wrap {
+            align-self: flex-start;
+          }
+        }
+
         @media (max-width: 1023px) {
           .etalase-stage-desktop {
             display: none;
@@ -784,6 +803,17 @@ export default function Etalase() {
                       </li>
                     ))}
                   </ul>
+
+                  {activeProject.suitable && (
+                    <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+                      <span style={{ fontSize: '13px', color: '#9FB2D9', fontWeight: 600, display: 'block', marginBottom: '6px' }}>
+                        {locale === 'en' ? 'Best for:' : 'Cocok untuk:'}
+                      </span>
+                      <span style={{ fontSize: '13.5px', color: '#E2E8F0', background: 'rgba(255,255,255,0.06)', padding: '4px 10px', borderRadius: '6px', display: 'inline-block' }}>
+                        {activeProject.suitable}
+                      </span>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="stage-tech-box">
@@ -801,16 +831,23 @@ export default function Etalase() {
               )}
 
               <div className="stage-actions-col">
-                <button
-                  type="button"
-                  className="btn btn-try-live"
-                  onClick={() => {
-                    setIsInteractive(true);
-                    track('demo_open', { project: activeProject.id, location: 'etalase_desktop' });
-                  }}
-                >
-                  <span>{getDemoById(activeProject.id)?.hasTour ? t.btnTryTour : t.btnTry}</span>
-                </button>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <a
+                    href={activeProject.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-try-live"
+                    onClick={() => {
+                      track('demo_open', { project: activeProject.id, location: 'etalase_desktop' });
+                    }}
+                  >
+                    <span>{locale === 'en' ? 'Open demo' : 'Buka demonya'}</span>
+                    <ArrowUpRight className="w-4 h-4 ml-1" />
+                  </a>
+                  <small style={{ fontSize: '13px', color: '#9FB2D9' }}>
+                    {locale === 'en' ? 'Opens in a new tab. Sample data, safe to try.' : 'Terbuka di tab baru. Data contoh, aman dicoba.'}
+                  </small>
+                </div>
 
                 <Link
                   href={locale === 'en' ? `/en/contoh/${getDemoById(activeProject.id)?.slug || 'kasir'}` : `/contoh/${getDemoById(activeProject.id)?.slug || 'kasir'}`}
@@ -882,16 +919,15 @@ export default function Etalase() {
           {/* Fallback Row */}
           <div className="etalase-fallback-row">
             <span>{t.notListed}</span>
-            <a
-              href={notListedWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TombolWA
+              asLink
+              sumber="etalase_footer"
               className="fallback-wa-link"
               onClick={() => track('wa_click', { location: 'etalase_footer' })}
             >
               <span>{t.askWhatsapp}</span>
               <ArrowUpRight className="w-4 h-4" />
-            </a>
+            </TombolWA>
           </div>
         </div>
 
@@ -910,6 +946,7 @@ export default function Etalase() {
                 data-index={idx}
                 className="etalase-mobile-card"
                 aria-hidden={!isCardActive ? true : undefined}
+                inert={!isCardActive ? true : undefined}
                 style={{ opacity: isCardActive ? 1 : 0.52 }}
               >
                 <div style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden' }}>
@@ -928,68 +965,83 @@ export default function Etalase() {
                   />
                 </div>
 
-                <div>
-                  <h3 style={{ fontSize: '20px', fontWeight: 600, color: '#ffffff', margin: '0 0 6px 0' }}>
-                    {proj.title}
-                  </h3>
-                  {viewMode === 'pemilik' ? (
-                    <p style={{ fontSize: '14px', color: '#AFC0DF', margin: '0 0 12px 0', lineHeight: 1.5 }}>
-                      {proj.summary}
-                    </p>
-                  ) : (
-                    <div style={{ margin: '0 0 12px 0' }}>
-                      <span className="tech-badge" style={{ marginBottom: '6px' }}>
-                        {t.techDecisionLabel}
-                      </span>
-                      <p style={{ fontSize: '13.5px', color: '#DCE6FA', margin: '4px 0 0 0', lineHeight: 1.4 }}>
-                        {techDec}
+                <div
+                  className="etalase-mobile-info"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    flex: 1,
+                    gap: '16px',
+                    visibility: isCardActive ? 'visible' : 'hidden',
+                  }}
+                >
+                  <div>
+                    <h3 style={{ fontSize: '20px', fontWeight: 600, color: '#ffffff', margin: '0 0 6px 0' }}>
+                      {proj.title}
+                    </h3>
+                    {viewMode === 'pemilik' ? (
+                      <p style={{ fontSize: '14px', color: '#AFC0DF', margin: '0 0 12px 0', lineHeight: 1.5 }}>
+                        {proj.summary}
                       </p>
+                    ) : (
+                      <div style={{ margin: '0 0 12px 0' }}>
+                        <span className="tech-badge" style={{ marginBottom: '6px' }}>
+                          {t.techDecisionLabel}
+                        </span>
+                        <p style={{ fontSize: '13.5px', color: '#DCE6FA', margin: '4px 0 0 0', lineHeight: 1.4 }}>
+                          {techDec}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  {viewMode === 'pemilik' ? (
+                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '8px' }}>
+                      {proj.metrics.slice(0, 3).map((m, mIdx) => (
+                        <li key={mIdx} style={{ display: 'flex', gap: '8px', fontSize: '13px', color: '#D7E1F5' }}>
+                          <Check className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                          <span>{m}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {proj.stack.map((stk) => (
+                        <span key={stk} className="tech-chip">{stk}</span>
+                      ))}
                     </div>
                   )}
-                </div>
 
-                {viewMode === 'pemilik' ? (
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '8px' }}>
-                    {proj.metrics.slice(0, 3).map((m, mIdx) => (
-                      <li key={mIdx} style={{ display: 'flex', gap: '8px', fontSize: '13px', color: '#D7E1F5' }}>
-                        <Check className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                        <span>{m}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                    {proj.stack.map((stk) => (
-                      <span key={stk} className="tech-chip">{stk}</span>
-                    ))}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: 'auto' }}>
+                    <a
+                      href={proj.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-try-live"
+                      tabIndex={isCardActive ? 0 : -1}
+                      onClick={() => {
+                        track('demo_open', { project: proj.id, location: 'etalase_mobile' });
+                      }}
+                    >
+                      <span>{locale === 'en' ? 'Open demo' : 'Buka demonya'}</span>
+                      <ArrowUpRight className="w-4 h-4 ml-1" />
+                    </a>
+                    <small style={{ fontSize: '13px', color: '#9FB2D9', textAlign: 'center' }}>
+                      {locale === 'en' ? 'Opens in a new tab. Sample data, safe to try.' : 'Terbuka di tab baru. Data contoh, aman dicoba.'}
+                    </small>
+
+                    <Link
+                      href={locale === 'en' ? `/en/contoh/${getDemoById(proj.id)?.slug || 'kasir'}` : `/contoh/${getDemoById(proj.id)?.slug || 'kasir'}`}
+                      className="btn-read-case-study"
+                      tabIndex={isCardActive ? 0 : -1}
+                      style={{ justifyContent: 'center' }}
+                      onClick={() => {
+                        track('story_open', { project: proj.id });
+                      }}
+                    >
+                      <span>{locale === 'en' ? 'Read case study →' : 'Baca studi kasusnya →'}</span>
+                    </Link>
                   </div>
-                )}
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: 'auto' }}>
-                  <button
-                    type="button"
-                    className="btn btn-try-live"
-                    tabIndex={isCardActive ? 0 : -1}
-                    onClick={() => {
-                      setCurrentIndex(idx);
-                      setMobileDemoOpen(true);
-                      track('demo_open', { project: proj.id, location: 'etalase_mobile' });
-                    }}
-                  >
-                    <span>{getDemoById(proj.id)?.hasTour ? t.btnTryTour : t.btnTry}</span>
-                  </button>
-
-                  <Link
-                    href={locale === 'en' ? `/en/contoh/${getDemoById(proj.id)?.slug || 'kasir'}` : `/contoh/${getDemoById(proj.id)?.slug || 'kasir'}`}
-                    className="btn-read-case-study"
-                    tabIndex={isCardActive ? 0 : -1}
-                    style={{ justifyContent: 'center' }}
-                    onClick={() => {
-                      track('story_open', { project: proj.id });
-                    }}
-                  >
-                    <span>{locale === 'en' ? 'Read case study →' : 'Baca studi kasusnya →'}</span>
-                  </Link>
                 </div>
               </div>
             );

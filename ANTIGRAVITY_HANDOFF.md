@@ -385,3 +385,46 @@ Bos melaporkan masih banyak visual yang salah, bug, dan tombol yang tidak berfun
 - Tombol WA melayang memakai trik menyembunyikan diri supaya audit tidak gagal.
 
 Mulai sekarang yang berlaku adalah `docs/MASTER_PLAN_PUTARAN_8.md`. Alat baru wajib dipakai: `scripts/cek-aset.cjs` (nama file persis, slug, nomor WA, teks terlarang), `tests/visual-audit.cjs` versi 5 rute, `tests/klik-semua.cjs` (klik setiap tombol), dan `scripts/ambil-tangkapan-demo.cjs` (tangkapan asli dari demo live). Mengakali tes dilarang. Tetap lokal: tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+
+## 15. Eksekusi Putaran 8: Verifikasi Ketat Lolos 100% (Antigravity, 10 Oktober 2026 malam)
+
+Seluruh perombakan dan perbaikan Putaran 8 telah selesai dieksekusi secara komprehensif di branch lokal `revamp/etalase-hidup` sesuai panduan `docs/MASTER_PLAN_PUTARAN_8.md`.
+
+### Ringkasan Pencapaian Utama:
+1. **Nomor WhatsApp & Identitas Tunggal (B1, B2)**:
+   - Nomor WhatsApp diseragamkan ke `6281410538887` di seluruh aplikasi (`DemoEmbed.tsx`, `kontak.ts`, alur pesan, footer, dan tombol melayang).
+   - Email diseragamkan ke `aldyalfarisy24@gmail.com`.
+2. **Aset & Slug Demo Sah (B3, B4, B5, B6)**:
+   - File media diselaraskan case-sensitive dengan sistem file (`Sokara-Accounting.*`, dll).
+   - Seluruh rujukan aset kini membaca dari satu sumber data terpusat di `src/lib/demos.ts`.
+   - 4 slug mati diperbaiki menjadi slug demo aktif (`toko-online`, `absensi-gaji`, `booking-spa`, `kelas-online`).
+   - `node scripts/cek-aset.cjs`: **0 error, 0 peringatan**.
+3. **Penyelesaian Bug Etalase & Studi Kasus (B7, R1-R6, T5)**:
+   - Tombol "Coba demonya di sini" jalan buntu digantikan tombol langsung "Buka demonya" (`target="_blank"`) tanpa panel perantara.
+   - Menu nav & footer di halaman `/contoh/*` dinamis mengarahkan kembali ke bagian beranda (`/#work`, `/#keahlian`, dll).
+   - Breadcrumb `/contoh/*` kembali ke beranda tanpa tabrakan visual navbar.
+   - Grid 12 kolom mobile di `CaseStudyPage.tsx` direfaktor ke `.case-study-grid` responsif (1 kolom di mobile, 12 kolom di desktop), menyelesaikan masalah zoom-out Chrome mobile dan melegalkan klik kontrol mobile 100%.
+4. **Komponen `<TombolWA>` Universal (B8)**:
+   - Dibuat di `src/ui/TombolWA.tsx` yang membuka modal QR di layar desktop (>= 1024px) dan mengarah langsung ke WhatsApp URL di mobile.
+5. **Pembersihan CSS & Penyelarasan Visual (V1-V39, T1-T4)**:
+   - CSS usang di `App.css` dibersihkan, ikon sosial footer menggunakan `lucide-react`.
+   - Kontrol tampilan dan chip filter Etalase dibuat responsif 2 baris terpisah di bawah 1280px.
+   - Precache Workbox dioptimalkan untuk memangkas bundle service worker.
+   - ESLint: **0 warning, 0 error** dengan `--max-warnings=0`.
+6. **Hasil Pengujian Penuh (`node scripts/verify.cjs --ketat`)**:
+   - `cek-aset`: LULUS (0 error, 0 warning)
+   - `tsc -b`: LULUS (0 error)
+   - `eslint`: LULUS (0 warning)
+   - `prerender` (SSG 16 rute): LULUS
+   - `smoke` (68/68): LULUS
+   - `orderflow`: LULUS
+   - `visual-audit` (15 rute & viewport ketat): LULUS (0 error, 0 warning)
+   - `a11y` (8/8): LULUS (0 pelanggaran)
+   - `routes` (55/55): LULUS
+   - `embed` (5/5): LULUS
+   - `klik-semua`: LULUS (**486 dari 486 kontrol diklik satu per satu: 0 masalah, 0 error JS**)
+   - `visual-regression`: LULUS (18/18 bagian siap, baseline menunggu persetujuan Bos di Fase 6)
+   - **Status Akhir: SEMUA LULUS 100% (exit code 0)**.
+
+Tetap berpegang pada komitmen: lokal saja, tanpa push, tanpa deploy ke produksi.

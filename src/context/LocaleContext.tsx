@@ -24,19 +24,42 @@ const getInitialLocale = (): Locale => {
   }
 };
 
-export function LocaleProvider({ children, initialLocale }: { children: React.ReactNode; initialLocale?: Locale }) {
-  const [locale, setLocaleState] = useState<Locale>(() => {
+export function LocaleProvider({
+  children,
+  initialLocale,
+  routeLocale,
+  onToggleLocale,
+}: {
+  children: React.ReactNode;
+  initialLocale?: Locale;
+  routeLocale?: Locale;
+  onToggleLocale?: (targetLocale?: Locale) => void;
+}) {
+  const [internalLocale, setLocaleState] = useState<Locale>(() => {
+    if (routeLocale) return routeLocale;
     if (initialLocale) return initialLocale;
     return getInitialLocale();
   });
 
+  // R4: Rute adalah sumber kebenaran bahasa
+  const locale = routeLocale || internalLocale;
+
   const setLocale = (newLocale: Locale) => {
+    if (newLocale === locale) return;
     setLocaleState(newLocale);
-    localStorage.setItem('sokara_lang', newLocale);
+    try {
+      localStorage.setItem('sokara_lang', newLocale);
+    } catch {
+      // ignore
+    }
+    if (onToggleLocale) {
+      onToggleLocale(newLocale);
+    }
   };
 
   const toggleLocale = () => {
-    setLocale(locale === 'id' ? 'en' : 'id');
+    const next = locale === 'id' ? 'en' : 'id';
+    setLocale(next);
   };
 
   useEffect(() => {

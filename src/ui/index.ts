@@ -10,3 +10,4 @@ export * from './Media';
 export * from './BrowserFrame';
 export * from './DemoEmbed';
 export * from './Stat';
+export * from './TombolWA';

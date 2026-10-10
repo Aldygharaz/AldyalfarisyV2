@@ -50,8 +50,8 @@ const check = (name, ok, detail = '') => {
   check('lanjut membawa ke langkah 3 ("Langkah 2 dari 3 selesai")', /2 dari 3 selesai/.test(l3), l3);
 
   const pkgs = await page.$$('.order-pkg');
-  check('ada 3 pilihan paket', pkgs.length === 3, `${pkgs.length} pilihan`);
-  await pkgs[1].click(); // Aplikasi Usaha
+  check('ada 3 pilihan waktu mulai', pkgs.length === 3, `${pkgs.length} pilihan`);
+  await pkgs[1].click(); // Bulan ini
   await sleep(500);
 
   const summary = await page.$eval('.order-summary', (el) => el.innerText);
@@ -64,6 +64,7 @@ const check = (name, ok, detail = '') => {
   check('tautan WhatsApp memakai nomor yang benar', wa.startsWith('https://api.whatsapp.com/send?phone=6281410538887'));
   check('pesan memuat isi masalah dari pengunjung', decoded.includes('Kasir sering macet pas jam makan siang.'));
   check('pesan WhatsApp tidak memuat angka harga', !/(Rp|IDR)\s?\d|\b\d{2,3}[.,]000\b/.test(decoded));
+  check('pesan memuat waktu mulai', /Waktu mulai|Timing/i.test(decoded));
   check('pesan memuat penanda (web-<segmen>-<paket>)', /\(web-[a-z-]+\)/.test(decoded), (decoded.match(/\(web-[^)]*\)/) || [''])[0]);
 
   const edit = await page.$('.order-row-edit');

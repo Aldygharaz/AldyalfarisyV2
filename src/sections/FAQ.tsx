@@ -2,10 +2,10 @@ import { useState, useMemo } from 'react';
 import { ChevronDown, ChevronUp, MessageCircle } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
-import { WA_PHONE } from '../lib/whatsapp';
 import { track } from '../lib/analytics';
 import { Section } from '../ui/Section';
 import { Container } from '../ui/Container';
+import { TombolWA } from '../ui/TombolWA';
 
 interface FaqItem {
   readonly q: string;
@@ -51,10 +51,6 @@ export default function FAQ() {
       };
     });
   }, [faq.groups, showAll]);
-
-  const waText = locale === 'en'
-    ? "Hi Aldy, I have a question about systems for my business. (web-faq)"
-    : "Halo Aldy, saya mau tanya soal sistem untuk usaha saya. (web-faq)";
 
   return (
     <Section tone="kertas" id="faq" aria-labelledby="faq-title" className="faq-section">
@@ -238,16 +234,14 @@ export default function FAQ() {
           <div className="faq-left">
             <h2 id="faq-title">{faq.title}</h2>
             <p className="faq-ask-text">{faq.ask}</p>
-            <a
-              href={`https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(waText)}`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TombolWA
+              sumber="faq"
               className="faq-wa-btn"
               onClick={() => track('wa_click', { location: 'faq' })}
             >
-              <MessageCircle className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>{locale === 'en' ? 'Ask on WhatsApp' : 'Tanya di WhatsApp'}</span>
-            </a>
+            </TombolWA>
           </div>
 
           <div className="faq-right">
@@ -281,14 +275,12 @@ export default function FAQ() {
                       </h4>
                       {isOpen && (
                         <div
-                          className="faq-answer faq-a"
+                          className="faq-answer"
                           id={`faq-a-${key}`}
                           role="region"
                           aria-labelledby={`faq-q-${key}`}
                         >
-                          <div className="faq-a-inner">
-                            <p style={{ margin: 0 }}>{item.a}</p>
-                          </div>
+                          <p style={{ margin: 0 }}>{item.a}</p>
                         </div>
                       )}
                     </div>

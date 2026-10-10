@@ -10,6 +10,8 @@ interface OrderContextType {
   toggleNeed: (id: string) => void;
   pkg: PackageId | null;
   setPkg: (pkg: PackageId | null) => void;
+  timing: string | null;
+  setTiming: (timing: string | null) => void;
   otherBusiness: boolean;
   setOtherBusiness: (value: boolean) => void;
   step: OrderStep;
@@ -26,6 +28,7 @@ const OrderContext = createContext<OrderContextType | null>(null);
 export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [needs, setNeeds] = useState<string[]>([]);
   const [pkg, setPkg] = useState<PackageId | null>(null);
+  const [timing, setTiming] = useState<string | null>(null);
   const [otherBusiness, setOtherBusiness] = useState(false);
   const [step, setStep] = useState<OrderStep>(1);
 
@@ -52,12 +55,13 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
   const reset = () => {
     setNeeds([]);
     setPkg(null);
+    setTiming(null);
     setOtherBusiness(false);
     setStep(1);
   };
 
   return (
-    <OrderContext.Provider value={{ needs, toggleNeed, pkg, setPkg, otherBusiness, setOtherBusiness, step, setStep, onBusinessChosen, onPackageChosen, reset }}>
+    <OrderContext.Provider value={{ needs, toggleNeed, pkg, setPkg, timing, setTiming, otherBusiness, setOtherBusiness, step, setStep, onBusinessChosen, onPackageChosen, reset }}>
       {children}
     </OrderContext.Provider>
   );

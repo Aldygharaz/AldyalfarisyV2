@@ -1,8 +1,9 @@
 import { content, type Locale } from '../locales/content';
 import type { SegmentId } from '../context/SegmentContext';
 import type { PackageId } from '../context/OrderContext';
+import { WA_PHONE, EMAIL, waUrl } from './kontak';
 
-export const WA_PHONE = '6281410538887';
+export { WA_PHONE, EMAIL, waUrl };
 
 // Link WhatsApp dengan pesan pembuka yang sudah terisi.
 // Tanpa segmen: pakai pesan umum dari nav.waUrl.
@@ -52,6 +53,7 @@ interface OrderMessageInput {
   needs: string[];
   pkg: PackageId | null;
   problem: string;
+  timing?: string | null;
 }
 
 export interface SmartWaOptions {
@@ -61,6 +63,7 @@ export interface SmartWaOptions {
   kebutuhan?: string;
   paket?: string;
   customText?: string;
+  locale?: Locale;
 }
 
 // Simpan konteks interaksi pengunjung
@@ -80,33 +83,46 @@ export function ambilKonteksWa(key: 'demo' | 'usaha' | 'hitung' | 'paket'): stri
   }
 }
 
+export function susunPesanWa(opts: SmartWaOptions): string {
+  const { sumber, demo, usaha, kebutuhan, paket, customText, locale = 'id' } = opts;
+  if (customText) return customText;
+
+  const isEn = locale === 'en';
+  if (demo) {
+    return isEn
+      ? `Hello Aldy, I just checked out the ${demo} demo on your website. Could you build something similar for my business? (web-kasus-${sumber})`
+      : `Halo Aldy, saya baru lihat contoh ${demo} di web Anda. Bisa dibuat yang mirip untuk usaha saya? (web-kasus-${sumber})`;
+  }
+  if (paket) {
+    return isEn
+      ? `Hello Aldy, I am interested in the ${paket} package. May I get a written price quote? (web-${sumber})`
+      : `Halo Aldy, saya tertarik dengan paket ${paket}. Boleh minta gambaran harga tertulisnya? (web-${sumber})`;
+  }
+  if (usaha) {
+    const kebutuhanPart = kebutuhan
+      ? (isEn ? ` My requirement: ${kebutuhan}.` : ` Kebutuhan saya: ${kebutuhan}.`)
+      : '';
+    return isEn
+      ? `Hello Aldy, I run a ${usaha} business.${kebutuhanPart} I'd like to ask about a suitable system for my business. (web-${sumber})`
+      : `Halo Aldy, saya punya usaha ${usaha}.${kebutuhanPart} Saya mau tanya sistem yang cocok untuk usaha saya. (web-${sumber})`;
+  }
+  return isEn
+    ? `Hello Aldy, I am a business owner. I'd like to ask about custom software or a website for my business. (web-${sumber})`
+    : `Halo Aldy, saya pemilik usaha. Saya mau tanya soal sistem atau website untuk usaha saya. (web-${sumber})`;
+}
+
 // Buka WhatsApp pintar (QR modal di desktop, direct link di HP)
 export function bukaWhatsApp(opts: SmartWaOptions) {
-  const { sumber, demo, usaha, kebutuhan, paket, customText } = opts;
+  const text = susunPesanWa(opts);
 
   // Catat analitik Vercel jika tersedia
   try {
     const w = window as unknown as { va?: (type: string, data: { name: string; data: Record<string, string> }) => void };
     if (typeof w.va === 'function') {
-      w.va('event', { name: 'wa_klik', data: { sumber } });
+      w.va('event', { name: 'wa_klik', data: { sumber: opts.sumber } });
     }
   } catch {
     // abaikan analitik error
-  }
-
-  // Susun teks
-  let text = customText || '';
-  if (!text) {
-    if (demo) {
-      text = `Halo Aldy, saya baru lihat contoh ${demo} di web Anda. Bisa dibuat yang mirip untuk usaha saya? (web-kasus-${sumber})`;
-    } else if (paket) {
-      text = `Halo Aldy, saya tertarik dengan paket ${paket}. Boleh minta gambaran harga tertulisnya? (web-${sumber})`;
-    } else if (usaha) {
-      const kebutuhanPart = kebutuhan ? ` Kebutuhan saya: ${kebutuhan}.` : '';
-      text = `Halo Aldy, saya punya usaha ${usaha}.${kebutuhanPart} Saya mau tanya sistem yang cocok untuk usaha saya. (web-${sumber})`;
-    } else {
-      text = `Halo Aldy, saya pemilik usaha. Saya mau tanya soal sistem atau website untuk usaha saya. (web-${sumber})`;
-    }
   }
 
   const isDesktop = typeof window !== 'undefined' &&
@@ -119,7 +135,7 @@ export function bukaWhatsApp(opts: SmartWaOptions) {
         detail: {
           text,
           phone: WA_PHONE,
-          source: sumber,
+          source: opts.sumber,
         },
       })
     );
@@ -142,7 +158,7 @@ export function buildPackageWaUrl(locale: Locale, packageId: PackageId, segment:
 }
 
 // Pesan WhatsApp berisi ringkasan alur pesan, sesuai template di plan.
-export function buildOrderWaUrl({ locale, segment, needs, pkg, problem }: OrderMessageInput): string {
+export function buildOrderWaUrl({ locale, segment, needs, pkg, problem, timing }: OrderMessageInput): string {
   const c = content[locale];
   const wa = c.orderFlow.wa;
   const lines: string[] = [];
@@ -155,6 +171,10 @@ export function buildOrderWaUrl({ locale, segment, needs, pkg, problem }: OrderM
     .filter(Boolean)
     .map((l) => (l as string).toLowerCase());
   if (needLabels.length) lines.push(wa.needs.replace('{needs}', needLabels.join(', ')));
+
+  if (timing) {
+    lines.push(locale === 'en' ? `Timing: ${timing}.` : `Waktu mulai: ${timing}.`);
+  }
 
   const pkgItem = pkg ? c.packages.items.find((p) => p.id === pkg) : null;
   if (pkgItem) {

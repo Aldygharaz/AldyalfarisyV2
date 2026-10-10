@@ -55,11 +55,11 @@ async function prime(page, url, log = {}) {
   // Kontrak dengan aplikasi: setelah hidrasi React dan bagian lazy selesai, aplikasi memasang <html data-siap="1">.
   // Tanpa ini tes bisa mengklik HTML prerender yang belum hidup (dan pengunjung asli juga mengalami itu).
   await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 4000 }).catch(() => { log.siap = (log.siap || 0) + 1; });
-  await sleep(900);
-  await page.evaluate(async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 800) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 25)); } scrollTo(0, 0); });
+  await sleep(200);
+  await page.evaluate(async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 800) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 20)); } scrollTo(0, 0); });
   // tunggu bagian lazy selesai dirender (jumlah section stabil)
   let last = -1;
-  for (let k = 0; k < 10; k++) { const n = await page.evaluate(() => document.querySelectorAll('section, footer').length); if (n === last) break; last = n; await sleep(300); }
+  for (let k = 0; k < 10; k++) { const n = await page.evaluate(() => document.querySelectorAll('section, footer').length); if (n === last) break; last = n; await sleep(100); }
 }
 
 const listControls = (page) => page.evaluate(() => {
@@ -147,7 +147,15 @@ async function job(browser, route, w) {
   const browser = await puppeteer.launch({ executablePath: findChrome(), headless: 'new', args: ['--no-sandbox'] });
   // dijalankan berurutan supaya hasil tidak dipengaruhi beban mesin
   const results = [];
-  for (const r of ROUTES) for (const w of WIDTHS) results.push(await job(browser, r, w));
+  for (const r of ROUTES) {
+    for (const w of WIDTHS) {
+      console.log(`Menguji ${r}@${w}...`);
+      const item = await job(browser, r, w);
+      results.push(item);
+      const bad = item.res.filter((x) => x.masalah);
+      console.log(`Selesai ${r}@${w}: ${item.res.length} kontrol, ${bad.length} bermasalah, ${item.js.length} error JS`);
+    }
+  }
   let fail = 0;
   const report = {};
   for (const { route, w, res, js } of results) {

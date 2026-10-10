@@ -3,7 +3,7 @@ import { X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { track } from '../lib/analytics';
-import { WA_PHONE } from '../lib/whatsapp';
+import { TombolWA } from '../ui/TombolWA';
 
 export interface ProjectData {
   id: string;
@@ -89,7 +89,6 @@ export default function StoryDrawer({ project, onClose }: StoryDrawerProps) {
   const waText = modalContent.waText
     .replace('{nama}', project.title)
     .replace('{id}', project.id);
-  const waUrl = `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(waText)}`;
 
   return (
     <div
@@ -370,16 +369,16 @@ export default function StoryDrawer({ project, onClose }: StoryDrawerProps) {
             <ArrowUpRight className="w-4 h-4" />
           </a>
 
-          <a
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <TombolWA
+            sumber="drawer"
+            demo={project.title}
+            pesan={waText}
             className="btn btn-primary"
             onClick={() => track('wa_click', { location: 'drawer', segment: project.id })}
           >
             <MessageCircle className="w-4 h-4" />
             <span>{modalContent.askThis}</span>
-          </a>
+          </TombolWA>
         </div>
       </div>
     </div>
