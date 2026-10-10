@@ -8,11 +8,10 @@ import { SegmentedControl, Dialog, DemoEmbed, Section, Container } from '../../u
 import { track } from '../../lib/analytics';
 import { buildWaUrl } from '../../lib/whatsapp';
 import { checkDemos } from '../../lib/demoStatus';
+import { getDemoById } from '../../lib/demos';
 import BrowserFrame from './BrowserFrame';
 import UsahaPicker from './UsahaPicker';
 import StoryDrawer, { type ProjectData } from '../../components/StoryDrawer';
-
-const DEMOS_WITH_TOUR = new Set<string>(['sokara-pos-evo', 'sokara-sanctuary', 'sokara-accounting']);
 
 const TECH_DECISION_KEYS: Record<string, keyof typeof content['id']['work']['techDecision']> = {
   'sokara-pos-evo': 'pos',
@@ -808,7 +807,7 @@ export default function Etalase() {
                     track('demo_open', { project: activeProject.id, location: 'etalase_desktop' });
                   }}
                 >
-                  <span>{DEMOS_WITH_TOUR.has(activeProject.id) ? t.btnTryTour : t.btnTry}</span>
+                  <span>{getDemoById(activeProject.id)?.hasTour ? t.btnTryTour : t.btnTry}</span>
                 </button>
 
                 <button
@@ -976,7 +975,7 @@ export default function Etalase() {
                       track('demo_open', { project: proj.id, location: 'etalase_mobile' });
                     }}
                   >
-                    <span>{DEMOS_WITH_TOUR.has(proj.id) ? t.btnTryTour : t.btnTry}</span>
+                    <span>{getDemoById(proj.id)?.hasTour ? t.btnTryTour : t.btnTry}</span>
                   </button>
 
                   <button

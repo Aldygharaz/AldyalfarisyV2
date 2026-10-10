@@ -2,25 +2,15 @@ import { useState, useEffect, useRef } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { track } from '../lib/analytics';
+import { getDemoById } from '../lib/demos';
 import { Button } from './Button';
 import styles from './DemoEmbed.module.css';
-
-const DEMO_ORIGINS = [
-  'https://pos.aldyalfarisy.my.id',
-  'https://kavana.aldyalfarisy.my.id',
-  'https://sokaraaccountingdemo.netlify.app',
-  'https://hrms.aldyalfarisy.my.id',
-  'https://crm.aldyalfarisy.my.id',
-  'https://spa.aldyalfarisy.my.id',
-  'https://lms.aldyalfarisy.my.id',
-];
-
-export const DEMOS_WITH_TOUR = new Set<string>(['sokara-pos-evo', 'sokara-sanctuary', 'sokara-accounting']);
 
 export interface DemoProject {
   id: string;
   title: string;
   link: string;
+  poster?: string;
   tags?: string[];
 }
 
@@ -33,7 +23,16 @@ export interface DemoEmbedProps {
 export function DemoEmbed({ project, onClose, className = '' }: DemoEmbedProps) {
   const { locale } = useLocale();
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [state, setState] = useState<'loading' | 'ready' | 'fallback'>('loading');
+  const isEn = locale === 'en';
+
+  const demoMeta = getDemoById(project.id);
+  const isEmbeddable = demoMeta ? demoMeta.embeddable : false;
+  const hasBridge = demoMeta ? demoMeta.hasBridge : false;
+  const hasTour = demoMeta ? demoMeta.hasTour : false;
+
+  const [state, setState] = useState<'loading' | 'ready' | 'fallback'>(
+    isEmbeddable ? 'loading' : 'fallback'
+  );
   const [done, setDone] = useState(false);
 
   let origin = '';
@@ -43,17 +42,34 @@ export function DemoEmbed({ project, onClose, className = '' }: DemoEmbedProps) 
     origin = project.link;
   }
 
-  const hasTour = DEMOS_WITH_TOUR.has(project.id);
   const src = `${project.link}${project.link.includes('?') ? '&' : '?'}embed=1${hasTour ? '&tur=1' : ''}`;
 
+  // Handle Escape key
   useEffect(() => {
-    // 8 second timeout fallback
-    const timer = window.setTimeout(() => {
-      setState((s) => (s === 'loading' ? 'fallback' : s));
-    }, 8000);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
+  // Handle PostMessage Bridge & Timeout
+  useEffect(() => {
+    if (!isEmbeddable) return;
+
+    let timer: number | undefined;
+
+    if (hasBridge) {
+      // 6 second timeout for bridge ready signal
+      timer = window.setTimeout(() => {
+        setState((s) => (s === 'loading' ? 'fallback' : s));
+      }, 6000);
+    }
 
     const onMessage = (e: MessageEvent) => {
-      if (e.origin !== origin && !DEMO_ORIGINS.includes(e.origin)) return;
+      if (origin && e.origin !== origin) return;
       const data = e.data;
       if (!data || data.type !== 'sokara-demo') return;
 
@@ -75,10 +91,10 @@ export function DemoEmbed({ project, onClose, className = '' }: DemoEmbedProps) 
     window.addEventListener('message', onMessage);
 
     return () => {
-      window.clearTimeout(timer);
+      if (timer) window.clearTimeout(timer);
       window.removeEventListener('message', onMessage);
     };
-  }, [origin, project.id, locale]);
+  }, [origin, project.id, locale, isEmbeddable, hasBridge]);
 
   useEffect(() => {
     if (state === 'fallback') {
@@ -86,11 +102,11 @@ export function DemoEmbed({ project, onClose, className = '' }: DemoEmbedProps) 
     }
   }, [state, project.id]);
 
-  const isEn = locale === 'en';
   const domainText = origin.replace(/^https?:\/\//, '');
 
   return (
-    <div className={`${styles.embed} ${className}`.trim()}>
+    <div className={`${styles.embed} ${className}`.trim()} role="dialog" aria-modal="true" aria-label={`Demo ${project.title}`}>
+      {/* Top Address & Actions Bar */}
       <div className={styles.bar}>
         <span className={styles.domain}>{domainText}</span>
         <div className={styles.actions}>
@@ -99,6 +115,7 @@ export function DemoEmbed({ project, onClose, className = '' }: DemoEmbedProps) 
             size="kecil"
             href={project.link}
             target="_blank"
+            rel="noopener noreferrer"
             icon={<ExternalLink size={14} />}
             iconPosition="right"
           >
@@ -117,7 +134,36 @@ export function DemoEmbed({ project, onClose, className = '' }: DemoEmbedProps) 
         </div>
       </div>
 
-      {state !== 'fallback' && (
+      {/* Notice bar if iframe without bridge */}
+      {isEmbeddable && !hasBridge && state === 'ready' && (
+        <div
+          style={{
+            height: '36px',
+            background: 'rgba(30, 58, 138, 0.9)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '0 16px',
+            fontSize: '12.5px',
+            color: '#E0EAFF',
+            zIndex: 9,
+          }}
+        >
+          <span>{isEn ? 'If the demo does not load, please open in a new tab.' : 'Kalau demo tidak tampil, buka di tab baru.'}</span>
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: '#ffffff', fontWeight: 600, textDecoration: 'underline' }}
+          >
+            {isEn ? 'Open tab' : 'Buka tab'}
+          </a>
+        </div>
+      )}
+
+      {/* Embedded Iframe */}
+      {isEmbeddable && state !== 'fallback' && (
         <iframe
           key={project.id}
           ref={iframeRef}
@@ -125,43 +171,91 @@ export function DemoEmbed({ project, onClose, className = '' }: DemoEmbedProps) 
           title={`Demo ${project.title}`}
           allow="clipboard-write"
           referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+          loading="lazy"
           className={styles.frame}
           onLoad={() => {
-            // If the demo doesn't implement bridge yet, consider ready on iframe load
-            setTimeout(() => {
-              setState((s) => (s === 'loading' ? 'ready' : s));
-            }, 1000);
+            if (!hasBridge) {
+              setState('ready');
+            }
           }}
         />
       )}
 
-      {state === 'loading' && (
+      {/* Loading Overlay */}
+      {isEmbeddable && state === 'loading' && (
         <div className={styles.loading} aria-live="polite">
-          <div className={styles.spinner} />
-          <span>{isEn ? 'Opening the demo...' : 'Membuka demo...'}</span>
+          {project.poster && (
+            <img
+              src={project.poster}
+              alt={project.title}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                opacity: 0.35,
+              }}
+            />
+          )}
+          <div className={styles.spinner} style={{ position: 'relative', zIndex: 1 }} />
+          <span style={{ position: 'relative', zIndex: 1 }}>
+            {isEn ? 'Opening the demo...' : 'Memuat demo...'}
+          </span>
         </div>
       )}
 
+      {/* Fallback View (or when embeddable === false) */}
       {state === 'fallback' && (
         <div className={styles.fallback} aria-live="polite">
-          <p className={styles.fallbackText}>
-            {isEn
-              ? 'This demo works better in its own tab.'
-              : 'Demo ini lebih nyaman dibuka di tab sendiri.'}
-          </p>
-          <Button
-            variant="utama"
-            size="normal"
-            href={project.link}
-            target="_blank"
-            icon={<ExternalLink size={16} />}
-            iconPosition="right"
-          >
-            {isEn ? 'Open the demo' : 'Buka demo'}
-          </Button>
+          {project.poster && (
+            <img
+              src={project.poster}
+              alt={project.title}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                opacity: 0.18,
+              }}
+            />
+          )}
+          <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
+            <p className={styles.fallbackText}>
+              {isEn
+                ? 'This demo runs on its own dedicated domain. Open in a new tab to explore the full interactive app.'
+                : 'Demo ini berjalan di domain tersendiri. Buka di tab baru untuk mencoba sistem secara penuh.'}
+            </p>
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+              <Button
+                variant="utama"
+                size="normal"
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                icon={<ExternalLink size={16} />}
+                iconPosition="right"
+              >
+                {isEn ? 'Open demo in new tab' : 'Buka demo di tab baru'}
+              </Button>
+              {isEmbeddable && (
+                <Button
+                  variant="garisDark"
+                  size="normal"
+                  onClick={() => setState('loading')}
+                >
+                  {isEn ? 'Try here anyway' : 'Tetap coba di sini'}
+                </Button>
+              )}
+            </div>
+          </div>
         </div>
       )}
 
+      {/* Done Banner */}
       {done && (
         <div className={styles.done}>
           <span className={styles.doneText}>
@@ -178,6 +272,7 @@ export function DemoEmbed({ project, onClose, className = '' }: DemoEmbedProps) 
                 : `Halo Aldy, saya sudah mencoba demo ${project.title} sampai selesai. Saya mau sistem seperti ini untuk usaha saya. (web-coba-${project.id}-selesai)`
             )}`}
             target="_blank"
+            rel="noopener noreferrer"
           >
             {isEn ? 'Ask on WhatsApp' : 'Tanya di WhatsApp'}
           </Button>
