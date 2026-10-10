@@ -117,9 +117,11 @@ async function content(page, tag) {
     const firstClient = [...document.querySelectorAll('#paket .pkg-ribbon a, #paket .pkg-first a')].map((a) => decodeURIComponent(a.href));
     const social = [...document.querySelectorAll('footer .footer-social a, footer .footer-social-btn')].map((a) => a.getAttribute('href'));
     const soon = !!document.querySelector('footer .footer-social-soon');
-    return { price: /Rp\s?499\.000/.test(paket), cards, deprecated, projects, opened, closed, gpa: /IPK|GPA/.test(about), firstClient, social, soon };
+    const body = document.body.innerText;
+    const noPrice = !/(Rp|IDR)\s?\d|\b\d{2,3}[.,]000\b/.test(body);
+    return { noPrice, cards, deprecated, projects, opened, closed, gpa: /IPK|GPA/.test(about), firstClient, social, soon };
   });
-  check(`${tag}: 3 kartu paket dan harga Rp 499.000 hanya di section Paket`, r.cards === 3 && r.price);
+  check(`${tag}: 3 kartu paket dan tidak ada angka harga di seluruh halaman`, r.cards === 3 && r.noPrice);
   check(`${tag}: section lama (marquee, quadrant, skills, dst.) tidak ada`, r.deprecated.length === 0, r.deprecated.join(','));
   check(`${tag}: 7 contoh sistem tampil di grid/etalase`, r.projects >= 7, `${r.projects} proyek`);
   check(`${tag}: modal/laci cerita terbuka dan tertutup dengan Escape`, r.opened && r.closed);

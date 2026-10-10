@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Check, ArrowUpRight, ChevronDown, ChevronUp, Calculator, Wallet, Handshake } from 'lucide-react';
+import { Check, ArrowUpRight, ChevronDown, ChevronUp, Calculator, Wallet, Handshake, MessageSquare } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useOrder, type PackageId } from '../context/OrderContext';
 import { useSegment } from '../context/SegmentContext';
 import { content } from '../locales/content';
-import { scrollToSection, WA_PHONE } from '../lib/whatsapp';
+import { WA_PHONE, buildPackageWaUrl } from '../lib/whatsapp';
 import { track } from '../lib/analytics';
+import { Section } from '../ui/Section';
+import { Container } from '../ui/Container';
 
 const SAMPLE_WEBSITE_URL = '/contoh/kedai-kopi/';
 
@@ -23,12 +25,6 @@ export default function Packages() {
     setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const choose = (id: PackageId) => {
-    onPackageChosen(id, segment !== null || otherBusiness);
-    track('package_select', { package: id, location: 'packages' });
-    scrollToSection('pesan');
-  };
-
   // Extract first sentence of firstClient text
   const firstClientText = t.firstClient.text;
   const dotIndex = firstClientText.indexOf('.');
@@ -36,21 +32,19 @@ export default function Packages() {
   const firstClientRemaining = dotIndex !== -1 ? firstClientText.slice(dotIndex + 1).trim() : '';
 
   return (
-    <section className="section pkg-section" id="paket" aria-labelledby="packages-title">
+    <Section tone="kertas" id="paket" aria-labelledby="packages-title" className="pkg-section">
       <style>{`
         .pkg-section {
-          padding-top: 88px;
-          padding-bottom: 88px;
           background: var(--kertas);
         }
 
         .pkg-header {
-          margin-bottom: 48px;
+          margin-bottom: var(--ruang-judul-isi);
         }
 
         .pkg-header h2 {
           font-family: var(--font-display);
-          font-size: 38px;
+          font-size: clamp(28px, 2.2vw + 16px, 44px);
           font-weight: 600;
           color: var(--tinta);
           line-height: 1.15;
@@ -66,7 +60,7 @@ export default function Packages() {
 
         .pkg-grid {
           display: grid;
-          gap: 20px;
+          gap: var(--ruang-kartu);
           align-items: stretch;
         }
 
@@ -80,6 +74,7 @@ export default function Packages() {
           position: relative;
           display: flex;
           flex-direction: column;
+          height: 100%;
           padding: 32px 26px 26px;
           border-radius: 20px;
           border: 1px solid var(--garis);
@@ -132,28 +127,35 @@ export default function Packages() {
           background: var(--kertas);
           border: 1px solid var(--garis);
           margin-bottom: 22px;
+          min-height: 68px;
+          display: flex;
+          align-items: center;
         }
 
-        .pkg-from {
-          font-size: 13px;
-          color: var(--abu);
-          margin: 0;
+        .pkg-price-row {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
         }
 
-        .pkg-price {
-          font-family: var(--font-display);
-          font-size: 30px;
-          font-weight: 700;
-          color: var(--tinta);
-          margin: 0;
-          line-height: 1.2;
+        .pkg-price-icon {
+          color: var(--biru);
+          flex-shrink: 0;
+          margin-top: 2px;
         }
 
-        .pkg-contact {
-          font-size: 17px;
+        .pkg-price-note {
+          font-size: 15px;
           font-weight: 600;
           color: var(--tinta);
-          margin: 4px 0;
+          margin: 0;
+          line-height: 1.3;
+        }
+
+        .pkg-price-sub {
+          font-size: 13px;
+          color: var(--abu);
+          margin: 2px 0 0;
           line-height: 1.35;
         }
 
@@ -402,7 +404,7 @@ export default function Packages() {
         }
       `}</style>
 
-      <div className="wrap">
+      <Container>
         <div className="pkg-header">
           <h2 id="packages-title">{t.title}</h2>
           <p>{t.subtitle}</p>
@@ -424,14 +426,13 @@ export default function Packages() {
                 <h3 className="pkg-name">{item.name}</h3>
                 <p className="pkg-desc">{item.desc}</p>
                 <div className="pkg-price-box">
-                  {item.price ? (
-                    <>
-                      <p className="pkg-from">{t.from}</p>
-                      <p className="pkg-price">{item.price}</p>
-                    </>
-                  ) : (
-                    <p className="pkg-contact">{t.contactPrice}</p>
-                  )}
+                  <div className="pkg-price-row">
+                    <MessageSquare className="w-4 h-4 pkg-price-icon" aria-hidden="true" />
+                    <div>
+                      <p className="pkg-price-note">{t.priceNote || 'Harga lewat WhatsApp'}</p>
+                      <p className="pkg-price-sub">{t.priceSub || 'Dibalas dengan gambaran tertulis'}</p>
+                    </div>
+                  </div>
                 </div>
 
                 <ul className="pkg-features">
@@ -460,13 +461,19 @@ export default function Packages() {
                 )}
 
                 <div className="pkg-actions">
-                  <button
-                    type="button"
+                  <a
+                    href={buildPackageWaUrl(locale, item.id as PackageId, segment)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className={`btn ${isMiddle ? 'btn-primary' : 'btn-ghost'}`}
-                    onClick={() => choose(item.id as PackageId)}
+                    onClick={() => {
+                      onPackageChosen(item.id as PackageId, segment !== null || otherBusiness);
+                      track('package_select', { package: item.id, location: 'packages' });
+                      track('wa_click', { location: `package_${item.id}` });
+                    }}
                   >
-                    {t.choose}
-                  </button>
+                    {t.askPrice || 'Tanya harga paket ini'}
+                  </a>
                   {item.id === 'website' && (
                     <a className="pkg-example" href={SAMPLE_WEBSITE_URL} target="_blank" rel="noopener noreferrer">
                       {t.example} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -574,7 +581,7 @@ export default function Packages() {
             </div>
           )}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

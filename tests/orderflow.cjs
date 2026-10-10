@@ -63,6 +63,7 @@ const check = (name, ok, detail = '') => {
   const decoded = decodeURIComponent(wa);
   check('tautan WhatsApp memakai nomor yang benar', wa.startsWith('https://api.whatsapp.com/send?phone=6281410538887'));
   check('pesan memuat isi masalah dari pengunjung', decoded.includes('Kasir sering macet pas jam makan siang.'));
+  check('pesan WhatsApp tidak memuat angka harga', !/(Rp|IDR)\s?\d|\b\d{2,3}[.,]000\b/.test(decoded));
   check('pesan memuat penanda (web-<segmen>-<paket>)', /\(web-[a-z-]+\)/.test(decoded), (decoded.match(/\(web-[^)]*\)/) || [''])[0]);
 
   const edit = await page.$('.order-row-edit');

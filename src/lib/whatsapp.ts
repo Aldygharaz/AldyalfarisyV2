@@ -54,6 +54,18 @@ interface OrderMessageInput {
   problem: string;
 }
 
+export function buildPackageWaUrl(locale: Locale, packageId: PackageId, segment: SegmentId | null): string {
+  const c = content[locale];
+  const pkgItem = c.packages.items.find((p) => p.id === packageId);
+  const pkgName = pkgItem ? pkgItem.name : packageId;
+  const segItem = segment ? c.segments.items.find((i) => i.id === segment) : null;
+  const usaha = segItem ? segItem.waName : (locale === 'en' ? 'my business' : 'saya');
+  const text = locale === 'en'
+    ? `Hello Aldy, I am interested in the ${pkgName} package for ${usaha}. May I get a price estimate? (web-paket-${packageId})`
+    : `Halo Aldy, saya tertarik paket ${pkgName} untuk usaha ${usaha}. Boleh minta gambaran harganya? (web-paket-${packageId})`;
+  return `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(text)}`;
+}
+
 // Pesan WhatsApp berisi ringkasan alur pesan, sesuai template di plan.
 export function buildOrderWaUrl({ locale, segment, needs, pkg, problem }: OrderMessageInput): string {
   const c = content[locale];
@@ -71,11 +83,7 @@ export function buildOrderWaUrl({ locale, segment, needs, pkg, problem }: OrderM
 
   const pkgItem = pkg ? c.packages.items.find((p) => p.id === pkg) : null;
   if (pkgItem) {
-    lines.push(
-      pkgItem.price
-        ? wa.packagePrice.replace('{paket}', pkgItem.name).replace('{harga}', pkgItem.price)
-        : wa.packageChat.replace('{paket}', pkgItem.name)
-    );
+    lines.push(wa.packageChat.replace('{paket}', pkgItem.name));
   }
 
   const trimmed = problem.trim().slice(0, 300);

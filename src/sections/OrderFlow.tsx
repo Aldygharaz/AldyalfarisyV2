@@ -6,6 +6,8 @@ import { useOrder, type PackageId, type OrderStep } from '../context/OrderContex
 import { content } from '../locales/content';
 import { buildOrderWaUrl, recommendPackage } from '../lib/whatsapp';
 import { track } from '../lib/analytics';
+import { Section } from '../ui/Section';
+import { Container } from '../ui/Container';
 
 // Kebutuhan yang paling sering dicari tiap jenis usaha, ditampilkan paling depan.
 const SUGGESTED_NEEDS: Record<SegmentId, string[]> = {
@@ -102,10 +104,10 @@ export default function OrderFlow() {
   const waUrl = buildOrderWaUrl({ locale, segment, needs, pkg, problem });
 
   return (
-    <section
+    <Section
+      tone="malam"
       className="order-section"
       id="pesan"
-      data-nav-theme="dark"
       aria-labelledby="order-title"
     >
       {/* Anchor contact untuk link lama */}
@@ -116,8 +118,6 @@ export default function OrderFlow() {
           position: relative;
           width: 100%;
           background: var(--malam);
-          padding-top: 96px;
-          padding-bottom: 96px;
           color: #ffffff;
         }
 
@@ -142,7 +142,7 @@ export default function OrderFlow() {
 
         .order-intro-col h2 {
           font-family: var(--font-display);
-          font-size: 38px;
+          font-size: clamp(26px, 6.4vw, 36px);
           font-weight: 600;
           line-height: 1.15;
           color: #ffffff;
@@ -307,14 +307,8 @@ export default function OrderFlow() {
         .order-options {
           display: grid;
           gap: 12px;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
           margin-top: 18px;
-        }
-
-        @media (max-width: 599px) {
-          .order-options {
-            grid-template-columns: 1fr;
-          }
         }
 
         .order-opt {
@@ -333,6 +327,7 @@ export default function OrderFlow() {
           text-align: left;
           cursor: pointer;
           line-height: 1.3;
+          white-space: nowrap;
           transition: border-color 0.2s ease, background 0.2s ease;
         }
 
@@ -571,7 +566,7 @@ export default function OrderFlow() {
         }
       `}</style>
 
-      <div className="wrap">
+      <Container>
         <div className="order-layout">
           {/* Kolom Kiri: Copy ajakan & Email */}
           <div className="order-intro-col">
@@ -723,7 +718,7 @@ export default function OrderFlow() {
                       {recommended === p.id && <span className="order-pkg-rec">{t.recommended}</span>}
                       <span className="order-pkg-name">{p.name}</span>
                       <span className="order-pkg-price">
-                        {p.price ? `${packs.from} ${p.price}` : packs.contactPrice}
+                        {packs.contactPriceShort}
                       </span>
                     </button>
                   ))}
@@ -758,9 +753,7 @@ export default function OrderFlow() {
                   <div className="order-row">
                     <span className="order-row-label">{t.summaryPackage}</span>
                     <span className="order-row-value">
-                      {pkgItem
-                        ? `${pkgItem.name} · ${pkgItem.price ? `${packs.from} ${pkgItem.price}` : packs.contactPriceShort}`
-                        : ''}
+                      {pkgItem ? pkgItem.name : ''}
                     </span>
                     <button type="button" className="order-row-edit" onClick={() => goTo(3)}>
                       {t.change}
@@ -802,7 +795,7 @@ export default function OrderFlow() {
             )}
           </div>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

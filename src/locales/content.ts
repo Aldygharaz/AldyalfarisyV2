@@ -12,6 +12,11 @@ export const content = {
           "hint": "7 bisa dicoba"
         },
         {
+          "id": "keahlian",
+          "label": "Keahlian",
+          "hint": ""
+        },
+        {
           "id": "process",
           "label": "Cara kerja",
           "hint": "4 langkah"
@@ -23,8 +28,8 @@ export const content = {
         },
         {
           "id": "paket",
-          "label": "Harga",
-          "hint": "mulai Rp 499.000"
+          "label": "Paket",
+          "hint": ""
         },
         {
           "id": "faq",
@@ -517,7 +522,11 @@ export const content = {
           "items": [
             {
               "q": "Berapa biayanya? Takut mahal.",
-              "a": "Website usaha mulai dari Rp 499.000. Untuk aplikasi, harganya tergantung kebutuhan, jadi saya kasih gambaran setelah dengar cerita Anda. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan harganya saya sebut di depan."
+              "a": "Tergantung yang Anda butuhkan. Ceritakan usaha Anda di WhatsApp, saya tanya beberapa hal, lalu saya kirim gambaran harga tertulis. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan biayanya saya sebut di depan. Harga final selalu tertulis sebelum DP."
+            },
+            {
+              "q": "Kenapa harganya tidak ditulis di situs?",
+              "a": "Karena setiap usaha beda kebutuhannya. Saya lebih suka dengar dulu cara kerja Anda, lalu kirim gambaran harga tertulis yang jujur, daripada memasang angka yang ujungnya berubah."
             },
             {
               "q": "Bayarnya gimana? Harus lunas di depan?",
@@ -621,6 +630,10 @@ export const content = {
           "label": "Contoh Sistem"
         },
         {
+          "id": "keahlian",
+          "label": "Keahlian"
+        },
+        {
           "id": "process",
           "label": "Cara Kerja"
         },
@@ -630,7 +643,7 @@ export const content = {
         },
         {
           "id": "paket",
-          "label": "Harga"
+          "label": "Paket"
         },
         {
           "id": "faq",
@@ -693,7 +706,7 @@ export const content = {
       "items": [
         {
           "id": "toko",
-          "label": "Toko & minimarket",
+          "label": "Toko dan minimarket",
           "waName": "toko/minimarket",
           "projects": [
             "sokara-pos-evo",
@@ -707,7 +720,7 @@ export const content = {
         },
         {
           "id": "fnb",
-          "label": "Kafe, resto & F&B",
+          "label": "Kafe dan resto",
           "waName": "kafe/resto",
           "projects": [
             "sokara-pos-evo",
@@ -721,7 +734,7 @@ export const content = {
         },
         {
           "id": "klinik",
-          "label": "Klinik, spa & salon",
+          "label": "Klinik dan salon",
           "waName": "klinik/spa/salon",
           "projects": [
             "sokara-sanctuary",
@@ -735,7 +748,7 @@ export const content = {
         },
         {
           "id": "distributor",
-          "label": "Distributor & grosir",
+          "label": "Distributor dan grosir",
           "waName": "distributor/grosir",
           "projects": [
             "sokara-accounting",
@@ -749,7 +762,7 @@ export const content = {
         },
         {
           "id": "sekolah",
-          "label": "Sekolah & kursus",
+          "label": "Sekolah dan kursus",
           "waName": "sekolah/kursus",
           "projects": [
             "sokara-lms"
@@ -762,7 +775,7 @@ export const content = {
         },
         {
           "id": "online",
-          "label": "Brand & toko online",
+          "label": "Brand dan toko online",
           "waName": "brand/toko online",
           "projects": [
             "kavana-lifestyle"
@@ -779,12 +792,14 @@ export const content = {
       "label": "Tanya di WhatsApp"
     },
     "packages": {
-      "eyebrow": "Paket dan Harga",
+      "eyebrow": "Paket",
       "title": "Mulai dari yang paling Anda butuhkan",
-      "subtitle": "Harga final disepakati dulu di chat, setelah saya dengar cara kerja usaha Anda.",
-      "from": "Mulai dari",
+      "subtitle": "Harga dibahas di WhatsApp setelah saya dengar cara kerja usaha Anda. Harga final tertulis sebelum DP.",
       "contactPrice": "Hubungi saya untuk harga",
       "contactPriceShort": "harga dibahas di chat",
+      "askPrice": "Tanya harga paket ini",
+      "priceNote": "Harga lewat WhatsApp",
+      "priceSub": "Dibalas dengan gambaran tertulis",
       "choose": "Pilih paket ini",
       "example": "Lihat contoh website",
       "seeAll": "Lihat semua yang termasuk",
@@ -797,20 +812,17 @@ export const content = {
         {
           "id": "website",
           "name": "Website Usaha",
-          "price": "Rp 499.000",
           "desc": "Profil usaha atau landing page satu halaman, supaya pembeli percaya dan gampang menghubungi Anda.",
           "features": [
             "Rapi di layar HP, ada tombol WhatsApp dan lokasi usaha",
             "Satu putaran revisi besar sebelum diserahkan",
             "Biasanya selesai dalam beberapa hari kerja",
-            "Domain dan hosting dibahas terpisah, harganya jelas di depan",
             "Bisa dikembangkan jadi toko online nanti"
           ]
         },
         {
           "id": "aplikasi",
           "name": "Aplikasi Usaha",
-          "price": null,
           "desc": "Satu sistem untuk operasional harian, misalnya kasir, pembukuan, booking, atau jadwal karyawan.",
           "features": [
             "Satu sistem inti sesuai cara kerja Anda",
@@ -823,7 +835,6 @@ export const content = {
         {
           "id": "lengkap",
           "name": "Sistem Lengkap",
-          "price": null,
           "desc": "Beberapa sistem yang saling nyambung, untuk usaha dengan cabang atau tim yang lebih besar.",
           "features": [
             "Beberapa modul yang saling terhubung",
@@ -953,6 +964,11 @@ export const content = {
           "hint": "7 to try"
         },
         {
+          "id": "keahlian",
+          "label": "Skills",
+          "hint": ""
+        },
+        {
           "id": "process",
           "label": "How it works",
           "hint": "4 steps"
@@ -964,8 +980,8 @@ export const content = {
         },
         {
           "id": "paket",
-          "label": "Pricing",
-          "hint": "from Rp 499,000"
+          "label": "Packages",
+          "hint": ""
         },
         {
           "id": "faq",
@@ -1458,7 +1474,11 @@ export const content = {
           "items": [
             {
               "q": "How much does it cost? I'm afraid it's expensive.",
-              "a": "Business websites start from Rp 499.000. For apps, the price depends on what you need, so I'll give you a clear picture after hearing your story. You can start with a small version, no big commitment up front. Domain and hosting are priced separately, and I tell you that price up front."
+              "a": "It depends on what you need. Tell me about your business on WhatsApp, I will ask a few questions, then send you a written price estimate. You can start with a small version, no big commitment up front. Domain and hosting are billed separately, and I tell you that cost up front. The final price is always in writing before any deposit."
+            },
+            {
+              "q": "Why is the price not on the site?",
+              "a": "Because every business needs something different. I prefer to hear how you work first, then send an honest written estimate, rather than posting a number that ends up changing."
             },
             {
               "q": "How do I pay? Do I pay everything up front?",
@@ -1562,6 +1582,10 @@ export const content = {
           "label": "Sample Systems"
         },
         {
+          "id": "keahlian",
+          "label": "Skills"
+        },
+        {
           "id": "process",
           "label": "How It Works"
         },
@@ -1571,7 +1595,7 @@ export const content = {
         },
         {
           "id": "paket",
-          "label": "Pricing"
+          "label": "Packages"
         },
         {
           "id": "faq",
@@ -1597,12 +1621,16 @@ export const content = {
         "label": "Sample Systems"
       },
       {
+        "id": "keahlian",
+        "label": "Skills"
+      },
+      {
         "id": "process",
         "label": "The Process"
       },
       {
         "id": "paket",
-        "label": "Pricing"
+        "label": "Packages"
       },
       {
         "id": "pesan",
@@ -1634,7 +1662,7 @@ export const content = {
       "items": [
         {
           "id": "toko",
-          "label": "Shops & minimarkets",
+          "label": "Shops and minimarkets",
           "waName": "shop/minimarket",
           "projects": [
             "sokara-pos-evo",
@@ -1648,7 +1676,7 @@ export const content = {
         },
         {
           "id": "fnb",
-          "label": "Cafes, restaurants & F&B",
+          "label": "Cafes and restaurants",
           "waName": "cafe/restaurant",
           "projects": [
             "sokara-pos-evo",
@@ -1662,7 +1690,7 @@ export const content = {
         },
         {
           "id": "klinik",
-          "label": "Clinics, spas & salons",
+          "label": "Clinics and salons",
           "waName": "clinic/spa/salon",
           "projects": [
             "sokara-sanctuary",
@@ -1676,7 +1704,7 @@ export const content = {
         },
         {
           "id": "distributor",
-          "label": "Distributors & wholesalers",
+          "label": "Distributors and wholesalers",
           "waName": "distribution/wholesale",
           "projects": [
             "sokara-accounting",
@@ -1690,7 +1718,7 @@ export const content = {
         },
         {
           "id": "sekolah",
-          "label": "Schools & courses",
+          "label": "Schools and courses",
           "waName": "school/course",
           "projects": [
             "sokara-lms"
@@ -1703,7 +1731,7 @@ export const content = {
         },
         {
           "id": "online",
-          "label": "Brands & online stores",
+          "label": "Brands and online stores",
           "waName": "brand/online store",
           "projects": [
             "kavana-lifestyle"
@@ -1720,12 +1748,14 @@ export const content = {
       "label": "Ask on WhatsApp"
     },
     "packages": {
-      "eyebrow": "Packages and Pricing",
+      "eyebrow": "Packages",
       "title": "Start with what you need most",
-      "subtitle": "The final price is agreed in chat first, after I've heard how your business runs.",
-      "from": "Starts from",
+      "subtitle": "Pricing is discussed on WhatsApp after I hear how your business works. The final price is in writing before any deposit.",
       "contactPrice": "Contact me for pricing",
       "contactPriceShort": "price discussed in chat",
+      "askPrice": "Ask the price for this package",
+      "priceNote": "Price via WhatsApp",
+      "priceSub": "Answered with a written estimate",
       "choose": "Choose this package",
       "example": "See a sample website",
       "seeAll": "See everything included",
@@ -1738,20 +1768,17 @@ export const content = {
         {
           "id": "website",
           "name": "Business Website",
-          "price": "Rp 499.000",
           "desc": "A one-page business profile or landing page, so buyers trust you and can reach you easily.",
           "features": [
             "Looks clean on phones, with a WhatsApp button and business location",
             "One round of major revisions before handover",
             "Usually done within a few working days",
-            "Domain and hosting are discussed separately, with a clear price up front",
             "Can grow into an online store later"
           ]
         },
         {
           "id": "aplikasi",
           "name": "Business App",
-          "price": null,
           "desc": "One system for daily operations, such as point of sale, bookkeeping, bookings, or staff schedules.",
           "features": [
             "One core system built around how you work",
@@ -1764,7 +1791,6 @@ export const content = {
         {
           "id": "lengkap",
           "name": "Complete System",
-          "price": null,
           "desc": "Several connected systems, for businesses with branches or bigger teams.",
           "features": [
             "Several connected modules",
