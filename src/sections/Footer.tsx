@@ -4,6 +4,7 @@ import { content } from '../locales/content';
 import { scrollToSection, buildWaUrl } from '../lib/whatsapp';
 import { Section, Container } from '../ui';
 import LanguageToggle from '../components/LanguageToggle';
+import { Link } from '../lib/router';
 
 const SOCIAL_LINKS = [
   {
@@ -342,13 +343,13 @@ export default function Footer() {
                 </summary>
                 <div className="footer-demos-list">
                   {EXAMPLE_SYSTEMS.map((demo) => (
-                    <a
+                    <Link
                       key={demo.id}
-                      href={`/contoh/${demo.slug}`}
+                      href={locale === 'en' ? `/en/contoh/${demo.slug}` : `/contoh/${demo.slug}`}
                       className="footer-link"
                     >
                       {demo.label[locale]}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </details>
@@ -357,13 +358,13 @@ export default function Footer() {
                   {locale === 'en' ? 'Live Systems' : 'Contoh sistem'}
                 </p>
                 {EXAMPLE_SYSTEMS.map((demo) => (
-                  <a
+                  <Link
                     key={demo.id}
-                    href={`/contoh/${demo.slug}`}
+                    href={locale === 'en' ? `/en/contoh/${demo.slug}` : `/contoh/${demo.slug}`}
                     className="footer-link"
                   >
                     {demo.label[locale]}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>

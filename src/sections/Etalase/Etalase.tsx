@@ -9,6 +9,7 @@ import { track } from '../../lib/analytics';
 import { buildWaUrl } from '../../lib/whatsapp';
 import { checkDemos } from '../../lib/demoStatus';
 import { getDemoById } from '../../lib/demos';
+import { Link } from '../../lib/router';
 import BrowserFrame from './BrowserFrame';
 import UsahaPicker from './UsahaPicker';
 import StoryDrawer, { type ProjectData } from '../../components/StoryDrawer';
@@ -810,16 +811,15 @@ export default function Etalase() {
                   <span>{getDemoById(activeProject.id)?.hasTour ? t.btnTryTour : t.btnTry}</span>
                 </button>
 
-                <button
-                  type="button"
-                  className="btn-story-outline btn-read-case-study"
+                <Link
+                  href={locale === 'en' ? `/en/contoh/${getDemoById(activeProject.id)?.slug || 'kasir'}` : `/contoh/${getDemoById(activeProject.id)?.slug || 'kasir'}`}
+                  className="btn-read-case-study"
                   onClick={() => {
-                    setStoryProject(activeProject);
                     track('story_open', { project: activeProject.id });
                   }}
                 >
                   <span>{locale === 'en' ? 'Read case study →' : 'Baca studi kasusnya →'}</span>
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -978,18 +978,17 @@ export default function Etalase() {
                     <span>{getDemoById(proj.id)?.hasTour ? t.btnTryTour : t.btnTry}</span>
                   </button>
 
-                  <button
-                    type="button"
+                  <Link
+                    href={locale === 'en' ? `/en/contoh/${getDemoById(proj.id)?.slug || 'kasir'}` : `/contoh/${getDemoById(proj.id)?.slug || 'kasir'}`}
                     className="btn-read-case-study"
                     tabIndex={isCardActive ? 0 : -1}
                     style={{ justifyContent: 'center' }}
                     onClick={() => {
-                      setStoryProject(proj);
                       track('story_open', { project: proj.id });
                     }}
                   >
                     <span>{locale === 'en' ? 'Read case study →' : 'Baca studi kasusnya →'}</span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             );

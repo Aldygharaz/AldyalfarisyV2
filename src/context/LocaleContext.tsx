@@ -24,8 +24,11 @@ const getInitialLocale = (): Locale => {
   }
 };
 
-export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
+export function LocaleProvider({ children, initialLocale }: { children: React.ReactNode; initialLocale?: Locale }) {
+  const [locale, setLocaleState] = useState<Locale>(() => {
+    if (initialLocale) return initialLocale;
+    return getInitialLocale();
+  });
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
