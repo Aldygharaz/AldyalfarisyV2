@@ -538,7 +538,8 @@ export default function Etalase() {
           font-size: 14px;
           font-weight: 500;
           cursor: pointer;
-          padding: 8px 0;
+          min-height: 44px;
+          padding: 10px 14px;
           display: inline-flex;
           align-items: center;
           gap: 6px;

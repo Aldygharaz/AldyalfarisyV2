@@ -233,7 +233,7 @@ export default function IntroHero() {
         .hero-browser-url {
           margin-left: 8px;
           font-family: var(--font-mono);
-          font-size: 11.5px;
+          font-size: 13px;
           color: #AFC0DF;
         }
 
@@ -269,6 +269,7 @@ export default function IntroHero() {
           display: inline-flex;
           align-items: center;
           gap: 4px;
+          min-height: 44px;
         }
 
         .hero-caption-link:hover {
@@ -312,7 +313,7 @@ export default function IntroHero() {
         }
 
         .hero-overlap-sub {
-          font-size: 11.5px;
+          font-size: 13px;
           color: var(--abu);
           margin: 2px 0 0;
         }
@@ -354,7 +355,8 @@ export default function IntroHero() {
           gap: 6px;
           background: var(--kertas);
           border: 1px solid var(--garis);
-          padding: 6px 14px;
+          padding: 10px 16px;
+          min-height: 44px;
           border-radius: 999px;
           font-size: 13px;
           font-weight: 500;

@@ -184,6 +184,9 @@ export default function OrderFlow() {
           color: #ffffff;
           text-decoration: underline;
           text-underline-offset: 4px;
+          min-height: 44px;
+          display: inline-flex;
+          align-items: center;
         }
 
         .order-email-link:hover {
@@ -246,7 +249,7 @@ export default function OrderFlow() {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          font-size: 12px;
+          font-size: 13px;
           padding: 5px 10px;
           border-radius: 100px;
           background: #F1F5F9;
@@ -287,7 +290,10 @@ export default function OrderFlow() {
           font-weight: 600;
           text-decoration: underline;
           cursor: pointer;
-          padding: 2px 6px;
+          min-height: 44px;
+          display: inline-flex;
+          align-items: center;
+          padding: 8px 10px;
         }
 
         .order-q {
@@ -316,8 +322,8 @@ export default function OrderFlow() {
           align-items: center;
           justify-content: space-between;
           gap: 10px;
-          min-height: 52px;
-          padding: 10px 14px;
+          min-height: 48px;
+          padding: 12px 14px;
           border-radius: 12px;
           border: 1px solid var(--garis);
           background: #ffffff;
@@ -326,7 +332,7 @@ export default function OrderFlow() {
           font-weight: 500;
           text-align: left;
           cursor: pointer;
-          line-height: 1.3;
+          line-height: 1.5;
           white-space: nowrap;
           transition: border-color 0.2s ease, background 0.2s ease;
         }
@@ -471,7 +477,7 @@ export default function OrderFlow() {
         }
 
         .order-row-label {
-          font-size: 12px;
+          font-size: 13px;
           color: var(--abu);
           grid-column: 1 / 2;
         }

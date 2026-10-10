@@ -34,8 +34,8 @@ export function Chip({
       id={id}
       type="button"
       role={role}
-      aria-pressed={isPressed}
-      aria-selected={ariaSelected}
+      aria-pressed={role === 'tab' ? undefined : isPressed}
+      aria-selected={role === 'tab' ? (ariaSelected !== undefined ? ariaSelected : isPressed) : ariaSelected}
       disabled={disabled}
       onClick={onClick}
       className={`${styles.chip} ${isPressed ? styles.pressed : ''} ${toneClass} ${className}`.trim()}

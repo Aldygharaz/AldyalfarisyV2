@@ -31,14 +31,14 @@ export default function FloatingWhatsApp() {
   // Periksa apakah tombol interaktif lain berada di zona kanan bawah layar (mencegah tumpang tindih)
   useEffect(() => {
     const checkProximity = () => {
-      const bottomZone = window.innerHeight - 100;
-      const rightZone = window.innerWidth - 110;
+      const bottomZone = window.innerHeight - 85;
+      const rightZone = window.innerWidth - 85;
       const targets = document.querySelectorAll<HTMLElement>(
-        'a, button, input, select, [role="button"]'
+        'a, button, input, select, [role="button"], h2, h3, p, li'
       );
       let overlap = false;
       for (const el of targets) {
-        if (el.classList.contains('floating-wa') || el.closest('.floating-wa')) continue;
+        if (el.classList.contains('floating-wa') || el.closest('.floating-wa') || el.closest('header')) continue;
         const rect = el.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) continue;
         if (

@@ -4,6 +4,7 @@ import './App.css';
 import Navigation from './sections/Navigation';
 import IntroHero from './sections/IntroHero';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import WhatsAppModal from './ui/WhatsAppModal';
 import { SegmentProvider } from './context/SegmentContext';
 import { OrderProvider } from './context/OrderContext';
 import { ViewModeProvider } from './context/ViewModeContext';
@@ -70,6 +71,7 @@ function App() {
               <Footer />
             </Suspense>
             <FloatingWhatsApp />
+            <WhatsAppModal />
           </div>
         </OrderProvider>
       </SegmentProvider>

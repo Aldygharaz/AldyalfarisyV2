@@ -49,7 +49,7 @@ export default function Hitung() {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
             <Sparkles size={16} style={{ color: 'var(--biru)' }} />
-            <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--biru)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--biru)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
               {locale === 'en' ? 'Time Calculator' : 'Kalkulator Waktu'}
             </span>
           </div>
@@ -85,9 +85,9 @@ export default function Hitung() {
                 max="40"
                 value={hours}
                 onChange={(e) => setHours(Number(e.target.value))}
-                style={{ width: '100%', height: '8px', cursor: 'pointer', accentColor: 'var(--biru)' }}
+                style={{ width: '100%', minHeight: '44px', height: '44px', cursor: 'pointer', accentColor: 'var(--biru)' }}
               />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--abu)', marginTop: '4px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--abu)', marginTop: '4px' }}>
                 <span>1 jam</span>
                 <span>40 jam</span>
               </div>
@@ -111,9 +111,9 @@ export default function Hitung() {
                 max="20"
                 value={people}
                 onChange={(e) => setPeople(Number(e.target.value))}
-                style={{ width: '100%', height: '8px', cursor: 'pointer', accentColor: 'var(--biru)' }}
+                style={{ width: '100%', minHeight: '44px', height: '44px', cursor: 'pointer', accentColor: 'var(--biru)' }}
               />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--abu)', marginTop: '4px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--abu)', marginTop: '4px' }}>
                 <span>1 orang</span>
                 <span>20 orang</span>
               </div>
@@ -138,9 +138,9 @@ export default function Hitung() {
                 step="5"
                 value={share}
                 onChange={(e) => setShare(Number(e.target.value))}
-                style={{ width: '100%', height: '8px', cursor: 'pointer', accentColor: 'var(--biru)' }}
+                style={{ width: '100%', minHeight: '44px', height: '44px', cursor: 'pointer', accentColor: 'var(--biru)' }}
               />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--abu)', marginTop: '4px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--abu)', marginTop: '4px' }}>
                 <span>10%</span>
                 <span>80%</span>
               </div>
@@ -166,7 +166,7 @@ export default function Hitung() {
             <p style={{ fontSize: '15.5px', color: '#1E3A8A', margin: 0, lineHeight: 1.5, fontWeight: 500 }}>
               {savedText}
             </p>
-            <span style={{ fontSize: '12.5px', color: 'var(--abu)', fontStyle: 'italic' }}>
+            <span style={{ fontSize: '13px', color: 'var(--abu)', fontStyle: 'italic' }}>
               {t.note}
             </span>
 

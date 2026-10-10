@@ -72,6 +72,7 @@ export default function Footer() {
           display: flex;
           align-items: center;
           gap: 12px;
+          min-height: 44px;
           text-decoration: none;
           color: #ffffff;
         }
@@ -151,14 +152,15 @@ export default function Footer() {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          min-height: 32px;
-          line-height: 32px;
+          min-height: 44px;
+          line-height: 24px;
           white-space: nowrap;
           transition: color 0.18s ease;
         }
 
         .footer-social-link {
-          line-height: 32px;
+          min-height: 44px;
+          line-height: 24px;
           white-space: nowrap;
         }
 
@@ -196,6 +198,9 @@ export default function Footer() {
           font-weight: 600;
           color: #ffffff;
           user-select: none;
+          min-height: 44px;
+          display: flex;
+          align-items: center;
         }
 
         .footer-demos-list {
@@ -265,7 +270,8 @@ export default function Footer() {
           font-size: 13.5px;
           font-weight: 500;
           cursor: pointer;
-          padding: 6px 0;
+          min-height: 44px;
+          padding: 8px 12px;
           transition: color 0.18s ease;
         }
 

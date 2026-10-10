@@ -525,7 +525,7 @@ export const content = {
               "a": "Tergantung yang Anda butuhkan. Ceritakan usaha Anda di WhatsApp, saya tanya beberapa hal, lalu saya kirim gambaran harga tertulis. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan biayanya saya sebut di depan. Harga final selalu tertulis sebelum DP."
             },
             {
-              "q": "Kenapa harganya tidak ditulis di situs?",
+              "q": "Kenapa harganya tidak ditulis langsung di situs?",
               "a": "Karena setiap usaha beda kebutuhannya. Saya lebih suka dengar dulu cara kerja Anda, lalu kirim gambaran harga tertulis yang jujur, daripada memasang angka yang ujungnya berubah."
             },
             {
@@ -575,7 +575,7 @@ export const content = {
               "a": "Aplikasi siap pakai membuat Anda yang menyesuaikan diri dengan aplikasinya. Sistem yang dibuat khusus kebalikannya: sistemnya yang mengikuti cara kerja Anda. Kalau aplikasi yang sudah ada memang cocok, saya bilang apa adanya."
             },
             {
-              "q": "Data usaha saya nanti punya siapa?",
+              "q": "Data usaha dan transaksi saya nanti punya siapa?",
               "a": "Data usaha tetap milik Anda. Kode, akun hosting, dan domain diserahkan setelah pelunasan, dan ini ditulis di kesepakatan sebelum mulai kerja."
             },
             {
@@ -1477,7 +1477,7 @@ export const content = {
               "a": "It depends on what you need. Tell me about your business on WhatsApp, I will ask a few questions, then send you a written price estimate. You can start with a small version, no big commitment up front. Domain and hosting are billed separately, and I tell you that cost up front. The final price is always in writing before any deposit."
             },
             {
-              "q": "Why is the price not on the site?",
+              "q": "Why is the price not listed directly on the site?",
               "a": "Because every business needs something different. I prefer to hear how you work first, then send an honest written estimate, rather than posting a number that ends up changing."
             },
             {
@@ -1527,7 +1527,7 @@ export const content = {
               "a": "Off-the-shelf apps make you adjust how your business works to fit the app. A system built for you goes the other way: the app adapts to how you work. If an off-the-shelf app already suits you, I'll tell you so."
             },
             {
-              "q": "Who owns my business data?",
+              "q": "Who owns my business data and customer records?",
               "a": "Your business data stays yours. Code, hosting accounts, and domain are handed over after final payment, and this is written into the agreement before any work begins."
             },
             {

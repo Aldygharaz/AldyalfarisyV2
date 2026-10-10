@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import {
   WifiOff,
   Calculator,
@@ -161,8 +162,20 @@ export default function Keahlian() {
   const { locale } = useLocale();
   const { viewMode, setViewMode } = useViewMode();
   const { setTargetProjectId } = useSegment();
+  const [isSwActive, setIsSwActive] = useState(false);
 
   const isTech = viewMode === 'teknis';
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+      if (navigator.serviceWorker.controller) {
+        setIsSwActive(true);
+      }
+      navigator.serviceWorker.ready
+        .then(() => setIsSwActive(true))
+        .catch(() => {});
+    }
+  }, []);
 
   const handleOpenDemo = (projectId: string) => {
     setTargetProjectId(projectId);
@@ -319,7 +332,8 @@ export default function Keahlian() {
           font-size: 14px;
           font-weight: 600;
           cursor: pointer;
-          padding: 8px 0;
+          min-height: 44px;
+          padding: 8px 12px;
           transition: gap 0.18s ease;
         }
 
@@ -355,7 +369,8 @@ export default function Keahlian() {
           background: var(--kertas);
           border: 1px solid var(--garis);
           border-radius: 8px;
-          padding: 8px 16px;
+          min-height: 44px;
+          padding: 10px 16px;
           font-size: 13.5px;
           font-weight: 600;
           line-height: 20px;
@@ -406,6 +421,31 @@ export default function Keahlian() {
                   </>
                 ) : (
                   <p className="bento-desc">{cap.descOwner[locale]}</p>
+                )}
+
+                {cap.id === 'offline' && isSwActive && (
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '4px 10px',
+                      background: 'var(--biru-muda)',
+                      border: '1px solid rgba(37, 99, 235, 0.2)',
+                      borderRadius: '6px',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      color: 'var(--biru)',
+                      marginBottom: '12px',
+                      width: 'fit-content',
+                    }}
+                  >
+                    <span>
+                      {locale === 'en'
+                        ? 'Try turning off your internet, this site stays open.'
+                        : 'Coba matikan internet Anda, situs ini tetap terbuka.'}
+                    </span>
+                  </div>
                 )}
 
                 {cap.poster && (

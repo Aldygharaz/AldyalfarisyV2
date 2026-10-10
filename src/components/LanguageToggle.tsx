@@ -20,9 +20,9 @@ export default function LanguageToggle() {
           box-shadow: 0 1px 4px rgba(0,0,0,0.03);
         }
         .lang-btn {
-          min-height: 28px;
-          min-width: 36px;
-          padding: 4px 10px;
+          min-height: 44px;
+          min-width: 44px;
+          padding: 8px 14px;
           border-radius: 9999px;
           border: none;
           background: transparent;
@@ -32,12 +32,9 @@ export default function LanguageToggle() {
           font-size: 13px;
           font-weight: 600;
           line-height: 20px;
-        }
-        @media (pointer: coarse) {
-          .lang-btn {
-            min-height: 44px;
-            padding: 12px 12px;
-          }
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
         }
         .lang-btn:focus-visible {
           outline: 2px solid var(--accent-blue);

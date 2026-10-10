@@ -18,6 +18,7 @@ import BrowserFrame from '../sections/Etalase/BrowserFrame';
 import { WA_PHONE } from '../lib/whatsapp';
 import Navigation from '../sections/Navigation';
 import Footer from '../sections/Footer';
+import WhatsAppModal from '../ui/WhatsAppModal';
 
 interface CaseStudyPageProps {
   slug: string;
@@ -486,6 +487,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
       </main>
 
       <Footer />
+      <WhatsAppModal />
     </div>
   );
 }

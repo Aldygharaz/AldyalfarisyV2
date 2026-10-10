@@ -54,6 +54,81 @@ interface OrderMessageInput {
   problem: string;
 }
 
+export interface SmartWaOptions {
+  sumber: string;
+  demo?: string;
+  usaha?: string;
+  kebutuhan?: string;
+  paket?: string;
+  customText?: string;
+}
+
+// Simpan konteks interaksi pengunjung
+export function catatKonteksWa(key: 'demo' | 'usaha' | 'hitung' | 'paket', value: string) {
+  try {
+    sessionStorage.setItem(`sokara_wa_${key}`, value);
+  } catch {
+    // Abaikan jika private mode / SSR
+  }
+}
+
+export function ambilKonteksWa(key: 'demo' | 'usaha' | 'hitung' | 'paket'): string | null {
+  try {
+    return sessionStorage.getItem(`sokara_wa_${key}`);
+  } catch {
+    return null;
+  }
+}
+
+// Buka WhatsApp pintar (QR modal di desktop, direct link di HP)
+export function bukaWhatsApp(opts: SmartWaOptions) {
+  const { sumber, demo, usaha, kebutuhan, paket, customText } = opts;
+
+  // Catat analitik Vercel jika tersedia
+  try {
+    const w = window as unknown as { va?: (type: string, data: { name: string; data: Record<string, string> }) => void };
+    if (typeof w.va === 'function') {
+      w.va('event', { name: 'wa_klik', data: { sumber } });
+    }
+  } catch {
+    // abaikan analitik error
+  }
+
+  // Susun teks
+  let text = customText || '';
+  if (!text) {
+    if (demo) {
+      text = `Halo Aldy, saya baru lihat contoh ${demo} di web Anda. Bisa dibuat yang mirip untuk usaha saya? (web-kasus-${sumber})`;
+    } else if (paket) {
+      text = `Halo Aldy, saya tertarik dengan paket ${paket}. Boleh minta gambaran harga tertulisnya? (web-${sumber})`;
+    } else if (usaha) {
+      const kebutuhanPart = kebutuhan ? ` Kebutuhan saya: ${kebutuhan}.` : '';
+      text = `Halo Aldy, saya punya usaha ${usaha}.${kebutuhanPart} Saya mau tanya sistem yang cocok untuk usaha saya. (web-${sumber})`;
+    } else {
+      text = `Halo Aldy, saya pemilik usaha. Saya mau tanya soal sistem atau website untuk usaha saya. (web-${sumber})`;
+    }
+  }
+
+  const isDesktop = typeof window !== 'undefined' &&
+    window.innerWidth >= 1024 &&
+    window.matchMedia('(pointer: fine)').matches;
+
+  if (isDesktop) {
+    window.dispatchEvent(
+      new CustomEvent('open-wa-modal', {
+        detail: {
+          text,
+          phone: WA_PHONE,
+          source: sumber,
+        },
+      })
+    );
+  } else {
+    const url = `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+}
+
 export function buildPackageWaUrl(locale: Locale, packageId: PackageId, segment: SegmentId | null): string {
   const c = content[locale];
   const pkgItem = c.packages.items.find((p) => p.id === packageId);

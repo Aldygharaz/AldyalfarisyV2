@@ -269,7 +269,7 @@ export default function FAQ() {
                           aria-controls={`faq-a-${key}`}
                           onClick={() => setOpenKey(isOpen ? '' : key)}
                         >
-                          <span>{item.q}</span>
+                          <span>{item.q}{'\n'}</span>
                           <span className="faq-icon-box" aria-hidden="true">
                             {isOpen ? (
                               <ChevronUp className="w-4 h-4" />

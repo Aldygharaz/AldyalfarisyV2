@@ -91,7 +91,7 @@ export default function BrowserFrame({
         .browser-url-pill {
           margin-left: 14px;
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-          font-size: 12.5px;
+          font-size: 13px;
           color: #9FB2D9;
           background: #16285A;
           border-radius: 6px;
@@ -137,7 +137,7 @@ export default function BrowserFrame({
           -webkit-backdrop-filter: blur(8px);
           border: 1px solid var(--malam-garis);
           color: #ffffff;
-          font-size: 12.5px;
+          font-size: 13px;
           font-weight: 500;
           border-radius: 999px;
           padding: 5px 12px;
@@ -166,7 +166,7 @@ export default function BrowserFrame({
           -webkit-backdrop-filter: blur(8px);
           border: 1px solid rgba(255, 255, 255, 0.2);
           color: #ffffff;
-          font-size: 12px;
+          font-size: 13px;
           font-weight: 600;
           border-radius: 999px;
           padding: 5px 12px;
@@ -180,19 +180,19 @@ export default function BrowserFrame({
             padding: 0 10px;
           }
           .browser-url-pill {
-            font-size: 11px;
+            font-size: 13px;
             padding: 2px 8px;
           }
           .browser-badge-live {
             top: 10px;
             right: 10px;
-            font-size: 11px;
+            font-size: 13px;
             padding: 4px 10px;
           }
           .browser-badge-match {
             top: 10px;
             left: 10px;
-            font-size: 11px;
+            font-size: 13px;
             padding: 4px 10px;
           }
         }
@@ -221,7 +221,7 @@ export default function BrowserFrame({
               border: '1px solid rgba(255, 255, 255, 0.2)',
               borderRadius: '6px',
               color: '#ffffff',
-              fontSize: '12px',
+              fontSize: '13px',
               padding: '4px 10px',
               cursor: 'pointer',
             }}

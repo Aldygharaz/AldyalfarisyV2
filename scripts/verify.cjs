@@ -53,7 +53,7 @@ function finish(code, msg) {
 (async () => {
   run('Typecheck (tsc -b)', npx, ['tsc', '-b']);
   run('Lint (eslint)', npx, ['eslint', '.']);
-  run('Build (vite build)', npx, ['vite', 'build']);
+  run('Build SSG (prerender.mjs)', 'node', ['scripts/prerender.mjs']);
 
   process.stdout.write(`\n>>> Menyalakan preview di ${BASE}\n`);
   preview = spawn(npx, ['vite', 'preview', '--host', '127.0.0.1', '--port', PORT, '--strictPort'], {

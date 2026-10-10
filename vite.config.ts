@@ -1,11 +1,55 @@
 import path from 'path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
   base: '/',
-  plugins: [react()],
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon-32x32.png', 'apple-touch-icon-180x180.png', 'portrait.webp', 'portrait-about.webp'],
+      manifest: {
+        name: 'Aldy Alfarisy, Sokara',
+        short_name: 'Sokara',
+        description: 'Pembuat aplikasi dan website untuk usaha. Bandung, Indonesia.',
+        theme_color: '#0F1B2D',
+        background_color: '#0F1B2D',
+        display: 'standalone',
+        lang: 'id',
+        icons: [
+          {
+            src: '/android-chrome-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+          },
+          {
+            src: '/android-chrome-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+          },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/images/') || url.pathname.startsWith('/videos/'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'media-cache',
+              expiration: {
+                maxEntries: 40,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+        ],
+      },
+    }),
+  ],
   server: {
     port: 3000,
   },

@@ -141,6 +141,8 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
             text-decoration: none;
             color: inherit;
             flex-shrink: 0;
+            min-height: 44px;
+            padding: 3px 0;
           }
 
           .nav-mark {
@@ -237,7 +239,8 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
             color: var(--abu);
             border: 1px solid var(--garis);
             border-radius: 999px;
-            padding: 6px 12px;
+            min-height: 44px;
+            padding: 8px 14px;
             background: var(--putih);
             cursor: pointer;
             transition: all 0.2s ease;
@@ -270,6 +273,7 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
             font-weight: 600;
             font-size: 15px;
             border-radius: 999px;
+            min-height: 44px;
             padding: 10px 20px;
             text-decoration: none;
             transition: all 0.2s ease;
@@ -292,12 +296,12 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
             border: 1px solid var(--garis);
             background: var(--putih);
             border-radius: 999px;
+            min-height: 44px;
             padding: 9px 16px;
             font-weight: 600;
             font-size: 14px;
             color: var(--tinta);
             cursor: pointer;
-            min-height: 44px;
           }
 
           .main-nav-bar.is-dark .nav-menu-toggle {

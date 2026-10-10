@@ -100,7 +100,7 @@ export default function Packages() {
           border-radius: 100px;
           background: var(--biru);
           color: #fff;
-          font-size: 12px;
+          font-size: 13px;
           font-weight: 600;
           letter-spacing: 0.02em;
         }
@@ -191,7 +191,8 @@ export default function Packages() {
           color: var(--biru);
           background: none;
           border: none;
-          padding: 4px 0;
+          min-height: 44px;
+          padding: 8px 12px;
           cursor: pointer;
           margin-bottom: 24px;
           text-align: left;
@@ -268,7 +269,8 @@ export default function Packages() {
           border: none;
           cursor: pointer;
           white-space: nowrap;
-          padding: 6px 0;
+          min-height: 44px;
+          padding: 8px 12px;
         }
 
         .pkg-pay-toggle:hover {
