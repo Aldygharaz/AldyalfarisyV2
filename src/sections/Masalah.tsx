@@ -12,6 +12,7 @@ import { Section, Container, SectionHeader, Chip } from '../ui';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { useSegment, type SegmentId } from '../context/SegmentContext';
+import Hitung from './Hitung';
 import styles from './Masalah.module.css';
 
 const SEGMENT_ICONS: Record<SegmentId, React.ComponentType<{ size?: number }>> = {
@@ -191,6 +192,7 @@ export default function Masalah() {
             })}
           </div>
         </div>
+        <Hitung />
       </Container>
     </Section>
   );

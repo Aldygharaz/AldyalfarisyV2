@@ -152,7 +152,14 @@ export default function Footer() {
           align-items: center;
           gap: 6px;
           min-height: 32px;
+          line-height: 32px;
+          white-space: nowrap;
           transition: color 0.18s ease;
+        }
+
+        .footer-social-link {
+          line-height: 32px;
+          white-space: nowrap;
         }
 
         .footer-link:hover {
@@ -395,7 +402,7 @@ export default function Footer() {
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="footer-link footer-social-btn"
+                    className="footer-link footer-social-link"
                   >
                     <span>{soc.name}</span>
                     <ArrowUpRight size={13} style={{ opacity: 0.7 }} />
