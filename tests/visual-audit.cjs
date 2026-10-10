@@ -14,6 +14,9 @@
 //  6. foto orang yang bagian atasnya keluar dari panel (kepala terpotong)
 //  7. target sentuh < 44 px di HP
 //  8. teks lebih kecil dari 13 px
+//  9. (putaran 8) gambar rusak, aset yang ternyata HTML (fallback SPA), anchor #id tanpa target,
+//     label menu nav patah 2 baris, kontrol tanpa nama aksesibel, video yang gagal dimuat
+// Rute yang diaudit: AUDIT_ROUTES (default '/,/contoh/kasir,/contoh/booking-spa,/en,/en/contoh/kasir')
 // Setiap temuan diberi kotak merah di screenshot OUT_DIR/<lebar>-<n>.png
 
 const fs = require('fs');
@@ -119,6 +122,30 @@ async function audit(page, width) {
       const m = txt.match(/(Rp|IDR)\s?\d[\d.,]*|\b\d{2,3}[.,]000\b/);
       if (m) out.push({ level: 'error', rule: 'harga-tampil', msg: `ditemukan "${m[0]}"` });
     }
+    // 9a. gambar rusak (alt text tampil, kotak hitam)
+    for (const img of document.images) {
+      if (!visible(img)) continue;
+      if (img.complete && img.naturalWidth === 0) out.push({ level: 'error', rule: 'gambar-rusak', el: label(img) + ' ' + (img.currentSrc || img.src).replace(location.origin, ''), box: rect(img) });
+    }
+    // 9b. anchor #id yang targetnya tidak ada di halaman ini (tombol menu mati)
+    for (const a of document.querySelectorAll('a[href^="#"]')) {
+      const id = a.getAttribute('href').slice(1);
+      if (!id || !visible(a)) continue;
+      if (!document.getElementById(id)) out.push({ level: 'error', rule: 'anchor-mati', el: label(a) + ' -> #' + id, box: rect(a) });
+    }
+    // 9c. label menu navigasi atas tidak boleh patah 2 baris
+    for (const a of document.querySelectorAll('header a, nav a, .main-nav-bar a')) {
+      if (!visible(a) || a.getBoundingClientRect().top > 100) continue;
+      const lh = parseFloat(getComputedStyle(a).lineHeight) || parseFloat(getComputedStyle(a).fontSize) * 1.3;
+      const txt = (a.innerText || '').trim();
+      if (txt && !txt.includes('\n') && a.getBoundingClientRect().height > lh * 1.7 + 16) out.push({ level: 'error', rule: 'label-nav-patah', el: label(a), box: rect(a) });
+    }
+    // 9d. kontrol tanpa nama aksesibel
+    for (const b of document.querySelectorAll('button, a[href], [role="button"], [role="tab"]')) {
+      if (!visible(b) || b.closest('[inert],[aria-hidden="true"]')) continue;
+      const name = (b.innerText || b.textContent || b.getAttribute('aria-label') || b.getAttribute('title') || (b.querySelector('img[alt]') || {}).alt || '').trim();
+      if (!name) out.push({ level: 'error', rule: 'kontrol-tanpa-nama', el: b.outerHTML.slice(0, 90), box: rect(b) });
+    }
     // 3. label tombol patah/terpotong
     const btns = [...document.querySelectorAll('button, a[class*="btn"], a[class*="cta"], a[role="button"]')].filter(visible);
     for (const b of btns) {
@@ -211,24 +238,49 @@ async function overlapFloating(page) {
   return found;
 }
 
+// 9e. aset media yang dirujuk halaman harus benar-benar gambar/video (bukan index.html dari fallback SPA)
+async function mediaCheck(page) {
+  return page.evaluate(async () => {
+    const urls = new Set();
+    for (const img of document.images) if (img.currentSrc || img.src) urls.add(img.currentSrc || img.src);
+    for (const v of document.querySelectorAll('video')) { if (v.poster) urls.add(v.poster); for (const s of v.querySelectorAll('source')) urls.add(s.src); if (v.src) urls.add(v.src); }
+    for (const m of document.querySelectorAll('meta[property="og:image"]')) urls.add(m.content.replace(/^https?:\/\/[^/]+/, location.origin));
+    const out = [];
+    for (const u of urls) {
+      if (!u.startsWith(location.origin)) continue;
+      try {
+        const r = await fetch(u, { method: 'GET', headers: { Range: 'bytes=0-64' } });
+        const ct = r.headers.get('content-type') || '';
+        if (!r.ok && r.status !== 206) out.push({ level: 'error', rule: 'aset-404', msg: `${r.status} ${u.replace(location.origin, '')}` });
+        else if (!/^(image|video)\//.test(ct)) out.push({ level: 'error', rule: 'aset-bukan-media', msg: `${u.replace(location.origin, '')} dikirim sebagai "${ct}" (file tidak ada, server mengirim index.html)` });
+      } catch (e) { out.push({ level: 'error', rule: 'aset-gagal-diambil', msg: u }); }
+    }
+    return out;
+  });
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await puppeteer.launch({ executablePath: findChrome(), headless: 'new', args: ['--no-sandbox'] });
   const report = {};
   let errors = 0;
-  for (const w of WIDTHS) {
+  const ROUTES = (process.env.AUDIT_ROUTES || '/,/contoh/kasir,/contoh/booking-spa,/en,/en/contoh/kasir').split(',');
+  for (const route of ROUTES) for (const w of (route === '/' ? WIDTHS : [390, 1440])) {
     const page = await browser.newPage();
+    await page.setBypassServiceWorker(true);
     await page.evaluateOnNewDocument(() => { try { localStorage.setItem('sokara_lang', 'id'); } catch (e) {} });
     const mobile = w < 768;
     await page.setViewport({ width: w, height: mobile ? 844 : 900, isMobile: mobile, hasTouch: mobile });
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-    await page.goto(BASE, { waitUntil: 'networkidle0' });
+    await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 30000 }); await sleep(1500);
+    await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 4000 }).catch(() => {});
     // muat semua section lazy
     const H = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < H; y += 400) { await page.evaluate((y) => window.scrollTo(0, y), y); await sleep(60); }
     await page.evaluate(() => window.scrollTo(0, 0)); await sleep(500);
     let items = await audit(page, w);
     if (w < 1024) items = items.concat(await overlapFloating(page));
+    if (w === 390 || w === 1440) items = items.concat(await mediaCheck(page));
     // gabungkan duplikat
     const key = (i) => i.rule + '|' + (i.el || i.msg);
     const uniq = [...new Map(items.map((i) => [key(i), i])).values()];
@@ -239,7 +291,8 @@ async function overlapFloating(page) {
       const kecil = uniq.filter((i) => i.rule === 'teks-kecil');
       if (kecil.length > 5) for (const i of kecil) i.level = 'error';
     }
-    report[w] = uniq;
+    const tag = `${route}@${w}`;
+    report[tag] = uniq;
     errors += uniq.filter((i) => i.level === 'error').length;
     // screenshot dengan kotak merah
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -251,10 +304,10 @@ async function overlapFloating(page) {
         document.body.appendChild(d);
       }
     }, uniq.filter((i) => i.level === 'error' || i.rule === 'gambar-dipotong-cover'));
-    await page.screenshot({ path: path.join(OUT, `${w}.png`), fullPage: true });
+    await page.screenshot({ path: path.join(OUT, `${(route.replace(/\//g, '_') || '_')}-${w}.png`), fullPage: true });
     await page.close();
     const e = uniq.filter((i) => i.level === 'error'), wn = uniq.filter((i) => i.level === 'warn');
-    console.log(`\n== ${w}px: ${e.length} error, ${wn.length} peringatan`);
+    console.log(`\n== ${tag}: ${e.length} error, ${wn.length} peringatan`);
     for (const i of e) console.log('  ERROR', i.rule, i.el || i.msg || '', i.left !== undefined ? `(x=${i.left}, seharusnya ${i.seharusnya})` : '', i.gap !== undefined ? `(jarak ${i.gap}px, minimal ${i.minimal})` : '', i.lines ? `(${i.lines} baris)` : '', i.cutPx ? `(terpotong ${i.cutPx}px)` : '', i.floating ? `<- ${i.floating} @y${i.y}` : '');
     for (const i of wn.slice(0, 8)) console.log('  warn ', i.rule, i.el || '', i.size || i.fontSize || i.diffPct || i.pct || '');
     if (wn.length > 8) console.log(`  ... ${wn.length - 8} peringatan lain di laporan JSON`);

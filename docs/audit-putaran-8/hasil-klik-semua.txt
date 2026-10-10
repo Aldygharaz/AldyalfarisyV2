@@ -1,0 +1,63 @@
+
+== /@1440: 113 kontrol, 5 bermasalah, 0 error JS
+  GAGAL [nav] "Aldy Alfarisy Sokara, aplikasi untuk usaha" (#) -> TOMBOL MATI
+  GAGAL [footer] "Toko online" (/contoh/toko) -> MEMBUKA HALAMAN 404 (/contoh/toko)
+  GAGAL [footer] "Absensi dan gaji" (/contoh/absensi) -> MEMBUKA HALAMAN 404 (/contoh/absensi)
+  GAGAL [footer] "Booking spa" (/contoh/booking) -> MEMBUKA HALAMAN 404 (/contoh/booking)
+  GAGAL [footer] "Kelas online" (/contoh/kelas) -> MEMBUKA HALAMAN 404 (/contoh/kelas)
+
+== /@390: 91 kontrol, 1 bermasalah, 0 error JS
+  GAGAL [nav] "Aldy Alfarisy" (#) -> TOMBOL MATI
+
+== /contoh/kasir@1440: 40 kontrol, 23 bermasalah, 0 error JS
+  GAGAL [nav] "Aldy Alfarisy Sokara, aplikasi untuk usaha" (#) -> TOMBOL MATI
+  GAGAL [nav] "Contoh sistem" (#work) -> TOMBOL MATI
+  GAGAL [nav] "Keahlian" (#keahlian) -> TOMBOL MATI
+  GAGAL [nav] "Cara kerja" (#process) -> TOMBOL MATI
+  GAGAL [nav] "Tentang saya" (#about) -> TOMBOL MATI
+  GAGAL [nav] "Paket" (#paket) -> TOMBOL MATI
+  GAGAL [nav] "Tanya jawab" (#faq) -> TOMBOL MATI
+  GAGAL [nav] "Beranda" (/) -> TOMBOL MATI (tertutup oleh span.nav-mark "")
+  GAGAL [nav] "Contoh sistem" (/#work) -> TOMBOL MATI (tertutup oleh small. "Sokara, aplikasi untuk usaha")
+  GAGAL [footer] "Contoh sistem" (#work) -> TOMBOL MATI
+  GAGAL [footer] "Keahlian" (#keahlian) -> TOMBOL MATI
+  GAGAL [footer] "Cara kerja" (#process) -> TOMBOL MATI
+  GAGAL [footer] "Tentang saya" (#about) -> TOMBOL MATI
+  GAGAL [footer] "Paket" (#paket) -> TOMBOL MATI
+  GAGAL [footer] "Tanya jawab" (#faq) -> TOMBOL MATI
+  GAGAL [footer] "Toko online" (/contoh/toko) -> TOMBOL MATI
+  GAGAL [footer] "Pembukuan" (/contoh/pembukuan) -> TOMBOL MATI
+  GAGAL [footer] "Absensi dan gaji" (/contoh/absensi) -> TOMBOL MATI
+  GAGAL [footer] "Pelanggan (CRM)" (/contoh/pelanggan) -> TOMBOL MATI
+  GAGAL [footer] "Booking spa" (/contoh/booking) -> TOMBOL MATI
+  GAGAL [footer] "Kelas online" (/contoh/kelas) -> TOMBOL MATI
+  GAGAL [footer] "EN"  -> TOMBOL MATI
+  GAGAL [footer] "Kembali ke atas"  -> TOMBOL MATI
+
+== /contoh/kasir@390: 35 kontrol, 14 bermasalah, 0 error JS
+  GAGAL [nav] "Aldy Alfarisy" (#) -> TOMBOL MATI
+  GAGAL [nav] "Beranda" (/) -> TOMBOL MATI (tertutup oleh a.nav-brand "Aldy Alfarisy")
+  GAGAL [nav] "Contoh sistem" (/#work) -> TOMBOL MATI (tertutup oleh a.nav-brand "Aldy Alfarisy")
+  GAGAL [] "Buka Demo Sekarang"  -> TOMBOL MATI
+  GAGAL [] "Baca studi kasus" (/contoh/toko-online) -> TOMBOL MATI
+  GAGAL [footer] "Aldy Alfarisy Sokara, aplikasi untuk usaha" (#main) -> TOMBOL MATI
+  GAGAL [footer] "Contoh sistem" (#work) -> TOMBOL MATI
+  GAGAL [footer] "Keahlian" (#keahlian) -> TOMBOL MATI
+  GAGAL [footer] "Cara kerja" (#process) -> TOMBOL MATI
+  GAGAL [footer] "Paket" (#paket) -> TOMBOL MATI
+  GAGAL [footer] "Contoh sistem (7)"  -> TOMBOL MATI
+  GAGAL [footer] "Kelas online" (/contoh/kelas) -> TOMBOL MATI
+  GAGAL [footer] "EN"  -> TOMBOL MATI
+  GAGAL [footer] "Kembali ke atas"  -> TOMBOL MATI
+
+== /en@1440: 113 kontrol, 5 bermasalah, 0 error JS
+  GAGAL [nav] "Aldy Alfarisy Sokara, aplikasi untuk usaha" (#) -> TOMBOL MATI
+  GAGAL [footer] "Toko online" (/contoh/toko) -> MEMBUKA HALAMAN 404 (/contoh/toko)
+  GAGAL [footer] "Absensi dan gaji" (/contoh/absensi) -> MEMBUKA HALAMAN 404 (/contoh/absensi)
+  GAGAL [footer] "Booking spa" (/contoh/booking) -> MEMBUKA HALAMAN 404 (/contoh/booking)
+  GAGAL [footer] "Kelas online" (/contoh/kelas) -> MEMBUKA HALAMAN 404 (/contoh/kelas)
+
+== /en@390: 91 kontrol, 1 bermasalah, 0 error JS
+  GAGAL [nav] "Aldy Alfarisy" (#) -> TOMBOL MATI
+
+klik-semua: 49 masalah. Laporan: /tmp/claude-0/qa7/klik2/laporan.json

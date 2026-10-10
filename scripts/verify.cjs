@@ -51,8 +51,9 @@ function finish(code, msg) {
 }
 
 (async () => {
+  run('Cek aset, slug, nomor WA, teks terlarang (cek-aset)', 'node', ['scripts/cek-aset.cjs']);
   run('Typecheck (tsc -b)', npx, ['tsc', '-b']);
-  run('Lint (eslint)', npx, ['eslint', '.']);
+  run('Lint (eslint, peringatan dihitung gagal)', npx, ['eslint', '.', '--max-warnings=0']);
   run('Build SSG (prerender.mjs)', 'node', ['scripts/prerender.mjs']);
 
   process.stdout.write(`\n>>> Menyalakan preview di ${BASE}\n`);
@@ -67,7 +68,7 @@ function finish(code, msg) {
   run(`Audit tata letak (7 lebar layar${KETAT ? ', mode ketat' : ''})`, 'node', ['tests/visual-audit.cjs'], { ...env, AUDIT_KETAT: KETAT ? '1' : '' });
   if (KETAT) {
     const fs = require('fs');
-    for (const extra of ['tests/a11y.cjs', 'tests/routes.cjs', 'tests/visual-regression.cjs']) {
+    for (const extra of ['tests/a11y.cjs', 'tests/routes.cjs', 'tests/embed.cjs', 'tests/klik-semua.cjs', 'tests/visual-regression.cjs']) {
       if (fs.existsSync(path.join(ROOT, extra))) run(`Tes ${extra}`, 'node', [extra], env);
       else { results.push({ label: `Tes ${extra} (BELUM ADA)`, ok: false, ms: 0 }); finish(1, `${extra} wajib ada di putaran 7`); }
     }

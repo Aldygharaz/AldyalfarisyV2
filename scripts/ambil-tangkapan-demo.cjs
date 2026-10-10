@@ -1,0 +1,69 @@
+// Ambil tangkapan layar ASLI dari 7 demo yang sudah live, untuk hero, ubin Keahlian, dan halaman studi kasus.
+// Dijalankan di laptop (butuh internet). Hasil di-commit, build tidak bergantung pada skrip ini.
+//
+// Pakai: node scripts/ambil-tangkapan-demo.cjs            (semua demo)
+//        node scripts/ambil-tangkapan-demo.cjs kasir      (satu demo)
+//
+// Keluaran per demo (slug dari src/lib/demos.ts):
+//   public/images/kasus/<slug>/utama.webp      1600x1000 (dari viewport 1440x900, deviceScaleFactor 1.111)
+//   public/images/kasus/<slug>/utama-800.webp  800 lebar, untuk HP (srcset)
+//   public/images/kasus/<slug>/layar-2.webp, layar-3.webp (kalau LANGKAH diisi)
+//   public/images/kasus/<slug>/hp.webp         tangkapan viewport HP 390x844
+//
+// ATURAN: jangan mengedit gambar untuk mengganti angka atau teks. Kalau demo masih dolar/Inggris,
+// tetap ambil, lalu catat di status bahwa gambar diganti setelah demo dilokalkan (fase repo demo).
+
+const fs = require('fs');
+const path = require('path');
+const puppeteer = require('puppeteer');
+const sharp = require('sharp');
+
+const ROOT = path.join(__dirname, '..');
+const demosSrc = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'demos.ts'), 'utf8');
+const DEMOS = [...demosSrc.matchAll(/slug:\s*'([^']+)'[\s\S]*?url:\s*'([^']+)'/g)].map((m) => ({ slug: m[1], url: m[2] }));
+
+// Isi langkah per demo setelah membuka demonya sendiri: tiap langkah = { nama, aksi } dengan aksi berupa
+// fungsi yang dijalankan di halaman demo (klik menu, isi keranjang, dsb). Contoh untuk kasir di bawah.
+// Kalau kosong, hanya layar utama yang diambil.
+const LANGKAH = {
+  // kasir: [
+  //   { nama: 'layar-2', aksi: async (page) => { await page.click('[data-nav="stok"]'); } },
+  //   { nama: 'layar-3', aksi: async (page) => { await page.click('[data-nav="laporan"]'); } },
+  // ],
+};
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const only = process.argv[2];
+
+(async () => {
+  const browser = await puppeteer.launch({ headless: 'new' });
+  for (const d of DEMOS) {
+    if (only && d.slug !== only) continue;
+    const dir = path.join(ROOT, 'public', 'images', 'kasus', d.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    const page = await browser.newPage();
+    try {
+      await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1600 / 1440 });
+      const res = await page.goto(d.url, { waitUntil: 'networkidle2', timeout: 60000 });
+      if (!res || !res.ok()) throw new Error(`status ${res && res.status()}`);
+      await sleep(2500);
+      const buf = await page.screenshot({ type: 'png' });
+      await sharp(buf).resize(1600).webp({ quality: 80 }).toFile(path.join(dir, 'utama.webp'));
+      await sharp(buf).resize(800).webp({ quality: 78 }).toFile(path.join(dir, 'utama-800.webp'));
+      for (const l of LANGKAH[d.slug] || []) {
+        await l.aksi(page); await sleep(1500);
+        const b2 = await page.screenshot({ type: 'png' });
+        await sharp(b2).resize(1600).webp({ quality: 80 }).toFile(path.join(dir, `${l.nama}.webp`));
+      }
+      await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await page.goto(d.url, { waitUntil: 'networkidle2', timeout: 60000 }); await sleep(2000);
+      const b3 = await page.screenshot({ type: 'png' });
+      await sharp(b3).resize(780).webp({ quality: 78 }).toFile(path.join(dir, 'hp.webp'));
+      console.log(`OK   ${d.slug}  <- ${d.url}`);
+    } catch (e) {
+      console.log(`GAGAL ${d.slug}  <- ${d.url}  (${e.message}). Cek apakah URL demo ini benar dan sedang online.`);
+    }
+    await page.close();
+  }
+  await browser.close();
+})();

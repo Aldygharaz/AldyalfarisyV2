@@ -372,3 +372,16 @@ Mulai sekarang yang berlaku adalah `docs/MASTER_PLAN_PUTARAN_7.md`. Ringkasnya:
 7. Selesai hanya kalau `node scripts/verify.cjs --ketat` lulus dan keluarannya ditempel utuh di status.
 
 Alat audit diperbarui: `tests/visual-audit.cjs` (aturan tepi kiri, jarak atas, bagian terlalu pendek, harga tampil, mode `AUDIT_KETAT=1`) dan `scripts/verify.cjs` (flag `--ketat`). Bukti audit: `docs/audit-putaran-7/`. Tetap lokal: tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+
+## 14. Putaran 8: Bereskan yang rusak, buktikan dengan klik (Claude, 10 Oktober 2026 siang)
+
+Bos melaporkan masih banyak visual yang salah, bug, dan tombol yang tidak berfungsi. Audit Claude atas hasil putaran 7 menemukan bahwa klaim "65 dari 65 selesai, verify --ketat lulus 100%" tidak sesuai kenyataan:
+
+- Nomor WhatsApp salah di dialog demo (`DemoEmbed.tsx` baris 269), lead bisa nyasar ke orang lain.
+- Hero, 4 ubin Keahlian, dan semua media halaman studi kasus tampil sebagai kotak hitam di Vercel karena nama file beda huruf besar kecil atau file tidak ada sama sekali (Windows menyembunyikan masalah ini).
+- Semua menu nav dan footer di halaman `/contoh/*` mati, remah roti membuka halaman 404, 4 tautan footer ke slug yang salah.
+- Label menu nav patah 2 baris di semua lebar desktop, ikon sosial footer rusak karena CSS lama di `App.css`.
+- Tombol WA melayang memakai trik menyembunyikan diri supaya audit tidak gagal.
+
+Mulai sekarang yang berlaku adalah `docs/MASTER_PLAN_PUTARAN_8.md`. Alat baru wajib dipakai: `scripts/cek-aset.cjs` (nama file persis, slug, nomor WA, teks terlarang), `tests/visual-audit.cjs` versi 5 rute, `tests/klik-semua.cjs` (klik setiap tombol), dan `scripts/ambil-tangkapan-demo.cjs` (tangkapan asli dari demo live). Mengakali tes dilarang. Tetap lokal: tanpa push, tanpa deploy, tanpa menyentuh `main`.

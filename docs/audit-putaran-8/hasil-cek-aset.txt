@@ -1,0 +1,100 @@
+PERINGATAN DOMAIN-DEMO-DI-LUAR-demos.ts: pos.aldyalfarisy.my.id di src/lib/caseStudies.ts, src/lib/demos.ts, src/sections/Etalase/Etalase.tsx, src/sections/Work.tsx ; kavana.aldyalfarisy.my.id di src/lib/caseStudies.ts, src/lib/demos.ts, src/sections/Etalase/Etalase.tsx, src/sections/Work.tsx ; accounting.aldyalfarisy.my.id di src/lib/caseStudies.ts, src/lib/demos.ts ; hrms.aldyalfarisy.my.id di src/lib/caseStudies.ts, src/lib/demos.ts, src/sections/Etalase/Etalase.tsx, src/sections/Work.tsx ; crm.aldyalfarisy.my.id di src/lib/caseStudies.ts, src/lib/demos.ts, src/sections/Etalase/Etalase.tsx, src/sections/Work.tsx ; sanctuary.aldyalfarisy.my.id di src/lib/caseStudies.ts, src/lib/demos.ts ; lms.aldyalfarisy.my.id di src/lib/caseStudies.ts, src/lib/demos.ts, src/sections/Etalase/Etalase.tsx, src/sections/Work.tsx ; sokaraaccountingdemo.netlify.app di src/sections/Etalase/Etalase.tsx, src/sections/Work.tsx ; spa.aldyalfarisy.my.id di src/sections/Etalase/Etalase.tsx, src/sections/Work.tsx
+PERINGATAN KLAIM-LEMBUT "Instant" (src/lib/caseStudies.ts:90) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "Real-time" (src/lib/caseStudies.ts:102) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "Instant" (src/lib/caseStudies.ts:110) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "instan" (src/lib/caseStudies.ts:124) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "Instant" (src/lib/caseStudies.ts:124) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "instant" (src/lib/caseStudies.ts:137) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "instant" (src/lib/caseStudies.ts:197) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "Real-time" (src/lib/caseStudies.ts:296) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "instant" (src/lib/caseStudies.ts:296) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "instan" (src/lib/caseStudies.ts:304) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "Instant" (src/lib/caseStudies.ts:304) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "Instant" (src/lib/caseStudies.ts:307) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "instan" (src/lib/caseStudies.ts:310) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "Instant" (src/lib/caseStudies.ts:409) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "instan" (src/lib/caseStudies.ts:484) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "Instant" (src/lib/caseStudies.ts:485) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "Instant" (src/lib/caseStudies.ts:616) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "instan" (src/lib/caseStudies.ts:624) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "instant" (src/lib/caseStudies.ts:629) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "instan" (src/lib/caseStudies.ts:714) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KLAIM-LEMBUT "Instant" (src/lib/caseStudies.ts:714) pertimbangkan diganti kalimat yang bisa dibuktikan
+PERINGATAN KODE-MATI src/sections/Contact.tsx tidak diimpor di mana pun, hapus
+PERINGATAN KODE-MATI src/sections/Segments.tsx tidak diimpor di mana pun, hapus
+PERINGATAN KODE-MATI src/sections/Teknis.tsx tidak diimpor di mana pun, hapus
+PERINGATAN KODE-MATI src/sections/Work.tsx tidak diimpor di mana pun, hapus
+PERINGATAN KODE-MATI src/components/SideNav.tsx tidak diimpor di mana pun, hapus
+ERROR ASET-HILANG /videos/pos.webm  (src/lib/caseStudies.ts:58)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/pos.mp4  (src/lib/caseStudies.ts:59)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/pos-hero.webp  (src/lib/caseStudies.ts:60)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/pos-hero.webp  (src/lib/caseStudies.ts:94)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/pos-hero.webp  (src/lib/caseStudies.ts:106)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/pos-hero.webp  (src/lib/caseStudies.ts:117)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/kavana.webm  (src/lib/caseStudies.ts:157)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/kavana.mp4  (src/lib/caseStudies.ts:158)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/kavana-hero.webp  (src/lib/caseStudies.ts:159)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/kavana-hero.webp  (src/lib/caseStudies.ts:193)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/kavana-hero.webp  (src/lib/caseStudies.ts:205)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/kavana-hero.webp  (src/lib/caseStudies.ts:216)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/accounting.webm  (src/lib/caseStudies.ts:256)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/accounting.mp4  (src/lib/caseStudies.ts:257)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/accounting-hero.webp  (src/lib/caseStudies.ts:258)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/accounting-hero.webp  (src/lib/caseStudies.ts:292)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/accounting-hero.webp  (src/lib/caseStudies.ts:303)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/accounting-hero.webp  (src/lib/caseStudies.ts:314)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/hrms.webm  (src/lib/caseStudies.ts:354)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/hrms.mp4  (src/lib/caseStudies.ts:355)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/hrms-hero.webp  (src/lib/caseStudies.ts:356)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/hrms-hero.webp  (src/lib/caseStudies.ts:390)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/hrms-hero.webp  (src/lib/caseStudies.ts:402)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/hrms-hero.webp  (src/lib/caseStudies.ts:413)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/crm.webm  (src/lib/caseStudies.ts:453)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/crm.mp4  (src/lib/caseStudies.ts:454)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/crm-hero.webp  (src/lib/caseStudies.ts:455)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/crm-hero.webp  (src/lib/caseStudies.ts:489)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/crm-hero.webp  (src/lib/caseStudies.ts:500)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/crm-hero.webp  (src/lib/caseStudies.ts:511)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/sanctuary.webm  (src/lib/caseStudies.ts:551)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/sanctuary.mp4  (src/lib/caseStudies.ts:552)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/sanctuary-hero.webp  (src/lib/caseStudies.ts:553)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/sanctuary-hero.webp  (src/lib/caseStudies.ts:587)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/sanctuary-hero.webp  (src/lib/caseStudies.ts:598)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/sanctuary-hero.webp  (src/lib/caseStudies.ts:609)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/lms.webm  (src/lib/caseStudies.ts:649)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/lms.mp4  (src/lib/caseStudies.ts:650)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/lms-hero.webp  (src/lib/caseStudies.ts:651)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/lms-hero.webp  (src/lib/caseStudies.ts:685)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/lms-hero.webp  (src/lib/caseStudies.ts:696)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /images/work/lms-hero.webp  (src/lib/caseStudies.ts:707)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/Sokara-accounting.webm  (src/sections/Etalase/Etalase.tsx:98)  -> yang ada: /videos/Sokara-Accounting.webm (beda huruf besar/kecil, RUSAK di Vercel)
+ERROR ASET-HILANG /videos/Sokara-accounting.mp4  (src/sections/Etalase/Etalase.tsx:99)  -> yang ada: /videos/Sokara-Accounting.mp4 (beda huruf besar/kecil, RUSAK di Vercel)
+ERROR ASET-HILANG /videos/Sokara-accounting-poster.webp  (src/sections/Etalase/Etalase.tsx:100)  -> yang ada: /videos/Sokara-Accounting-poster.webp (beda huruf besar/kecil, RUSAK di Vercel)
+ERROR ASET-HILANG /videos/Sokara-accounting-poster.webp  (src/sections/Keahlian.tsx:72)  -> yang ada: /videos/Sokara-Accounting-poster.webp (beda huruf besar/kecil, RUSAK di Vercel)
+ERROR ASET-HILANG /videos/Sokara-sanctuary-poster.webp  (src/sections/Keahlian.tsx:93)  -> file tidak ada sama sekali
+ERROR ASET-HILANG /videos/Sokara-hrms-poster.webp  (src/sections/Keahlian.tsx:135)  -> yang ada: /videos/Sokara-HRMS-poster.webp (beda huruf besar/kecil, RUSAK di Vercel)
+ERROR ASET-HILANG /videos/Sokara-lms-poster.webp  (src/sections/Keahlian.tsx:156)  -> yang ada: /videos/Sokara-LMS-poster.webp (beda huruf besar/kecil, RUSAK di Vercel)
+ERROR SLUG-TIDAK-TERDAFTAR slug 'toko'  (src/sections/Footer.tsx:26)  slug sah: kasir, toko-online, pembukuan, absensi-gaji, pelanggan, booking-spa, kelas-online
+ERROR SLUG-TIDAK-TERDAFTAR slug 'absensi'  (src/sections/Footer.tsx:28)  slug sah: kasir, toko-online, pembukuan, absensi-gaji, pelanggan, booking-spa, kelas-online
+ERROR SLUG-TIDAK-TERDAFTAR slug 'booking'  (src/sections/Footer.tsx:30)  slug sah: kasir, toko-online, pembukuan, absensi-gaji, pelanggan, booking-spa, kelas-online
+ERROR SLUG-TIDAK-TERDAFTAR slug 'kelas'  (src/sections/Footer.tsx:31)  slug sah: kasir, toko-online, pembukuan, absensi-gaji, pelanggan, booking-spa, kelas-online
+ERROR SLUG-TIDAK-TERDAFTAR slug 'booking'  (src/sections/Keahlian.tsx:77)  slug sah: kasir, toko-online, pembukuan, absensi-gaji, pelanggan, booking-spa, kelas-online
+ERROR SLUG-TIDAK-TERDAFTAR slug 'toko'  (src/sections/Keahlian.tsx:98)  slug sah: kasir, toko-online, pembukuan, absensi-gaji, pelanggan, booking-spa, kelas-online
+ERROR SLUG-TIDAK-TERDAFTAR slug 'absensi'  (src/sections/Keahlian.tsx:119)  slug sah: kasir, toko-online, pembukuan, absensi-gaji, pelanggan, booking-spa, kelas-online
+ERROR SLUG-TIDAK-TERDAFTAR slug 'kelas'  (src/sections/Keahlian.tsx:140)  slug sah: kasir, toko-online, pembukuan, absensi-gaji, pelanggan, booking-spa, kelas-online
+ERROR NOMOR-WA-GANDA 6281410538887 (8x, mis. src/lib/whatsapp.ts:5) vs 6282215161044 (1x, mis. src/ui/DemoEmbed.tsx:269)
+ERROR EMAIL-GANDA aldyalfarisy24@gmail.com (7x, mis. src/locales/content.ts:44) vs halo@aldyalfarisy.my.id (1x, mis. src/sections/Footer.tsx:399)
+ERROR TEKS-TERLARANG "—"  (src/entry-server.tsx:35)  pageTitle = `${caseData.caseTitle[locale]} — Aldy Alfarisy`;
+ERROR TEKS-TERLARANG "100%"  (src/lib/caseStudies.ts:90)  en: ['Instant barcode entry', 'Runs 100% offline', 'Zero cloud latency'],
+ERROR TEKS-TERLARANG "Zero"  (src/lib/caseStudies.ts:90)  en: ['Instant barcode entry', 'Runs 100% offline', 'Zero cloud latency'],
+ERROR TEKS-TERLARANG "mutlak"  (src/lib/caseStudies.ts:282)  id: 'Setiap entri buku besar divalidasi presisi desimal tanpa pembulatan mengambang javascript (IEEE
+ERROR TEKS-TERLARANG "10,000+"  (src/lib/caseStudies.ts:288)  en: ['Unbalanced journals blocked', 'Tamper-evident ledger', 'Smooth on 10,000+ entries'],
+ERROR TEKS-TERLARANG "zero"  (src/lib/caseStudies.ts:566)  en: 'Treatment suites run at peak occupancy with zero room friction or scheduling overlaps.',
+ERROR TEKS-TERLARANG "zero"  (src/lib/caseStudies.ts:578)  en: 'Booking algorithms run mathematical intersection sets across both staff and room availability t
+ERROR TEKS-TERLARANG "Zero"  (src/lib/caseStudies.ts:583)  en: ['Zero room overlap', 'Automated waitlist fills', 'Streamlined staff shifts'],
+ERROR TEKS-TERLARANG "zero"  (src/lib/caseStudies.ts:664)  en: 'Exam sessions run smoothly with zero data loss or connection panic.',
+ERROR TEKS-TERLARANG "Zero"  (src/lib/caseStudies.ts:681)  en: ['Zero quiz data loss', 'Four clean role tiers', 'Smooth lesson playback'],
+ERROR TEKS-TERLARANG "zero"  (src/lib/caseStudies.ts:727)  'Notice the local auto-save status ensuring zero data loss.',
+ERROR TEKS-TERLARANG "—"  (src/pages/CaseStudyPage.tsx:36)  const pageTitle = `${caseData.caseTitle[locale]} — Aldy Alfarisy`;
+
+cek-aset: 71 error, 27 peringatan

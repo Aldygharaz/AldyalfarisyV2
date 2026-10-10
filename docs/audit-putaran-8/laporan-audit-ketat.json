@@ -1,0 +1,3714 @@
+{
+ "/@360": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img.hero-slide-img \"Kasir offline\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 21,
+    "y": 862,
+    "w": 318,
+    "h": 164
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Pembukuan yang rapi dan saling cocok\" /videos/Sokara-accounting-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 5859,
+    "w": 268,
+    "h": 150
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Booking yang tidak bentrok\" /videos/Sokara-sanctuary-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 6342,
+    "w": 268,
+    "h": 150
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Absensi, gaji, dan data operasional\" /videos/Sokara-hrms-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 7361,
+    "w": 268,
+    "h": 150
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kelas online dan materi belajar\" /videos/Sokara-lms-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 7844,
+    "w": 268,
+    "h": 150
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kasir\" class=\"footer-link\">Kasir offline</a>",
+   "box": {
+    "x": 69,
+    "y": 20261,
+    "w": 230,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/toko\" class=\"footer-link\">Toko online</a>",
+   "box": {
+    "x": 69,
+    "y": 20315,
+    "w": 230,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pembukuan\" class=\"footer-link\">Pembukuan</a>",
+   "box": {
+    "x": 69,
+    "y": 20369,
+    "w": 230,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/absensi\" class=\"footer-link\">Absensi dan gaji</a>",
+   "box": {
+    "x": 69,
+    "y": 20423,
+    "w": 230,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pelanggan\" class=\"footer-link\">Pelanggan (CRM)</a>",
+   "box": {
+    "x": 69,
+    "y": 20477,
+    "w": 230,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/booking\" class=\"footer-link\">Booking spa</a>",
+   "box": {
+    "x": 69,
+    "y": 20531,
+    "w": 230,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kelas\" class=\"footer-link\">Kelas online</a>",
+   "box": {
+    "x": 69,
+    "y": 20585,
+    "w": 230,
+    "h": 44
+   }
+  }
+ ],
+ "/@390": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img.hero-slide-img \"Kasir offline\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 21,
+    "y": 833,
+    "w": 348,
+    "h": 183
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Pembukuan yang rapi dan saling cocok\" /videos/Sokara-accounting-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 5739,
+    "w": 298,
+    "h": 167
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Booking yang tidak bentrok\" /videos/Sokara-sanctuary-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 6240,
+    "w": 298,
+    "h": 167
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Absensi, gaji, dan data operasional\" /videos/Sokara-hrms-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 7292,
+    "w": 298,
+    "h": 167
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kelas online dan materi belajar\" /videos/Sokara-lms-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 7792,
+    "w": 298,
+    "h": 167
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kasir\" class=\"footer-link\">Kasir offline</a>",
+   "box": {
+    "x": 69,
+    "y": 19877,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/toko\" class=\"footer-link\">Toko online</a>",
+   "box": {
+    "x": 69,
+    "y": 19931,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pembukuan\" class=\"footer-link\">Pembukuan</a>",
+   "box": {
+    "x": 69,
+    "y": 19985,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/absensi\" class=\"footer-link\">Absensi dan gaji</a>",
+   "box": {
+    "x": 69,
+    "y": 20039,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pelanggan\" class=\"footer-link\">Pelanggan (CRM)</a>",
+   "box": {
+    "x": 69,
+    "y": 20093,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/booking\" class=\"footer-link\">Booking spa</a>",
+   "box": {
+    "x": 69,
+    "y": 20147,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kelas\" class=\"footer-link\">Kelas online</a>",
+   "box": {
+    "x": 69,
+    "y": 20201,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/pos-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/kavana-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/accounting-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/hrms-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/crm-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/sanctuary-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/lms-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-sanctuary-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-hrms-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-lms-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting.webm dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting.mp4 dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  }
+ ],
+ "/@768": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img.hero-slide-img \"Kasir offline\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 33,
+    "y": 639,
+    "w": 702,
+    "h": 404
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Pembukuan yang rapi dan saling cocok\" /videos/Sokara-accounting-poster.webp",
+   "box": {
+    "x": 58,
+    "y": 5623,
+    "w": 652,
+    "h": 366
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Booking yang tidak bentrok\" /videos/Sokara-sanctuary-poster.webp",
+   "box": {
+    "x": 58,
+    "y": 6281,
+    "w": 652,
+    "h": 366
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Absensi, gaji, dan data operasional\" /videos/Sokara-hrms-poster.webp",
+   "box": {
+    "x": 58,
+    "y": 7643,
+    "w": 652,
+    "h": 366
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kelas online dan materi belajar\" /videos/Sokara-lms-poster.webp",
+   "box": {
+    "x": 58,
+    "y": 8301,
+    "w": 652,
+    "h": 366
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kasir\" class=\"footer-link\">Kasir offline</a>",
+   "box": {
+    "x": 81,
+    "y": 19204,
+    "w": 606,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/toko\" class=\"footer-link\">Toko online</a>",
+   "box": {
+    "x": 81,
+    "y": 19258,
+    "w": 606,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pembukuan\" class=\"footer-link\">Pembukuan</a>",
+   "box": {
+    "x": 81,
+    "y": 19312,
+    "w": 606,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/absensi\" class=\"footer-link\">Absensi dan gaji</a>",
+   "box": {
+    "x": 81,
+    "y": 19366,
+    "w": 606,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pelanggan\" class=\"footer-link\">Pelanggan (CRM)</a>",
+   "box": {
+    "x": 81,
+    "y": 19420,
+    "w": 606,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/booking\" class=\"footer-link\">Booking spa</a>",
+   "box": {
+    "x": 81,
+    "y": 19474,
+    "w": 606,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kelas\" class=\"footer-link\">Kelas online</a>",
+   "box": {
+    "x": 81,
+    "y": 19528,
+    "w": 606,
+    "h": 44
+   }
+  }
+ ],
+ "/@1024": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img.hero-slide-img \"Kasir offline\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 559,
+    "y": 233,
+    "w": 424,
+    "h": 230
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Pembukuan yang rapi dan saling cocok\" /videos/Sokara-accounting-poster.webp",
+   "box": {
+    "x": 631,
+    "y": 4351,
+    "w": 327,
+    "h": 183
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Booking yang tidak bentrok\" /videos/Sokara-sanctuary-poster.webp",
+   "box": {
+    "x": 631,
+    "y": 4854,
+    "w": 327,
+    "h": 183
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Absensi, gaji, dan data operasional\" /videos/Sokara-hrms-poster.webp",
+   "box": {
+    "x": 389,
+    "y": 5427,
+    "w": 247,
+    "h": 138
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kelas online dan materi belajar\" /videos/Sokara-lms-poster.webp",
+   "box": {
+    "x": 711,
+    "y": 5427,
+    "w": 247,
+    "h": 138
+   }
+  }
+ ],
+ "/@1280": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img.hero-slide-img \"Kasir offline\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 692,
+    "y": 214,
+    "w": 507,
+    "h": 282
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Pembukuan yang rapi dan saling cocok\" /videos/Sokara-accounting-poster.webp",
+   "box": {
+    "x": 773,
+    "y": 4269,
+    "w": 401,
+    "h": 225
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Booking yang tidak bentrok\" /videos/Sokara-sanctuary-poster.webp",
+   "box": {
+    "x": 773,
+    "y": 4812,
+    "w": 401,
+    "h": 225
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Absensi, gaji, dan data operasional\" /videos/Sokara-hrms-poster.webp",
+   "box": {
+    "x": 487,
+    "y": 5404,
+    "w": 305,
+    "h": 171
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kelas online dan materi belajar\" /videos/Sokara-lms-poster.webp",
+   "box": {
+    "x": 869,
+    "y": 5404,
+    "w": 305,
+    "h": 171
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Contoh sistem\"",
+   "box": {
+    "x": 329,
+    "y": 6,
+    "w": 106,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Keahlian\"",
+   "box": {
+    "x": 441,
+    "y": 6,
+    "w": 81,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Cara kerja\"",
+   "box": {
+    "x": 528,
+    "y": 6,
+    "w": 82,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tentang saya\"",
+   "box": {
+    "x": 616,
+    "y": 6,
+    "w": 100,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Paket\"",
+   "box": {
+    "x": 723,
+    "y": 6,
+    "w": 61,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tanya jawab\"",
+   "box": {
+    "x": 790,
+    "y": 6,
+    "w": 95,
+    "h": 59
+   }
+  }
+ ],
+ "/@1440": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img.hero-slide-img \"Kasir offline\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 772,
+    "y": 214,
+    "w": 507,
+    "h": 282
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Pembukuan yang rapi dan saling cocok\" /videos/Sokara-accounting-poster.webp",
+   "box": {
+    "x": 853,
+    "y": 4269,
+    "w": 401,
+    "h": 225
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Booking yang tidak bentrok\" /videos/Sokara-sanctuary-poster.webp",
+   "box": {
+    "x": 853,
+    "y": 4812,
+    "w": 401,
+    "h": 225
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Absensi, gaji, dan data operasional\" /videos/Sokara-hrms-poster.webp",
+   "box": {
+    "x": 567,
+    "y": 5404,
+    "w": 305,
+    "h": 171
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kelas online dan materi belajar\" /videos/Sokara-lms-poster.webp",
+   "box": {
+    "x": 949,
+    "y": 5404,
+    "w": 305,
+    "h": 171
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Contoh sistem\"",
+   "box": {
+    "x": 409,
+    "y": 6,
+    "w": 106,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Keahlian\"",
+   "box": {
+    "x": 521,
+    "y": 6,
+    "w": 81,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Cara kerja\"",
+   "box": {
+    "x": 608,
+    "y": 6,
+    "w": 82,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tentang saya\"",
+   "box": {
+    "x": 696,
+    "y": 6,
+    "w": 100,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Paket\"",
+   "box": {
+    "x": 803,
+    "y": 6,
+    "w": 61,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tanya jawab\"",
+   "box": {
+    "x": 870,
+    "y": 6,
+    "w": 95,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/pos-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/kavana-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/accounting-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/hrms-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/crm-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/sanctuary-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/lms-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-sanctuary-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-hrms-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-lms-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting.webm dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting.mp4 dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  }
+ ],
+ "/@1920": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img.hero-slide-img \"Kasir offline\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 1012,
+    "y": 214,
+    "w": 507,
+    "h": 282
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Pembukuan yang rapi dan saling cocok\" /videos/Sokara-accounting-poster.webp",
+   "box": {
+    "x": 1093,
+    "y": 4269,
+    "w": 401,
+    "h": 225
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Booking yang tidak bentrok\" /videos/Sokara-sanctuary-poster.webp",
+   "box": {
+    "x": 1093,
+    "y": 4812,
+    "w": 401,
+    "h": 225
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Absensi, gaji, dan data operasional\" /videos/Sokara-hrms-poster.webp",
+   "box": {
+    "x": 807,
+    "y": 5404,
+    "w": 305,
+    "h": 171
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kelas online dan materi belajar\" /videos/Sokara-lms-poster.webp",
+   "box": {
+    "x": 1189,
+    "y": 5404,
+    "w": 305,
+    "h": 171
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Contoh sistem\"",
+   "box": {
+    "x": 649,
+    "y": 6,
+    "w": 106,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Keahlian\"",
+   "box": {
+    "x": 761,
+    "y": 6,
+    "w": 81,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Cara kerja\"",
+   "box": {
+    "x": 848,
+    "y": 6,
+    "w": 82,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tentang saya\"",
+   "box": {
+    "x": 936,
+    "y": 6,
+    "w": 100,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Paket\"",
+   "box": {
+    "x": 1043,
+    "y": 6,
+    "w": 61,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tanya jawab\"",
+   "box": {
+    "x": 1110,
+    "y": 6,
+    "w": 95,
+    "h": 59
+   }
+  }
+ ],
+ "/contoh/kasir@390": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Layar kasir utama\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 37,
+    "y": 1437,
+    "w": 246,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Manajemen stok dan auto-fix\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 37,
+    "y": 1641,
+    "w": 246,
+    "h": 53
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Ringkasan penjualan harian\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 37,
+    "y": 1846,
+    "w": 246,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Contoh sistem\" -> #work",
+   "box": {
+    "x": 52,
+    "y": 3512,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Keahlian\" -> #keahlian",
+   "box": {
+    "x": 52,
+    "y": 3566,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Cara kerja\" -> #process",
+   "box": {
+    "x": 52,
+    "y": 3620,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tentang saya\" -> #about",
+   "box": {
+    "x": 52,
+    "y": 3674,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Paket\" -> #paket",
+   "box": {
+    "x": 52,
+    "y": 3728,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tanya jawab\" -> #faq",
+   "box": {
+    "x": 52,
+    "y": 3782,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kasir\" class=\"footer-link\">Kasir offline</a>",
+   "box": {
+    "x": 69,
+    "y": 3919,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/toko\" class=\"footer-link\">Toko online</a>",
+   "box": {
+    "x": 69,
+    "y": 3973,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pembukuan\" class=\"footer-link\">Pembukuan</a>",
+   "box": {
+    "x": 69,
+    "y": 4027,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/absensi\" class=\"footer-link\">Absensi dan gaji</a>",
+   "box": {
+    "x": 69,
+    "y": 4081,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pelanggan\" class=\"footer-link\">Pelanggan (CRM)</a>",
+   "box": {
+    "x": 69,
+    "y": 4135,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/booking\" class=\"footer-link\">Booking spa</a>",
+   "box": {
+    "x": 69,
+    "y": 4189,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kelas\" class=\"footer-link\">Kelas online</a>",
+   "box": {
+    "x": 69,
+    "y": 4243,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-tombol-patah",
+   "el": "button._button_1c2kr_1._utama_1c2kr_52 \"Buka Demo Sekarang\"",
+   "box": {
+    "x": 45,
+    "y": 2487,
+    "w": 178,
+    "h": 52
+   }
+  },
+  {
+   "level": "error",
+   "rule": "target-sentuh-kecil",
+   "el": "a \"Beranda\"",
+   "size": "53x21",
+   "box": {
+    "x": 20,
+    "y": 40,
+    "w": 53,
+    "h": 21
+   }
+  },
+  {
+   "level": "error",
+   "rule": "target-sentuh-kecil",
+   "el": "a \"Contoh sistem\"",
+   "size": "92x21",
+   "box": {
+    "x": 103,
+    "y": 40,
+    "w": 92,
+    "h": 21
+   }
+  },
+  {
+   "level": "error",
+   "rule": "target-sentuh-kecil",
+   "el": "a \"Baca studi kasus\"",
+   "size": "300x21",
+   "box": {
+    "x": 45,
+    "y": 3078,
+    "w": 300,
+    "h": 21
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Toko dan Minimarket\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 51,
+    "y": 89,
+    "w": 126,
+    "h": 19
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "div \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 147,
+    "y": 1847,
+    "w": 26,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "div \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 221,
+    "y": 1443,
+    "w": 26,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 10.5,
+   "box": {
+    "x": 37,
+    "y": 1938,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 10.5,
+   "box": {
+    "x": 37,
+    "y": 1556,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"React 19\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1673,
+    "w": 66,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Zustand\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1706,
+    "w": 64,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"IndexedDB\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1738,
+    "w": 80,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"PWA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1771,
+    "w": 45,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Tailwind CSS\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1804,
+    "w": 78,
+    "h": 45
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Brand dan Toko Online\"",
+   "fontSize": 12,
+   "box": {
+    "x": 45,
+    "y": 2775,
+    "w": 141,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Distributor dan Grosir\"",
+   "fontSize": 12,
+   "box": {
+    "x": 45,
+    "y": 2965,
+    "w": 135,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/pos-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/pos.webm dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/pos.mp4 dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  }
+ ],
+ "/contoh/kasir@1440": [
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2 \"1. Situasinya\"",
+   "gap": 64,
+   "minimal": 72,
+   "box": {
+    "x": 160,
+    "y": 1188,
+    "w": 733,
+    "h": 24
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2 \"Contoh sistem lain yang mirip\"",
+   "gap": 65,
+   "minimal": 72,
+   "box": {
+    "x": 160,
+    "y": 2558,
+    "w": 1120,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Layar kasir utama\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 177,
+    "y": 1558,
+    "w": 699,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Manajemen stok dan auto-fix\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 177,
+    "y": 1740,
+    "w": 699,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Ringkasan penjualan harian\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 177,
+    "y": 1896,
+    "w": 699,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Contoh sistem\" -> #work",
+   "box": {
+    "x": 409,
+    "y": 6,
+    "w": 106,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Keahlian\" -> #keahlian",
+   "box": {
+    "x": 521,
+    "y": 6,
+    "w": 81,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Cara kerja\" -> #process",
+   "box": {
+    "x": 608,
+    "y": 6,
+    "w": 82,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Tentang saya\" -> #about",
+   "box": {
+    "x": 696,
+    "y": 6,
+    "w": 100,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Paket\" -> #paket",
+   "box": {
+    "x": 803,
+    "y": 6,
+    "w": 61,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Tanya jawab\" -> #faq",
+   "box": {
+    "x": 870,
+    "y": 6,
+    "w": 95,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Contoh sistem\" -> #work",
+   "box": {
+    "x": 637,
+    "y": 3009,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Keahlian\" -> #keahlian",
+   "box": {
+    "x": 637,
+    "y": 3063,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Cara kerja\" -> #process",
+   "box": {
+    "x": 637,
+    "y": 3117,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tentang saya\" -> #about",
+   "box": {
+    "x": 637,
+    "y": 3171,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Paket\" -> #paket",
+   "box": {
+    "x": 637,
+    "y": 3225,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tanya jawab\" -> #faq",
+   "box": {
+    "x": 637,
+    "y": 3279,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Contoh sistem\"",
+   "box": {
+    "x": 409,
+    "y": 6,
+    "w": 106,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Keahlian\"",
+   "box": {
+    "x": 521,
+    "y": 6,
+    "w": 81,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Cara kerja\"",
+   "box": {
+    "x": 608,
+    "y": 6,
+    "w": 82,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tentang saya\"",
+   "box": {
+    "x": 696,
+    "y": 6,
+    "w": 100,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Paket\"",
+   "box": {
+    "x": 803,
+    "y": 6,
+    "w": 61,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tanya jawab\"",
+   "box": {
+    "x": 870,
+    "y": 6,
+    "w": 95,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-tombol-patah",
+   "el": "button._button_1c2kr_1._utama_1c2kr_52 \"Buka Demo Sekarang\"",
+   "box": {
+    "x": 185,
+    "y": 2353,
+    "w": 178,
+    "h": 52
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Toko dan Minimarket\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 191,
+    "y": 89,
+    "w": 126,
+    "h": 19
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "div \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 514,
+    "y": 1898,
+    "w": 26,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "div \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 723,
+    "y": 1563,
+    "w": 26,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 10.5,
+   "box": {
+    "x": 177,
+    "y": 1967,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 10.5,
+   "box": {
+    "x": 177,
+    "y": 1655,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"React 19\"",
+   "fontSize": 12,
+   "box": {
+    "x": 954,
+    "y": 1606,
+    "w": 66,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Zustand\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1026,
+    "y": 1606,
+    "w": 64,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"IndexedDB\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1096,
+    "y": 1606,
+    "w": 80,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"PWA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1182,
+    "y": 1606,
+    "w": 45,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Tailwind CSS\"",
+   "fontSize": 12,
+   "box": {
+    "x": 954,
+    "y": 1638,
+    "w": 92,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Brand dan Toko Online\"",
+   "fontSize": 12,
+   "box": {
+    "x": 185,
+    "y": 2641,
+    "w": 141,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Distributor dan Grosir\"",
+   "fontSize": 12,
+   "box": {
+    "x": 755,
+    "y": 2641,
+    "w": 135,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/pos-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/pos.webm dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/pos.mp4 dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  }
+ ],
+ "/contoh/booking-spa@390": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kalender jadwal reservasi klinik\" /images/work/sanctuary-hero.webp",
+   "box": {
+    "x": 37,
+    "y": 1444,
+    "w": 246,
+    "h": 53
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Form reservasi tamu dan layanan\" /images/work/sanctuary-hero.webp",
+   "box": {
+    "x": 37,
+    "y": 1668,
+    "w": 246,
+    "h": 53
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Daftar tunggu antrean otomatis\" /images/work/sanctuary-hero.webp",
+   "box": {
+    "x": 37,
+    "y": 1872,
+    "w": 246,
+    "h": 53
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Contoh sistem\" -> #work",
+   "box": {
+    "x": 52,
+    "y": 3538,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Keahlian\" -> #keahlian",
+   "box": {
+    "x": 52,
+    "y": 3592,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Cara kerja\" -> #process",
+   "box": {
+    "x": 52,
+    "y": 3646,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tentang saya\" -> #about",
+   "box": {
+    "x": 52,
+    "y": 3700,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Paket\" -> #paket",
+   "box": {
+    "x": 52,
+    "y": 3754,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tanya jawab\" -> #faq",
+   "box": {
+    "x": 52,
+    "y": 3808,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kasir\" class=\"footer-link\">Kasir offline</a>",
+   "box": {
+    "x": 69,
+    "y": 3945,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/toko\" class=\"footer-link\">Toko online</a>",
+   "box": {
+    "x": 69,
+    "y": 3999,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pembukuan\" class=\"footer-link\">Pembukuan</a>",
+   "box": {
+    "x": 69,
+    "y": 4053,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/absensi\" class=\"footer-link\">Absensi dan gaji</a>",
+   "box": {
+    "x": 69,
+    "y": 4107,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pelanggan\" class=\"footer-link\">Pelanggan (CRM)</a>",
+   "box": {
+    "x": 69,
+    "y": 4161,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/booking\" class=\"footer-link\">Booking spa</a>",
+   "box": {
+    "x": 69,
+    "y": 4215,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kelas\" class=\"footer-link\">Kelas online</a>",
+   "box": {
+    "x": 69,
+    "y": 4269,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-tombol-patah",
+   "el": "button._button_1c2kr_1._utama_1c2kr_52 \"Buka Demo Sekarang\"",
+   "box": {
+    "x": 45,
+    "y": 2513,
+    "w": 178,
+    "h": 52
+   }
+  },
+  {
+   "level": "error",
+   "rule": "target-sentuh-kecil",
+   "el": "a \"Beranda\"",
+   "size": "53x21",
+   "box": {
+    "x": 20,
+    "y": 40,
+    "w": 53,
+    "h": 21
+   }
+  },
+  {
+   "level": "error",
+   "rule": "target-sentuh-kecil",
+   "el": "a \"Contoh sistem\"",
+   "size": "92x21",
+   "box": {
+    "x": 103,
+    "y": 40,
+    "w": 92,
+    "h": 21
+   }
+  },
+  {
+   "level": "error",
+   "rule": "target-sentuh-kecil",
+   "el": "a \"Baca studi kasus\"",
+   "size": "300x21",
+   "box": {
+    "x": 45,
+    "y": 3103,
+    "w": 300,
+    "h": 21
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Klinik, Salon, dan Spa\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 51,
+    "y": 89,
+    "w": 130,
+    "h": 19
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "div \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 147,
+    "y": 1896,
+    "w": 26,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 10.5,
+   "box": {
+    "x": 37,
+    "y": 1991,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"React 19\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1777,
+    "w": 66,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"TypeScript\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1810,
+    "w": 79,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Constraint Engine\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1843,
+    "w": 78,
+    "h": 45
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Tailwind CSS\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1894,
+    "w": 78,
+    "h": 45
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Resto, Kafe, dan Klinik\"",
+   "fontSize": 12,
+   "box": {
+    "x": 45,
+    "y": 2801,
+    "w": 141,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Distributor, B2B, dan Jasa\"",
+   "fontSize": 12,
+   "box": {
+    "x": 45,
+    "y": 3011,
+    "w": 162,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/sanctuary-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/sanctuary.webm dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/sanctuary.mp4 dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  }
+ ],
+ "/contoh/booking-spa@1440": [
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2 \"1. Situasinya\"",
+   "gap": 64,
+   "minimal": 72,
+   "box": {
+    "x": 160,
+    "y": 1241,
+    "w": 733,
+    "h": 24
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2 \"Contoh sistem lain yang mirip\"",
+   "gap": 65,
+   "minimal": 72,
+   "box": {
+    "x": 160,
+    "y": 2579,
+    "w": 1120,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kalender jadwal reservasi klinik\" /images/work/sanctuary-hero.webp",
+   "box": {
+    "x": 177,
+    "y": 1610,
+    "w": 699,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Form reservasi tamu dan layanan\" /images/work/sanctuary-hero.webp",
+   "box": {
+    "x": 177,
+    "y": 1767,
+    "w": 699,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Daftar tunggu antrean otomatis\" /images/work/sanctuary-hero.webp",
+   "box": {
+    "x": 177,
+    "y": 1923,
+    "w": 699,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Contoh sistem\" -> #work",
+   "box": {
+    "x": 409,
+    "y": 6,
+    "w": 106,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Keahlian\" -> #keahlian",
+   "box": {
+    "x": 521,
+    "y": 6,
+    "w": 81,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Cara kerja\" -> #process",
+   "box": {
+    "x": 608,
+    "y": 6,
+    "w": 82,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Tentang saya\" -> #about",
+   "box": {
+    "x": 696,
+    "y": 6,
+    "w": 100,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Paket\" -> #paket",
+   "box": {
+    "x": 803,
+    "y": 6,
+    "w": 61,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Tanya jawab\" -> #faq",
+   "box": {
+    "x": 870,
+    "y": 6,
+    "w": 95,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Contoh sistem\" -> #work",
+   "box": {
+    "x": 637,
+    "y": 3030,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Keahlian\" -> #keahlian",
+   "box": {
+    "x": 637,
+    "y": 3084,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Cara kerja\" -> #process",
+   "box": {
+    "x": 637,
+    "y": 3138,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tentang saya\" -> #about",
+   "box": {
+    "x": 637,
+    "y": 3192,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Paket\" -> #paket",
+   "box": {
+    "x": 637,
+    "y": 3246,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tanya jawab\" -> #faq",
+   "box": {
+    "x": 637,
+    "y": 3300,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Contoh sistem\"",
+   "box": {
+    "x": 409,
+    "y": 6,
+    "w": 106,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Keahlian\"",
+   "box": {
+    "x": 521,
+    "y": 6,
+    "w": 81,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Cara kerja\"",
+   "box": {
+    "x": 608,
+    "y": 6,
+    "w": 82,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tentang saya\"",
+   "box": {
+    "x": 696,
+    "y": 6,
+    "w": 100,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Paket\"",
+   "box": {
+    "x": 803,
+    "y": 6,
+    "w": 61,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tanya jawab\"",
+   "box": {
+    "x": 870,
+    "y": 6,
+    "w": 95,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-tombol-patah",
+   "el": "button._button_1c2kr_1._utama_1c2kr_52 \"Buka Demo Sekarang\"",
+   "box": {
+    "x": 185,
+    "y": 2374,
+    "w": 178,
+    "h": 52
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Klinik, Salon, dan Spa\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 191,
+    "y": 89,
+    "w": 130,
+    "h": 19
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "div \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 514,
+    "y": 1928,
+    "w": 26,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 10.5,
+   "box": {
+    "x": 177,
+    "y": 1994,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"React 19\"",
+   "fontSize": 12,
+   "box": {
+    "x": 954,
+    "y": 1679,
+    "w": 66,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"TypeScript\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1026,
+    "y": 1679,
+    "w": 79,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Constraint Engine\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1112,
+    "y": 1679,
+    "w": 119,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Tailwind CSS\"",
+   "fontSize": 12,
+   "box": {
+    "x": 954,
+    "y": 1712,
+    "w": 92,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Resto, Kafe, dan Klinik\"",
+   "fontSize": 12,
+   "box": {
+    "x": 185,
+    "y": 2662,
+    "w": 141,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Distributor, B2B, dan Jasa\"",
+   "fontSize": 12,
+   "box": {
+    "x": 755,
+    "y": 2662,
+    "w": 162,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/sanctuary-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/sanctuary.webm dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/sanctuary.mp4 dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  }
+ ],
+ "/en@390": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img.hero-slide-img \"Kasir offline\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 21,
+    "y": 833,
+    "w": 348,
+    "h": 183
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Pembukuan yang rapi dan saling cocok\" /videos/Sokara-accounting-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 5739,
+    "w": 298,
+    "h": 167
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Booking yang tidak bentrok\" /videos/Sokara-sanctuary-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 6240,
+    "w": 298,
+    "h": 167
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Absensi, gaji, dan data operasional\" /videos/Sokara-hrms-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 7292,
+    "w": 298,
+    "h": 167
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kelas online dan materi belajar\" /videos/Sokara-lms-poster.webp",
+   "box": {
+    "x": 46,
+    "y": 7792,
+    "w": 298,
+    "h": 167
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kasir\" class=\"footer-link\">Kasir offline</a>",
+   "box": {
+    "x": 69,
+    "y": 19877,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/toko\" class=\"footer-link\">Toko online</a>",
+   "box": {
+    "x": 69,
+    "y": 19931,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pembukuan\" class=\"footer-link\">Pembukuan</a>",
+   "box": {
+    "x": 69,
+    "y": 19985,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/absensi\" class=\"footer-link\">Absensi dan gaji</a>",
+   "box": {
+    "x": 69,
+    "y": 20039,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pelanggan\" class=\"footer-link\">Pelanggan (CRM)</a>",
+   "box": {
+    "x": 69,
+    "y": 20093,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/booking\" class=\"footer-link\">Booking spa</a>",
+   "box": {
+    "x": 69,
+    "y": 20147,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kelas\" class=\"footer-link\">Kelas online</a>",
+   "box": {
+    "x": 69,
+    "y": 20201,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/pos-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/kavana-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/accounting-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/hrms-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/crm-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/sanctuary-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/lms-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-sanctuary-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-hrms-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-lms-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting.webm dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting.mp4 dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  }
+ ],
+ "/en@1440": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img.hero-slide-img \"Kasir offline\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 772,
+    "y": 214,
+    "w": 507,
+    "h": 282
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Pembukuan yang rapi dan saling cocok\" /videos/Sokara-accounting-poster.webp",
+   "box": {
+    "x": 853,
+    "y": 4269,
+    "w": 401,
+    "h": 225
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Booking yang tidak bentrok\" /videos/Sokara-sanctuary-poster.webp",
+   "box": {
+    "x": 853,
+    "y": 4812,
+    "w": 401,
+    "h": 225
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Absensi, gaji, dan data operasional\" /videos/Sokara-hrms-poster.webp",
+   "box": {
+    "x": 567,
+    "y": 5404,
+    "w": 305,
+    "h": 171
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Kelas online dan materi belajar\" /videos/Sokara-lms-poster.webp",
+   "box": {
+    "x": 949,
+    "y": 5404,
+    "w": 305,
+    "h": 171
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Contoh sistem\"",
+   "box": {
+    "x": 409,
+    "y": 6,
+    "w": 106,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Keahlian\"",
+   "box": {
+    "x": 521,
+    "y": 6,
+    "w": 81,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Cara kerja\"",
+   "box": {
+    "x": 608,
+    "y": 6,
+    "w": 82,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tentang saya\"",
+   "box": {
+    "x": 696,
+    "y": 6,
+    "w": 100,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Paket\"",
+   "box": {
+    "x": 803,
+    "y": 6,
+    "w": 61,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tanya jawab\"",
+   "box": {
+    "x": 870,
+    "y": 6,
+    "w": 95,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/pos-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/kavana-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/accounting-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/hrms-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/crm-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/sanctuary-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/lms-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-sanctuary-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-hrms-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-lms-poster.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting.webm dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/Sokara-accounting.mp4 dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  }
+ ],
+ "/en/contoh/kasir@390": [
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Main POS cashier interface\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 37,
+    "y": 1383,
+    "w": 246,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Stock overview and inventory quick fix\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 37,
+    "y": 1587,
+    "w": 246,
+    "h": 53
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Daily sales closing summary\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 37,
+    "y": 1791,
+    "w": 246,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Contoh sistem\" -> #work",
+   "box": {
+    "x": 52,
+    "y": 3457,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Keahlian\" -> #keahlian",
+   "box": {
+    "x": 52,
+    "y": 3511,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Cara kerja\" -> #process",
+   "box": {
+    "x": 52,
+    "y": 3565,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tentang saya\" -> #about",
+   "box": {
+    "x": 52,
+    "y": 3619,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Paket\" -> #paket",
+   "box": {
+    "x": 52,
+    "y": 3673,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tanya jawab\" -> #faq",
+   "box": {
+    "x": 52,
+    "y": 3727,
+    "w": 131,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kasir\" class=\"footer-link\">Kasir offline</a>",
+   "box": {
+    "x": 69,
+    "y": 3864,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/toko\" class=\"footer-link\">Toko online</a>",
+   "box": {
+    "x": 69,
+    "y": 3918,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pembukuan\" class=\"footer-link\">Pembukuan</a>",
+   "box": {
+    "x": 69,
+    "y": 3972,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/absensi\" class=\"footer-link\">Absensi dan gaji</a>",
+   "box": {
+    "x": 69,
+    "y": 4026,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/pelanggan\" class=\"footer-link\">Pelanggan (CRM)</a>",
+   "box": {
+    "x": 69,
+    "y": 4080,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/booking\" class=\"footer-link\">Booking spa</a>",
+   "box": {
+    "x": 69,
+    "y": 4134,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "kontrol-tanpa-nama",
+   "el": "<a href=\"/contoh/kelas\" class=\"footer-link\">Kelas online</a>",
+   "box": {
+    "x": 69,
+    "y": 4188,
+    "w": 252,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-tombol-patah",
+   "el": "button._button_1c2kr_1._utama_1c2kr_52 \"Open Demo View\"",
+   "box": {
+    "x": 45,
+    "y": 2411,
+    "w": 150,
+    "h": 52
+   }
+  },
+  {
+   "level": "error",
+   "rule": "target-sentuh-kecil",
+   "el": "a \"Home\"",
+   "size": "38x21",
+   "box": {
+    "x": 20,
+    "y": 40,
+    "w": 38,
+    "h": 21
+   }
+  },
+  {
+   "level": "error",
+   "rule": "target-sentuh-kecil",
+   "el": "a \"Live Systems\"",
+   "size": "84x21",
+   "box": {
+    "x": 88,
+    "y": 40,
+    "w": 84,
+    "h": 21
+   }
+  },
+  {
+   "level": "error",
+   "rule": "target-sentuh-kecil",
+   "el": "a \"View case study\"",
+   "size": "300x21",
+   "box": {
+    "x": 45,
+    "y": 3022,
+    "w": 300,
+    "h": 21
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Retail & Supermarket\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 51,
+    "y": 89,
+    "w": 126,
+    "h": 19
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "div \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 147,
+    "y": 1793,
+    "w": 26,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "div \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 221,
+    "y": 1388,
+    "w": 26,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 10.5,
+   "box": {
+    "x": 37,
+    "y": 1884,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 10.5,
+   "box": {
+    "x": 37,
+    "y": 1502,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"React 19\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1703,
+    "w": 66,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Zustand\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1735,
+    "w": 64,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"IndexedDB\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1768,
+    "w": 80,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"PWA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1800,
+    "w": 45,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Tailwind CSS\"",
+   "fontSize": 12,
+   "box": {
+    "x": 361,
+    "y": 1833,
+    "w": 78,
+    "h": 45
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"E-Commerce Brands\"",
+   "fontSize": 12,
+   "box": {
+    "x": 45,
+    "y": 2699,
+    "w": 128,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Distributors & Wholesalers\"",
+   "fontSize": 12,
+   "box": {
+    "x": 45,
+    "y": 2909,
+    "w": 167,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/pos-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/pos.webm dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/pos.mp4 dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  }
+ ],
+ "/en/contoh/kasir@1440": [
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2 \"1. The Situation\"",
+   "gap": 64,
+   "minimal": 72,
+   "box": {
+    "x": 160,
+    "y": 1241,
+    "w": 733,
+    "h": 24
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2 \"Other Systems You Might Explore\"",
+   "gap": 65,
+   "minimal": 72,
+   "box": {
+    "x": 160,
+    "y": 2584,
+    "w": 1120,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Main POS cashier interface\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 177,
+    "y": 1583,
+    "w": 699,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Stock overview and inventory quick fix\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 177,
+    "y": 1766,
+    "w": 699,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "gambar-rusak",
+   "el": "img \"Daily sales closing summary\" /images/work/pos-hero.webp",
+   "box": {
+    "x": 177,
+    "y": 1922,
+    "w": 699,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Contoh sistem\" -> #work",
+   "box": {
+    "x": 409,
+    "y": 6,
+    "w": 106,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Keahlian\" -> #keahlian",
+   "box": {
+    "x": 521,
+    "y": 6,
+    "w": 81,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Cara kerja\" -> #process",
+   "box": {
+    "x": 608,
+    "y": 6,
+    "w": 82,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Tentang saya\" -> #about",
+   "box": {
+    "x": 696,
+    "y": 6,
+    "w": 100,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Paket\" -> #paket",
+   "box": {
+    "x": 803,
+    "y": 6,
+    "w": 61,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.nav-item-link \"Tanya jawab\" -> #faq",
+   "box": {
+    "x": 870,
+    "y": 6,
+    "w": 95,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Contoh sistem\" -> #work",
+   "box": {
+    "x": 637,
+    "y": 3035,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Keahlian\" -> #keahlian",
+   "box": {
+    "x": 637,
+    "y": 3089,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Cara kerja\" -> #process",
+   "box": {
+    "x": 637,
+    "y": 3143,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tentang saya\" -> #about",
+   "box": {
+    "x": 637,
+    "y": 3197,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Paket\" -> #paket",
+   "box": {
+    "x": 637,
+    "y": 3251,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "anchor-mati",
+   "el": "a.footer-link \"Tanya jawab\" -> #faq",
+   "box": {
+    "x": 637,
+    "y": 3305,
+    "w": 167,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Contoh sistem\"",
+   "box": {
+    "x": 409,
+    "y": 6,
+    "w": 106,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Keahlian\"",
+   "box": {
+    "x": 521,
+    "y": 6,
+    "w": 81,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Cara kerja\"",
+   "box": {
+    "x": 608,
+    "y": 6,
+    "w": 82,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tentang saya\"",
+   "box": {
+    "x": 696,
+    "y": 6,
+    "w": 100,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Paket\"",
+   "box": {
+    "x": 803,
+    "y": 6,
+    "w": 61,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-nav-patah",
+   "el": "a.nav-item-link \"Tanya jawab\"",
+   "box": {
+    "x": 870,
+    "y": 6,
+    "w": 95,
+    "h": 59
+   }
+  },
+  {
+   "level": "error",
+   "rule": "label-tombol-patah",
+   "el": "button._button_1c2kr_1._utama_1c2kr_52 \"Open Demo View\"",
+   "box": {
+    "x": 185,
+    "y": 2378,
+    "w": 150,
+    "h": 52
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Retail & Supermarket\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 191,
+    "y": 89,
+    "w": 126,
+    "h": 19
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "div \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 514,
+    "y": 1923,
+    "w": 26,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "div \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 723,
+    "y": 1589,
+    "w": 26,
+    "h": 26
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 10.5,
+   "box": {
+    "x": 177,
+    "y": 1993,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 10.5,
+   "box": {
+    "x": 177,
+    "y": 1681,
+    "w": 18,
+    "h": 18
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"React 19\"",
+   "fontSize": 12,
+   "box": {
+    "x": 954,
+    "y": 1679,
+    "w": 66,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Zustand\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1026,
+    "y": 1679,
+    "w": 64,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"IndexedDB\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1096,
+    "y": 1679,
+    "w": 80,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"PWA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1182,
+    "y": 1679,
+    "w": 45,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Tailwind CSS\"",
+   "fontSize": 12,
+   "box": {
+    "x": 954,
+    "y": 1712,
+    "w": 92,
+    "h": 27
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"E-Commerce Brands\"",
+   "fontSize": 12,
+   "box": {
+    "x": 185,
+    "y": 2666,
+    "w": 128,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "teks-kecil",
+   "el": "span \"Distributors & Wholesalers\"",
+   "fontSize": 12,
+   "box": {
+    "x": 755,
+    "y": 2666,
+    "w": 167,
+    "h": 15
+   }
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/images/work/pos-hero.webp dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/pos.webm dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  },
+  {
+   "level": "error",
+   "rule": "aset-bukan-media",
+   "msg": "/videos/pos.mp4 dikirim sebagai \"text/html\" (file tidak ada, server mengirim index.html)"
+  }
+ ]
+}
