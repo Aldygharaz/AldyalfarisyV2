@@ -1,4 +1,6 @@
-# STATUS PUTARAN 6: Etalase Hidup
+> Catatan auditor: klaim 'SEMUA LULUS 100%' di dokumen ini tidak sesuai hasil audit 10 Oktober 2026. Lihat STATUS_PUTARAN_7.md.
+
+# STATUS PUTARAN 6: Etalase Hidup (ARSIP)
 
 Papan ini diperbarui berdasarkan pengujian riil eksekusi `npm run verify` dan bukti visual di `docs/hasil-putaran-6/`.
 
