@@ -6,8 +6,9 @@ import { track } from '../lib/analytics';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useNavTheme } from '../hooks/useNavTheme';
 import MobileMenu from '../components/MobileMenu';
+import { Container } from '../ui/Container';
 
-const SECTION_IDS = ['work', 'process', 'about', 'paket', 'faq'];
+const SECTION_IDS = ['work', 'keahlian', 'process', 'about', 'paket', 'faq'];
 
 const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
   const { locale, toggleLocale } = useLocale();
@@ -183,20 +184,20 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
             margin: 0 auto;
           }
 
-          @media (max-width: 1023px) {
+          @media (max-width: 1080px) {
             .nav-links-center {
               display: none;
             }
           }
 
           .nav-item-link {
-            font-size: 15px;
+            position: relative;
+            font-size: 14px;
             font-weight: 500;
             color: var(--abu);
-            padding: 8px 14px;
-            border-radius: 999px;
+            padding: 8px 12px;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: color 0.2s ease;
           }
 
           .main-nav-bar.is-dark .nav-item-link {
@@ -205,14 +206,21 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
 
           .main-nav-bar.is-light .nav-item-link.on {
             color: var(--tinta);
-            background: var(--putih);
-            box-shadow: 0 0 0 1px var(--garis);
           }
 
           .main-nav-bar.is-dark .nav-item-link.on {
             color: #ffffff;
-            background: var(--malam-2);
-            box-shadow: 0 0 0 1px var(--malam-garis);
+          }
+
+          .nav-item-link.on::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 12px;
+            right: 12px;
+            height: 2px;
+            background: var(--biru);
+            border-radius: 1px;
           }
 
           .nav-right {
@@ -298,7 +306,7 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
             color: #ffffff;
           }
 
-          @media (max-width: 1023px) {
+          @media (max-width: 1080px) {
             .nav-lang-pill, .nav-cta-wa {
               display: none;
             }
@@ -310,14 +318,15 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
           .nav-bottom-progress {
             position: absolute;
             left: 0;
-            bottom: -1px;
+            bottom: 0;
             height: 2px;
             background: var(--biru);
             transition: width 0.1s linear;
+            z-index: 60;
           }
         `}</style>
 
-        <div className="wrap nav-inner">
+        <Container className="nav-inner">
           <a
             href="#"
             className="nav-brand"
@@ -397,12 +406,12 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
               <span>{nav.menu}</span>
             </button>
           </div>
+        </Container>
 
-          <span
-            className="nav-bottom-progress"
-            style={{ width: `${scrollProgress}%` }}
-          />
-        </div>
+        <span
+          className="nav-bottom-progress"
+          style={{ width: `${scrollProgress}%` }}
+        />
       </header>
 
       <MobileMenu

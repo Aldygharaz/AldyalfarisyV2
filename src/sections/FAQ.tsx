@@ -4,6 +4,8 @@ import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { WA_PHONE } from '../lib/whatsapp';
 import { track } from '../lib/analytics';
+import { Section } from '../ui/Section';
+import { Container } from '../ui/Container';
 
 interface FaqItem {
   readonly q: string;
@@ -55,11 +57,9 @@ export default function FAQ() {
     : "Halo Aldy, saya mau tanya soal sistem untuk usaha saya. (web-faq)";
 
   return (
-    <section className="section faq-section" id="faq" aria-labelledby="faq-title">
+    <Section tone="kertas" id="faq" aria-labelledby="faq-title" className="faq-section">
       <style>{`
         .faq-section {
-          padding-top: 88px;
-          padding-bottom: 88px;
           background: var(--kertas);
         }
 
@@ -89,7 +89,7 @@ export default function FAQ() {
 
         .faq-left h2 {
           font-family: var(--font-display);
-          font-size: 38px;
+          font-size: clamp(28px, 2.2vw + 16px, 44px);
           font-weight: 600;
           color: var(--tinta);
           line-height: 1.15;
@@ -139,11 +139,12 @@ export default function FAQ() {
 
         .faq-group-title {
           font-family: var(--font-display);
-          font-size: 18px;
+          font-size: 16px;
           font-weight: 600;
           text-transform: none;
+          letter-spacing: 0;
           color: var(--tinta);
-          margin: 0 0 4px;
+          margin: 0 0 6px;
         }
 
         .faq-item {
@@ -232,7 +233,7 @@ export default function FAQ() {
         }
       `}</style>
 
-      <div className="wrap">
+      <Container>
         <div className="faq-layout">
           <div className="faq-left">
             <h2 id="faq-title">{faq.title}</h2>
@@ -310,7 +311,7 @@ export default function FAQ() {
             )}
           </div>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

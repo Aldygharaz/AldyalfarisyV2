@@ -22,19 +22,22 @@ export default function LanguageToggle() {
         .lang-btn {
           min-height: 28px;
           min-width: 36px;
-          padding: 4px 9px;
+          padding: 4px 10px;
           border-radius: 9999px;
           border: none;
           background: transparent;
           color: var(--text-muted);
           cursor: pointer;
           transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-          font-size: 12px;
+          font-size: 13px;
           font-weight: 600;
-          line-height: 1;
+          line-height: 20px;
         }
         @media (pointer: coarse) {
-          .lang-btn { min-height: 44px; }
+          .lang-btn {
+            min-height: 44px;
+            padding: 12px 12px;
+          }
         }
         .lang-btn:focus-visible {
           outline: 2px solid var(--accent-blue);

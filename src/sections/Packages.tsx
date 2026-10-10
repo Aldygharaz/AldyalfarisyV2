@@ -32,10 +32,10 @@ export default function Packages() {
   const firstClientRemaining = dotIndex !== -1 ? firstClientText.slice(dotIndex + 1).trim() : '';
 
   return (
-    <Section tone="kertas" id="paket" aria-labelledby="packages-title" className="pkg-section">
+    <Section tone="putih" id="paket" aria-labelledby="packages-title" className="pkg-section">
       <style>{`
         .pkg-section {
-          background: var(--kertas);
+          background: var(--putih);
         }
 
         .pkg-header {

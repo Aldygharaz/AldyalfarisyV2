@@ -13,6 +13,14 @@
   -webkit-overflow-scrolling: touch;
 }
 
+@media (max-width: 767px) {
+  .chipRow {
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+    padding-right: 32px;
+  }
+}
+
 .chipRow::-webkit-scrollbar {
   display: none;
 }
@@ -146,44 +154,27 @@
 }
 
 .momentCard {
-  background: var(--putih);
+  background: var(--kertas);
   border: 1px solid var(--garis);
+  border-left: 3px solid transparent;
   border-radius: var(--radius-lg, 16px);
   padding: 24px;
   box-sizing: border-box;
-  transition: opacity 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+  opacity: 1;
+  transition: background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
 }
 
 @media (min-width: 1024px) {
   .momentCard {
     padding: 32px;
-    opacity: 0.45;
+    opacity: 1;
   }
   .momentCardActive {
-    opacity: 1;
-    border-color: var(--biru-muda);
-    box-shadow: 0 4px 20px rgba(11, 23, 54, 0.05);
+    background: var(--putih);
+    border-color: var(--garis);
+    border-left: 3px solid var(--biru);
+    box-shadow: 0 4px 20px rgba(11, 23, 54, 0.06);
   }
-}
-
-.cardTop {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.cardTimePill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--kertas);
-  border: 1px solid var(--garis);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--tinta);
 }
 
 .cardSituation {
@@ -210,11 +201,11 @@
 }
 
 .solutionLead {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--biru);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  text-transform: none;
+  letter-spacing: 0;
   margin: 0 0 4px 0;
 }
 

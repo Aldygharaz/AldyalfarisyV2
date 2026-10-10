@@ -1,24 +1,4 @@
-/* ---------- Global Container ---------- */
-.wrap {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-@media (max-width: 768px) {
-  .wrap {
-    padding: 0 18px;
-  }
-}
-
-.section {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 120px 32px;
-  position: relative;
-  z-index: 1;
-  contain: layout style;
-}
+/* ---------- Layout Containers managed by ui/Container and ui/Section ---------- */
 
 .section-head {
   margin-bottom: 56px;

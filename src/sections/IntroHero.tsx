@@ -2,6 +2,8 @@ import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { track } from '../lib/analytics';
 import { scrollToSection } from '../lib/whatsapp';
+import { Section } from '../ui/Section';
+import { Container } from '../ui/Container';
 
 export default function IntroHero() {
   const { locale } = useLocale();
@@ -14,7 +16,7 @@ export default function IntroHero() {
   };
 
   return (
-    <section className="hero-section" id="introHero" aria-labelledby="hero-title">
+    <Section tone="kertas" className="hero-section" id="introHero" aria-labelledby="hero-title">
       <style>{`
         .hero-section {
           padding-top: 104px; /* offset navbar */
@@ -154,33 +156,30 @@ export default function IntroHero() {
         .hero-portrait-panel {
           position: relative;
           width: 100%;
-          height: 520px;
           border-radius: 28px;
           background: linear-gradient(180deg, var(--biru-muda) 0%, #C9D8F7 100%);
           overflow: hidden;
           box-shadow: 0 20px 48px -16px rgba(15, 27, 45, 0.1);
+          display: flex;
+          flex-direction: column;
         }
 
         .hero-portrait-panel img {
           width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: 50% 0%;
+          height: 440px;
+          object-fit: contain;
+          object-position: bottom center;
           pointer-events: none;
           display: block;
         }
 
         .hero-photo-caption {
-          position: absolute;
-          left: 20px;
-          bottom: 20px;
           background: var(--putih);
-          border-radius: 16px;
-          padding: 12px 18px;
-          font-size: 13.5px;
-          box-shadow: 0 10px 30px -12px rgba(15, 27, 45, 0.25);
+          border-radius: 0 0 28px 28px;
+          padding: 14px 20px;
+          font-size: 14px;
+          border-top: 1px solid var(--garis);
           z-index: 2;
-          border: 1px solid rgba(221, 228, 238, 0.8);
         }
 
         .hero-photo-caption b {
@@ -205,8 +204,8 @@ export default function IntroHero() {
           .hero-title-main {
             font-size: 50px;
           }
-          .hero-portrait-panel {
-            height: 480px;
+          .hero-portrait-panel img {
+            height: 400px;
           }
         }
 
@@ -262,7 +261,7 @@ export default function IntroHero() {
         }
       `}</style>
 
-      <div className="wrap">
+      <Container>
         <div className="hero-grid">
           <div>
             <div className="hero-who">
@@ -335,7 +334,7 @@ export default function IntroHero() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

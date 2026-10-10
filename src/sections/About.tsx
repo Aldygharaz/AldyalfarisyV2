@@ -1,18 +1,17 @@
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
+import { Section } from '../ui/Section';
+import { Container } from '../ui/Container';
 
 export default function About() {
   const { locale } = useLocale();
   const t = content[locale].about;
 
   return (
-    <section className="about-section" id="about" aria-labelledby="about-title">
+    <Section tone="kertas" id="about" aria-labelledby="about-title" className="about-section">
       <style>{`
         .about-section {
-          background: var(--putih);
-          padding: 96px 0;
-          border-top: 1px solid var(--garis);
-          border-bottom: 1px solid var(--garis);
+          background: var(--kertas);
         }
 
         .about-grid {
@@ -24,7 +23,7 @@ export default function About() {
 
         .about-title {
           font-family: var(--font-display);
-          font-size: 44px;
+          font-size: clamp(28px, 2.2vw + 16px, 44px);
           font-weight: 600;
           color: var(--tinta);
           line-height: 1.15;
@@ -61,7 +60,10 @@ export default function About() {
 
         .about-photo-panel {
           position: relative;
-          height: 480px;
+          max-width: 440px;
+          width: 100%;
+          aspect-ratio: 4 / 5;
+          margin: 0 auto;
           border-radius: 28px;
           background: linear-gradient(180deg, var(--biru-muda) 0%, #D8E6FC 100%);
           overflow: hidden;
@@ -73,7 +75,7 @@ export default function About() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: 50% 0%;
+          object-position: 50% 15%;
           pointer-events: none;
           display: block;
         }
@@ -116,7 +118,7 @@ export default function About() {
             gap: 40px;
           }
           .about-photo-panel {
-            height: 380px;
+            max-width: 380px;
             order: -1;
           }
           .about-photo-panel img {
@@ -231,7 +233,7 @@ export default function About() {
         }
       `}</style>
 
-      <div className="wrap">
+      <Container>
         <div className="about-grid">
           <div>
             <h2 id="about-title" className="about-title">{t.title}</h2>
@@ -293,7 +295,7 @@ export default function About() {
             <p className="ai-flow-note">{content[locale].aiFlow.note}</p>
           </div>
         )}
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

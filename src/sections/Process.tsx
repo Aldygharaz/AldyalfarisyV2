@@ -1,29 +1,31 @@
 import { Check } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
+import { Section } from '../ui/Section';
+import { Container } from '../ui/Container';
 
 export default function Process() {
   const { locale } = useLocale();
   const t = content[locale].process;
 
   return (
-    <section className="section process-section" id="process" aria-labelledby="process-title">
+    <Section tone="putih" id="process" aria-labelledby="process-title" className="process-section">
       <style>{`
         .process-section {
-          padding-top: 88px;
-          padding-bottom: 88px;
+          background: var(--putih);
         }
 
         .process-header {
-          margin-bottom: 56px;
+          margin-bottom: var(--ruang-judul-isi);
         }
 
         .process-header h2 {
           font-family: var(--font-display);
-          font-size: 38px;
+          font-size: clamp(28px, 2.2vw + 16px, 44px);
           font-weight: 600;
           color: var(--tinta);
           line-height: 1.15;
+          margin: 0;
         }
 
         .process-header p {
@@ -176,7 +178,7 @@ export default function Process() {
         }
       `}</style>
 
-      <div className="wrap">
+      <Container>
         <div className="process-header">
           <h2 id="process-title">{t.title}</h2>
           <p>{t.subtitle}</p>
@@ -218,7 +220,7 @@ export default function Process() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

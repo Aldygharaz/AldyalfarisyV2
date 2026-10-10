@@ -2,6 +2,7 @@
   width: 100%;
   position: relative;
   box-sizing: border-box;
+  padding-block: var(--ruang-bagian);
 }
 
 .kertas {
@@ -21,11 +22,4 @@
 
 .malam a:not([class]) {
   color: var(--biru-terang);
-}
-
-@media (max-width: 1023px) {
-  .section > :global(.container):last-child,
-  .section > div:last-child {
-    padding-bottom: 96px;
-  }
 }

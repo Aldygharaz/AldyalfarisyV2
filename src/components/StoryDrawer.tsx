@@ -269,7 +269,7 @@ export default function StoryDrawer({ project, onClose }: StoryDrawerProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-project-title"
-        className="drawer-panel story-drawer"
+        className="drawer-panel story-drawer is-open"
         data-lenis-prevent="true"
         onClick={(e) => e.stopPropagation()}
       >

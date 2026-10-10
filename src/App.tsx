@@ -17,7 +17,7 @@ const Etalase = lazy(() => import('./sections/Etalase/Etalase'));
 const Prinsip = lazy(() => import('./sections/Prinsip'));
 const Process = lazy(() => import('./sections/Process'));
 const About = lazy(() => import('./sections/About'));
-const Teknis = lazy(() => import('./sections/Teknis'));
+const Keahlian = lazy(() => import('./sections/Keahlian'));
 const Packages = lazy(() => import('./sections/Packages'));
 const FAQ = lazy(() => import('./sections/FAQ'));
 const OrderFlow = lazy(() => import('./sections/OrderFlow'));
@@ -26,22 +26,12 @@ const Footer = lazy(() => import('./sections/Footer'));
 import { useLocale } from './context/LocaleContext';
 
 function App() {
-  const scrollProgressRef = useRef<HTMLDivElement>(null);
-  const backToTopRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
 
-  const lenisRef = useLenisScroll();
-  useScrollChrome(navRef, scrollProgressRef, backToTopRef);
+  useLenisScroll();
+  useScrollChrome(navRef);
   useMagneticHover();
-
-  const scrollToTop = () => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { duration: 1.2 });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
 
   return (
     <ViewModeProvider>
@@ -54,26 +44,6 @@ function App() {
             <style>{`
               html.lenis { height: auto; }
             `}</style>
-            <div ref={scrollProgressRef} className="scroll-progress" />
-            <button
-              ref={backToTopRef}
-              className="back-to-top"
-              onClick={scrollToTop}
-              aria-label={locale === 'en' ? 'Back to top' : 'Kembali ke atas'}
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M18 15l-6-6-6 6" />
-              </svg>
-            </button>
 
             <Navigation ref={navRef} />
             <main id="main" tabIndex={-1}>
@@ -87,10 +57,10 @@ function App() {
               >
                 <Masalah />
                 <Etalase />
+                <Keahlian />
                 <Prinsip />
                 <Process />
                 <About />
-                <Teknis />
                 <Packages />
                 <FAQ />
                 <OrderFlow />

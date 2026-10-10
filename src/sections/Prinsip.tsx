@@ -31,9 +31,9 @@ export default function Prinsip() {
   };
 
   return (
-    <Section id="prinsip" tone="malam" className={styles.sectionWrapper}>
+    <Section id="prinsip" tone="kertas" className={styles.sectionWrapper}>
       <Container>
-        <SectionHeader title={t.title} tone="dark" />
+        <SectionHeader title={t.title} />
 
         <div className={styles.grid}>
           {t.items.map((item, idx) => {

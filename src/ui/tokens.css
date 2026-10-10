@@ -33,6 +33,11 @@
   --sp-24: 96px;
   --sp-32: 128px;
 
+  /* Ritme Jarak Bagian (Putaran 7) */
+  --ruang-bagian: 72px;      /* HP, di bawah 768 */
+  --ruang-judul-isi: 32px;   /* jarak header bagian ke isi */
+  --ruang-kartu: 16px;       /* jarak antar kartu */
+
   /* Radius */
   --radius-btn: 999px;
   --radius-chip: 999px;
@@ -52,6 +57,22 @@
   --dur-hero: 600ms;
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --ruang-bagian: 96px;
+    --ruang-judul-isi: 40px;
+    --ruang-kartu: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --ruang-bagian: 128px;
+    --ruang-judul-isi: 56px;
+    --ruang-kartu: 24px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

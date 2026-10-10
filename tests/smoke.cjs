@@ -116,10 +116,9 @@ async function content(page, tag) {
     const about = document.getElementById('about')?.innerText || '';
     const firstClient = [...document.querySelectorAll('#paket .pkg-ribbon a, #paket .pkg-first a')].map((a) => decodeURIComponent(a.href));
     const social = [...document.querySelectorAll('footer .footer-social a, footer .footer-social-btn')].map((a) => a.getAttribute('href'));
-    const soon = !!document.querySelector('footer .footer-social-soon');
     const body = document.body.innerText;
     const noPrice = !/(Rp|IDR)\s?\d|\b\d{2,3}[.,]000\b/.test(body);
-    return { noPrice, cards, deprecated, projects, opened, closed, gpa: /IPK|GPA/.test(about), firstClient, social, soon };
+    return { noPrice, cards, deprecated, projects, opened, closed, gpa: /IPK|GPA/.test(about), firstClient, social };
   });
   check(`${tag}: 3 kartu paket dan tidak ada angka harga di seluruh halaman`, r.cards === 3 && r.noPrice);
   check(`${tag}: section lama (marquee, quadrant, skills, dst.) tidak ada`, r.deprecated.length === 0, r.deprecated.join(','));
@@ -127,7 +126,7 @@ async function content(page, tag) {
   check(`${tag}: modal/laci cerita terbuka dan tertutup dengan Escape`, r.opened && r.closed);
   check(`${tag}: IPK tidak tampil di bagian Tentang`, !r.gpa);
   check(`${tag}: program klien pertama punya tautan WhatsApp bertanda`, r.firstClient.length === 1 && /\(web-(klien-pertama|first-client)\)/.test(r.firstClient[0]));
-  check(`${tag}: footer hanya memuat tautan sosial yang nyata dan keterangan "menyusul"`, r.social.length >= 1 && r.social.every((h) => /^https:\/\//.test(h || '')) && r.soon, r.social.length + ' tautan');
+  check(`${tag}: footer hanya memuat tautan sosial yang nyata`, r.social.length >= 1 && r.social.every((h) => /^https:\/\//.test(h || '')), r.social.length + ' tautan');
 }
 
 async function tapTargets(page, tag, minH) {

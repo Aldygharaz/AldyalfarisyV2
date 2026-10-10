@@ -85,7 +85,7 @@ export const content = {
     "masalah": {
       "title": "Satu hari di usaha Anda",
       "lead": "Pilih jenis usaha Anda. Ini gambaran umum yang sering terjadi, bukan cerita klien.",
-      "withSystem": "Dengan sistem yang pas:",
+      "withSystem": "Dengan sistem yang pas",
       "seeExample": "Lihat contohnya",
       "times": [
         "08.00",
@@ -1037,7 +1037,7 @@ export const content = {
     "masalah": {
       "title": "A day in your business",
       "lead": "Pick your type of business. This is a common picture, not a client story.",
-      "withSystem": "With the right system:",
+      "withSystem": "With the right system",
       "seeExample": "See the example",
       "times": [
         "08.00",

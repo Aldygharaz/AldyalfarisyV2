@@ -28,12 +28,7 @@ export default function UsahaPicker({
           display: flex;
           flex-direction: column;
           gap: 10px;
-          align-items: flex-end;
-        }
-
-        .usaha-label {
-          font-size: 14px;
-          color: #AFC0DF;
+          align-items: flex-start;
         }
 
         .usaha-chips {
@@ -121,8 +116,6 @@ export default function UsahaPicker({
           }
         }
       `}</style>
-
-      <label className="usaha-label">{label}</label>
 
       {/* Desktop Chips */}
       <div className="usaha-chips" aria-label={label}>

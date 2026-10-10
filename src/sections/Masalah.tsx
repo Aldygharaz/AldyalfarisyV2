@@ -159,7 +159,6 @@ export default function Masalah() {
           <div ref={momentsContainerRef} className={styles.momentsList}>
             {momentsData.map((moment, idx) => {
               const situation = activeSegmentData.situations[idx] || '';
-              const timeLabel = times[idx] || '';
               const isActive = idx === activeMoment;
 
               return (
@@ -170,10 +169,6 @@ export default function Masalah() {
                     isActive ? styles.momentCardActive : ''
                   }`}
                 >
-                  <div className={styles.cardTop}>
-                    <span className={styles.cardTimePill}>{timeLabel}</span>
-                  </div>
-
                   <h3 className={styles.cardSituation}>{situation}</h3>
 
                   <div className={styles.solutionBox}>

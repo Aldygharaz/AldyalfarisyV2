@@ -2,8 +2,8 @@ import { useEffect, type RefObject } from 'react';
 
 export const useScrollChrome = (
   navRef: RefObject<HTMLElement | null>,
-  scrollProgressRef: RefObject<HTMLDivElement | null>,
-  backToTopRef: RefObject<HTMLButtonElement | null>
+  backToTopRef?: RefObject<HTMLButtonElement | null>,
+  scrollProgressRef?: RefObject<HTMLDivElement | null>
 ) => {
   useEffect(() => {
     let rafScroll: number | null = null;
@@ -17,14 +17,14 @@ export const useScrollChrome = (
         navRef.current?.classList.toggle('scrolled', scrollY > 30);
 
         // Progress bar
-        if (scrollProgressRef.current) {
+        if (scrollProgressRef?.current) {
           const docHeight = document.documentElement.scrollHeight - window.innerHeight;
           const pct = docHeight > 0 ? scrollY / docHeight : 0;
           scrollProgressRef.current.style.transform = `scaleX(${pct})`;
         }
 
         // Back to top (muncul setelah 2 layar)
-        backToTopRef.current?.classList.toggle('visible', scrollY > window.innerHeight * 1.8);
+        backToTopRef?.current?.classList.toggle('visible', scrollY > window.innerHeight * 1.8);
       });
     };
 
@@ -35,5 +35,5 @@ export const useScrollChrome = (
       window.removeEventListener('scroll', updateChrome);
       if (rafScroll) cancelAnimationFrame(rafScroll);
     };
-  }, [navRef, scrollProgressRef, backToTopRef]);
+  }, [navRef, backToTopRef, scrollProgressRef]);
 };

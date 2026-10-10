@@ -1,36 +1,38 @@
 .sectionWrapper {
   position: relative;
   width: 100%;
-  border-top: 1px solid var(--malam-garis);
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: var(--ruang-kartu);
+  align-items: stretch;
 }
 
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ruang-kartu);
   }
 }
 
 .card {
-  background: var(--malam-2);
-  border: 1px solid var(--malam-garis);
-  border-radius: var(--radius-lg, 16px);
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-card, 16px);
   padding: 32px 28px;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  transition: border-color 200ms ease, transform 200ms ease;
+  height: 100%;
+  transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 
 .card:hover {
-  border-color: rgba(59, 130, 246, 0.4);
+  border-color: var(--biru-muda);
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px -8px rgba(11, 23, 54, 0.08);
 }
 
 .iconWrap {
@@ -40,8 +42,8 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: rgba(37, 99, 235, 0.15);
-  color: var(--biru-terang);
+  background: var(--biru-muda);
+  color: var(--biru);
   margin-bottom: 20px;
 }
 
@@ -49,7 +51,7 @@
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--tinta);
   margin: 0 0 12px 0;
   line-height: 1.3;
 }
@@ -57,7 +59,7 @@
 .cardDesc {
   font-size: 14.5px;
   line-height: 1.6;
-  color: #C6D3EC;
+  color: var(--abu);
   margin: 0 0 24px 0;
   flex-grow: 1;
 }
@@ -67,15 +69,16 @@
   flex-direction: column;
   gap: 8px;
   padding-top: 16px;
-  border-top: 1px solid var(--malam-garis);
+  border-top: 1px solid var(--garis);
+  margin-top: auto;
 }
 
 .seeInLabel {
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #8A96A8;
+  letter-spacing: 0.02em;
+  color: var(--abu-2);
 }
 
 .chipsList {
@@ -88,10 +91,10 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
   border-radius: 6px;
-  color: #E2E8F0;
+  color: var(--tinta);
   font-size: 12.5px;
   font-weight: 500;
   padding: 4px 10px;
@@ -100,7 +103,7 @@
 }
 
 .chipBtn:hover {
-  background: var(--biru);
+  background: var(--biru-muda);
   border-color: var(--biru);
-  color: #ffffff;
+  color: var(--biru);
 }
