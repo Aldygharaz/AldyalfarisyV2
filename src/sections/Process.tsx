@@ -113,6 +113,44 @@ export default function Process() {
           line-height: 1.5;
         }
 
+        /* Yang Anda terima Box */
+        .process-deliverables-box {
+          margin-top: 56px;
+          padding: 32px;
+          background: var(--putih);
+          border: 1px solid var(--garis);
+          border-radius: 16px;
+        }
+
+        .deliverables-heading {
+          font-family: var(--font-display);
+          font-size: 20px;
+          font-weight: 600;
+          color: var(--tinta);
+          margin-bottom: 20px;
+        }
+
+        .deliverables-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px 28px;
+        }
+
+        .deliverable-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          font-size: 14.5px;
+          color: var(--tinta);
+          line-height: 1.5;
+        }
+
+        .deliverable-check {
+          color: var(--biru);
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+
         @media (max-width: 900px) {
           .process-steps-row {
             grid-template-columns: 1fr;
@@ -122,6 +160,13 @@ export default function Process() {
           }
           .process-step-item {
             position: relative;
+          }
+          .deliverables-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+          }
+          .process-deliverables-box {
+            padding: 24px 20px;
           }
           .process-promises-row {
             grid-template-columns: 1fr;
@@ -145,6 +190,19 @@ export default function Process() {
               <p className="process-step-desc">{step.desc}</p>
             </div>
           ))}
+        </div>
+
+        {/* Yang Anda terima */}
+        <div className="process-deliverables-box">
+          <h3 className="deliverables-heading">{t.deliverablesTitle}</h3>
+          <div className="deliverables-grid">
+            {t.deliverables.map((item, idx) => (
+              <div key={idx} className="deliverable-item">
+                <Check className="deliverable-check" size={18} />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="process-promises-row">

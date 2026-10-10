@@ -138,11 +138,12 @@ export default function FAQ() {
         }
 
         .faq-group-title {
-          font-size: 16px;
+          font-family: var(--font-display);
+          font-size: 18px;
           font-weight: 600;
+          text-transform: none;
           color: var(--tinta);
           margin: 0 0 4px;
-          letter-spacing: 0.01em;
         }
 
         .faq-item {

@@ -1,0 +1,111 @@
+.frame {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  box-shadow: var(--bayang-2);
+  background-color: var(--malam-2);
+  border: 1px solid var(--malam-garis);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.light {
+  background-color: var(--putih);
+  border-color: var(--garis);
+  box-shadow: var(--bayang-1);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background-color: rgba(11, 23, 54, 0.95);
+  border-bottom: 1px solid var(--malam-garis);
+  min-height: 40px;
+  box-sizing: border-box;
+}
+
+.light .bar {
+  background-color: var(--kertas);
+  border-bottom-color: var(--garis);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 60px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--malam-garis);
+}
+
+.light .dot {
+  background-color: #D1D5DB;
+}
+
+.addressBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 4px 16px;
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.light .addressBar {
+  background-color: var(--putih);
+  border: 1px solid var(--garis);
+}
+
+.domain {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #C6D3EC;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.light .domain {
+  color: var(--abu);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 60px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--hijau);
+}
+
+.statusText {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--hijau);
+}
+
+.content {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}

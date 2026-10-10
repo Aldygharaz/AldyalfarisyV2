@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { ThemeProvider } from './context/ThemeContext';
 import '@fontsource-variable/jost';
 import '@fontsource-variable/inter';
+import './ui/tokens.css';
 import './index.css';
 import App from './App.tsx';
 import ErrorBoundary from './ErrorBoundary.tsx';

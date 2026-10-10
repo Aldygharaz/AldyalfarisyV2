@@ -1,21 +1,22 @@
 import React, { createContext, useContext, useState } from 'react';
 
-// Jenis usaha yang sedang dipilih pengunjung (toko, fnb, klinik, ...).
-// Dipakai bersama oleh section Pilih jenis usaha, saringan Contoh sistem,
-// dan tombol WhatsApp melayang supaya pesan pembukanya sesuai usaha.
 export type SegmentId = 'toko' | 'fnb' | 'klinik' | 'distributor' | 'sekolah' | 'online';
 
 interface SegmentContextType {
   segment: SegmentId | null;
   setSegment: (segment: SegmentId | null) => void;
+  targetProjectId: string | null;
+  setTargetProjectId: (id: string | null) => void;
 }
 
 const SegmentContext = createContext<SegmentContextType | null>(null);
 
 export function SegmentProvider({ children }: { children: React.ReactNode }) {
   const [segment, setSegment] = useState<SegmentId | null>(null);
+  const [targetProjectId, setTargetProjectId] = useState<string | null>(null);
+
   return (
-    <SegmentContext.Provider value={{ segment, setSegment }}>
+    <SegmentContext.Provider value={{ segment, setSegment, targetProjectId, setTargetProjectId }}>
       {children}
     </SegmentContext.Provider>
   );

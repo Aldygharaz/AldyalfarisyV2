@@ -1,27 +1,48 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { useLocale } from '../../context/LocaleContext';
 import { content } from '../../locales/content';
 import { useSegment, type SegmentId } from '../../context/SegmentContext';
+import { useViewMode } from '../../context/ViewModeContext';
+import { SegmentedControl, Dialog, DemoEmbed } from '../../ui';
 import { track } from '../../lib/analytics';
 import { buildWaUrl } from '../../lib/whatsapp';
+import { checkDemos } from '../../lib/demoStatus';
 import BrowserFrame from './BrowserFrame';
 import UsahaPicker from './UsahaPicker';
 import StoryDrawer, { type ProjectData } from '../../components/StoryDrawer';
 
+const DEMOS_WITH_TOUR = new Set<string>(['sokara-pos-evo', 'sokara-sanctuary', 'sokara-accounting']);
+
+const TECH_DECISION_KEYS: Record<string, keyof typeof content['id']['work']['techDecision']> = {
+  'sokara-pos-evo': 'pos',
+  'kavana-lifestyle': 'kavana',
+  'sokara-accounting': 'accounting',
+  'sokara-hrms': 'hrms',
+  'sokara-crm': 'crm',
+  'sokara-sanctuary': 'sanctuary',
+  'sokara-lms': 'lms',
+};
+
 export default function Etalase() {
   const { locale } = useLocale();
-  const { segment, setSegment } = useSegment();
+  const { segment, setSegment, targetProjectId, setTargetProjectId } = useSegment();
+  const { viewMode, setViewMode } = useViewMode();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [storyProject, setStoryProject] = useState<ProjectData | null>(null);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
+  const [isInteractive, setIsInteractive] = useState(false);
+  const [mobileDemoOpen, setMobileDemoOpen] = useState(false);
+  const [demoStatusMap, setDemoStatusMap] = useState<Record<string, boolean>>({});
 
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
 
   const t = content[locale].work;
   const segContent = content[locale].segments;
+  const embedText = content[locale].embed;
 
   // 7 master projects
   const allProjects: ProjectData[] = useMemo(() => {
@@ -71,12 +92,12 @@ export default function Etalase() {
         domain: 'sokaraaccountingdemo.netlify.app',
         summary: p.accounting.summary,
         role: p.accounting.role,
-        stack: ['React 19', 'Zustand 5', 'Decimal.js', 'SHA-256'],
+        stack: ['React 19', 'Zustand 5', 'Decimal.js', 'SHA-256', 'Web Crypto API'],
         metrics: p.accounting.metrics,
         link: 'https://sokaraaccountingdemo.netlify.app/',
-        video: '/videos/Sokara-Accounting.webm',
-        mp4: '/videos/Sokara-Accounting.mp4',
-        poster: '/videos/Sokara-Accounting-poster.webp',
+        video: '/videos/Sokara-accounting.webm',
+        mp4: '/videos/Sokara-accounting.mp4',
+        poster: '/videos/Sokara-accounting-poster.webp',
         situation: p.accounting.situation,
         made: p.accounting.made,
         aftermath: p.accounting.aftermath,
@@ -90,7 +111,7 @@ export default function Etalase() {
         domain: 'hrms.aldyalfarisy.my.id',
         summary: p.hrms.summary,
         role: p.hrms.role,
-        stack: ['React', 'TypeScript', 'TailwindCSS', 'Zustand'],
+        stack: ['React 19', 'Zustand', 'IndexedDB', 'TailwindCSS'],
         metrics: p.hrms.metrics,
         link: 'https://hrms.aldyalfarisy.my.id/',
         video: '/videos/Sokara-HRMS.webm',
@@ -163,6 +184,17 @@ export default function Etalase() {
     ];
   }, [t.projects]);
 
+  // Check online status of demos (B7)
+  useEffect(() => {
+    const urls = allProjects.map((p) => p.link);
+    const timer = window.setTimeout(() => {
+      checkDemos(urls).then((res) => {
+        setDemoStatusMap(res);
+      });
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [allProjects]);
+
   // Urutan proyek: jika segmen dipilih, proyek yang cocok dipindah ke depan
   const activeSegmentItem = useMemo(
     () => segContent.items.find((item) => item.id === segment) ?? null,
@@ -183,7 +215,7 @@ export default function Etalase() {
     return [...matched, ...others];
   }, [allProjects, activeSegmentItem, matchedProjectIds]);
 
-  // Observer visibilitas section (minimal 40%)
+  // Observer visibilitas section
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -192,7 +224,7 @@ export default function Etalase() {
       ([entry]) => {
         setIsSectionVisible(entry.isIntersecting);
       },
-      { threshold: 0.4 }
+      { threshold: 0.3 }
     );
 
     observer.observe(el);
@@ -203,6 +235,8 @@ export default function Etalase() {
     (newIndex: number, method: 'arrow' | 'swipe' | 'tab' | 'keyboard') => {
       const target = Math.max(0, Math.min(sortedProjects.length - 1, newIndex));
       setCurrentIndex(target);
+      setIsInteractive(false);
+      setMobileDemoOpen(false);
       const proj = sortedProjects[target];
       if (proj) {
         track('slide_change', { project: proj.id, method });
@@ -211,9 +245,24 @@ export default function Etalase() {
     [sortedProjects]
   );
 
+  // Listener for targetProjectId from S3 Masalah
+  useEffect(() => {
+    if (targetProjectId) {
+      const idx = sortedProjects.findIndex((p) => p.id === targetProjectId);
+      const timer = setTimeout(() => {
+        if (idx !== -1) {
+          changeSlide(idx, 'tab');
+        }
+        setTargetProjectId(null);
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+  }, [targetProjectId, sortedProjects, changeSlide, setTargetProjectId]);
+
   const handleSelectSegment = (segId: SegmentId | null) => {
     setSegment(segId);
     setCurrentIndex(0);
+    setIsInteractive(false);
     track('segment_select', { segment: segId || 'all', location: 'etalase' });
   };
 
@@ -228,30 +277,15 @@ export default function Etalase() {
     }
   };
 
-  // Touch Swipe Handlers
-  const touchStartX = useRef<number | null>(null);
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    touchStartX.current = null;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) {
-        changeSlide(currentIndex + 1, 'swipe');
-      } else {
-        changeSlide(currentIndex - 1, 'swipe');
-      }
-    }
-  };
-
   const activeProject = sortedProjects[currentIndex] || sortedProjects[0];
   const prevProject = currentIndex > 0 ? sortedProjects[currentIndex - 1] : null;
   const nextProject = currentIndex < sortedProjects.length - 1 ? sortedProjects[currentIndex + 1] : null;
 
   const isMatched = matchedProjectIds.includes(activeProject.id);
+  const activeIsOnline = demoStatusMap[activeProject.link] ?? true;
+
+  const activeTechKey = TECH_DECISION_KEYS[activeProject.id] || 'pos';
+  const activeTechDecision = t.techDecision[activeTechKey] || '';
 
   const counterText = t.counter
     .replace('{n}', String(currentIndex + 1))
@@ -267,8 +301,6 @@ export default function Etalase() {
       className="etalase-section"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
       aria-label={t.title}
     >
       <style>{`
@@ -292,30 +324,50 @@ export default function Etalase() {
 
         .etalase-header {
           display: flex;
-          justify-content: space-between;
-          align-items: flex-end;
-          gap: 40px;
+          flex-direction: column;
+          width: 100%;
         }
 
         .etalase-header h2 {
           font-family: var(--font-display);
           font-weight: 600;
-          font-size: 48px;
-          line-height: 1.05;
+          font-size: 44px;
+          line-height: 1.1;
           letter-spacing: -0.015em;
           color: #ffffff;
+          margin: 0;
+          text-wrap: balance;
         }
 
         .etalase-header p {
           color: #AFC0DF;
           margin-top: 12px;
-          max-width: 44ch;
+          max-width: 680px;
           font-size: 17px;
           line-height: 1.5;
         }
 
-        .etalase-situation {
+        .etalase-controls-row {
           margin-top: 28px;
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          gap: 16px;
+          flex-wrap: wrap;
+        }
+
+        .etalase-picker-wrap {
+          flex: 1;
+          min-width: 280px;
+        }
+
+        .etalase-view-mode-wrap {
+          flex-shrink: 0;
+        }
+
+        .etalase-situation {
+          margin-top: 24px;
           font-size: 15px;
           color: #D7E1F5;
           display: flex;
@@ -352,7 +404,7 @@ export default function Etalase() {
         }
 
         .stage-center-frame {
-          width: 860px;
+          width: 880px;
           max-width: 100%;
           z-index: 3;
           transition: transform 0.3s ease;
@@ -370,11 +422,11 @@ export default function Etalase() {
         }
 
         .stage-peek-prev {
-          left: calc(50% - 430px - 720px);
+          left: calc(50% - 440px - 720px);
         }
 
         .stage-peek-next {
-          left: calc(50% + 430px - 40px);
+          left: calc(50% + 440px - 40px);
         }
 
         .stage-peek-prev:hover, .stage-peek-next:hover {
@@ -383,7 +435,7 @@ export default function Etalase() {
 
         /* Details beneath the active frame */
         .stage-info-card {
-          width: 860px;
+          width: 880px;
           max-width: 100%;
           margin-top: 24px;
           display: grid;
@@ -399,11 +451,12 @@ export default function Etalase() {
           font-weight: 600;
           line-height: 1.1;
           color: #ffffff;
+          margin: 0;
         }
 
         .stage-info-card .summary-text {
           color: #C6D3EC;
-          margin-top: 6px;
+          margin-top: 8px;
           font-size: 15px;
           line-height: 1.5;
         }
@@ -424,6 +477,49 @@ export default function Etalase() {
           align-items: flex-start;
         }
 
+        .stage-tech-box {
+          grid-column: span 2;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .tech-badge {
+          display: inline-block;
+          font-size: 11.5px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: #60A5FA;
+          background: rgba(37, 99, 235, 0.2);
+          padding: 3px 8px;
+          border-radius: 4px;
+          align-self: flex-start;
+        }
+
+        .tech-decision-text {
+          font-size: 15px;
+          color: #E2E8F0;
+          line-height: 1.5;
+          margin: 0;
+        }
+
+        .tech-chips-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+
+        .tech-chip {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+          font-size: 12px;
+          color: #C6D3EC;
+          background: #14244D;
+          border: 1px solid var(--malam-garis);
+          padding: 3px 10px;
+          border-radius: 6px;
+        }
+
         .stage-actions-col {
           display: flex;
           flex-direction: column;
@@ -432,17 +528,69 @@ export default function Etalase() {
         }
 
         .btn-try-live {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          border-radius: 8px;
+          min-height: 44px;
+          padding: 12px 16px;
+          box-sizing: border-box;
+          line-height: 20px;
+          white-space: nowrap;
           background: #ffffff;
           color: var(--tinta);
           font-weight: 600;
+          font-size: 14px;
+          cursor: pointer;
+          border: none;
+          text-decoration: none;
+          transition: all 0.2s ease;
+        }
+
+        .btn-open-tab {
+          display: inline-flex;
+          align-items: center;
           justify-content: center;
+          gap: 8px;
+          border-radius: 8px;
+          min-height: 44px;
+          padding: 12px 16px;
+          box-sizing: border-box;
+          line-height: 20px;
+          white-space: nowrap;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          color: #ffffff;
+          font-weight: 500;
+          font-size: 14px;
+          text-decoration: none;
+          transition: all 0.2s ease;
+        }
+
+        .btn-open-tab:hover {
+          background: rgba(255, 255, 255, 0.18);
+          color: #ffffff;
         }
 
         .btn-story-outline {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          border-radius: 8px;
+          min-height: 44px;
+          padding: 12px 16px;
+          box-sizing: border-box;
+          line-height: 20px;
+          white-space: nowrap;
           border: 1px solid var(--malam-garis);
           background: transparent;
           color: #ffffff;
-          justify-content: center;
+          font-weight: 500;
+          font-size: 14px;
+          cursor: pointer;
+          transition: all 0.2s ease;
         }
 
         .btn-story-outline:hover {
@@ -452,7 +600,7 @@ export default function Etalase() {
 
         /* Navigation Bar */
         .etalase-nav-bar {
-          width: 860px;
+          width: 880px;
           max-width: 100%;
           margin: 32px auto 0;
           display: flex;
@@ -518,9 +666,14 @@ export default function Etalase() {
           cursor: not-allowed;
         }
 
+        /* Mobile Scroll-Snap Track (A11 & B4) */
+        .etalase-mobile-track {
+          display: none;
+        }
+
         /* Fallback Note */
         .etalase-fallback-row {
-          width: 860px;
+          width: 880px;
           max-width: 100%;
           margin: 28px auto 0;
           padding-top: 20px;
@@ -544,55 +697,47 @@ export default function Etalase() {
           gap: 6px;
         }
 
-        /* Mobile Adjustments */
-        @media (max-width: 768px) {
+        /* Responsive Breakpoints */
+        @media (max-width: 1023px) {
+          .etalase-stage-desktop {
+            display: none;
+          }
+          .etalase-controls-row {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 20px;
+          }
+          .etalase-mobile-track {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: 20px;
+            padding: 32px 20px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+          }
+          .etalase-mobile-track::-webkit-scrollbar {
+            display: none;
+          }
+          .etalase-mobile-card {
+            flex: 0 0 86%;
+            scroll-snap-align: start;
+            min-width: 0;
+            background: var(--malam-2);
+            border: 1px solid var(--malam-garis);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-sizing: border-box;
+          }
           .etalase-section {
             padding: 56px 0 48px;
           }
-          .etalase-header {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 20px;
-          }
           .etalase-header h2 {
             font-size: 32px;
-          }
-          .etalase-situation {
-            margin-top: 16px;
-            font-size: 14px;
-          }
-          .stage-peek-prev, .stage-peek-next {
-            display: none;
-          }
-          .stage-center-frame {
-            width: 100%;
-          }
-          .stage-info-card {
-            grid-template-columns: 1fr;
-            gap: 18px;
-            width: 100%;
-          }
-          .stage-actions-col {
-            flex-direction: column;
-            width: 100%;
-            gap: 10px;
-          }
-          .stage-actions-col .btn {
-            width: 100%;
-            white-space: nowrap;
-            justify-content: center;
-          }
-          .etalase-arrow-btn {
-            display: none;
-          }
-          .etalase-nav-bar {
-            width: 100%;
-            margin-top: 24px;
-          }
-          .etalase-fallback-row {
-            width: 100%;
-            flex-direction: column;
-            align-items: flex-start;
           }
         }
       `}</style>
@@ -602,17 +747,32 @@ export default function Etalase() {
 
       <div className="wrap">
         <div className="etalase-header">
-          <div>
-            <h2>{t.title}</h2>
-            <p>{t.subtitle}</p>
+          <h2>{t.title}</h2>
+          <p>{t.subtitle}</p>
+        </div>
+
+        <div className="etalase-controls-row">
+          <div className="etalase-picker-wrap">
+            <UsahaPicker
+              selectedSegment={segment}
+              onSelectSegment={handleSelectSegment}
+              label={t.usahaLabel}
+              allLabel={t.allBusinesses}
+              segments={segContent.items}
+            />
           </div>
-          <UsahaPicker
-            selectedSegment={segment}
-            onSelectSegment={handleSelectSegment}
-            label={t.usahaLabel}
-            allLabel={t.allBusinesses}
-            segments={segContent.items}
-          />
+          <div className="etalase-view-mode-wrap">
+            <SegmentedControl
+              tone="dark"
+              label={t.viewAs}
+              value={viewMode}
+              onChange={(val) => setViewMode(val as 'pemilik' | 'teknis')}
+              options={[
+                { value: 'pemilik', label: t.viewOwner },
+                { value: 'teknis', label: t.viewTech },
+              ]}
+            />
+          </div>
         </div>
 
         {activeSegmentItem && activeSegmentItem.situations && activeSegmentItem.situations.length > 0 && (
@@ -625,6 +785,7 @@ export default function Etalase() {
           </p>
         )}
 
+        {/* DESKTOP STAGE */}
         <div ref={stageRef} className="etalase-stage-desktop">
           <div className="stage-browser-row">
             {/* Peeking Previous Slide */}
@@ -660,9 +821,24 @@ export default function Etalase() {
                 isActive={true}
                 isSectionVisible={isSectionVisible}
                 matchBadge={isMatched ? t.matchBadge : null}
-                liveBadge={t.liveBadge}
+                liveBadge={activeIsOnline ? t.liveBadge : 'Offline'}
                 title={activeProject.title}
-              />
+                isOnline={activeIsOnline}
+                onBackToVideo={isInteractive ? () => setIsInteractive(false) : undefined}
+                backToVideoLabel={t.btnBack}
+              >
+                {isInteractive ? (
+                  <DemoEmbed
+                    project={activeProject}
+                    onClose={() => setIsInteractive(false)}
+                  />
+                ) : null}
+              </BrowserFrame>
+              {isInteractive && (
+                <p style={{ textAlign: 'center', color: '#9FB2D9', fontSize: '13px', marginTop: '10px' }}>
+                  {embedText.note}
+                </p>
+              )}
             </div>
 
             {/* Peeking Next Slide */}
@@ -688,30 +864,58 @@ export default function Etalase() {
           </div>
 
           {/* Info Card Under Browser */}
-          <article className="stage-info-card" data-project-id={activeProject.id}>
-            <div>
-              <h3>{activeProject.title}</h3>
-              <p className="summary-text">{activeProject.summary}</p>
-            </div>
+          <div className="stage-info-card" data-project-id={activeProject.id}>
+            {viewMode === 'pemilik' ? (
+              <>
+                <div>
+                  <h3>{activeProject.title}</h3>
+                  <p className="summary-text">{activeProject.summary}</p>
+                </div>
 
-            <ul className="stage-metrics-list">
-              {activeProject.metrics.slice(0, 2).map((m, idx) => (
-                <li key={idx}>
-                  <Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                  <span>{m}</span>
-                </li>
-              ))}
-            </ul>
+                <ul className="stage-metrics-list">
+                  {activeProject.metrics.slice(0, 3).map((m, idx) => (
+                    <li key={idx}>
+                      <Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <span>{m}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <div className="stage-tech-box">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <h3>{activeProject.title}</h3>
+                  <span className="tech-badge">{t.techDecisionLabel}</span>
+                </div>
+                <p className="tech-decision-text">{activeTechDecision}</p>
+                <div className="tech-chips-row">
+                  {activeProject.stack.map((stk) => (
+                    <span key={stk} className="tech-chip">{stk}</span>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="stage-actions-col">
-              <a
+              <button
+                type="button"
                 className="btn btn-try-live"
+                onClick={() => {
+                  setIsInteractive(true);
+                  track('demo_open', { project: activeProject.id, location: 'etalase_desktop' });
+                }}
+              >
+                <span>{DEMOS_WITH_TOUR.has(activeProject.id) ? t.btnTryTour : t.btnTry}</span>
+              </button>
+
+              <a
+                className="btn btn-open-tab"
                 href={activeProject.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => track('demo_open', { project: activeProject.id, location: 'etalase' })}
+                onClick={() => track('demo_open', { project: activeProject.id, location: 'tab_baru' })}
               >
-                <span>{t.btnTryLive}</span>
+                <span>{t.btnOpen}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
 
@@ -726,9 +930,9 @@ export default function Etalase() {
                 <span>{t.btnReadStory}</span>
               </button>
             </div>
-          </article>
+          </div>
 
-          {/* Semantic project list untuk aksesibilitas dan SEO */}
+          {/* Semantic project list untuk SEO */}
           <div style={{ display: 'none' }} aria-hidden="true">
             {allProjects.map((p) => (
               <article key={p.id} data-project-id={p.id}>
@@ -742,43 +946,41 @@ export default function Etalase() {
           {/* Navigation Controls */}
           <div className="etalase-nav-bar">
             <button
-              type="button"
               className="etalase-arrow-btn"
-              disabled={currentIndex === 0}
               onClick={() => changeSlide(currentIndex - 1, 'arrow')}
+              disabled={currentIndex === 0}
               aria-label={t.prev}
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-5 h-5" />
             </button>
 
-            <div className="etalase-nav-bars" role="tablist" aria-label={t.title}>
+            <div className="etalase-nav-bars">
               {sortedProjects.map((p, idx) => (
                 <button
                   key={p.id}
                   type="button"
-                  role="tab"
-                  aria-selected={currentIndex === idx}
-                  aria-label={`${p.title} (${idx + 1} dari ${sortedProjects.length})`}
-                  className={`nav-progress-tab ${currentIndex === idx ? 'on' : ''}`}
+                  className={`nav-progress-tab ${idx === currentIndex ? 'on' : ''}`}
                   onClick={() => changeSlide(idx, 'tab')}
+                  aria-label={`${p.title} (${idx + 1}/${sortedProjects.length})`}
                 />
               ))}
             </div>
 
-            <span className="etalase-counter">{counterText}</span>
+            <span className="etalase-counter" aria-live="polite">
+              {counterText}
+            </span>
 
             <button
-              type="button"
               className="etalase-arrow-btn"
-              disabled={currentIndex === sortedProjects.length - 1}
               onClick={() => changeSlide(currentIndex + 1, 'arrow')}
+              disabled={currentIndex === sortedProjects.length - 1}
               aria-label={t.next}
             >
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Fallback Note & WhatsApp Link */}
+          {/* Fallback Row */}
           <div className="etalase-fallback-row">
             <span>{t.notListed}</span>
             <a
@@ -786,15 +988,134 @@ export default function Etalase() {
               target="_blank"
               rel="noopener noreferrer"
               className="fallback-wa-link"
-              onClick={() => track('wa_click', { location: 'work_cta' })}
+              onClick={() => track('wa_click', { location: 'etalase_footer' })}
             >
-              <MessageCircle className="w-4 h-4 text-emerald-400" />
               <span>{t.askWhatsapp}</span>
+              <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
         </div>
+
+        {/* MOBILE TRACK (SCROLL-SNAP WITH PEEK - B4 & A11) */}
+        <div ref={mobileTrackRef} className="etalase-mobile-track" role="region" aria-label={t.title}>
+          {sortedProjects.map((proj, idx) => {
+            const isProjMatched = matchedProjectIds.includes(proj.id);
+            const techKey = TECH_DECISION_KEYS[proj.id];
+            const techDec = techKey ? t.techDecision[techKey] : '';
+            const projOnline = demoStatusMap[proj.link] ?? true;
+
+            return (
+              <div key={proj.id} data-index={idx} className="etalase-mobile-card">
+                <div style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden' }}>
+                  <BrowserFrame
+                    id={proj.id}
+                    domain={proj.domain}
+                    poster={proj.poster}
+                    videoWebm={proj.video}
+                    videoMp4={proj.mp4}
+                    isActive={idx === currentIndex && isSectionVisible}
+                    isSectionVisible={isSectionVisible}
+                    matchBadge={isProjMatched ? t.matchBadge : null}
+                    liveBadge={projOnline ? t.liveBadge : 'Offline'}
+                    title={proj.title}
+                    isOnline={projOnline}
+                  />
+                </div>
+
+                <div>
+                  <h3 style={{ fontSize: '20px', fontWeight: 600, color: '#ffffff', margin: '0 0 6px 0' }}>
+                    {proj.title}
+                  </h3>
+                  {viewMode === 'pemilik' ? (
+                    <p style={{ fontSize: '14px', color: '#AFC0DF', margin: '0 0 12px 0', lineHeight: 1.5 }}>
+                      {proj.summary}
+                    </p>
+                  ) : (
+                    <div style={{ margin: '0 0 12px 0' }}>
+                      <span className="tech-badge" style={{ marginBottom: '6px' }}>
+                        {t.techDecisionLabel}
+                      </span>
+                      <p style={{ fontSize: '13.5px', color: '#DCE6FA', margin: '4px 0 0 0', lineHeight: 1.4 }}>
+                        {techDec}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {viewMode === 'pemilik' ? (
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '8px' }}>
+                    {proj.metrics.slice(0, 3).map((m, mIdx) => (
+                      <li key={mIdx} style={{ display: 'flex', gap: '8px', fontSize: '13px', color: '#D7E1F5' }}>
+                        <Check className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                        <span>{m}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                    {proj.stack.map((stk) => (
+                      <span key={stk} className="tech-chip">{stk}</span>
+                    ))}
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: 'auto' }}>
+                  <button
+                    type="button"
+                    className="btn btn-try-live"
+                    onClick={() => {
+                      setCurrentIndex(idx);
+                      setMobileDemoOpen(true);
+                      track('demo_open', { project: proj.id, location: 'etalase_mobile' });
+                    }}
+                  >
+                    <span>{DEMOS_WITH_TOUR.has(proj.id) ? t.btnTryTour : t.btnTry}</span>
+                  </button>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                    <a
+                      className="btn btn-open-tab"
+                      href={proj.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ fontSize: '13px', padding: '12px 6px', justifyContent: 'center', whiteSpace: 'nowrap' }}
+                    >
+                      <span>{t.btnOpen}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                    <button
+                      type="button"
+                      className="btn btn-story-outline"
+                      style={{ fontSize: '13px', padding: '12px 6px', justifyContent: 'center', whiteSpace: 'nowrap' }}
+                      onClick={() => {
+                        setStoryProject(proj);
+                        track('story_open', { project: proj.id });
+                      }}
+                    >
+                      <span>{t.btnReadStory}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
+      {/* Fullscreen Dialog for Mobile / Tablet Demo (T1.2) */}
+      <Dialog
+        open={mobileDemoOpen}
+        onClose={() => setMobileDemoOpen(false)}
+        variant="fullscreen"
+        title={`Demo ${activeProject.title}`}
+      >
+        <DemoEmbed
+          project={activeProject}
+          onClose={() => setMobileDemoOpen(false)}
+        />
+      </Dialog>
+
+      {/* Story Drawer */}
       <StoryDrawer
         project={storyProject}
         onClose={() => setStoryProject(null)}

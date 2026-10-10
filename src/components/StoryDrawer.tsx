@@ -247,8 +247,20 @@ export default function StoryDrawer({ project, onClose }: StoryDrawerProps) {
 
         .drawer-footer .btn {
           flex: 1;
+          min-width: 0;
           justify-content: center;
           white-space: nowrap;
+          min-height: 44px;
+        }
+
+        @media (max-width: 480px) {
+          .drawer-footer {
+            flex-direction: column;
+            padding: 16px 20px;
+          }
+          .drawer-footer .btn {
+            width: 100%;
+          }
         }
       `}</style>
 

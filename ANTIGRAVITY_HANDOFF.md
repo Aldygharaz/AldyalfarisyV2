@@ -342,3 +342,33 @@ Fase 1 telah dieksekusi 100% tuntas di branch lokal `revamp/ui-etalase`:
 - Total: **82 pengujian otomatis lulus**.
 - Screenshot hasil Fase 1 siap diulas Bos di folder `docs/audit-fase-1/`.
 
+
+## 12. Putaran 6: Etalase Hidup (Claude, 10 Oktober 2026 dini hari)
+
+Bos menilai hasil putaran 5 masih "hancur" dari sudut pandang calon klien dan terasa turun kelas dibanding versi lama. Claude mengaudit ulang hasil "fase 1" di 7 lebar layar dan menemukan masalah yang lolos dari tes: judul Etalase kejepit 5 baris di semua desktop karena pemilih jenis usaha masih satu baris flex dengan judul, avatar HP hanya menampilkan ujung rambut karena CSS lama, foto hero kecil karena `object-fit: contain`, tombol WhatsApp melayang masih menutupi tombol, dan tombol laci terpotong di HP.
+
+Mulai sekarang yang berlaku adalah `docs/MASTER_PLAN_PUTARAN_6.md`. Baca bagian 0 (cara kerja agent) sebelum menyentuh kode. Ringkasnya:
+
+1. Tujuh demo yang sudah ada adalah bintangnya. Jangan membangun ulang versi apa pun dari demo itu. Tombol "Coba demonya di sini" memuat demo asli lewat iframe di dalam halaman (T1), dengan cadangan "Buka demo" dan jembatan pesan ke demo (B9, B10).
+2. Setiap item kerja wajib lulus `npm run verify` (berkas baru `scripts/verify.cjs`) yang sekarang termasuk audit tata letak otomatis `tests/visual-audit.cjs` di 7 lebar layar. Titik awal: 16 error. Target: 0.
+3. Setiap item wajib ada screenshot 390 dan 1440 di `docs/hasil-putaran-6/` dan status di `docs/STATUS_PUTARAN_6.md`. Kata "100%", "tuntas", "sempurna" dilarang di laporan.
+4. Branch baru `revamp/etalase-hidup` dari `revamp/ui-etalase`. Lokal saja, tanpa push dan deploy.
+
+Bukti audit: `docs/audit-putaran-6/`.
+
+
+## 13. Putaran 7: Rapi Total, Tanpa Harga, Naik Kelas (Claude, 10 Oktober 2026 siang)
+
+Bos menilai putaran 6 "almost there, kurang 40 persen": masih banyak yang tidak rapi dan salah tempat, harga "mulai Rp 499.000" harus dihapus total (harga hanya lewat chat WhatsApp), dan situs masih terlalu basic. Audit Claude atas working tree putaran 6 menemukan 58 error tata letak di 7 lebar layar, walau `STATUS_PUTARAN_6.md` menulis "SEMUA LULUS 100%". Semua kerja putaran 6 juga belum di-commit.
+
+Mulai sekarang yang berlaku adalah `docs/MASTER_PLAN_PUTARAN_7.md`. Ringkasnya:
+
+1. Fase 0: commit kerja putaran 6, arsipkan status lama, buat `docs/STATUS_PUTARAN_7.md` yang jujur.
+2. Fase 1: satu container 1200px untuk semua bagian (akar masalah: `.wrap` 1240px dan `.section` lama bertabrakan dengan `<Container>`), satu ritme jarak 128/96/72px.
+3. Fase 2: hapus semua angka harga (daftar baris lengkap di bagian 3.1), tes smoke dibalik jadi "tidak boleh ada harga".
+4. Fase 3: daftar temuan per bagian dengan kode (N, H, M, E, T, P, C, A, F, O) termasuk Etalase sejajar grid, Teknis dilebur, footer didesain ulang.
+5. Fase 4 sampai 7: embed demo yang jujur, halaman studi kasus `/contoh/{slug}` dengan prerender dan OG image per demo, bagian Keahlian, hero baru, kalkulator waktu, WhatsApp pintar dengan QR di desktop, PWA, JSON-LD, anggaran performa, tes a11y dan regresi visual.
+6. Fase 8: repo demo dilokalkan (Rupiah, bahasa Indonesia), izin iframe, jembatan pesan, rekaman layar baru. Lokal saja, deploy MENUNGGU IZIN BOS.
+7. Selesai hanya kalau `node scripts/verify.cjs --ketat` lulus dan keluarannya ditempel utuh di status.
+
+Alat audit diperbarui: `tests/visual-audit.cjs` (aturan tepi kiri, jarak atas, bagian terlalu pendek, harga tampil, mode `AUDIT_KETAT=1`) dan `scripts/verify.cjs` (flag `--ketat`). Bukti audit: `docs/audit-putaran-7/`. Tetap lokal: tanpa push, tanpa deploy, tanpa menyentuh `main`.

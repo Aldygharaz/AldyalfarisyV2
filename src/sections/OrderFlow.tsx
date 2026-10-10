@@ -306,14 +306,14 @@ export default function OrderFlow() {
 
         .order-options {
           display: grid;
-          gap: 10px;
+          gap: 12px;
           grid-template-columns: repeat(2, minmax(0, 1fr));
           margin-top: 18px;
         }
 
-        @media (min-width: 768px) {
+        @media (max-width: 599px) {
           .order-options {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: 1fr;
           }
         }
 

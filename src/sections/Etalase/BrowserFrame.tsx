@@ -11,6 +11,10 @@ interface BrowserFrameProps {
   matchBadge?: string | null;
   liveBadge: string;
   title: string;
+  children?: React.ReactNode;
+  isOnline?: boolean;
+  onBackToVideo?: () => void;
+  backToVideoLabel?: string;
 }
 
 export default function BrowserFrame({
@@ -24,6 +28,10 @@ export default function BrowserFrame({
   matchBadge,
   liveBadge,
   title,
+  children,
+  isOnline = true,
+  onBackToVideo,
+  backToVideoLabel = 'Kembali ke video',
 }: BrowserFrameProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -31,10 +39,11 @@ export default function BrowserFrame({
     const video = videoRef.current;
     if (!video) return;
 
-    // Periksa preferensi reduced motion
+    // Periksa preferensi reduced motion dan apakah elemen sedang tampil di layout
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isVisibleInLayout = video.offsetParent !== null;
 
-    if (isActive && isSectionVisible && !reducedMotion) {
+    if (isActive && isSectionVisible && isVisibleInLayout && !reducedMotion) {
       video.play().catch(() => {});
     } else {
       video.pause();
@@ -194,35 +203,64 @@ export default function BrowserFrame({
         <span className="browser-dot" />
         <span className="browser-dot" />
         <div className="browser-url-pill">
-          <span className="browser-url-dot" />
+          <span
+            className="browser-url-dot"
+            style={{
+              background: isOnline ? 'var(--hijau)' : 'var(--abu)',
+            }}
+          />
           <span>{domain}</span>
         </div>
+        {onBackToVideo && (
+          <button
+            type="button"
+            onClick={onBackToVideo}
+            style={{
+              marginLeft: 'auto',
+              background: 'rgba(255, 255, 255, 0.1)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              borderRadius: '6px',
+              color: '#ffffff',
+              fontSize: '12px',
+              padding: '4px 10px',
+              cursor: 'pointer',
+            }}
+          >
+            {backToVideoLabel}
+          </button>
+        )}
       </div>
 
       <div className="browser-screen">
-        {matchBadge && (
-          <span className="browser-badge-match">
-            {matchBadge}
-          </span>
-        )}
-        <span className="browser-badge-live">
-          <i />
-          <span>{liveBadge}</span>
-        </span>
+        {children ? (
+          children
+        ) : (
+          <>
+            {matchBadge && (
+              <span className="browser-badge-match">
+                {matchBadge}
+              </span>
+            )}
+            <span className="browser-badge-live">
+              <i />
+              <span>{liveBadge}</span>
+            </span>
 
-        <video
-          key={id}
-          ref={videoRef}
-          playsInline
-          loop
-          muted
-          preload="none"
-          poster={poster}
-          aria-label={title}
-        >
-          <source src={videoWebm} type="video/webm" />
-          <source src={videoMp4} type="video/mp4" />
-        </video>
+            <video
+              key={id}
+              ref={videoRef}
+              playsInline
+              loop
+              muted
+              preload="none"
+              poster={poster}
+              aria-label={title}
+            >
+              <source src={videoWebm} type="video/webm" />
+              <source src={videoMp4} type="video/mp4" />
+            </video>
+          </>
+        )}
       </div>
     </div>
   );

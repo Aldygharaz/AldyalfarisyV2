@@ -100,7 +100,7 @@ export default function Footer() {
         }
 
         .footer-brand-sub {
-          font-size: 12px;
+          font-size: 13px;
           color: #AFC0DF;
           margin: 0;
         }
@@ -179,7 +179,7 @@ export default function Footer() {
         }
 
         .footer-social-soon {
-          font-size: 12px;
+          font-size: 13px;
           color: #7184A8;
           margin: 0;
         }

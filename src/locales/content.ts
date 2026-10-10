@@ -45,7 +45,22 @@ export const content = {
       "headline2": "Aplikasinya yang ikut.",
       "offer": "Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda. Harga final jelas sebelum Anda bayar apa pun.",
       "ctaPrimary": "Tanya di WhatsApp",
-      "ctaSecondary": "Lihat contoh sistemnya",
+      "ctaSecondary": "Coba sistemnya",
+      "replyTime": "Biasanya saya balas dalam satu hari kerja.",
+      "chips": [
+        {
+          "title": "Transaksi tersimpan",
+          "desc": "walau internet putus",
+          "target": "sokara-pos-evo"
+        },
+        {
+          "title": "Jadwal bentrok dicegah",
+          "desc": "Ruang Melati, 13.00",
+          "target": "sokara-sanctuary"
+        }
+      ],
+      "liveAll": "{n} contoh sistem sedang online",
+      "liveFallback": "Contoh sistem bisa dicoba sekarang",
       "reassurance": "Gratis ngobrol dulu. Kalau saya nggak bisa bantu, saya bilang.",
       "facts": [
         { "title": "7 sistem", "desc": "bisa Anda coba sendiri" },
@@ -62,10 +77,127 @@ export const content = {
       },
       "portraitAlt": "Aldy Alfarisy, pembuat aplikasi dan website untuk usaha"
     },
+    "masalah": {
+      "title": "Satu hari di usaha Anda",
+      "lead": "Pilih jenis usaha Anda. Ini gambaran umum yang sering terjadi, bukan cerita klien.",
+      "withSystem": "Dengan sistem yang pas:",
+      "seeExample": "Lihat contohnya",
+      "times": [
+        "08.00",
+        "13.00",
+        "21.00"
+      ],
+      "moments": {
+        "toko": [
+          {
+            "fix": "Kasir tetap mencatat penjualan walau internet mati.",
+            "target": "sokara-pos-evo"
+          },
+          {
+            "fix": "Kalau stok kurang, kasir membetulkannya satu klik tanpa keluar dari layar jual.",
+            "target": "sokara-pos-evo"
+          },
+          {
+            "fix": "Setiap penjualan langsung masuk pembukuan, dan catatan yang tidak seimbang langsung ditolak.",
+            "target": "sokara-accounting"
+          }
+        ],
+        "fnb": [
+          {
+            "fix": "Pesanan diketuk atau di-scan langsung tercatat, tanpa ketik ulang.",
+            "target": "sokara-pos-evo"
+          },
+          {
+            "fix": "Jadwal disusun di satu layar, dengan usulan tukar shift sekali klik.",
+            "target": "sokara-hrms"
+          },
+          {
+            "fix": "Sistem memberi peringatan sebelum ada karyawan yang kelelahan.",
+            "target": "sokara-hrms"
+          }
+        ],
+        "klinik": [
+          {
+            "fix": "Booking dicek terhadap terapis, ruangan, dan antrean sekaligus, jadi bentrok dicegah.",
+            "target": "sokara-sanctuary"
+          },
+          {
+            "fix": "Kalau ada yang batal, tamu di daftar tunggu otomatis dapat slotnya.",
+            "target": "sokara-sanctuary"
+          },
+          {
+            "fix": "Jadwal staf tersusun di satu tempat dan tidak hilang walau internet putus.",
+            "target": "sokara-hrms"
+          }
+        ],
+        "distributor": [
+          {
+            "fix": "Penjualan dan pembelian langsung masuk pembukuan yang sama.",
+            "target": "sokara-accounting"
+          },
+          {
+            "fix": "Catatan yang tidak seimbang ditolak saat diisi, jadi tidak menumpuk sampai tutup buku.",
+            "target": "sokara-accounting"
+          },
+          {
+            "fix": "Calon pembeli dan nilai penawarannya terpantau di satu papan.",
+            "target": "sokara-crm"
+          }
+        ],
+        "sekolah": [
+          {
+            "fix": "Jawaban ujian tersimpan di perangkat siswa kalau koneksi putus.",
+            "target": "sokara-lms"
+          },
+          {
+            "fix": "Guru mengoreksi lewat tampilan terbagi dengan pintasan keyboard.",
+            "target": "sokara-lms"
+          },
+          {
+            "fix": "Orang tua bisa melihat nilai, rapor, dan tagihan sendiri.",
+            "target": "sokara-lms"
+          }
+        ],
+        "online": [
+          {
+            "fix": "Pesanan masuk lewat toko online dengan alur lengkap sampai nomor resi.",
+            "target": "kavana-lifestyle"
+          },
+          {
+            "fix": "Website yang rapi di HP, mulai dari paket Website Usaha.",
+            "target": "contoh-website"
+          },
+          {
+            "fix": "Pilihan bayar, kode promo, dan pengiriman sudah satu alur, lengkap dengan email konfirmasi.",
+            "target": "kavana-lifestyle"
+          }
+        ]
+      }
+    },
     "work": {
       "eyebrow": "Contoh Sistem",
       "title": "Sistem yang sudah saya buat",
-      "subtitle": "Semuanya contoh sistem yang bisa Anda buka dan coba sekarang, langsung dari HP atau laptop.",
+      "subtitle": "Semuanya contoh sistem. Tonton rekamannya, lalu coba demonya langsung di sini.",
+      "viewAs": "Lihat sebagai",
+      "viewOwner": "Pemilik usaha",
+      "viewTech": "Orang teknis",
+      "techLabel": "Teknologi",
+      "techDecisionLabel": "Keputusan teknis",
+      "online": "Online",
+      "btnOpen": "Buka di tab baru",
+      "techDecision": {
+        "pos": "Data kasir disimpan dulu di perangkat (IndexedDB), jadi transaksi tidak bergantung pada server.",
+        "kavana": "Harga barang disalin ke setiap pesanan saat checkout, jadi perubahan harga nanti tidak mengubah pesanan lama.",
+        "accounting": "Hitungan uang memakai Decimal.js dan setiap catatan buku besar dirantai dengan SHA-256, jadi perubahan diam diam terdeteksi.",
+        "hrms": "Aturan kelelahan dicek setiap jadwal berubah, lalu sistem mengusulkan pertukaran shift dari staf berisiko tinggi.",
+        "crm": "Perubahan kartu tampil seketika (optimistic update) lalu disinkronkan, jadi papan terasa cepat.",
+        "sanctuary": "Setiap booking dievaluasi terhadap tiga variabel sekaligus: terapis, ruangan atau alat, dan antrean.",
+        "lms": "Jawaban ujian disimpan lewat PWA di perangkat siswa, dan akses dibagi empat peran (admin, guru, siswa, orang tua)."
+      },
+      "tryHint": "Demo asli, dibuka langsung di halaman ini.",
+      "btnTry": "Coba demonya di sini",
+      "btnTryTour": "Coba 2 menit di sini",
+      "btnBack": "Kembali ke video",
       "cardLabel": "Contoh sistem, bisa dicoba langsung",
       "usahaLabel": "Usaha Anda",
       "allBusinesses": "Semua",
@@ -207,6 +339,38 @@ export const content = {
       "filterShowing": "Menampilkan contoh untuk",
       "filterChange": "Ganti"
     },
+    "prinsip": {
+      "title": "Yang saya perhatikan saat membangun sistem",
+      "seeIn": "Lihat di:",
+      "items": [
+        {
+          "title": "Tetap jalan saat internet putus",
+          "desc": "Kasir tetap bisa transaksi, jadwal karyawan dan jawaban ujian tidak hilang saat koneksi putus di tengah jalan.",
+          "targets": [
+            "sokara-pos-evo",
+            "sokara-hrms",
+            "sokara-lms"
+          ]
+        },
+        {
+          "title": "Angka uang dihitung teliti",
+          "desc": "Hitungan rupiah, diskon, dan kode promo dihitung tanpa membulatkan sembarangan.",
+          "targets": [
+            "sokara-accounting",
+            "kavana-lifestyle"
+          ]
+        },
+        {
+          "title": "Salah input dicegah sebelum terjadi",
+          "desc": "Catatan yang tidak seimbang ditolak, jadwal yang bentrok dicegah, nominal besar diisi lewat tombol cepat.",
+          "targets": [
+            "sokara-accounting",
+            "sokara-sanctuary",
+            "sokara-crm"
+          ]
+        }
+      ]
+    },
     "process": {
       "eyebrow": "Langkah Kerja",
       "title": "Dari cerita Anda sampai sistem jalan",
@@ -247,7 +411,71 @@ export const content = {
           "title": "Boleh berhenti di tengah jalan",
           "desc": "Bagian yang belum dikerjakan dikembalikan, yang sudah dikerjakan dihitung apa adanya. Aturannya tertulis di kesepakatan."
         }
+      ],
+      "compareTitle": "Contoh rancangan dan hasil jadi",
+      "compareDraft": "Contoh rancangan",
+      "compareFinal": "Hasil jadi",
+      "compareNote": "Contoh untuk website kedai kopi. Rancangan seperti ini yang Anda lihat dan setujui sebelum DP.",
+      "compareOpen": "Lihat hasil jadinya",
+      "compareHandle": "Geser untuk membandingkan rancangan dan hasil jadi",
+      "deliverablesTitle": "Yang Anda terima",
+      "deliverables": [
+        "Sistem yang sudah dipasang dan dicoba bersama tim Anda",
+        "Pelatihan untuk tim Anda",
+        "Pendampingan 30 hari setelah berjalan, tanpa biaya tambahan",
+        "Kode, akun hosting, dan domain diserahkan ke Anda setelah pelunasan",
+        "Catatan tertulis cara pakai dan cara sistemnya bekerja",
+        "Balasan biasanya dalam satu hari kerja"
       ]
+    },
+    "aiFlow": {
+      "title": "Cara saya bekerja dengan AI",
+      "steps": [
+        {
+          "who": "Anda",
+          "title": "Cerita cara kerja usaha Anda"
+        },
+        {
+          "who": "Saya",
+          "title": "Merancang alur dan aturan bisnisnya"
+        },
+        {
+          "who": "AI",
+          "title": "Membantu menulis kode, jadi lebih cepat"
+        },
+        {
+          "who": "Saya",
+          "title": "Menguji: internet putus, input salah, angka uang"
+        },
+        {
+          "who": "Anda",
+          "title": "Mencoba versi awal sebelum lanjut"
+        }
+      ],
+      "note": "AI mempercepat penulisan kode. Rancangan, aturan bisnis, dan pengujian tetap saya pegang."
+    },
+    "teknis": {
+      "title": "Di balik layar",
+      "subtitle": "Untuk rekruter dan tim teknis.",
+      "howTitle": "Cara saya membangun",
+      "how": [
+        "Spesifikasi tertulis dulu (alur, data, aturan bisnis), baru kode.",
+        "Alur kerja beberapa agent AI dengan peran berbeda: merancang, membangun, menguji, meninjau.",
+        "Tes otomatis untuk alur penting sebelum dipasang.",
+        "Pemeriksaan keamanan untuk kode yang ditulis dengan bantuan AI sebelum dipasang."
+      ],
+      "stackTitle": "Teknologi di 7 contoh sistem",
+      "siteTitle": "Web ini sendiri",
+      "site": [
+        "Diuji otomatis di 7 ukuran layar",
+        "Tanpa pelanggaran aksesibilitas otomatis (axe)",
+        "Dua bahasa, Indonesia dan Inggris"
+      ],
+      "links": {
+        "cv": "Lihat CV",
+        "linkedin": "LinkedIn",
+        "github": "GitHub"
+      }
     },
     "about": {
       "eyebrow": "Tentang Saya",
@@ -344,19 +572,47 @@ export const content = {
             {
               "q": "Kalau nanti mau pindah ke vendor lain, bisa?",
               "a": "Bisa. Karena kode dan akun diserahkan setelah pelunasan, dan sistemnya punya catatan tertulis, orang lain bisa melanjutkannya. Hal ini saya bicarakan sejak awal."
+            },
+            {
+              "q": "Contoh sistem di halaman ini sungguhan?",
+              "a": "Ya. Itu sistem yang benar-benar jalan dan bisa Anda coba langsung, diisi data contoh. Pembayaran di contoh toko online hanya simulasi. Sistem untuk usaha Anda dibuat mengikuti cara kerja dan data Anda sendiri."
             }
           ]
         }
       ]
     },
+    "calc": {
+      "title": "Hitung dulu waktu yang terpakai",
+      "hours": "Berapa jam per minggu habis untuk mencatat dan merekap manual?",
+      "people": "Berapa orang yang ikut mengerjakan?",
+      "share": "Perkiraan bagian yang bisa dibantu sistem",
+      "result": "Sekitar {x} jam per bulan terpakai untuk rekap manual.",
+      "saved": "Kalau {p} persennya dibantu sistem, itu sekitar {y} jam per bulan yang bisa dipakai untuk hal lain.",
+      "note": "Hitungan kasar dari angka Anda sendiri, bukan janji hasil.",
+      "send": "Kirim hitungan ini ke WhatsApp",
+      "waText": "Halo Aldy, saya hitung di web Anda: {h} jam per minggu untuk rekap manual, {o} orang, sekitar {x} jam per bulan. Saya mau tanya sistem yang bisa membantu. (web-hitung)"
+    },
     "contact": {
       "eyebrow": "Kontak",
       "headline": "Apa satu hal yang paling bikin capek di bisnis Anda?",
       "supporting": "Kirim pesan singkat saja. Nggak perlu siapin apa-apa, nggak perlu ngerti istilah teknis. Saya balas dengan beberapa pertanyaan dan gambaran awal solusinya. Kalau saya nggak bisa bantu, saya bilang terus terang.",
+      "replyTime": "Biasanya saya balas dalam satu hari kerja.",
       "btnWa": "Tanya di WhatsApp",
       "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20aplikasi%20atau%20website%20untuk%20usaha%20saya.%20(web-kontak)",
       "emailLabel": "Lebih nyaman lewat email?",
       "email": "aldyalfarisy24@gmail.com"
+    },
+    "embed": {
+      "loading": "Membuka demo...",
+      "fallback": "Demo ini lebih nyaman dibuka di tab sendiri.",
+      "fallbackBtn": "Buka demo",
+      "step": "Langkah {n} dari {total}",
+      "doneTitle": "Sudah dicoba. Mau sistem seperti ini untuk usaha Anda?",
+      "doneBtn": "Tanya di WhatsApp",
+      "note": "Ini demo asli dengan data contoh. Jangan isi data pribadi atau data usaha sungguhan.",
+      "waText": "Halo Aldy, saya baru mencoba demo {nama} di web Anda. Saya mau tanya untuk usaha saya. (web-coba-{id})",
+      "waTextDone": "Halo Aldy, saya sudah mencoba demo {nama} sampai selesai. Saya mau sistem seperti ini untuk usaha saya. (web-coba-{id}-selesai)",
+      "close": "Tutup"
     },
     "footer": {
       "links": [
@@ -730,7 +986,22 @@ export const content = {
       "headline2": "The app should follow it.",
       "offer": "I build apps and websites that follow how your business already works. The final price is clear before you pay anything.",
       "ctaPrimary": "Ask on WhatsApp",
-      "ctaSecondary": "See the sample systems",
+      "ctaSecondary": "Try the systems",
+      "replyTime": "I usually reply within one working day.",
+      "chips": [
+        {
+          "title": "Sale saved",
+          "desc": "even with the internet down",
+          "target": "sokara-pos-evo"
+        },
+        {
+          "title": "Double booking blocked",
+          "desc": "Melati Room, 13.00",
+          "target": "sokara-sanctuary"
+        }
+      ],
+      "liveAll": "{n} sample systems online now",
+      "liveFallback": "Sample systems you can try now",
       "reassurance": "Talking first is free. If I can't help, I'll say so.",
       "facts": [
         { "title": "7 systems", "desc": "you can try yourself" },
@@ -747,10 +1018,127 @@ export const content = {
       },
       "portraitAlt": "Aldy Alfarisy, builder of apps and websites for businesses"
     },
+    "masalah": {
+      "title": "A day in your business",
+      "lead": "Pick your type of business. This is a common picture, not a client story.",
+      "withSystem": "With the right system:",
+      "seeExample": "See the example",
+      "times": [
+        "08.00",
+        "13.00",
+        "21.00"
+      ],
+      "moments": {
+        "toko": [
+          {
+            "fix": "The register keeps recording sales even when the internet is down.",
+            "target": "sokara-pos-evo"
+          },
+          {
+            "fix": "When stock runs short, the cashier fixes it in one click without leaving the sales screen.",
+            "target": "sokara-pos-evo"
+          },
+          {
+            "fix": "Every sale goes straight into the books, and unbalanced entries are rejected right away.",
+            "target": "sokara-accounting"
+          }
+        ],
+        "fnb": [
+          {
+            "fix": "Orders are tapped or scanned and recorded instantly, no retyping.",
+            "target": "sokara-pos-evo"
+          },
+          {
+            "fix": "The schedule is built on one screen, with one-click shift swap suggestions.",
+            "target": "sokara-hrms"
+          },
+          {
+            "fix": "The system warns you before anyone on staff burns out.",
+            "target": "sokara-hrms"
+          }
+        ],
+        "klinik": [
+          {
+            "fix": "Each booking is checked against therapist, room, and queue at once, so clashes are blocked.",
+            "target": "sokara-sanctuary"
+          },
+          {
+            "fix": "When someone cancels, the next guest on the waitlist gets the slot automatically.",
+            "target": "sokara-sanctuary"
+          },
+          {
+            "fix": "Staff schedules live in one place and are not lost when the internet drops.",
+            "target": "sokara-hrms"
+          }
+        ],
+        "distributor": [
+          {
+            "fix": "Sales and purchases go straight into the same set of books.",
+            "target": "sokara-accounting"
+          },
+          {
+            "fix": "Unbalanced entries are rejected as they are entered, so they never pile up until closing.",
+            "target": "sokara-accounting"
+          },
+          {
+            "fix": "Prospects and their deal values are tracked on one board.",
+            "target": "sokara-crm"
+          }
+        ],
+        "sekolah": [
+          {
+            "fix": "Exam answers are saved on the student's device when the connection drops.",
+            "target": "sokara-lms"
+          },
+          {
+            "fix": "Teachers grade in a split view with keyboard shortcuts.",
+            "target": "sokara-lms"
+          },
+          {
+            "fix": "Parents can see grades, report cards, and bills on their own.",
+            "target": "sokara-lms"
+          }
+        ],
+        "online": [
+          {
+            "fix": "Orders come in through an online store with the full flow up to the tracking number.",
+            "target": "kavana-lifestyle"
+          },
+          {
+            "fix": "A website that looks right on phones, starting with the Business Website package.",
+            "target": "contoh-website"
+          },
+          {
+            "fix": "Payment options, promo codes, and shipping are one flow, with confirmation emails.",
+            "target": "kavana-lifestyle"
+          }
+        ]
+      }
+    },
     "work": {
       "eyebrow": "Sample Systems",
       "title": "Systems I've built",
-      "subtitle": "These are all sample systems you can open and try right now, on your phone or laptop.",
+      "subtitle": "All of these are sample systems. Watch the recording, then try the demo right here.",
+      "viewAs": "View as",
+      "viewOwner": "Business owner",
+      "viewTech": "Technical",
+      "techLabel": "Technology",
+      "techDecisionLabel": "Technical decision",
+      "online": "Online",
+      "btnOpen": "Open in a new tab",
+      "techDecision": {
+        "pos": "Register data is stored on the device first (IndexedDB), so sales never depend on the server.",
+        "kavana": "Item prices are copied into each order at checkout, so later price changes never alter past orders.",
+        "accounting": "Money math uses Decimal.js and every ledger entry is chained with SHA-256, so silent edits are detectable.",
+        "hrms": "Fatigue rules are checked on every schedule change, and the system suggests swaps away from high-risk staff.",
+        "crm": "Card changes appear instantly (optimistic updates) and sync after, so the board feels fast.",
+        "sanctuary": "Every booking is evaluated against three variables at once: therapist, room or equipment, and queue.",
+        "lms": "Exam answers are stored on the student's device through a PWA, and access is split into four roles (admin, teacher, student, parent)."
+      },
+      "tryHint": "The real demo, opened right on this page.",
+      "btnTry": "Try the demo here",
+      "btnTryTour": "Try 2 minutes here",
+      "btnBack": "Back to the video",
       "cardLabel": "Sample system, you can try directly",
       "usahaLabel": "Your business",
       "allBusinesses": "All",
@@ -892,6 +1280,38 @@ export const content = {
       "filterShowing": "Showing samples for",
       "filterChange": "Change"
     },
+    "prinsip": {
+      "title": "What I pay attention to when building a system",
+      "seeIn": "See it in:",
+      "items": [
+        {
+          "title": "Keeps working when the internet drops",
+          "desc": "The register keeps taking sales, and staff schedules and exam answers are not lost when the connection drops midway.",
+          "targets": [
+            "sokara-pos-evo",
+            "sokara-hrms",
+            "sokara-lms"
+          ]
+        },
+        {
+          "title": "Money is calculated carefully",
+          "desc": "Rupiah amounts, discounts, and promo codes are calculated without careless rounding.",
+          "targets": [
+            "sokara-accounting",
+            "kavana-lifestyle"
+          ]
+        },
+        {
+          "title": "Input mistakes are stopped early",
+          "desc": "Unbalanced entries are rejected, clashing bookings are blocked, and large amounts are filled with quick buttons.",
+          "targets": [
+            "sokara-accounting",
+            "sokara-sanctuary",
+            "sokara-crm"
+          ]
+        }
+      ]
+    },
     "process": {
       "eyebrow": "The Process",
       "title": "From your story to a working system",
@@ -932,7 +1352,71 @@ export const content = {
           "title": "You can stop midway",
           "desc": "Work not yet done is refunded, and finished work is counted as it is. The rules are written in the agreement."
         }
+      ],
+      "compareTitle": "A sample draft and the finished result",
+      "compareDraft": "Sample draft",
+      "compareFinal": "Finished result",
+      "compareNote": "A sample for a coffee shop website. This is the kind of draft you see and approve before the deposit.",
+      "compareOpen": "See the finished site",
+      "compareHandle": "Drag to compare the draft and the finished result",
+      "deliverablesTitle": "What you get",
+      "deliverables": [
+        "A system that is installed and tested together with your team",
+        "Training for your team",
+        "30 days of support after launch, at no extra cost",
+        "Code, hosting account, and domain handed over to you after full payment",
+        "Written notes on how to use the system and how it works",
+        "Replies usually within one working day"
       ]
+    },
+    "aiFlow": {
+      "title": "How I work with AI",
+      "steps": [
+        {
+          "who": "You",
+          "title": "Tell me how your business runs"
+        },
+        {
+          "who": "Me",
+          "title": "I design the flow and the business rules"
+        },
+        {
+          "who": "AI",
+          "title": "Helps write the code, so it goes faster"
+        },
+        {
+          "who": "Me",
+          "title": "I test it: internet down, wrong input, money math"
+        },
+        {
+          "who": "You",
+          "title": "You try the first version before we continue"
+        }
+      ],
+      "note": "AI speeds up writing the code. The design, business rules, and testing stay with me."
+    },
+    "teknis": {
+      "title": "Behind the scenes",
+      "subtitle": "For recruiters and technical teams.",
+      "howTitle": "How I build",
+      "how": [
+        "A written spec first (flows, data, business rules), then code.",
+        "A multi-agent AI workflow with separate roles: planning, building, testing, reviewing.",
+        "Automated tests for key flows before anything ships.",
+        "A security review of AI-assisted code before it ships."
+      ],
+      "stackTitle": "Technology across the 7 sample systems",
+      "siteTitle": "This website itself",
+      "site": [
+        "Automatically tested at 7 screen sizes",
+        "No automated accessibility violations (axe)",
+        "Two languages, Indonesian and English"
+      ],
+      "links": {
+        "cv": "View CV",
+        "linkedin": "LinkedIn",
+        "github": "GitHub"
+      }
     },
     "about": {
       "eyebrow": "About Me",
@@ -1029,19 +1513,47 @@ export const content = {
             {
               "q": "Can I move to another vendor later?",
               "a": "Yes. Because the code and accounts are handed over after final payment, and the system comes with written notes, someone else can pick it up. I discuss this from the start."
+            },
+            {
+              "q": "Are the sample systems on this page real?",
+              "a": "Yes. They are working systems you can try right away, filled with sample data. Payments in the sample online store are simulated. A system for your business is built around how you work and your own data."
             }
           ]
         }
       ]
     },
+    "calc": {
+      "title": "First, count the time it takes",
+      "hours": "How many hours a week go into manual recording and recaps?",
+      "people": "How many people are involved?",
+      "share": "Rough share a system could help with",
+      "result": "About {x} hours a month go into manual recaps.",
+      "saved": "If {p} percent of that is handled by a system, that is about {y} hours a month for other things.",
+      "note": "A rough count from your own numbers, not a promised result.",
+      "send": "Send this count on WhatsApp",
+      "waText": "Hi Aldy, I counted on your site: {h} hours a week on manual recaps, {o} people, about {x} hours a month. I'd like to ask about a system that could help. (web-count)"
+    },
     "contact": {
       "eyebrow": "Contact",
       "headline": "Tell me the one thing that wears you out most in your business.",
       "supporting": "Just send a short message. You don't need to prepare anything or understand technical terms. I'll reply with questions and a first picture of a possible solution. If I can't help, I'll tell you straight.",
+      "replyTime": "I usually reply within one working day.",
       "btnWa": "Ask on WhatsApp",
       "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I%20run%20a%20business.%20I'd%20like%20to%20ask%20about%20an%20app%20or%20website%20for%20it.%20(web-contact)",
       "emailLabel": "Prefer email?",
       "email": "aldyalfarisy24@gmail.com"
+    },
+    "embed": {
+      "loading": "Opening the demo...",
+      "fallback": "This demo works better in its own tab.",
+      "fallbackBtn": "Open the demo",
+      "step": "Step {n} of {total}",
+      "doneTitle": "You have tried it. Want a system like this for your business?",
+      "doneBtn": "Ask on WhatsApp",
+      "note": "This is the real demo with sample data. Please do not enter personal or real business data.",
+      "waText": "Hi Aldy, I just tried the {nama} demo on your website. I'd like to ask about it for my business. (web-try-{id})",
+      "waTextDone": "Hi Aldy, I tried the {nama} demo all the way through. I'd like a system like this for my business. (web-try-{id}-done)",
+      "close": "Close"
     },
     "footer": {
       "links": [

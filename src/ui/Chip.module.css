@@ -1,0 +1,55 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-chip);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-sizing: border-box;
+  cursor: pointer;
+  border: 1px solid var(--garis);
+  background-color: var(--putih);
+  color: var(--abu);
+  transition: all var(--dur-hover) var(--ease-out);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--biru);
+  outline-offset: 2px;
+}
+
+.chip:hover {
+  border-color: var(--abu);
+  color: var(--tinta);
+}
+
+.chip[aria-pressed="true"] {
+  background-color: var(--tinta);
+  border-color: var(--tinta);
+  color: #FFFFFF;
+}
+
+/* Dark mode / Tone Malam */
+.dark {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--malam-garis);
+  color: #C6D3EC;
+}
+
+.dark:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.dark[aria-pressed="true"] {
+  background-color: var(--biru);
+  border-color: var(--biru);
+  color: #FFFFFF;
+}

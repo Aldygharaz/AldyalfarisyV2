@@ -1,0 +1,3932 @@
+{
+ "360": [
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#process-title \"Dari cerita Anda sampai sistem jalan\"",
+   "left": 34,
+   "seharusnya": 18,
+   "box": {
+    "x": 34,
+    "y": 4791,
+    "w": 292,
+    "h": 131
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#packages-title \"Mulai dari yang paling Anda butuhkan\"",
+   "left": 34,
+   "seharusnya": 18,
+   "box": {
+    "x": 34,
+    "y": 9468,
+    "w": 292,
+    "h": 131
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#faq-title \"Pertanyaan yang sering muncul\"",
+   "left": 34,
+   "seharusnya": 18,
+   "box": {
+    "x": 34,
+    "y": 12478,
+    "w": 292,
+    "h": 87
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "gap": 0,
+   "minimal": 48,
+   "box": {
+    "x": 20,
+    "y": 862,
+    "w": 320,
+    "h": 35
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "gap": 1,
+   "minimal": 48,
+   "box": {
+    "x": 20,
+    "y": 3358,
+    "w": 320,
+    "h": 69
+   }
+  },
+  {
+   "level": "error",
+   "rule": "bagian-terlalu-pendek",
+   "el": "section#teknis._section_188yv_1._kertas_188yv_7 \"Di balik layar Untuk rekruter dan tim teknis.\"",
+   "tinggi": 189,
+   "box": {
+    "x": 0,
+    "y": 9191,
+    "w": 360,
+    "h": 189
+   }
+  },
+  {
+   "level": "error",
+   "rule": "harga-tampil",
+   "msg": "ditemukan \"Rp 499.000\""
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button#faq-q-0-0.faq-q-btn.faq-q \"Berapa biayanya? Takut mahal.\"",
+   "box": {
+    "x": 35,
+    "y": 12779,
+    "w": 290,
+    "h": 81
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button#faq-q-0-1.faq-q-btn.faq-q \"Bayarnya gimana? Harus lunas di depan?\"",
+   "box": {
+    "x": 35,
+    "y": 13204,
+    "w": 290,
+    "h": 81
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button#faq-q-2-1.faq-q-btn.faq-q \"Data usaha saya nanti punya siapa?\"",
+   "box": {
+    "x": 35,
+    "y": 13729,
+    "w": 290,
+    "h": 81
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Toko & minimarket\"",
+   "box": {
+    "x": 43,
+    "y": 14785,
+    "w": 274,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Kafe, resto & F&B\"",
+   "box": {
+    "x": 43,
+    "y": 14849,
+    "w": 274,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Klinik, spa & salon\"",
+   "box": {
+    "x": 43,
+    "y": 14913,
+    "w": 274,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Distributor & grosir\"",
+   "box": {
+    "x": 43,
+    "y": 14977,
+    "w": 274,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Sekolah & kursus\"",
+   "box": {
+    "x": 43,
+    "y": 15041,
+    "w": 274,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Brand & toko online\"",
+   "box": {
+    "x": 43,
+    "y": 15105,
+    "w": 274,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Usaha lain\"",
+   "box": {
+    "x": 43,
+    "y": 15169,
+    "w": 274,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "a.nav-brand \"Aldy Alfarisy\"",
+   "size": "154x38",
+   "box": {
+    "x": 18,
+    "y": 11,
+    "w": 154,
+    "h": 38
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._option_15a5o_16 \"Pemilik usaha\"",
+   "size": "125x38",
+   "box": {
+    "x": 23,
+    "y": 2649,
+    "w": 125,
+    "h": 38
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._option_15a5o_16 \"Orang teknis\"",
+   "size": "117x38",
+   "box": {
+    "x": 148,
+    "y": 2649,
+    "w": 117,
+    "h": 38
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"POS EVO\"",
+   "size": "93x29",
+   "box": {
+    "x": 49,
+    "y": 3758,
+    "w": 93,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"HRMS\"",
+   "size": "75x29",
+   "box": {
+    "x": 148,
+    "y": 3758,
+    "w": 75,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"LMS\"",
+   "size": "65x29",
+   "box": {
+    "x": 228,
+    "y": 3758,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"Accounting\"",
+   "size": "106x29",
+   "box": {
+    "x": 49,
+    "y": 4509,
+    "w": 106,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"KAVANA\"",
+   "size": "90x29",
+   "box": {
+    "x": 161,
+    "y": 4121,
+    "w": 90,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"Sanctuary\"",
+   "size": "99x29",
+   "box": {
+    "x": 161,
+    "y": 4509,
+    "w": 99,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"CRM\"",
+   "size": "67x29",
+   "box": {
+    "x": 49,
+    "y": 4545,
+    "w": 67,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button.pkg-see-all-btn \"Lihat semua yang termasuk\"",
+   "size": "238x30",
+   "box": {
+    "x": 61,
+    "y": 11679,
+    "w": 238,
+    "h": 30
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button.pkg-pay-toggle \"Detail cara bayar\"",
+   "size": "242x34",
+   "box": {
+    "x": 59,
+    "y": 12005,
+    "w": 242,
+    "h": 34
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button.pkg-pay-toggle \"Detail\"",
+   "size": "59x34",
+   "box": {
+    "x": 55,
+    "y": 12188,
+    "w": 59,
+    "h": 34
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "a.order-email-link \"aldyalfarisy24@gmail.com\"",
+   "size": "191x19",
+   "box": {
+    "x": 71,
+    "y": 14474,
+    "w": 191,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "a.footer-brand \"Aldy Alfarisy Sokara, aplikasi untuk usaha\"",
+   "size": "260x40",
+   "box": {
+    "x": 50,
+    "y": 15419,
+    "w": 260,
+    "h": 40
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"pos.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 158,
+    "y": 2751,
+    "w": 146,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Bisa dicoba sekarang\"",
+   "fontSize": 11,
+   "box": {
+    "x": 1676,
+    "y": 2791,
+    "w": 112,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"kavana.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 416,
+    "y": 2751,
+    "w": 166,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"sokaraaccountingdemo.netlify.app\"",
+   "fontSize": 11,
+   "box": {
+    "x": 674,
+    "y": 2751,
+    "w": 212,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"hrms.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 933,
+    "y": 2751,
+    "w": 152,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"crm.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 1191,
+    "y": 2751,
+    "w": 146,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"spa.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 1449,
+    "y": 2751,
+    "w": 146,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"lms.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 1707,
+    "y": 2751,
+    "w": 146,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._seeInLabel_1ipbl_73 \"LIHAT DI:\"",
+   "fontSize": 12,
+   "box": {
+    "x": 49,
+    "y": 4483,
+    "w": 262,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"POS EVO\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 60,
+    "y": 3763,
+    "w": 55,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"HRMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 159,
+    "y": 3763,
+    "w": 37,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"LMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 239,
+    "y": 3763,
+    "w": 27,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Accounting\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 60,
+    "y": 4514,
+    "w": 68,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"KAVANA\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 172,
+    "y": 4126,
+    "w": 52,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Sanctuary\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 172,
+    "y": 4514,
+    "w": 61,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"CRM\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 60,
+    "y": 4550,
+    "w": 29,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-anda \"ANDA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 272,
+    "y": 8902,
+    "w": 53,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-saya \"SAYA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 275,
+    "y": 8771,
+    "w": 50,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-ai \"AI\"",
+   "fontSize": 12,
+   "box": {
+    "x": 296,
+    "y": 8660,
+    "w": 29,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._techChip_41ay1_122 \"\"",
+   "fontSize": 12,
+   "box": {
+    "x": 66,
+    "y": 10589,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.pkg-tag \"Untuk satu masalah utama\"",
+   "fontSize": 12,
+   "box": {
+    "x": 60,
+    "y": 10469,
+    "w": 183,
+    "h": 27
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 53,
+    "y": 14645,
+    "w": 5,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip.is-current \"1 Jenis usaha\"",
+   "fontSize": 12,
+   "box": {
+    "x": 43,
+    "y": 14640,
+    "w": 100,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 161,
+    "y": 14645,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"2 Kebutuhan\"",
+   "fontSize": 12,
+   "box": {
+    "x": 151,
+    "y": 14640,
+    "w": 94,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"3\"",
+   "fontSize": 12,
+   "box": {
+    "x": 53,
+    "y": 14682,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"3 Paket\"",
+   "fontSize": 12,
+   "box": {
+    "x": 43,
+    "y": 14677,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"DENGAN SISTEM YANG PAS:\"",
+   "y": 1983
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "h3 \"Salah input dicegah sebelum terjadi\"",
+   "y": 4308
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "h3 \"Sistem dibangun\"",
+   "y": 5498
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"Saya bangun dengan bantuan AI supaya leb\"",
+   "y": 5530
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"Bagian yang belum dikerjakan dikembalika\"",
+   "y": 6609
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"AI mempercepat penulisan kode. Rancangan\"",
+   "y": 9003
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"Pertanyaan Anda nggak ada? Tanya langsun\"",
+   "y": 12580
+  }
+ ],
+ "390": [
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#process-title \"Dari cerita Anda sampai sistem jalan\"",
+   "left": 34,
+   "seharusnya": 18,
+   "box": {
+    "x": 34,
+    "y": 4630,
+    "w": 322,
+    "h": 87
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#packages-title \"Mulai dari yang paling Anda butuhkan\"",
+   "left": 34,
+   "seharusnya": 18,
+   "box": {
+    "x": 34,
+    "y": 9167,
+    "w": 322,
+    "h": 131
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#faq-title \"Pertanyaan yang sering muncul\"",
+   "left": 34,
+   "seharusnya": 18,
+   "box": {
+    "x": 34,
+    "y": 11911,
+    "w": 322,
+    "h": 87
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "gap": 0,
+   "minimal": 48,
+   "box": {
+    "x": 20,
+    "y": 793,
+    "w": 350,
+    "h": 35
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "gap": 1,
+   "minimal": 48,
+   "box": {
+    "x": 20,
+    "y": 3255,
+    "w": 350,
+    "h": 69
+   }
+  },
+  {
+   "level": "error",
+   "rule": "bagian-terlalu-pendek",
+   "el": "section#teknis._section_188yv_1._kertas_188yv_7 \"Di balik layar Untuk rekruter dan tim teknis.\"",
+   "tinggi": 189,
+   "box": {
+    "x": 0,
+    "y": 8890,
+    "w": 390,
+    "h": 189
+   }
+  },
+  {
+   "level": "error",
+   "rule": "harga-tampil",
+   "msg": "ditemukan \"Rp 499.000\""
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button#faq-q-0-1.faq-q-btn.faq-q \"Bayarnya gimana? Harus lunas di depan?\"",
+   "box": {
+    "x": 35,
+    "y": 12566,
+    "w": 320,
+    "h": 81
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button#faq-q-2-1.faq-q-btn.faq-q \"Data usaha saya nanti punya siapa?\"",
+   "box": {
+    "x": 35,
+    "y": 13069,
+    "w": 320,
+    "h": 81
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Toko & minimarket\"",
+   "box": {
+    "x": 43,
+    "y": 14063,
+    "w": 304,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Kafe, resto & F&B\"",
+   "box": {
+    "x": 43,
+    "y": 14127,
+    "w": 304,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Klinik, spa & salon\"",
+   "box": {
+    "x": 43,
+    "y": 14191,
+    "w": 304,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Distributor & grosir\"",
+   "box": {
+    "x": 43,
+    "y": 14255,
+    "w": 304,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Sekolah & kursus\"",
+   "box": {
+    "x": 43,
+    "y": 14319,
+    "w": 304,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Brand & toko online\"",
+   "box": {
+    "x": 43,
+    "y": 14383,
+    "w": 304,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Usaha lain\"",
+   "box": {
+    "x": 43,
+    "y": 14447,
+    "w": 304,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "a.nav-brand \"Aldy Alfarisy\"",
+   "size": "154x38",
+   "box": {
+    "x": 18,
+    "y": 11,
+    "w": 154,
+    "h": 38
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._option_15a5o_16 \"Pemilik usaha\"",
+   "size": "125x38",
+   "box": {
+    "x": 23,
+    "y": 2531,
+    "w": 125,
+    "h": 38
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._option_15a5o_16 \"Orang teknis\"",
+   "size": "117x38",
+   "box": {
+    "x": 148,
+    "y": 2531,
+    "w": 117,
+    "h": 38
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"POS EVO\"",
+   "size": "93x29",
+   "box": {
+    "x": 49,
+    "y": 3633,
+    "w": 93,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"HRMS\"",
+   "size": "75x29",
+   "box": {
+    "x": 148,
+    "y": 3633,
+    "w": 75,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"LMS\"",
+   "size": "65x29",
+   "box": {
+    "x": 228,
+    "y": 3633,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"Accounting\"",
+   "size": "106x29",
+   "box": {
+    "x": 49,
+    "y": 4384,
+    "w": 106,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"KAVANA\"",
+   "size": "90x29",
+   "box": {
+    "x": 161,
+    "y": 3995,
+    "w": 90,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"Sanctuary\"",
+   "size": "99x29",
+   "box": {
+    "x": 161,
+    "y": 4384,
+    "w": 99,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button._chipBtn_1ipbl_87 \"CRM\"",
+   "size": "67x29",
+   "box": {
+    "x": 266,
+    "y": 4384,
+    "w": 67,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button.pkg-see-all-btn \"Lihat semua yang termasuk\"",
+   "size": "268x30",
+   "box": {
+    "x": 61,
+    "y": 11199,
+    "w": 268,
+    "h": 30
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button.pkg-pay-toggle \"Detail cara bayar\"",
+   "size": "272x34",
+   "box": {
+    "x": 59,
+    "y": 11502,
+    "w": 272,
+    "h": 34
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "button.pkg-pay-toggle \"Detail\"",
+   "size": "59x34",
+   "box": {
+    "x": 55,
+    "y": 11675,
+    "w": 59,
+    "h": 34
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "a.order-email-link \"aldyalfarisy24@gmail.com\"",
+   "size": "191x19",
+   "box": {
+    "x": 71,
+    "y": 13788,
+    "w": 191,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "target-sentuh-kecil",
+   "el": "a.footer-brand \"Aldy Alfarisy Sokara, aplikasi untuk usaha\"",
+   "size": "290x40",
+   "box": {
+    "x": 50,
+    "y": 14697,
+    "w": 290,
+    "h": 40
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"pos.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 158,
+    "y": 2634,
+    "w": 146,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Bisa dicoba sekarang\"",
+   "fontSize": 11,
+   "box": {
+    "x": 1857,
+    "y": 2673,
+    "w": 112,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"kavana.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 442,
+    "y": 2634,
+    "w": 166,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"sokaraaccountingdemo.netlify.app\"",
+   "fontSize": 11,
+   "box": {
+    "x": 726,
+    "y": 2634,
+    "w": 212,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"hrms.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 1010,
+    "y": 2634,
+    "w": 152,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"crm.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 1294,
+    "y": 2634,
+    "w": 146,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"spa.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 1578,
+    "y": 2634,
+    "w": 146,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"lms.aldyalfarisy.my.id\"",
+   "fontSize": 11,
+   "box": {
+    "x": 1862,
+    "y": 2634,
+    "w": 146,
+    "h": 17
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._seeInLabel_1ipbl_73 \"LIHAT DI:\"",
+   "fontSize": 12,
+   "box": {
+    "x": 49,
+    "y": 4357,
+    "w": 292,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"POS EVO\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 60,
+    "y": 3638,
+    "w": 55,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"HRMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 159,
+    "y": 3638,
+    "w": 37,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"LMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 239,
+    "y": 3638,
+    "w": 27,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Accounting\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 60,
+    "y": 4389,
+    "w": 68,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"KAVANA\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 172,
+    "y": 4000,
+    "w": 52,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Sanctuary\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 172,
+    "y": 4389,
+    "w": 61,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"CRM\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 277,
+    "y": 4389,
+    "w": 29,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-anda \"ANDA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 302,
+    "y": 8601,
+    "w": 53,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-saya \"SAYA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 305,
+    "y": 8470,
+    "w": 50,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-ai \"AI\"",
+   "fontSize": 12,
+   "box": {
+    "x": 326,
+    "y": 8359,
+    "w": 29,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._techChip_41ay1_122 \"\"",
+   "fontSize": 12,
+   "box": {
+    "x": 239,
+    "y": 10189,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.pkg-tag \"Untuk satu masalah utama\"",
+   "fontSize": 12,
+   "box": {
+    "x": 60,
+    "y": 10123,
+    "w": 183,
+    "h": 27
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 53,
+    "y": 13959,
+    "w": 5,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip.is-current \"1 Jenis usaha\"",
+   "fontSize": 12,
+   "box": {
+    "x": 43,
+    "y": 13954,
+    "w": 100,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 161,
+    "y": 13959,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"2 Kebutuhan\"",
+   "fontSize": 12,
+   "box": {
+    "x": 151,
+    "y": 13954,
+    "w": 94,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"3\"",
+   "fontSize": 12,
+   "box": {
+    "x": 264,
+    "y": 13959,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"3 Paket\"",
+   "fontSize": 12,
+   "box": {
+    "x": 254,
+    "y": 13954,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"DENGAN SISTEM YANG PAS:\"",
+   "y": 1888
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"Setiap penjualan langsung masuk pembukua\"",
+   "y": 1912
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "h3 \"Salah input dicegah sebelum terjadi\"",
+   "y": 4182
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "h3 \"Sistem dibangun\"",
+   "y": 5293
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"Bagian yang belum dikerjakan dikembalika\"",
+   "y": 6360
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"Mencoba versi awal sebelum lanjut\"",
+   "y": 8637
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "li \"Satu putaran revisi besar sebelum disera\"",
+   "y": 9756
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"Pertanyaan Anda nggak ada? Tanya langsun\"",
+   "y": 12012
+  }
+ ],
+ "768": [
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "left": 32,
+   "seharusnya": 18,
+   "box": {
+    "x": 32,
+    "y": 662,
+    "w": 704,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "left": 32,
+   "seharusnya": 18,
+   "box": {
+    "x": 32,
+    "y": 3010,
+    "w": 704,
+    "h": 87
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#process-title \"Dari cerita Anda sampai sistem jalan\"",
+   "left": 50,
+   "seharusnya": 18,
+   "box": {
+    "x": 50,
+    "y": 4292,
+    "w": 668,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#packages-title \"Mulai dari yang paling Anda butuhkan\"",
+   "left": 50,
+   "seharusnya": 18,
+   "box": {
+    "x": 50,
+    "y": 8184,
+    "w": 668,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#faq-title \"Pertanyaan yang sering muncul\"",
+   "left": 50,
+   "seharusnya": 18,
+   "box": {
+    "x": 50,
+    "y": 10397,
+    "w": 668,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "gap": 0,
+   "minimal": 72,
+   "box": {
+    "x": 32,
+    "y": 662,
+    "w": 704,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2 \"Sistem yang sudah saya buat\"",
+   "gap": 56,
+   "minimal": 72,
+   "box": {
+    "x": 18,
+    "y": 1968,
+    "w": 732,
+    "h": 35
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "gap": 1,
+   "minimal": 72,
+   "box": {
+    "x": 32,
+    "y": 3010,
+    "w": 704,
+    "h": 87
+   }
+  },
+  {
+   "level": "error",
+   "rule": "bagian-terlalu-pendek",
+   "el": "section#teknis._section_188yv_1._kertas_188yv_7 \"Di balik layar Untuk rekruter dan tim teknis.\"",
+   "tinggi": 189,
+   "box": {
+    "x": 0,
+    "y": 7907,
+    "w": 768,
+    "h": 189
+   }
+  },
+  {
+   "level": "error",
+   "rule": "harga-tampil",
+   "msg": "ditemukan \"Rp 499.000\""
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Toko & minimarket\"",
+   "box": {
+    "x": 59,
+    "y": 12185,
+    "w": 319,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Kafe, resto & F&B\"",
+   "box": {
+    "x": 390,
+    "y": 12185,
+    "w": 319,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Klinik, spa & salon\"",
+   "box": {
+    "x": 59,
+    "y": 12249,
+    "w": 319,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Distributor & grosir\"",
+   "box": {
+    "x": 390,
+    "y": 12249,
+    "w": 319,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Sekolah & kursus\"",
+   "box": {
+    "x": 59,
+    "y": 12313,
+    "w": 319,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Brand & toko online\"",
+   "box": {
+    "x": 390,
+    "y": 12313,
+    "w": 319,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Usaha lain\"",
+   "box": {
+    "x": 59,
+    "y": 12377,
+    "w": 319,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "gambar-dipotong-cover",
+   "el": "img \"\" portrait-about.webp",
+   "natural": "480x620",
+   "box": {
+    "x": 19,
+    "y": 5873,
+    "w": 730,
+    "h": 378
+   },
+   "diffPct": 149
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"pos.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 166,
+    "y": 2282,
+    "w": 166,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Bisa dicoba sekarang\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 4111,
+    "y": 2332,
+    "w": 128,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"kavana.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 775,
+    "y": 2282,
+    "w": 188,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"sokaraaccountingdemo.netlify.app\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1384,
+    "y": 2282,
+    "w": 241,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"hrms.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1993,
+    "y": 2282,
+    "w": 173,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"crm.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 2602,
+    "y": 2282,
+    "w": 166,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"spa.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 3212,
+    "y": 2282,
+    "w": 166,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"lms.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 3821,
+    "y": 2282,
+    "w": 166,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._seeInLabel_1ipbl_73 \"LIHAT DI:\"",
+   "fontSize": 12,
+   "box": {
+    "x": 61,
+    "y": 4019,
+    "w": 646,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"POS EVO\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 72,
+    "y": 3395,
+    "w": 55,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"HRMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 171,
+    "y": 3395,
+    "w": 37,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"LMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 251,
+    "y": 3395,
+    "w": 27,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Accounting\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 72,
+    "y": 4051,
+    "w": 68,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"KAVANA\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 184,
+    "y": 3712,
+    "w": 52,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Sanctuary\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 184,
+    "y": 4051,
+    "w": 61,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"CRM\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 289,
+    "y": 4051,
+    "w": 29,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-anda \"ANDA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 680,
+    "y": 7660,
+    "w": 53,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-saya \"SAYA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 683,
+    "y": 7549,
+    "w": 50,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-ai \"AI\"",
+   "fontSize": 12,
+   "box": {
+    "x": 704,
+    "y": 7438,
+    "w": 29,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._techChip_41ay1_122 \"\"",
+   "fontSize": 12,
+   "box": {
+    "x": 582,
+    "y": 8656,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.pkg-tag \"Untuk satu masalah utama\"",
+   "fontSize": 12,
+   "box": {
+    "x": 76,
+    "y": 8917,
+    "w": 183,
+    "h": 27
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 69,
+    "y": 12082,
+    "w": 5,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip.is-current \"1 Jenis usaha\"",
+   "fontSize": 12,
+   "box": {
+    "x": 59,
+    "y": 12077,
+    "w": 100,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 177,
+    "y": 12082,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"2 Kebutuhan\"",
+   "fontSize": 12,
+   "box": {
+    "x": 167,
+    "y": 12077,
+    "w": 94,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"3\"",
+   "fontSize": 12,
+   "box": {
+    "x": 280,
+    "y": 12082,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"3 Paket\"",
+   "fontSize": 12,
+   "box": {
+    "x": 270,
+    "y": 12077,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"Sebelum dibangun, Anda lihat dulu gambar\"",
+   "y": 4669
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"Bagian yang belum dikerjakan dikembalika\"",
+   "y": 5645
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "p \"Menguji: internet putus, input salah, an\"",
+   "y": 7585
+  },
+  {
+   "level": "warn",
+   "rule": "tombol-melayang-menutupi-teks",
+   "interactive": false,
+   "floating": "Tanya di WhatsApp",
+   "el": "h2 \"Pertanyaan yang sering muncul\"",
+   "y": 10397
+  }
+ ],
+ "1024": [
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#process-title \"Dari cerita Anda sampai sistem jalan\"",
+   "left": 72,
+   "seharusnya": 40,
+   "box": {
+    "x": 72,
+    "y": 3795,
+    "w": 880,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#packages-title \"Mulai dari yang paling Anda butuhkan\"",
+   "left": 72,
+   "seharusnya": 40,
+   "box": {
+    "x": 72,
+    "y": 6239,
+    "w": 880,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#faq-title \"Pertanyaan yang sering muncul\"",
+   "left": 72,
+   "seharusnya": 40,
+   "box": {
+    "x": 72,
+    "y": 7506,
+    "w": 360,
+    "h": 87
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "gap": 0,
+   "minimal": 72,
+   "box": {
+    "x": 40,
+    "y": 684,
+    "w": 944,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "gap": 1,
+   "minimal": 72,
+   "box": {
+    "x": 40,
+    "y": 3185,
+    "w": 944,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "bagian-terlalu-pendek",
+   "el": "section#teknis._section_188yv_1._kertas_188yv_7 \"Di balik layar Untuk rekruter dan tim teknis.\"",
+   "tinggi": 93,
+   "box": {
+    "x": 0,
+    "y": 6059,
+    "w": 1024,
+    "h": 93
+   }
+  },
+  {
+   "level": "error",
+   "rule": "harga-tampil",
+   "msg": "ditemukan \"Rp 499.000\""
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Toko & minimarket\"",
+   "box": {
+    "x": 565,
+    "y": 8797,
+    "w": 183,
+    "h": 61
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Kafe, resto & F&B\"",
+   "box": {
+    "x": 760,
+    "y": 8797,
+    "w": 183,
+    "h": 61
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Klinik, spa & salon\"",
+   "box": {
+    "x": 565,
+    "y": 8870,
+    "w": 183,
+    "h": 61
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Distributor & grosir\"",
+   "box": {
+    "x": 760,
+    "y": 8870,
+    "w": 183,
+    "h": 61
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Sekolah & kursus\"",
+   "box": {
+    "x": 565,
+    "y": 8943,
+    "w": 183,
+    "h": 61
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Brand & toko online\"",
+   "box": {
+    "x": 760,
+    "y": 8943,
+    "w": 183,
+    "h": 61
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Usaha lain\"",
+   "box": {
+    "x": 565,
+    "y": 9016,
+    "w": 183,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"pos.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 179,
+    "y": 2257,
+    "w": 166,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Bisa dicoba sekarang\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1480,
+    "y": 2368,
+    "w": 107,
+    "h": 16
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"kavana.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1063,
+    "y": 2327,
+    "w": 158,
+    "h": 16
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._seeInLabel_1ipbl_73 \"LIHAT DI:\"",
+   "fontSize": 12,
+   "box": {
+    "x": 720,
+    "y": 3582,
+    "w": 235,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"POS EVO\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 80,
+    "y": 3614,
+    "w": 55,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"HRMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 179,
+    "y": 3614,
+    "w": 37,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"LMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 80,
+    "y": 3649,
+    "w": 27,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Accounting\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 731,
+    "y": 3614,
+    "w": 68,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"KAVANA\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 518,
+    "y": 3649,
+    "w": 52,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Sanctuary\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 843,
+    "y": 3614,
+    "w": 61,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"CRM\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 731,
+    "y": 3649,
+    "w": 29,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-anda \"ANDA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 914,
+    "y": 5771,
+    "w": 53,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-saya \"SAYA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 725,
+    "y": 5771,
+    "w": 50,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-ai \"AI\"",
+   "fontSize": 12,
+   "box": {
+    "x": 554,
+    "y": 5771,
+    "w": 29,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._techChip_41ay1_122 \"\"",
+   "fontSize": 12,
+   "box": {
+    "x": 710,
+    "y": 6694,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.pkg-tag \"Untuk satu masalah utama\"",
+   "fontSize": 12,
+   "box": {
+    "x": 398,
+    "y": 6383,
+    "w": 183,
+    "h": 27
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 575,
+    "y": 8693,
+    "w": 5,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip.is-current \"1 Jenis usaha\"",
+   "fontSize": 12,
+   "box": {
+    "x": 565,
+    "y": 8688,
+    "w": 100,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 683,
+    "y": 8693,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"2 Kebutuhan\"",
+   "fontSize": 12,
+   "box": {
+    "x": 673,
+    "y": 8688,
+    "w": 94,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"3\"",
+   "fontSize": 12,
+   "box": {
+    "x": 786,
+    "y": 8693,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"3 Paket\"",
+   "fontSize": 12,
+   "box": {
+    "x": 776,
+    "y": 8688,
+    "w": 65,
+    "h": 29
+   }
+  }
+ ],
+ "1280": [
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "left": 80,
+   "seharusnya": 60,
+   "box": {
+    "x": 80,
+    "y": 715,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "left": 80,
+   "seharusnya": 60,
+   "box": {
+    "x": 80,
+    "y": 3194,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#process-title \"Dari cerita Anda sampai sistem jalan\"",
+   "left": 92,
+   "seharusnya": 60,
+   "box": {
+    "x": 92,
+    "y": 3745,
+    "w": 1096,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#packages-title \"Mulai dari yang paling Anda butuhkan\"",
+   "left": 92,
+   "seharusnya": 60,
+   "box": {
+    "x": 92,
+    "y": 6062,
+    "w": 1096,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#faq-title \"Pertanyaan yang sering muncul\"",
+   "left": 92,
+   "seharusnya": 60,
+   "box": {
+    "x": 92,
+    "y": 7284,
+    "w": 360,
+    "h": 87
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "gap": 0,
+   "minimal": 72,
+   "box": {
+    "x": 80,
+    "y": 715,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "gap": 1,
+   "minimal": 72,
+   "box": {
+    "x": 80,
+    "y": 3194,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "bagian-terlalu-pendek",
+   "el": "section#teknis._section_188yv_1._kertas_188yv_7 \"Di balik layar Untuk rekruter dan tim teknis.\"",
+   "tinggi": 93,
+   "box": {
+    "x": 0,
+    "y": 5881,
+    "w": 1280,
+    "h": 93
+   }
+  },
+  {
+   "level": "error",
+   "rule": "harga-tampil",
+   "msg": "ditemukan \"Rp 499.000\""
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Toko & minimarket\"",
+   "box": {
+    "x": 585,
+    "y": 8504,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Kafe, resto & F&B\"",
+   "box": {
+    "x": 888,
+    "y": 8504,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Klinik, spa & salon\"",
+   "box": {
+    "x": 585,
+    "y": 8568,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Distributor & grosir\"",
+   "box": {
+    "x": 888,
+    "y": 8568,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Sekolah & kursus\"",
+   "box": {
+    "x": 585,
+    "y": 8632,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Brand & toko online\"",
+   "box": {
+    "x": 888,
+    "y": 8632,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Usaha lain\"",
+   "box": {
+    "x": 585,
+    "y": 8696,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "gambar-dipotong-cover",
+   "el": "img \"\" portrait-cutout.webp",
+   "natural": "681x1024",
+   "box": {
+    "x": 696,
+    "y": 118,
+    "w": 524,
+    "h": 520
+   },
+   "diffPct": 52
+  },
+  {
+   "level": "warn",
+   "rule": "gambar-dipotong-cover",
+   "el": "img \"\" portrait-about.webp",
+   "natural": "480x620",
+   "box": {
+    "x": 755,
+    "y": 4740,
+    "w": 464,
+    "h": 478
+   },
+   "diffPct": 25
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"pos.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 307,
+    "y": 2266,
+    "w": 166,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Bisa dicoba sekarang\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1608,
+    "y": 2377,
+    "w": 107,
+    "h": 16
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"kavana.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1191,
+    "y": 2336,
+    "w": 158,
+    "h": 16
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._seeInLabel_1ipbl_73 \"LIHAT DI:\"",
+   "fontSize": 12,
+   "box": {
+    "x": 877,
+    "y": 3568,
+    "w": 294,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"POS EVO\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 120,
+    "y": 3600,
+    "w": 55,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"HRMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 219,
+    "y": 3600,
+    "w": 37,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"LMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 299,
+    "y": 3600,
+    "w": 27,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Accounting\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 888,
+    "y": 3600,
+    "w": 68,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"KAVANA\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 616,
+    "y": 3600,
+    "w": 52,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Sanctuary\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1000,
+    "y": 3600,
+    "w": 61,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"CRM\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1105,
+    "y": 3600,
+    "w": 29,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-anda \"ANDA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1150,
+    "y": 5614,
+    "w": 53,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-saya \"SAYA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 918,
+    "y": 5614,
+    "w": 50,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-ai \"AI\"",
+   "fontSize": 12,
+   "box": {
+    "x": 704,
+    "y": 5614,
+    "w": 29,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._techChip_41ay1_122 \"\"",
+   "fontSize": 12,
+   "box": {
+    "x": 838,
+    "y": 6516,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.pkg-tag \"Untuk satu masalah utama\"",
+   "fontSize": 12,
+   "box": {
+    "x": 490,
+    "y": 6205,
+    "w": 183,
+    "h": 27
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 595,
+    "y": 8401,
+    "w": 5,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip.is-current \"1 Jenis usaha\"",
+   "fontSize": 12,
+   "box": {
+    "x": 585,
+    "y": 8396,
+    "w": 100,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 703,
+    "y": 8401,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"2 Kebutuhan\"",
+   "fontSize": 12,
+   "box": {
+    "x": 693,
+    "y": 8396,
+    "w": 94,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"3\"",
+   "fontSize": 12,
+   "box": {
+    "x": 806,
+    "y": 8401,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"3 Paket\"",
+   "fontSize": 12,
+   "box": {
+    "x": 796,
+    "y": 8396,
+    "w": 65,
+    "h": 29
+   }
+  }
+ ],
+ "1440": [
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "left": 160,
+   "seharusnya": 140,
+   "box": {
+    "x": 160,
+    "y": 715,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "left": 160,
+   "seharusnya": 140,
+   "box": {
+    "x": 160,
+    "y": 3194,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#process-title \"Dari cerita Anda sampai sistem jalan\"",
+   "left": 172,
+   "seharusnya": 140,
+   "box": {
+    "x": 172,
+    "y": 3745,
+    "w": 1096,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#packages-title \"Mulai dari yang paling Anda butuhkan\"",
+   "left": 172,
+   "seharusnya": 140,
+   "box": {
+    "x": 172,
+    "y": 6062,
+    "w": 1096,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#faq-title \"Pertanyaan yang sering muncul\"",
+   "left": 172,
+   "seharusnya": 140,
+   "box": {
+    "x": 172,
+    "y": 7284,
+    "w": 360,
+    "h": 87
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "gap": 0,
+   "minimal": 72,
+   "box": {
+    "x": 160,
+    "y": 715,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "gap": 1,
+   "minimal": 72,
+   "box": {
+    "x": 160,
+    "y": 3194,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "bagian-terlalu-pendek",
+   "el": "section#teknis._section_188yv_1._kertas_188yv_7 \"Di balik layar Untuk rekruter dan tim teknis.\"",
+   "tinggi": 93,
+   "box": {
+    "x": 0,
+    "y": 5881,
+    "w": 1440,
+    "h": 93
+   }
+  },
+  {
+   "level": "error",
+   "rule": "harga-tampil",
+   "msg": "ditemukan \"Rp 499.000\""
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Toko & minimarket\"",
+   "box": {
+    "x": 665,
+    "y": 8504,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Kafe, resto & F&B\"",
+   "box": {
+    "x": 968,
+    "y": 8504,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Klinik, spa & salon\"",
+   "box": {
+    "x": 665,
+    "y": 8568,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Distributor & grosir\"",
+   "box": {
+    "x": 968,
+    "y": 8568,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Sekolah & kursus\"",
+   "box": {
+    "x": 665,
+    "y": 8632,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Brand & toko online\"",
+   "box": {
+    "x": 968,
+    "y": 8632,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Usaha lain\"",
+   "box": {
+    "x": 665,
+    "y": 8696,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "gambar-dipotong-cover",
+   "el": "img \"\" portrait-cutout.webp",
+   "natural": "681x1024",
+   "box": {
+    "x": 776,
+    "y": 118,
+    "w": 524,
+    "h": 520
+   },
+   "diffPct": 52
+  },
+  {
+   "level": "warn",
+   "rule": "gambar-dipotong-cover",
+   "el": "img \"\" portrait-about.webp",
+   "natural": "480x620",
+   "box": {
+    "x": 835,
+    "y": 4740,
+    "w": 464,
+    "h": 478
+   },
+   "diffPct": 25
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"pos.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 387,
+    "y": 2266,
+    "w": 166,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Bisa dicoba sekarang\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1688,
+    "y": 2377,
+    "w": 107,
+    "h": 16
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"kavana.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1271,
+    "y": 2336,
+    "w": 158,
+    "h": 16
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._seeInLabel_1ipbl_73 \"LIHAT DI:\"",
+   "fontSize": 12,
+   "box": {
+    "x": 957,
+    "y": 3568,
+    "w": 294,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"POS EVO\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 200,
+    "y": 3600,
+    "w": 55,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"HRMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 299,
+    "y": 3600,
+    "w": 37,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"LMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 379,
+    "y": 3600,
+    "w": 27,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Accounting\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 968,
+    "y": 3600,
+    "w": 68,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"KAVANA\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 696,
+    "y": 3600,
+    "w": 52,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Sanctuary\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1080,
+    "y": 3600,
+    "w": 61,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"CRM\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1185,
+    "y": 3600,
+    "w": 29,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-anda \"ANDA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1230,
+    "y": 5614,
+    "w": 53,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-saya \"SAYA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 998,
+    "y": 5614,
+    "w": 50,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-ai \"AI\"",
+   "fontSize": 12,
+   "box": {
+    "x": 784,
+    "y": 5614,
+    "w": 29,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._techChip_41ay1_122 \"\"",
+   "fontSize": 12,
+   "box": {
+    "x": 918,
+    "y": 6516,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.pkg-tag \"Untuk satu masalah utama\"",
+   "fontSize": 12,
+   "box": {
+    "x": 570,
+    "y": 6205,
+    "w": 183,
+    "h": 27
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 675,
+    "y": 8401,
+    "w": 5,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip.is-current \"1 Jenis usaha\"",
+   "fontSize": 12,
+   "box": {
+    "x": 665,
+    "y": 8396,
+    "w": 100,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 783,
+    "y": 8401,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"2 Kebutuhan\"",
+   "fontSize": 12,
+   "box": {
+    "x": 773,
+    "y": 8396,
+    "w": 94,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"3\"",
+   "fontSize": 12,
+   "box": {
+    "x": 886,
+    "y": 8401,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"3 Paket\"",
+   "fontSize": 12,
+   "box": {
+    "x": 876,
+    "y": 8396,
+    "w": 65,
+    "h": 29
+   }
+  }
+ ],
+ "1920": [
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "left": 400,
+   "seharusnya": 380,
+   "box": {
+    "x": 400,
+    "y": 715,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "left": 400,
+   "seharusnya": 380,
+   "box": {
+    "x": 400,
+    "y": 3194,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#process-title \"Dari cerita Anda sampai sistem jalan\"",
+   "left": 412,
+   "seharusnya": 380,
+   "box": {
+    "x": 412,
+    "y": 3745,
+    "w": 1096,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#packages-title \"Mulai dari yang paling Anda butuhkan\"",
+   "left": 412,
+   "seharusnya": 380,
+   "box": {
+    "x": 412,
+    "y": 6062,
+    "w": 1096,
+    "h": 44
+   }
+  },
+  {
+   "level": "error",
+   "rule": "tepi-kiri-tidak-sejajar",
+   "el": "h2#faq-title \"Pertanyaan yang sering muncul\"",
+   "left": 412,
+   "seharusnya": 380,
+   "box": {
+    "x": 412,
+    "y": 7284,
+    "w": 360,
+    "h": 87
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Satu hari di usaha Anda\"",
+   "gap": 0,
+   "minimal": 72,
+   "box": {
+    "x": 400,
+    "y": 715,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "jarak-atas-bagian-kurang",
+   "el": "h2._title_1i3gv_18._h2_1i3gv_32 \"Yang saya perhatikan saat membangun sistem\"",
+   "gap": 1,
+   "minimal": 72,
+   "box": {
+    "x": 400,
+    "y": 3194,
+    "w": 1120,
+    "h": 51
+   }
+  },
+  {
+   "level": "error",
+   "rule": "bagian-terlalu-pendek",
+   "el": "section#teknis._section_188yv_1._kertas_188yv_7 \"Di balik layar Untuk rekruter dan tim teknis.\"",
+   "tinggi": 93,
+   "box": {
+    "x": 0,
+    "y": 5881,
+    "w": 1920,
+    "h": 93
+   }
+  },
+  {
+   "level": "error",
+   "rule": "harga-tampil",
+   "msg": "ditemukan \"Rp 499.000\""
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Toko & minimarket\"",
+   "box": {
+    "x": 905,
+    "y": 8504,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Kafe, resto & F&B\"",
+   "box": {
+    "x": 1208,
+    "y": 8504,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Klinik, spa & salon\"",
+   "box": {
+    "x": 905,
+    "y": 8568,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Distributor & grosir\"",
+   "box": {
+    "x": 1208,
+    "y": 8568,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Sekolah & kursus\"",
+   "box": {
+    "x": 905,
+    "y": 8632,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Brand & toko online\"",
+   "box": {
+    "x": 1208,
+    "y": 8632,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "label-tombol-patah",
+   "el": "button.order-opt \"Usaha lain\"",
+   "box": {
+    "x": 905,
+    "y": 8696,
+    "w": 291,
+    "h": 52
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "gambar-dipotong-cover",
+   "el": "img \"\" portrait-cutout.webp",
+   "natural": "681x1024",
+   "box": {
+    "x": 1016,
+    "y": 118,
+    "w": 524,
+    "h": 520
+   },
+   "diffPct": 52
+  },
+  {
+   "level": "warn",
+   "rule": "gambar-dipotong-cover",
+   "el": "img \"\" portrait-about.webp",
+   "natural": "480x620",
+   "box": {
+    "x": 1075,
+    "y": 4740,
+    "w": 464,
+    "h": 478
+   },
+   "diffPct": 25
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"pos.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 627,
+    "y": 2266,
+    "w": 166,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Bisa dicoba sekarang\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1928,
+    "y": 2377,
+    "w": 107,
+    "h": 16
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"kavana.aldyalfarisy.my.id\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1511,
+    "y": 2336,
+    "w": 158,
+    "h": 16
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._seeInLabel_1ipbl_73 \"LIHAT DI:\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1197,
+    "y": 3568,
+    "w": 294,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"POS EVO\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 440,
+    "y": 3600,
+    "w": 55,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"HRMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 539,
+    "y": 3600,
+    "w": 37,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"LMS\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 619,
+    "y": 3600,
+    "w": 27,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Accounting\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1208,
+    "y": 3600,
+    "w": 68,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"KAVANA\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 936,
+    "y": 3600,
+    "w": 52,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"Sanctuary\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1320,
+    "y": 3600,
+    "w": 61,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"CRM\"",
+   "fontSize": 12.5,
+   "box": {
+    "x": 1425,
+    "y": 3600,
+    "w": 29,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-anda \"ANDA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1470,
+    "y": 5614,
+    "w": 53,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-saya \"SAYA\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1238,
+    "y": 5614,
+    "w": 50,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.ai-flow-who.badge-ai \"AI\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1024,
+    "y": 5614,
+    "w": 29,
+    "h": 23
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span._techChip_41ay1_122 \"\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1158,
+    "y": 6516,
+    "w": 65,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.pkg-tag \"Untuk satu masalah utama\"",
+   "fontSize": 12,
+   "box": {
+    "x": 810,
+    "y": 6205,
+    "w": 183,
+    "h": 27
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"1\"",
+   "fontSize": 12,
+   "box": {
+    "x": 915,
+    "y": 8401,
+    "w": 5,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip.is-current \"1 Jenis usaha\"",
+   "fontSize": 12,
+   "box": {
+    "x": 905,
+    "y": 8396,
+    "w": 100,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"2\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1023,
+    "y": 8401,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"2 Kebutuhan\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1013,
+    "y": 8396,
+    "w": 94,
+    "h": 29
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span \"3\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1126,
+    "y": 8401,
+    "w": 7,
+    "h": 19
+   }
+  },
+  {
+   "level": "warn",
+   "rule": "teks-kecil",
+   "el": "span.order-step-chip \"3 Paket\"",
+   "fontSize": 12,
+   "box": {
+    "x": 1116,
+    "y": 8396,
+    "w": 65,
+    "h": 29
+   }
+  }
+ ]
+}

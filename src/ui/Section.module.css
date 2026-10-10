@@ -1,0 +1,31 @@
+.section {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.kertas {
+  background-color: var(--kertas);
+  color: var(--tinta);
+}
+
+.putih {
+  background-color: var(--putih);
+  color: var(--tinta);
+}
+
+.malam {
+  background-color: var(--malam);
+  color: #FFFFFF;
+}
+
+.malam a:not([class]) {
+  color: var(--biru-terang);
+}
+
+@media (max-width: 1023px) {
+  .section > :global(.container):last-child,
+  .section > div:last-child {
+    padding-bottom: 96px;
+  }
+}

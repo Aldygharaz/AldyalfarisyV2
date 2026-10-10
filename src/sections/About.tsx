@@ -61,24 +61,21 @@ export default function About() {
 
         .about-photo-panel {
           position: relative;
-          height: 440px;
+          height: 480px;
           border-radius: 28px;
-          background: linear-gradient(180deg, #E8F0FE 0%, #D8E6FC 100%);
+          background: linear-gradient(180deg, var(--biru-muda) 0%, #D8E6FC 100%);
           overflow: hidden;
           box-shadow: 0 16px 40px -16px rgba(15, 27, 45, 0.12);
           border: 1px solid var(--garis);
         }
 
         .about-photo-panel img {
-          position: absolute;
-          left: 50%;
-          bottom: 0;
-          transform: translateX(-50%);
+          width: 100%;
           height: 100%;
-          max-height: 440px;
-          width: auto;
-          object-fit: contain;
+          object-fit: cover;
+          object-position: 50% 0%;
           pointer-events: none;
+          display: block;
         }
 
         /* Timeline Horizontal */
@@ -119,12 +116,14 @@ export default function About() {
             gap: 40px;
           }
           .about-photo-panel {
-            height: 340px;
+            height: 380px;
             order: -1;
           }
           .about-photo-panel img {
+            width: 100%;
             height: 100%;
-            max-height: 340px;
+            object-fit: cover;
+            object-position: 50% 0%;
           }
           .about-title {
             font-size: 32px;
@@ -134,6 +133,100 @@ export default function About() {
             gap: 20px;
             margin-top: 48px;
             padding-top: 32px;
+          }
+        }
+
+        /* AI Flow Section */
+        .about-ai-flow {
+          margin-top: 72px;
+          padding-top: 48px;
+          border-top: 1px solid var(--garis);
+        }
+
+        .ai-flow-heading {
+          font-family: var(--font-display);
+          font-size: 24px;
+          font-weight: 600;
+          color: var(--tinta);
+          margin-bottom: 24px;
+        }
+
+        .ai-flow-steps {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 16px;
+        }
+
+        .ai-flow-card {
+          background: var(--kertas);
+          border: 1px solid var(--garis);
+          border-radius: 12px;
+          padding: 20px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .ai-flow-card-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        .ai-flow-num {
+          font-family: var(--font-display);
+          font-size: 16px;
+          font-weight: 700;
+          color: var(--abu);
+        }
+
+        .ai-flow-who {
+          font-size: 12px;
+          font-weight: 600;
+          padding: 2px 8px;
+          border-radius: 999px;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+        }
+
+        .badge-anda {
+          background: var(--biru-muda);
+          color: var(--biru);
+        }
+
+        .badge-saya {
+          background: #EDE9FE;
+          color: #6D28D9;
+        }
+
+        .badge-ai {
+          background: #FEF3C7;
+          color: #B45309;
+        }
+
+        .ai-flow-step-title {
+          font-size: 14px;
+          line-height: 1.45;
+          color: var(--tinta);
+          margin: 0;
+          font-weight: 500;
+        }
+
+        .ai-flow-note {
+          margin-top: 24px;
+          font-size: 14px;
+          color: var(--abu);
+          line-height: 1.5;
+          padding: 14px 18px;
+          background: var(--kertas);
+          border-left: 3px solid var(--biru);
+          border-radius: 0 8px 8px 0;
+        }
+
+        @media (max-width: 900px) {
+          .ai-flow-steps {
+            grid-template-columns: 1fr;
+            gap: 12px;
           }
         }
       `}</style>
@@ -173,6 +266,33 @@ export default function About() {
             </div>
           ))}
         </div>
+
+        {/* Cara Saya Bekerja dengan AI (aiFlow) */}
+        {content[locale].aiFlow && (
+          <div className="about-ai-flow">
+            <h3 className="ai-flow-heading">{content[locale].aiFlow.title}</h3>
+
+            <div className="ai-flow-steps">
+              {content[locale].aiFlow.steps.map((step, idx) => {
+                let badgeClass = 'badge-saya';
+                if (step.who === 'Anda' || step.who === 'You') badgeClass = 'badge-anda';
+                if (step.who === 'AI') badgeClass = 'badge-ai';
+
+                return (
+                  <div key={idx} className="ai-flow-card">
+                    <div className="ai-flow-card-top">
+                      <span className="ai-flow-num">{idx + 1}</span>
+                      <span className={`ai-flow-who ${badgeClass}`}>{step.who}</span>
+                    </div>
+                    <p className="ai-flow-step-title">{step.title}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="ai-flow-note">{content[locale].aiFlow.note}</p>
+          </div>
+        )}
       </div>
     </section>
   );

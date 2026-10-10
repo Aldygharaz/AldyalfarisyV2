@@ -162,9 +162,15 @@ const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
 
           .nav-brand-text small {
             display: block;
-            font-size: 12.5px;
+            font-size: 13px;
             color: var(--abu);
             line-height: 1.2;
+          }
+
+          @media (max-width: 480px) {
+            .nav-brand-text small {
+              display: none;
+            }
           }
 
           .main-nav-bar.is-dark .nav-brand-text small {

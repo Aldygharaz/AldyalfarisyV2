@@ -36,8 +36,8 @@ export default function IntroHero() {
         }
 
         .who-avatar-wrap {
-          width: 52px;
-          height: 52px;
+          width: 56px;
+          height: 56px;
           border-radius: 50%;
           background: var(--biru-muda);
           overflow: hidden;
@@ -46,12 +46,11 @@ export default function IntroHero() {
         }
 
         .who-avatar-wrap img {
-          position: absolute;
-          height: 150px;
-          left: 50%;
-          top: -6px;
-          transform: translateX(-50%);
-          mix-blend-mode: multiply;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 50% 20%;
+          display: block;
         }
 
         .who-text b {
@@ -72,7 +71,7 @@ export default function IntroHero() {
         .hero-title-main {
           font-family: var(--font-display);
           font-weight: 600;
-          font-size: 62px;
+          font-size: 60px;
           line-height: 1.05;
           letter-spacing: -0.02em;
           color: var(--tinta);
@@ -154,23 +153,21 @@ export default function IntroHero() {
         /* Right Column: Portrait Panel */
         .hero-portrait-panel {
           position: relative;
-          height: 470px;
+          width: 100%;
+          height: 520px;
           border-radius: 28px;
-          background: linear-gradient(180deg, #E3EBFB 0%, #C9D8F7 100%);
+          background: linear-gradient(180deg, var(--biru-muda) 0%, #C9D8F7 100%);
           overflow: hidden;
           box-shadow: 0 20px 48px -16px rgba(15, 27, 45, 0.1);
         }
 
         .hero-portrait-panel img {
-          position: absolute;
-          left: 50%;
-          bottom: 0;
-          transform: translateX(-50%);
+          width: 100%;
           height: 100%;
-          max-height: 470px;
-          width: auto;
-          object-fit: contain;
+          object-fit: cover;
+          object-position: 50% 0%;
           pointer-events: none;
+          display: block;
         }
 
         .hero-photo-caption {
@@ -198,6 +195,19 @@ export default function IntroHero() {
           color: var(--abu);
           display: block;
           margin-top: 2px;
+        }
+
+        @media (min-width: 1024px) and (max-width: 1279px) {
+          .hero-grid {
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 40px;
+          }
+          .hero-title-main {
+            font-size: 50px;
+          }
+          .hero-portrait-panel {
+            height: 480px;
+          }
         }
 
         @media (max-width: 1023px) {
@@ -238,12 +248,13 @@ export default function IntroHero() {
             display: none;
           }
           .hero-facts-row {
-            gap: 20px;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
             margin-top: 28px;
           }
           .hero-fact-item {
-            flex: 1 1 40%;
+            flex: none;
           }
           .hero-fact-item b {
             font-size: 17px;

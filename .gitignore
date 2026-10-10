@@ -26,3 +26,7 @@ dist-ssr
 # Media raw sources (kecuali video cadangan di public/videos)
 *.mp4
 !public/videos/*.mp4
+
+# Visual audit screenshots
+docs/visual-audit/
+

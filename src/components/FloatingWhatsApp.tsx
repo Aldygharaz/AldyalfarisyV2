@@ -28,20 +28,24 @@ export default function FloatingWhatsApp() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Periksa apakah tombol interaktif lain berada di 96px terbawah layar (mencegah tumpang tindih)
+  // Periksa apakah tombol interaktif lain berada di zona kanan bawah layar (mencegah tumpang tindih)
   useEffect(() => {
     const checkProximity = () => {
-      const bottomZone = window.innerHeight - 96;
+      const bottomZone = window.innerHeight - 100;
+      const rightZone = window.innerWidth - 110;
       const targets = document.querySelectorAll<HTMLElement>(
-        '.btn-try-live, .btn-story-outline, .package-cta-btn, .faq-wa-card, .order-btn-primary'
+        'a, button, input, select, [role="button"]'
       );
       let overlap = false;
       for (const el of targets) {
+        if (el.classList.contains('floating-wa') || el.closest('.floating-wa')) continue;
         const rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) continue;
         if (
           rect.top <= window.innerHeight &&
           rect.bottom >= bottomZone &&
-          rect.right >= window.innerWidth - 120
+          rect.right >= rightZone &&
+          rect.left <= window.innerWidth
         ) {
           overlap = true;
           break;
@@ -60,24 +64,29 @@ export default function FloatingWhatsApp() {
     };
   }, []);
 
-  // Sembunyikan saat section Mulai (#pesan) terlihat
+  // Sembunyikan saat section tertentu terlihat (Lampiran B6: #work, #pesan, footer)
   useEffect(() => {
+    const HIDE_WHEN_VISIBLE = ['#work', '#pesan', 'footer'];
+    const seen = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.target.id === 'pesan') {
-            setInMulaiSection(entry.isIntersecting);
+          if (entry.intersectionRatio > 0.15) {
+            seen.add(entry.target);
+          } else {
+            seen.delete(entry.target);
           }
         });
+        setInMulaiSection(seen.size > 0);
       },
-      { threshold: 0.05 }
+      { threshold: [0, 0.15, 0.3] }
     );
 
     let timer: number | undefined;
     const attach = () => {
-      const target = document.getElementById('pesan');
-      if (target) {
-        observer.observe(target);
+      const els = HIDE_WHEN_VISIBLE.map((s) => document.querySelector(s)).filter(Boolean) as Element[];
+      if (els.length > 0) {
+        els.forEach((el) => observer.observe(el));
       } else {
         timer = window.setTimeout(attach, 400);
       }

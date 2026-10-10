@@ -1,41 +1,38 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
-export function useActiveSection(sectionIds: string[]): string {
-  const [activeId, setActiveId] = useState<string>('');
+// Konstanta di LUAR komponen supaya efek tidak dibuat ulang setiap render.
+export const NAV_IDS = ['work', 'process', 'about', 'paket', 'faq'];
+
+// Bagian tanpa menu: dipetakan ke menu lain, atau '' (tidak ada yang menyala).
+export const NAV_ALIAS: Record<string, string> = {
+  prinsip: 'work',
+  masalah: '',
+  teknis: 'about',
+  pesan: '',
+  introHero: '',
+};
+
+export function useActiveSection(ids = NAV_IDS, alias = NAV_ALIAS) {
+  const [active, setActive] = useState('');
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    const all = [...ids, ...Object.keys(alias)];
+    const els = all.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
 
-    const handleScroll = () => {
-      // Jika berada di hero, jangan aktifkan menu apa pun
-      if (window.scrollY < 200) {
-        setActiveId('');
-        return;
-      }
+    const io = new IntersectionObserver(
+      (entries) => {
+        // garis tipis di 35 persen tinggi layar: hanya satu bagian yang bisa melintasinya
+        const hit = entries.find((e) => e.isIntersecting);
+        if (!hit) return;
+        const id = hit.target.id in alias ? alias[hit.target.id] : hit.target.id;
+        setActive(ids.includes(id) ? id : '');
+      },
+      { rootMargin: '-35% 0px -64% 0px', threshold: 0 }
+    );
 
-      // Menentukan section aktif berdasarkan garis 35% tinggi viewport
-      const targetY = window.innerHeight * 0.35;
-      let current = '';
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [ids, alias]);
 
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= targetY && rect.bottom >= targetY) {
-            current = id;
-            break;
-          }
-        }
-      }
-
-      setActiveId(current);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [sectionIds]);
-
-  return activeId;
+  return active;
 }
