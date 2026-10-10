@@ -1,0 +1,145 @@
+.sectionWrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: var(--ruang-bagian);
+  padding-bottom: var(--ruang-bagian);
+  background: var(--kertas, #F8FAFC);
+}
+
+@media (--desktop) {
+  .sectionWrapper {
+    min-height: calc(100svh - var(--tinggi-nav));
+    max-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(20px, 3.5svh, 44px);
+    padding-bottom: clamp(20px, 3.5svh, 44px);
+    overflow: hidden;
+  }
+}
+
+@media (--desktop-pendek) {
+  .sectionWrapper {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (--desktop) {
+  .aboutGrid {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(28px, 4vw, 56px);
+  }
+}
+
+/* Kolom Kiri: Foto Aldy */
+.photoPanel {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 681 / 1024;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--biru-muda, #EBF3FF) 0%, #D8E6FC 100%);
+  overflow: hidden;
+  box-shadow: 0 16px 40px -16px rgba(15, 27, 45, 0.12);
+  border: 1px solid var(--garis, #E2E8F0);
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  display: block;
+}
+
+/* Kolom Kanan: Cerita Singkat & Garis Waktu */
+.storyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aboutTitle {
+  font-family: var(--font-display);
+  font-size: var(--judul-h2);
+  font-weight: 700;
+  color: var(--tinta, #0F172A);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.aboutStory {
+  font-size: clamp(14px, 1.8svh, 15.5px);
+  color: var(--abu, #475569);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.signatureBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.signatureName {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tinta, #0F172A);
+}
+
+.signatureRole {
+  font-size: 13px;
+  color: var(--abu, #64748B);
+}
+
+/* Garis Waktu 4 Tahun Horizontal */
+.timelineRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--garis, #E2E8F0);
+}
+
+.timelineItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timelineYear {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.2svh, 20px);
+  font-weight: 700;
+  color: var(--biru, #2563EB);
+  line-height: 1;
+}
+
+.timelineDesc {
+  font-size: 12px;
+  color: var(--abu, #64748B);
+  line-height: 1.35;
+}
+
+@media (--hp) {
+  .photoPanel {
+    max-width: 220px;
+  }
+  .timelineRow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}

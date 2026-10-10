@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import {
   Store,
   Utensils,
@@ -7,12 +7,13 @@ import {
   GraduationCap,
   ShoppingBag,
   ArrowRight,
+  Clock,
+  Calculator,
 } from 'lucide-react';
 import { Section, Container, SectionHeader, Chip } from '../ui';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { useSegment, type SegmentId } from '../context/SegmentContext';
-import Hitung from './Hitung';
 import styles from './Masalah.module.css';
 
 const SEGMENT_ICONS: Record<SegmentId, React.ComponentType<{ size?: number }>> = {
@@ -26,6 +27,7 @@ const SEGMENT_ICONS: Record<SegmentId, React.ComponentType<{ size?: number }>> =
 
 export default function Masalah() {
   const { locale } = useLocale();
+  const isEn = locale === 'en';
   const { segment, setSegment, setTargetProjectId } = useSegment();
   const storedSegment = useSyncExternalStore(
     () => () => {},
@@ -42,8 +44,8 @@ export default function Masalah() {
     },
     () => 'toko' as SegmentId
   );
+
   const [activeMoment, setActiveMoment] = useState(0);
-  const momentsContainerRef = useRef<HTMLDivElement>(null);
 
   const t = content[locale].masalah;
   const segContent = content[locale].segments;
@@ -53,30 +55,7 @@ export default function Masalah() {
 
   const activeSegmentData = segContent.items.find((item) => item.id === currentSegment) || segContent.items[0];
   const momentsData = t.moments[currentSegment] || t.moments.toko;
-
-  // IntersectionObserver for active moment on desktop (B5)
-  useEffect(() => {
-    const container = momentsContainerRef.current;
-    if (!container) return;
-
-    const cards = container.querySelectorAll<HTMLElement>('[data-moment]');
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const idx = Number((entry.target as HTMLElement).dataset.moment);
-            if (!isNaN(idx)) {
-              setActiveMoment(idx);
-            }
-          }
-        }
-      },
-      { rootMargin: '-45% 0px -45% 0px' }
-    );
-
-    cards.forEach((card) => io.observe(card));
-    return () => io.disconnect();
-  }, [currentSegment]);
+  const times = t.times || ['08.00', '13.00', '21.00'];
 
   const handleSeeExample = (target: string) => {
     if (target === 'contoh-website') {
@@ -88,114 +67,153 @@ export default function Masalah() {
     if (workEl) {
       workEl.scrollIntoView({ behavior: 'smooth' });
     }
+    if (typeof window !== 'undefined') {
+      try {
+        window.history.pushState(null, '', '#work');
+      } catch {
+        window.location.hash = '#work';
+      }
+    }
   };
 
-  const times = t.times || ['08.00', '13.00', '21.00'];
+  const handleNextMoment = () => {
+    setActiveMoment((prev) => (prev + 1) % times.length);
+  };
+
+  const activeSituation = activeSegmentData.situations[activeMoment] || '';
+  const currentMomentData = momentsData[activeMoment] || momentsData[0];
 
   return (
-    <Section id="masalah" tone="putih" className={styles.sectionWrapper}>
+    <Section id="masalah" tone="putih" className={styles.sectionWrapper} data-snap="true">
       <Container>
-        <SectionHeader title={t.title} lead={t.lead} />
-
-        {/* Chip row for 6 business segments */}
-        <div className={styles.chipRow} role="tablist" aria-label={t.lead}>
-          {segContent.items.map((item) => {
-            const isSelected = item.id === currentSegment;
-            return (
-              <Chip
-                key={item.id}
-                selected={isSelected}
-                onClick={() => {
-                  setSegment(item.id as SegmentId);
-                  try {
-                    sessionStorage.setItem('sokara_masalah_segment', item.id);
-                  } catch {
-                    /* ignore */
-                  }
-                  setActiveMoment(0);
-                }}
-                role="tab"
-                aria-selected={isSelected}
-              >
-                {item.label}
-              </Chip>
-            );
-          })}
+        <div className={styles.headerWrap}>
+          <SectionHeader title={t.title} lead={t.lead} />
         </div>
 
         <div className={styles.grid}>
-          {/* Sticky left panel on desktop */}
-          <div className={styles.stickyPanel}>
-            <div className={styles.panelHeader}>
-              <div className={styles.segmentIconWrap}>
-                <SegmentIcon size={22} />
+          {/* Kolom Kiri: 6 Chip Segmen & Papan Jam */}
+          <div className={styles.leftCol}>
+            {/* 6 Chip dibungkus rapi 2 baris di desktop */}
+            <div className={styles.chipRow} role="tablist" aria-label={t.lead}>
+              {segContent.items.map((item) => {
+                const isSelected = item.id === currentSegment;
+                return (
+                  <Chip
+                    key={item.id}
+                    selected={isSelected}
+                    onClick={() => {
+                      setSegment(item.id as SegmentId);
+                      try {
+                        sessionStorage.setItem('sokara_masalah_segment', item.id);
+                      } catch {
+                        /* ignore */
+                      }
+                      setActiveMoment(0);
+                    }}
+                    role="tab"
+                    aria-selected={isSelected}
+                  >
+                    {item.label}
+                  </Chip>
+                );
+              })}
+            </div>
+
+            {/* Papan Jam & Timeline 3 Titik */}
+            <div className={styles.timeCard}>
+              <div className={styles.panelHeader}>
+                <div className={styles.segmentIconWrap}>
+                  <SegmentIcon size={20} />
+                </div>
+                <span className={styles.segmentLabel}>{activeSegmentData.label}</span>
               </div>
-              <span className={styles.segmentLabel}>{activeSegmentData.label}</span>
-            </div>
 
-            <div className={styles.bigTime}>
-              {times[activeMoment] || times[0]}
-            </div>
+              <div className={styles.bigTimeRow}>
+                <Clock size={24} style={{ color: 'var(--biru)' }} />
+                <span className={styles.bigTime}>{times[activeMoment]}</span>
+                <span className={styles.bigTimeLabel}>
+                  {isEn ? `Moment ${activeMoment + 1} of 3` : `Momen ${activeMoment + 1} dari 3`}
+                </span>
+              </div>
 
-            <div className={styles.timeline}>
-              <div className={styles.timelineLine} />
-              {times.map((time, idx) => (
-                <button
-                  type="button"
-                  key={time}
-                  aria-label={`${locale === 'en' ? 'Time' : 'Pukul'} ${time}, ${activeSegmentData.situations[idx] || ''}`}
-                  className={`${styles.timelinePoint} ${
-                    idx === activeMoment ? styles.timelinePointActive : ''
-                  }`}
-                  onClick={() => {
-                    const card = momentsContainerRef.current?.querySelector(`[data-moment="${idx}"]`);
-                    card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              <div className={styles.timeline} role="tablist" aria-label={isEn ? 'Daily moments' : 'Momen harian'}>
+                {times.map((time, idx) => (
+                  <button
+                    type="button"
+                    key={time}
+                    aria-label={`${isEn ? 'Time' : 'Pukul'} ${time}`}
+                    className={`${styles.timelinePoint} ${idx === activeMoment ? styles.timelinePointActive : ''}`}
+                    onClick={() => setActiveMoment(idx)}
+                    role="tab"
+                    aria-selected={idx === activeMoment}
+                  >
+                    <span className={styles.timelineDot} />
+                    <span className={styles.timelineTime}>{time}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Kolom Kanan: 1 Kartu Momen Aktif */}
+          <div className={styles.rightCol}>
+            <article className={styles.momentCard} aria-live="polite">
+              <div className={styles.momentEyebrow}>
+                <span className={styles.momentStepBadge}>
+                  {times[activeMoment]} - {isEn ? 'Situation' : 'Situasi'}
+                </span>
+              </div>
+
+              <h3 className={styles.cardSituation}>{activeSituation}</h3>
+
+              <div className={styles.solutionBox}>
+                <p className={styles.solutionLead}>{t.withSystem}</p>
+                <p className={styles.solutionText}>{currentMomentData.fix}</p>
+              </div>
+
+              <div className={styles.cardFooter}>
+                <a
+                  href="#work"
+                  className={styles.linkExample}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSeeExample(currentMomentData.target);
                   }}
                 >
-                  <span className={styles.timelineDot} />
-                  <span>{time}</span>
+                  <span>{t.seeExample}</span>
+                  <ArrowRight size={15} />
+                </a>
+
+                <button
+                  type="button"
+                  className={styles.btnNextMoment}
+                  onClick={handleNextMoment}
+                >
+                  <span>{isEn ? 'Next moment' : 'Momen berikutnya'}</span>
+                  <ArrowRight size={14} />
                 </button>
-              ))}
+              </div>
+            </article>
+
+            {/* Tautan ke kalkulator di bagian pesan */}
+            <div className={styles.bottomLinkRow}>
+              <a
+                href="#pesan"
+                className={styles.linkHitung}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const target = document.getElementById('pesan');
+                  if (target) target.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                <Calculator size={14} />
+                <span>
+                  {isEn ? 'Calculate time lost in your business' : 'Hitung waktu yang hilang di usaha Anda'}
+                </span>
+              </a>
             </div>
           </div>
-
-          {/* Right column: 3 moments */}
-          <div ref={momentsContainerRef} className={styles.momentsList}>
-            {momentsData.map((moment, idx) => {
-              const situation = activeSegmentData.situations[idx] || '';
-              const isActive = idx === activeMoment;
-
-              return (
-                <article
-                  key={`${currentSegment}-${idx}`}
-                  data-moment={idx}
-                  className={`${styles.momentCard} ${
-                    isActive ? styles.momentCardActive : ''
-                  }`}
-                >
-                  <h3 className={styles.cardSituation}>{situation}</h3>
-
-                  <div className={styles.solutionBox}>
-                    <p className={styles.solutionLead}>{t.withSystem}</p>
-                    <p className={styles.solutionText}>{moment.fix}</p>
-                  </div>
-
-                  <div className={styles.actionRow}>
-                    <button
-                      type="button"
-                      className={styles.linkExample}
-                      onClick={() => handleSeeExample(moment.target)}
-                    >
-                      <span>{t.seeExample}</span>
-                      <ArrowRight size={16} />
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
         </div>
-        <Hitung />
       </Container>
     </Section>
   );

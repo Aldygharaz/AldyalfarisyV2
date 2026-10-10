@@ -10,6 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: 'script-defer',
       includeAssets: ['favicon-32x32.png', 'apple-touch-icon-180x180.png', 'portrait.webp', 'portrait-about.webp'],
       manifest: {
         name: 'Aldy Alfarisy, Sokara',

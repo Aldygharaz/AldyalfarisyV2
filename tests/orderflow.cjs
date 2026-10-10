@@ -36,7 +36,7 @@ const check = (name, ok, detail = '') => {
   await biz[1].click(); // Kafe, resto, F&B
   await sleep(500);
   const l2 = await label();
-  check('pilih jenis usaha membawa ke langkah 2 ("Langkah 1 dari 3 selesai")', /1 dari 3 selesai/.test(l2), l2);
+  check('pilih jenis usaha membawa ke langkah 2 ("Langkah 1 dari 3 selesai")', /1 dari 3 selesai/i.test(l2), l2);
 
   const needs = await page.$$('.order-opt');
   check('ada pilihan kebutuhan', needs.length >= 2, `${needs.length} pilihan`);
@@ -47,7 +47,7 @@ const check = (name, ok, detail = '') => {
   await (await page.$('.order-next')).click();
   await sleep(500);
   const l3 = await label();
-  check('lanjut membawa ke langkah 3 ("Langkah 2 dari 3 selesai")', /2 dari 3 selesai/.test(l3), l3);
+  check('lanjut membawa ke langkah 3 ("Langkah 2 dari 3 selesai")', /2 dari 3 selesai/i.test(l3), l3);
 
   const pkgs = await page.$$('.order-pkg');
   check('ada 3 pilihan waktu mulai', pkgs.length === 3, `${pkgs.length} pilihan`);

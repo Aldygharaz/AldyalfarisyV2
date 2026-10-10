@@ -1,0 +1,182 @@
+{
+ "1920x1080": {
+  "nama": "monitor 1080p",
+  "jenis": "desktop",
+  "layar": 8.8,
+  "bagian": [
+   "introHero:0.94",
+   "masalah:0.94",
+   "work:0.94",
+   "keahlian:0.94",
+   "process:0.94",
+   "about:0.94",
+   "paket:0.94",
+   "faq:0.94",
+   "pesan:0.94",
+   "footer:0.37"
+  ],
+  "masalah": []
+ },
+ "1536x864": {
+  "nama": "laptop 1920 skala 125%",
+  "jenis": "desktop",
+  "layar": 8.8,
+  "bagian": [
+   "introHero:0.93",
+   "masalah:0.93",
+   "work:0.93",
+   "keahlian:0.93",
+   "process:0.93",
+   "about:0.93",
+   "paket:0.93",
+   "faq:0.93",
+   "pesan:0.93",
+   "footer:0.44"
+  ],
+  "masalah": []
+ },
+ "1440x900": {
+  "nama": "macbook",
+  "jenis": "desktop",
+  "layar": 8.8,
+  "bagian": [
+   "introHero:0.93",
+   "masalah:0.93",
+   "work:0.93",
+   "keahlian:0.93",
+   "process:0.93",
+   "about:0.93",
+   "paket:0.93",
+   "faq:0.93",
+   "pesan:0.93",
+   "footer:0.42"
+  ],
+  "masalah": []
+ },
+ "1366x768": {
+  "nama": "laptop 1366",
+  "jenis": "desktop",
+  "layar": 8.8,
+  "bagian": [
+   "introHero:0.92",
+   "masalah:0.92",
+   "work:0.92",
+   "keahlian:0.92",
+   "process:0.92",
+   "about:0.92",
+   "paket:0.92",
+   "faq:0.92",
+   "pesan:0.99",
+   "footer:0.48"
+  ],
+  "masalah": []
+ },
+ "1280x720": {
+  "nama": "laptop 1920 skala 150%",
+  "jenis": "desktop",
+  "layar": 8.7,
+  "bagian": [
+   "introHero:0.91",
+   "masalah:0.91",
+   "work:0.91",
+   "keahlian:0.91",
+   "process:0.91",
+   "about:0.91",
+   "paket:0.91",
+   "faq:0.91",
+   "pesan:0.94",
+   "footer:0.48"
+  ],
+  "masalah": []
+ },
+ "1093x614": {
+  "nama": "laptop 1366 skala 125%",
+  "jenis": "desktop",
+  "layar": 8.9,
+  "bagian": [
+   "introHero:0.90",
+   "masalah:0.90",
+   "work:0.99",
+   "keahlian:0.90",
+   "process:0.90",
+   "about:0.90",
+   "paket:1.00",
+   "faq:0.90",
+   "pesan:1.00",
+   "footer:0.56"
+  ],
+  "masalah": []
+ },
+ "1024x576": {
+  "nama": "laptop 1280 skala 125%",
+  "jenis": "desktop",
+  "layar": 9,
+  "bagian": [
+   "introHero:0.89",
+   "masalah:0.95",
+   "work:1.00",
+   "keahlian:0.92",
+   "process:0.89",
+   "about:0.89",
+   "paket:1.00",
+   "faq:0.89",
+   "pesan:1.00",
+   "footer:0.59"
+  ],
+  "masalah": []
+ },
+ "910x512": {
+  "nama": "laptop 1366 skala 150% atau zoom",
+  "jenis": "desktop",
+  "layar": 9.4,
+  "bagian": [
+   "introHero:0.88",
+   "masalah:1.00",
+   "work:1.00",
+   "keahlian:1.00",
+   "process:0.95",
+   "about:0.99",
+   "paket:1.00",
+   "faq:0.88",
+   "pesan:1.00",
+   "footer:0.67"
+  ],
+  "masalah": []
+ },
+ "390x844": {
+  "nama": "hp",
+  "jenis": "hp",
+  "layar": 11,
+  "bagian": [
+   "introHero:0.89",
+   "masalah:1.16",
+   "work:0.74",
+   "keahlian:0.66",
+   "process:1.45",
+   "about:1.06",
+   "paket:1.47",
+   "faq:1.00",
+   "pesan:1.40",
+   "footer:1.16"
+  ],
+  "masalah": []
+ },
+ "360x780": {
+  "nama": "hp kecil",
+  "jenis": "hp",
+  "layar": 12,
+  "bagian": [
+   "introHero:0.98",
+   "masalah:1.26",
+   "work:0.87",
+   "keahlian:0.71",
+   "process:1.52",
+   "about:1.19",
+   "paket:1.61",
+   "faq:1.03",
+   "pesan:1.59",
+   "footer:1.24"
+  ],
+  "masalah": []
+ }
+}

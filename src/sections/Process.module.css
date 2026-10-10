@@ -1,0 +1,160 @@
+.sectionWrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: var(--ruang-bagian);
+  padding-bottom: var(--ruang-bagian);
+  background: var(--putih, #ffffff);
+}
+
+@media (--desktop) {
+  .sectionWrapper {
+    min-height: calc(100svh - var(--tinggi-nav));
+    max-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(20px, 3.5svh, 44px);
+    padding-bottom: clamp(20px, 3.5svh, 44px);
+    overflow: hidden;
+  }
+}
+
+@media (--desktop-pendek) {
+  .sectionWrapper {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+}
+
+.headerWrap {
+  margin-bottom: var(--ruang-judul-isi);
+}
+
+/* 4 Langkah Horizontal di Desktop */
+.stepsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+  position: relative;
+  margin-bottom: clamp(18px, 2.8svh, 32px);
+}
+
+.stepItem {
+  display: flex;
+  flex-direction: column;
+  background: var(--kertas, #F8FAFC);
+  border: 1px solid var(--garis, #E2E8F0);
+  border-radius: 14px;
+  padding: clamp(14px, 2svh, 20px);
+  box-sizing: border-box;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stepItem:hover {
+  border-color: var(--biru, #2563EB);
+  transform: translateY(-2px);
+}
+
+.stepTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.stepNum {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3svh, 28px);
+  font-weight: 700;
+  color: var(--biru, #2563EB);
+  line-height: 1;
+}
+
+.roleBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.roleAnda {
+  background: var(--biru-muda, #EBF3FF);
+  color: var(--biru, #2563EB);
+}
+
+.roleSaya {
+  background: #EDE9FE;
+  color: #6D28D9;
+}
+
+.roleAI {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.8svh, 16px);
+  font-weight: 700;
+  color: var(--tinta, #0F172A);
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+.stepDesc {
+  font-size: clamp(12px, 1.5svh, 13px);
+  color: var(--abu, #64748B);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Yang Anda Terima: 6 Butir dalam 2 Kolom Ringkas */
+.deliverablesBox {
+  background: #ffffff;
+  border: 1px solid var(--garis, #E2E8F0);
+  border-radius: 14px;
+  padding: clamp(14px, 2svh, 20px);
+  box-sizing: border-box;
+}
+
+.deliverablesTitle {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.8svh, 16px);
+  font-weight: 700;
+  color: var(--tinta, #0F172A);
+  margin: 0 0 12px;
+}
+
+.deliverablesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 24px;
+}
+
+.deliverableItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(12.5px, 1.6svh, 13.5px);
+  color: var(--tinta, #0F172A);
+}
+
+.checkIcon {
+  color: var(--biru, #2563EB);
+  flex-shrink: 0;
+}
+
+@media (--hp) {
+  .stepsRow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .deliverablesGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

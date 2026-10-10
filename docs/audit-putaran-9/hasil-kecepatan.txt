@@ -1,0 +1,5 @@
+_-desktop.json {'performance': 99, 'accessibility': 100, 'best-practices': 100, 'seo': 100} LCP 918 TBT 52
+_-mobile.json {'performance': 80, 'accessibility': 100, 'best-practices': 100, 'seo': 100} LCP 3852 TBT 226
+_contoh_kasir-desktop.json {'performance': 100, 'accessibility': 100, 'best-practices': 100, 'seo': 100} LCP 614 TBT 42
+_contoh_kasir-mobile.json {'performance': 91, 'accessibility': 100, 'best-practices': 100, 'seo': 100} LCP 2847 TBT 72
+Ukur pertama (beranda, HP): performance 54, LCP 5200 ms, TBT 1030 ms (file lighthouse-hp-beranda.json). Ukur kedua di atas: performance 80, LCP 3852 ms, TBT 226 ms.

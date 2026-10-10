@@ -1,0 +1,186 @@
+.sectionWrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: var(--ruang-bagian);
+  padding-bottom: var(--ruang-bagian);
+  background: var(--kertas, #F8FAFC);
+}
+
+@media (--desktop) {
+  .sectionWrapper {
+    min-height: calc(100svh - var(--tinggi-nav));
+    max-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(20px, 3.5svh, 44px);
+    padding-bottom: clamp(20px, 3.5svh, 44px);
+    overflow: hidden;
+  }
+}
+
+@media (--desktop-pendek) {
+  .sectionWrapper {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+}
+
+.faqLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (--desktop) {
+  .faqLayout {
+    grid-template-columns: 4.5fr 7.5fr;
+    gap: clamp(28px, 4vw, 56px);
+  }
+}
+
+/* Kolom Kiri: Judul, teks, Tombol WA */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--judul-h2);
+  font-weight: 700;
+  color: var(--tinta, #0F172A);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.lead {
+  font-size: clamp(14px, 1.8svh, 15.5px);
+  color: var(--abu, #64748B);
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.btnWa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--biru, #2563EB);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  width: fit-content;
+  transition: all 0.2s ease;
+}
+
+.btnWa:hover {
+  background: #1D4ED8;
+}
+
+/* Kolom Kanan: 5 Pertanyaan Utama */
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faqItem {
+  border-radius: 12px;
+  border: 1px solid var(--garis, #E2E8F0);
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.faqItemOpen {
+  border-color: var(--biru, #2563EB);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+}
+
+.faqBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(10px, 1.6svh, 14px) 16px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: clamp(13.5px, 1.8svh, 15px);
+  font-weight: 600;
+  color: var(--tinta, #0F172A);
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.faqBtn:hover {
+  color: var(--biru, #2563EB);
+}
+
+.faqIcon {
+  color: var(--abu, #64748B);
+  flex-shrink: 0;
+  transition: color 0.18s ease;
+}
+
+.faqItemOpen .faqIcon {
+  color: var(--biru, #2563EB);
+}
+
+.faqAnswer {
+  padding: 0 16px clamp(10px, 1.6svh, 14px);
+  color: var(--abu, #475569);
+  font-size: clamp(12.5px, 1.6svh, 13.5px);
+  line-height: 1.5;
+}
+
+.showAllBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--garis, #E2E8F0);
+  background: #ffffff;
+  color: var(--biru, #2563EB);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: all 0.18s ease;
+  width: fit-content;
+}
+
+.showAllBtn:hover {
+  border-color: var(--biru, #2563EB);
+  background: var(--biru-muda, #EBF3FF);
+}
+
+/* Dialog Modal Semua Pertanyaan */
+.dialogSearch {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--garis, #E2E8F0);
+  font-size: 14px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.dialogList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}

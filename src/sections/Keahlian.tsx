@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import {
   WifiOff,
   Calculator,
@@ -7,25 +7,24 @@ import {
   Users,
   GraduationCap,
   ArrowRight,
-  Code,
+  ShieldAlert,
 } from 'lucide-react';
 import { Section, Container, SectionHeader } from '../ui';
 import { useLocale } from '../context/LocaleContext';
 import { useViewMode } from '../context/ViewModeContext';
 import { Link } from '../lib/router';
+import styles from './Keahlian.module.css';
 
 interface CapabilityCard {
   id: string;
   slug: string;
   projectId: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
+  icon: React.ComponentType<{ size?: number }>;
   title: { id: string; en: string };
   descOwner: { id: string; en: string };
   descTech: { id: string; en: string };
   stack: string[];
   poster: string;
-  cols: number; // 7, 5, 4
-  rows?: number;
 }
 
 const CAPABILITIES: CapabilityCard[] = [
@@ -48,8 +47,6 @@ const CAPABILITIES: CapabilityCard[] = [
     },
     stack: ['React 19', 'Zustand', 'IndexedDB', 'TailwindCSS'],
     poster: '/images/kasus/kasir/utama-800.webp',
-    cols: 7,
-    rows: 2,
   },
   {
     id: 'accounting',
@@ -57,7 +54,7 @@ const CAPABILITIES: CapabilityCard[] = [
     projectId: 'sokara-accounting',
     icon: Calculator,
     title: {
-      id: 'Pembukuan yang rapi dan saling cocok',
+      id: 'Pembukuan rapi dan cocok',
       en: 'Bookkeeping that always balances',
     },
     descOwner: {
@@ -65,12 +62,11 @@ const CAPABILITIES: CapabilityCard[] = [
       en: 'Automated double-entry balancing with transparent audit trails and strict journal validation.',
     },
     descTech: {
-      id: 'Validasi entri ganda, Decimal.js precision math, SHA-256 cryptographic audit trail.',
-      en: 'Double-entry validation, Decimal.js precision math, SHA-256 cryptographic audit trail.',
+      id: 'Validasi entri ganda, Decimal.js precision math, SHA-256 audit trail.',
+      en: 'Double-entry validation, Decimal.js precision math, SHA-256 audit trail.',
     },
-    stack: ['React 19', 'Zustand 5', 'Decimal.js', 'Web Crypto API'],
+    stack: ['React 19', 'Zustand 5', 'Decimal.js'],
     poster: '/images/kasus/pembukuan/utama-800.webp',
-    cols: 5,
   },
   {
     id: 'booking',
@@ -78,7 +74,7 @@ const CAPABILITIES: CapabilityCard[] = [
     projectId: 'sokara-sanctuary',
     icon: CalendarCheck,
     title: {
-      id: 'Booking yang tidak bentrok',
+      id: 'Booking tidak bentrok',
       en: 'Conflict-free appointment booking',
     },
     descOwner: {
@@ -86,12 +82,11 @@ const CAPABILITIES: CapabilityCard[] = [
       en: 'Therapist schedules, private suites, and client slots lock automatically without double-booking.',
     },
     descTech: {
-      id: 'Multi-resource availability validation, dynamic slot allocation, conflict-free state.',
-      en: 'Multi-resource availability validation, dynamic slot allocation, conflict-free state machine.',
+      id: 'Multi-resource availability validation, dynamic slot allocation.',
+      en: 'Multi-resource availability validation, dynamic slot allocation.',
     },
     stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
     poster: '/images/kasus/booking-spa/utama-800.webp',
-    cols: 5,
   },
   {
     id: 'store',
@@ -99,20 +94,19 @@ const CAPABILITIES: CapabilityCard[] = [
     projectId: 'kavana-lifestyle',
     icon: ShoppingBag,
     title: {
-      id: 'Toko online dengan promo dan checkout',
-      en: 'Online storefront with promos & checkout',
+      id: 'Toko online & checkout',
+      en: 'Storefront with promos & checkout',
     },
     descOwner: {
-      id: 'Katalog responsif, kalkulasi keranjang instan, kode promo, dan alur checkout WhatsApp yang mulus.',
-      en: 'Responsive catalog, instant cart math, coupon codes, and seamless WhatsApp checkout flow.',
+      id: 'Katalog responsif, kalkulasi keranjang instan, kode promo, dan checkout WhatsApp.',
+      en: 'Responsive catalog, instant cart math, coupon codes, and WhatsApp checkout.',
     },
     descTech: {
-      id: 'Snapshot harga pesanan, server-side validation, WhatsApp order payload builder.',
-      en: 'Order price snapshots, server-side validation, WhatsApp checkout payload builder.',
+      id: 'Snapshot harga pesanan, server-side validation, WhatsApp order payload.',
+      en: 'Order price snapshots, server-side validation, WhatsApp order payload.',
     },
-    stack: ['Next.js 16', 'TypeScript', 'Prisma ORM', 'SQLite'],
+    stack: ['Next.js 16', 'TypeScript', 'Prisma ORM'],
     poster: '/images/kasus/toko-online/utama-800.webp',
-    cols: 4,
   },
   {
     id: 'hrms',
@@ -120,20 +114,19 @@ const CAPABILITIES: CapabilityCard[] = [
     projectId: 'sokara-hrms',
     icon: Users,
     title: {
-      id: 'Absensi, gaji, dan data operasional',
-      en: 'HR, payroll & operational records',
+      id: 'Absensi, gaji, dan shift',
+      en: 'HR, payroll & shift scheduling',
     },
     descOwner: {
-      id: 'Kelola shift kerja, kalkulasi komponen upah transparan, dan kelola arsip operasional di satu sistem.',
-      en: 'Manage work shifts, calculate transparent wages, and maintain unified operational employee records.',
+      id: 'Kelola shift kerja, kalkulasi upah transparan, dan kelola arsip staf di satu sistem.',
+      en: 'Manage work shifts, calculate transparent wages, and maintain unified records.',
     },
     descTech: {
-      id: 'Role-based access control (RBAC), multi-tier wage calculator, shift scheduling matrix.',
-      en: 'Role-based access control (RBAC), multi-tier wage calculator, shift scheduling matrix.',
+      id: 'Role-based access control (RBAC), multi-tier wage calculator, shift matrix.',
+      en: 'Role-based access control (RBAC), multi-tier wage calculator, shift matrix.',
     },
     stack: ['React', 'TypeScript', 'TailwindCSS'],
     poster: '/images/kasus/absensi-gaji/utama-800.webp',
-    cols: 4,
   },
   {
     id: 'lms',
@@ -141,358 +134,186 @@ const CAPABILITIES: CapabilityCard[] = [
     projectId: 'sokara-lms',
     icon: GraduationCap,
     title: {
-      id: 'Kelas online dan materi belajar',
+      id: 'Kelas online & kuis',
       en: 'Online academy & learning modules',
     },
     descOwner: {
-      id: 'Platform materi terstruktur dengan pelacakan progres siswa, modul bertahap, dan kuis mandiri.',
-      en: 'Structured learning platform with progress tracking, step-by-step modules, and quizzes.',
+      id: 'Materi terstruktur dengan pelacakan progres siswa, modul bertahap, dan kuis mandiri.',
+      en: 'Structured learning platform with progress tracking, modules, and self-quizzes.',
     },
     descTech: {
-      id: 'Granular lesson progress tracker, state persistence, instructor-student role hierarchy.',
-      en: 'Granular lesson progress tracker, state persistence, instructor-student role hierarchy.',
+      id: 'Lesson progress tracker, state persistence, role hierarchy.',
+      en: 'Lesson progress tracker, state persistence, role hierarchy.',
     },
     stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
     poster: '/images/kasus/kelas-online/utama-800.webp',
-    cols: 4,
+  },
+];
+
+const PRINSIP_ITEMS = [
+  {
+    icon: WifiOff,
+    titleId: 'Tetap jalan saat internet putus',
+    titleEn: 'Runs offline when connection drops',
+    descId: 'Kasir tetap bisa transaksi, jadwal karyawan dan jawaban ujian tidak hilang saat koneksi putus di tengah jalan.',
+    descEn: 'Cash register keeps working, employee schedules and student quiz answers are preserved when internet drops.',
+  },
+  {
+    icon: Calculator,
+    titleId: 'Angka uang dihitung teliti',
+    titleEn: 'Money calculated with high precision',
+    descId: 'Hitungan rupiah, diskon, dan kode promo dihitung dengan Decimal.js tanpa membulatkan sembarangan.',
+    descEn: 'Currency math, discounts, and promo vouchers calculated precisely using Decimal.js without random rounding.',
+  },
+  {
+    icon: ShieldAlert,
+    titleId: 'Salah input dicegah sebelum terjadi',
+    titleEn: 'Input errors prevented before submit',
+    descId: 'Catatan tidak seimbang ditolak otomatis, jadwal bentrok dicegah, dan nominal besar diisi lewat tombol cepat.',
+    descEn: 'Unbalanced ledger entries rejected, schedule overlaps blocked, and large amounts guided with quick buttons.',
   },
 ];
 
 export default function Keahlian() {
   const { locale } = useLocale();
-  const { viewMode, setViewMode } = useViewMode();
-  const isSwActive = useSyncExternalStore(
-    (onStoreChange) => {
-      if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return () => {};
-      navigator.serviceWorker.addEventListener('controllerchange', onStoreChange);
-      return () => navigator.serviceWorker.removeEventListener('controllerchange', onStoreChange);
-    },
-    () => typeof navigator !== 'undefined' && 'serviceWorker' in navigator && !!navigator.serviceWorker?.controller,
-    () => false
-  );
-
+  const isEn = locale === 'en';
+  const { viewMode } = useViewMode();
   const isTech = viewMode === 'teknis';
 
+  const [activePopover, setActivePopover] = useState<number | null>(null);
 
+  const ubin1 = CAPABILITIES[0];
+  const ubin2_4 = CAPABILITIES.slice(1, 4);
+  const ubin5_6 = CAPABILITIES.slice(4, 6);
+
+  const getHref = (slug: string) => (isEn ? `/en/contoh/${slug}` : `/contoh/${slug}`);
 
   return (
-    <Section tone="putih" id="keahlian" className="keahlian-section" aria-labelledby="keahlian-title">
-      <style>{`
-        .keahlian-bento-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: var(--ruang-kartu);
-          align-items: stretch;
-        }
-
-        @media (min-width: 1024px) {
-          .keahlian-bento-grid {
-            grid-template-columns: repeat(12, minmax(0, 1fr));
-            gap: 24px;
-          }
-
-          .bento-col-7 {
-            grid-column: span 7;
-            grid-row: span 2;
-            display: flex;
-            flex-direction: column;
-          }
-          .bento-col-7 .bento-poster-preview {
-            flex: 1;
-            min-height: 280px;
-          }
-          .bento-col-7 .bento-poster-preview img {
-            height: 100%;
-            object-fit: contain;
-            background: #0f172a;
-          }
-          .bento-col-5 {
-            grid-column: span 5;
-          }
-          .bento-col-4 {
-            grid-column: span 4;
-          }
-        }
-
-        .bento-card {
-          background: var(--kertas);
-          border: 1px solid var(--garis);
-          border-radius: var(--radius-card, 16px);
-          padding: 28px 24px;
-          display: flex;
-          flex-direction: column;
-          box-sizing: border-box;
-          height: 100%;
-          transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-          position: relative;
-          overflow: hidden;
-        }
-
-        .bento-card:hover {
-          border-color: var(--biru-muda);
-          box-shadow: 0 8px 24px -8px rgba(11, 23, 54, 0.08);
-          transform: translateY(-2px);
-        }
-
-        .bento-icon-wrap {
-          width: 44px;
-          height: 44px;
-          border-radius: 12px;
-          background: var(--biru-muda);
-          color: var(--biru);
-          display: grid;
-          place-items: center;
-          margin-bottom: 18px;
-          flex-shrink: 0;
-        }
-
-        .bento-title {
-          font-family: var(--font-display);
-          font-size: 20px;
-          font-weight: 600;
-          color: var(--tinta);
-          margin: 0 0 10px;
-          line-height: 1.3;
-        }
-
-        .bento-desc {
-          font-size: 14.5px;
-          line-height: 1.55;
-          color: var(--abu);
-          margin: 0 0 16px;
-          flex-grow: 0;
-        }
-
-        .bento-tech-desc {
-          font-size: 14px;
-          line-height: 1.5;
-          color: var(--tinta);
-          margin: 0 0 16px;
-          flex-grow: 0;
-          font-family: var(--font-mono);
-          background: rgba(29, 78, 216, 0.05);
-          padding: 8px 12px;
-          border-radius: 8px;
-          border-left: 3px solid var(--biru);
-        }
-
-        .bento-chips-row {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-          margin-bottom: 20px;
-        }
-
-        .bento-chip {
-          font-family: var(--font-mono);
-          font-size: 12px;
-          color: var(--biru);
-          background: var(--biru-muda);
-          padding: 3px 8px;
-          border-radius: 6px;
-          font-weight: 500;
-        }
-
-        .bento-poster-preview {
-          width: 100%;
-          border-radius: 10px;
-          overflow: hidden;
-          margin-bottom: 16px;
-          border: 1px solid var(--garis);
-          background: #000;
-          aspect-ratio: 16 / 9;
-        }
-
-        .bento-poster-preview img {
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
-          background: #0f172a;
-          display: block;
-          transition: transform 0.3s ease;
-        }
-
-        .bento-card:hover .bento-poster-preview img {
-          transform: scale(1.03);
-        }
-
-        .bento-action-row {
-          margin-top: auto;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding-top: 12px;
-        }
-
-        .bento-link-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          background: transparent;
-          border: none;
-          color: var(--biru);
-          font-size: 14px;
-          font-weight: 600;
-          cursor: pointer;
-          min-height: 44px;
-          padding: 8px 12px;
-          transition: gap 0.18s ease;
-        }
-
-        .bento-link-btn:hover {
-          gap: 10px;
-          color: var(--tinta);
-        }
-
-        .keahlian-footer-note {
-          margin-top: 36px;
-          padding-top: 24px;
-          border-top: 1px solid var(--garis);
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          align-items: flex-start;
-          font-size: 14.5px;
-          color: var(--abu);
-        }
-
-        @media (min-width: 768px) {
-          .keahlian-footer-note {
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-          }
-        }
-
-        .keahlian-toggle-mode-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          background: var(--kertas);
-          border: 1px solid var(--garis);
-          border-radius: 8px;
-          min-height: 44px;
-          padding: 10px 16px;
-          font-size: 13.5px;
-          font-weight: 600;
-          line-height: 20px;
-          white-space: nowrap;
-          color: var(--tinta);
-          cursor: pointer;
-          transition: all 0.2s ease;
-        }
-
-        .keahlian-toggle-mode-btn:hover {
-          background: var(--biru-muda);
-          border-color: var(--biru);
-          color: var(--biru);
-        }
-      `}</style>
-
+    <Section tone="putih" id="keahlian" data-snap="true" className={styles.sectionWrapper} aria-labelledby="keahlian-title">
       <Container>
-        <SectionHeader
-          title={locale === 'en' ? 'What I can build for your business' : 'Yang bisa saya bangun untuk usaha Anda'}
-          lead={
-            locale === 'en'
-              ? 'Every capability below has a real live system you can test right now.'
-              : 'Setiap kemampuan di bawah punya contoh sistem yang bisa Anda coba langsung.'
-          }
-        />
+        <div className={styles.headerWrap}>
+          <SectionHeader
+            title={isEn ? 'What I can build for you' : 'Yang bisa saya bangun'}
+            lead={
+              isEn
+                ? 'Core business engines engineered for resilience, accuracy, and everyday ease.'
+                : 'Pondasi aplikasi usaha yang dirancang tahan putus koneksi, teliti hitungan, dan mudah digunakan.'
+            }
+          />
+        </div>
 
-        <div className="keahlian-bento-grid">
-          {CAPABILITIES.map((cap) => {
-            const Icon = cap.icon;
-            const colClass = `bento-col-${cap.cols}`;
-
-            return (
-              <article key={cap.id} className={`bento-card ${colClass}`}>
-                <div className="bento-icon-wrap">
-                  <Icon size={22} />
+        {/* Bento Grid Desktop (12 Kolom x 2 Baris) */}
+        <div className={styles.bentoGridDesktop}>
+          {/* Ubin 1: 5 Kolom Besar (Offline First) */}
+          <Link href={getHref(ubin1.slug)} className={styles.ubinBesar}>
+            <div>
+              <div className={styles.ubinTopRow}>
+                <div className={styles.ubinIconWrap}>
+                  <ubin1.icon size={18} />
                 </div>
+                <ArrowRight size={14} style={{ color: 'var(--biru)' }} />
+              </div>
+              <h3 className={styles.ubinTitle}>{isEn ? ubin1.title.en : ubin1.title.id}</h3>
+              <p className={isTech ? styles.ubinTechDesc : styles.ubinDesc}>
+                {isTech ? (isEn ? ubin1.descTech.en : ubin1.descTech.id) : (isEn ? ubin1.descOwner.en : ubin1.descOwner.id)}
+              </p>
+            </div>
+            <div className={styles.ubinBesarImgWrap}>
+              <img
+                src={ubin1.poster}
+                alt={isEn ? ubin1.title.en : ubin1.title.id}
+                className={styles.ubinBesarImg}
+                loading="lazy"
+                width="400"
+                height="250"
+              />
+            </div>
+          </Link>
 
-                <h3 className="bento-title">{cap.title[locale]}</h3>
-
-                {isTech ? (
-                  <>
-                    <p className="bento-tech-desc">{cap.descTech[locale]}</p>
-                    <div className="bento-chips-row">
-                      {cap.stack.map((s) => (
-                        <span key={s} className="bento-chip">{s}</span>
-                      ))}
+          {/* Kolom Kanan: 7 Kolom berisi 5 Ubin (Baris Atas 3, Baris Bawah 2) */}
+          <div className={styles.ubinRightGrid}>
+            <div className={styles.ubinRowTop}>
+              {ubin2_4.map((item) => (
+                <Link key={item.id} href={getHref(item.slug)} className={styles.ubinKecil}>
+                  <div className={styles.ubinTopRow}>
+                    <div className={styles.ubinIconWrap}>
+                      <item.icon size={16} />
                     </div>
-                  </>
-                ) : (
-                  <p className="bento-desc">{cap.descOwner[locale]}</p>
-                )}
+                    <ArrowRight size={13} style={{ color: 'var(--abu)' }} />
+                  </div>
+                  <div>
+                    <h3 className={styles.ubinTitle}>{isEn ? item.title.en : item.title.id}</h3>
+                    <p className={isTech ? styles.ubinTechDesc : styles.ubinDesc}>
+                      {isTech ? (isEn ? item.descTech.en : item.descTech.id) : (isEn ? item.descOwner.en : item.descOwner.id)}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
 
-                {cap.id === 'offline' && isSwActive && (
-                  <div
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '4px 10px',
-                      background: 'var(--biru-muda)',
-                      border: '1px solid rgba(37, 99, 235, 0.2)',
-                      borderRadius: '6px',
-                      fontSize: '13px',
-                      fontWeight: 600,
-                      color: 'var(--biru)',
-                      marginBottom: '12px',
-                      width: 'fit-content',
-                    }}
-                  >
-                    <span>
-                      {locale === 'en'
-                        ? 'Try turning off your internet, this site stays open.'
-                        : 'Coba matikan internet Anda, situs ini tetap terbuka.'}
-                    </span>
+            <div className={styles.ubinRowBottom}>
+              {ubin5_6.map((item) => (
+                <Link key={item.id} href={getHref(item.slug)} className={styles.ubinKecil}>
+                  <div className={styles.ubinTopRow}>
+                    <div className={styles.ubinIconWrap}>
+                      <item.icon size={16} />
+                    </div>
+                    <ArrowRight size={13} style={{ color: 'var(--abu)' }} />
+                  </div>
+                  <div>
+                    <h3 className={styles.ubinTitle}>{isEn ? item.title.en : item.title.id}</h3>
+                    <p className={isTech ? styles.ubinTechDesc : styles.ubinDesc}>
+                      {isTech ? (isEn ? item.descTech.en : item.descTech.id) : (isEn ? item.descOwner.en : item.descOwner.id)}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Pita 3 Prinsip Satu Baris */}
+        <div className={styles.prinsipRibbon} role="region" aria-label={isEn ? 'Core engineering principles' : 'Prinsip kerja'}>
+          {PRINSIP_ITEMS.map((p, idx) => {
+            const Icon = p.icon;
+            const isOpen = activePopover === idx;
+            return (
+              <div key={idx} style={{ position: 'relative' }}>
+                <button
+                  type="button"
+                  className={`${styles.prinsipItem} ${isOpen ? styles.prinsipItemActive : ''}`}
+                  onClick={() => setActivePopover(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                >
+                  <Icon size={16} className={styles.prinsipIcon} />
+                  <span>{isEn ? p.titleEn : p.titleId}</span>
+                </button>
+                {isOpen && (
+                  <div className={styles.prinsipPopover} role="tooltip">
+                    {isEn ? p.descEn : p.descId}
                   </div>
                 )}
-
-                {cap.poster && (
-                  <div className="bento-poster-preview">
-                    <img
-                      src={cap.poster}
-                      alt={cap.title[locale]}
-                      loading="lazy"
-                    />
-                  </div>
-                )}
-
-                <div className="bento-action-row">
-                  <Link
-                    href={locale === 'en' ? `/en/contoh/${cap.slug}` : `/contoh/${cap.slug}`}
-                    className="bento-link-btn"
-                  >
-                    <span>{locale === 'en' ? 'Try this example' : 'Lihat contohnya'}</span>
-                    <ArrowRight size={15} />
-                  </Link>
-                </div>
-              </article>
+              </div>
             );
           })}
         </div>
 
-        <div className="keahlian-footer-note">
-          <p style={{ margin: 0 }}>
-            {locale === 'en'
-              ? 'For technical teams: stack, design decisions, and verification steps are available in each demo view.'
-              : 'Untuk tim teknis: stack, keputusan desain, dan pengujian tersedia di mode orang teknis.'}
-          </p>
-
-          <button
-            type="button"
-            className="keahlian-toggle-mode-btn"
-            onClick={() => setViewMode(isTech ? 'pemilik' : 'teknis')}
-          >
-            <Code size={16} />
-            <span>
-              {isTech
-                ? (locale === 'en' ? 'Switch to owner mode' : 'Ganti ke mode pemilik')
-                : (locale === 'en' ? 'View in tech mode' : 'Lihat dalam mode teknis')}
-            </span>
-          </button>
+        {/* Bento Grid Mobile (Horizontal Scroll) */}
+        <div className={styles.bentoGridMobile}>
+          {CAPABILITIES.map((item) => (
+            <Link key={item.id} href={getHref(item.slug)} className={styles.mobileUbinCard}>
+              <div className={styles.ubinTopRow}>
+                <div className={styles.ubinIconWrap}>
+                  <item.icon size={18} />
+                </div>
+                <ArrowRight size={14} style={{ color: 'var(--biru)' }} />
+              </div>
+              <h3 className={styles.ubinTitle}>{isEn ? item.title.en : item.title.id}</h3>
+              <p className={isTech ? styles.ubinTechDesc : styles.ubinDesc}>
+                {isTech ? (isEn ? item.descTech.en : item.descTech.id) : (isEn ? item.descOwner.en : item.descOwner.id)}
+              </p>
+            </Link>
+          ))}
         </div>
       </Container>
     </Section>

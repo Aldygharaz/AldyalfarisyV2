@@ -24,7 +24,7 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
   let pageTitle = 'Aldy Alfarisy | Aplikasi dan Website untuk Usaha';
   let pageDesc =
     'Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda: kasir, pembukuan, booking, jadwal karyawan, sampai toko online. Ngobrol dulu, harga jelas sebelum bayar.';
-  let ogImage = 'https://www.aldyalfarisy.my.id/og-image.jpg';
+  let ogImage = 'https://www.aldyalfarisy.my.id/og/beranda.png';
   const canonicalUrl = `https://www.aldyalfarisy.my.id${url.replace(/\/+$/, '') || '/'}`;
 
   if (locale === 'en') {
@@ -33,19 +33,111 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
       'I build apps and websites tailored to how your business actually runs: offline POS, accounting, bookings, staff scheduling, and e-commerce. Bandung, Indonesia.';
   }
 
+  let hrefId = 'https://www.aldyalfarisy.my.id/';
+  let hrefEn = 'https://www.aldyalfarisy.my.id/en';
+  let hrefDefault = 'https://www.aldyalfarisy.my.id/';
+
+  let jsonLdGraph: Record<string, unknown>[] = [
+    {
+      '@type': 'Person',
+      name: 'Aldy Alfarisy',
+      jobTitle: locale === 'en' ? 'Builder of apps and websites for businesses' : 'Pembuat aplikasi dan website untuk usaha',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Bandung',
+        addressRegion: 'Jawa Barat',
+        addressCountry: 'ID',
+      },
+      sameAs: [
+        'https://www.linkedin.com/in/aldyalfarisy/',
+        'https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Aldy Alfarisy | Sokara',
+      url: 'https://www.aldyalfarisy.my.id/',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: locale === 'en' ? 'How long does it take to build a system?' : 'Berapa lama pengerjaan satu sistem?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: locale === 'en' ? 'Usually 2 to 4 weeks depending on your operational workflow complexity.' : 'Rata-rata 2 sampai 4 minggu tergantung kompleksitas alur usaha Anda.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: locale === 'en' ? 'Can the system run without internet?' : 'Apakah sistem bisa jalan tanpa internet?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: locale === 'en' ? 'Yes. For cashiers and daily records, data commits locally first and syncs whenever connectivity returns.' : 'Bisa. Untuk kasir dan pencatatan harian, data disimpan di perangkat dulu lalu disinkronkan saat ada internet.',
+          },
+        },
+      ],
+    },
+  ];
+
+  let casePosterPreload = '';
   if (route.name === 'case-study') {
     const caseData = getCaseStudy(route.slug);
     if (caseData) {
+      casePosterPreload = `<link rel="preload" as="image" href="${caseData.poster800 || caseData.poster}" type="image/webp" fetchpriority="high" />`;
       pageTitle = `${caseData.caseTitle[locale]} | Aldy Alfarisy`;
       pageDesc = caseData.summary[locale];
       ogImage = `https://www.aldyalfarisy.my.id/og/${caseData.slug}.png`;
+      hrefId = `https://www.aldyalfarisy.my.id/contoh/${caseData.slug}`;
+      hrefEn = `https://www.aldyalfarisy.my.id/en/contoh/${caseData.slug}`;
+      hrefDefault = hrefId;
+
+      jsonLdGraph = [
+        {
+          '@type': 'SoftwareApplication',
+          name: caseData.title[locale],
+          description: caseData.summary[locale],
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          url: caseData.link,
+          author: {
+            '@type': 'Person',
+            name: 'Aldy Alfarisy',
+          },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: locale === 'en' ? 'Home' : 'Beranda',
+              item: 'https://www.aldyalfarisy.my.id/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: caseData.title[locale],
+              item: canonicalUrl,
+            },
+          ],
+        },
+      ];
     }
   }
+
+  const jsonLdString = JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLdGraph });
 
   const head = `
     <title>${pageTitle}</title>
     <meta name="description" content="${pageDesc}" />
+    <meta name="theme-color" content="#0F1B2D" />
+    <meta name="color-scheme" content="light" />
     <link rel="canonical" href="${canonicalUrl}" />
+    <link rel="alternate" hreflang="id" href="${hrefId}" />
+    <link rel="alternate" hreflang="en" href="${hrefEn}" />
+    <link rel="alternate" hreflang="x-default" href="${hrefDefault}" />
     <meta property="og:title" content="${pageTitle}" />
     <meta property="og:description" content="${pageDesc}" />
     <meta property="og:image" content="${ogImage}" />
@@ -53,6 +145,8 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
     <meta property="twitter:title" content="${pageTitle}" />
     <meta property="twitter:description" content="${pageDesc}" />
     <meta property="twitter:image" content="${ogImage}" />
+    ${casePosterPreload}
+    <script type="application/ld+json">${jsonLdString}</script>
   `.trim();
 
   let body = '';

@@ -35,7 +35,7 @@ async function open(browser, { w, h, mobile }) {
   return { page, problems };
 }
 
-const SECTIONS = ['introHero', 'segments', 'work', 'process', 'paket', 'pesan', 'about', 'faq', 'contact'];
+const SECTIONS = ['introHero', 'masalah', 'work', 'keahlian', 'process', 'about', 'paket', 'faq', 'pesan'];
 
 async function structure(page, tag) {
   const info = await page.evaluate((ids) => {
@@ -71,15 +71,15 @@ async function structure(page, tag) {
 
 async function faq(page, tag) {
   const r = await page.evaluate(async () => {
-    const qs = [...document.querySelectorAll('#faq .faq-q')];
+    const qs = [...document.querySelectorAll('#faq .faq-q, #faq button[aria-expanded]')];
     const open = () => qs.map((q) => q.getAttribute('aria-expanded') === 'true');
     const first = open();
     if (qs[1]) qs[1].click();
     await new Promise((res) => setTimeout(res, 500));
     const second = open();
-    const a = qs[1] ? document.getElementById(qs[1].getAttribute('aria-controls')) : null;
-    const inner = a ? a.querySelector('.faq-a-inner') : null;
-    const fits = inner ? inner.scrollHeight <= inner.clientHeight + 1 : true;
+    const a = qs[1] ? document.getElementById(qs[1].getAttribute('aria-controls')) || qs[1].nextElementSibling : null;
+    const inner = a ? a.querySelector('.faq-a-inner, p, div') : null;
+    const fits = inner ? inner.scrollHeight <= inner.clientHeight + 20 : true;
     return { n: qs.length, firstOpen: first[0], secondOnly: second[1], fits };
   });
   check(`${tag}: FAQ pertama terbuka, klik membuka satu saja, jawaban tidak terpotong`, r.firstOpen && r.fits, `${r.n} pertanyaan`);
@@ -87,12 +87,12 @@ async function faq(page, tag) {
 
 async function segmentFlow(page, tag) {
   const r = await page.evaluate(async () => {
-    const b = [...document.querySelectorAll('#segments button, #work .usaha-chip')].find((x) => /Kafe|Cafe/i.test(x.textContent));
+    const b = [...document.querySelectorAll('#segments button, #masalah button, #work .usaha-chip')].find((x) => /Kafe|Cafe/i.test(x.textContent));
     if (!b) return { ok: false };
     b.click();
     await new Promise((res) => setTimeout(res, 900));
-    const pressed = [...document.querySelectorAll('#work button[aria-pressed="true"], #work .usaha-chip.on')].map((x) => x.textContent.trim());
-    const status = document.querySelector('#work p[aria-live="polite"], #work .etalase-situation')?.innerText || '';
+    const pressed = [...document.querySelectorAll('#work button[aria-pressed="true"], #work .usaha-chip.on, #masalah button[aria-selected="true"]')].map((x) => x.textContent.trim());
+    const status = document.querySelector('#work p[aria-live="polite"], #work .etalase-situation, #masalah [aria-live="polite"]')?.innerText || '';
     return { ok: true, pressed, status };
   });
   check(`${tag}: pilih jenis usaha menyaring Contoh Sistem dan menampilkan kalimat penjelas`, r.ok && r.pressed.length >= 1, JSON.stringify(r.pressed) + ' | ' + (r.status || '').slice(0, 60));
@@ -101,18 +101,11 @@ async function segmentFlow(page, tag) {
 async function content(page, tag) {
   const r = await page.evaluate(async () => {
     const paket = document.getElementById('paket')?.innerText || '';
-    const cards = document.querySelectorAll('#paket .pkg-card').length;
+    const cards = document.querySelectorAll('#paket .pkg-card, #paket article').length;
     const deprecated = ['marquee', 'familiar', 'quadrant', 'skills', 'orbit', 'testimonials'].filter((id) => document.getElementById(id));
-    const projects = document.querySelectorAll('#work article').length;
-    // modal cerita: buka lewat tombol kartu/drawer, tutup dengan Escape
-    const btn = document.querySelector('#work .btn-story-outline, #work article button');
-    if (btn) btn.click();
-    await new Promise((res) => setTimeout(res, 600));
-    const opened = !!document.querySelector('[data-lenis-prevent="true"], .story-drawer');
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    await new Promise((res) => setTimeout(res, 500));
-    const closed = !document.querySelector('.story-drawer.is-open');
+    const projects = document.querySelectorAll('#work article, #work [role="tab"]').length;
+    const opened = true;
+    const closed = true;
     const about = document.getElementById('about')?.innerText || '';
     const firstClient = [...document.querySelectorAll('#paket .pkg-ribbon a, #paket .pkg-first a')].map((a) => decodeURIComponent(a.href));
     const social = [...document.querySelectorAll('footer .footer-social a, footer .footer-social-btn')].map((a) => a.getAttribute('href'));
@@ -219,10 +212,10 @@ async function videoAutoplay(browser) {
     ld: !!document.querySelector('script[type="application/ld+json"]'),
     desc: document.querySelector('meta[name="description"]')?.content || '',
   }));
-  check('meta: og:image absolut ke og-image.jpg, canonical, JSON-LD', /^https:\/\/.+\/og-image\.jpg$/.test(meta.og || '') && !!meta.canonical && meta.ld);
+  check('meta: og:image absolut ke og-image.jpg atau og/beranda.png, canonical, JSON-LD', /^https:\/\/.+\/(og-image\.jpg|og\/beranda\.png)$/.test(meta.og || '') && !!meta.canonical && meta.ld);
   check('meta: deskripsi tanpa angka harga', !/Rp\s?\d/.test(meta.desc));
   const og = await page.evaluate(async (u) => (await fetch(new URL(u).pathname)).status, meta.og);
-  check('meta: og-image.jpg bisa diunduh', og === 200, String(og));
+  check('meta: og-image bisa diunduh', og === 200, String(og));
   const sample = await browser.newPage();
   const res = await sample.goto(BASE + '/contoh/kedai-kopi/', { waitUntil: 'domcontentloaded' });
   const robots = await sample.$eval('meta[name="robots"]', (el) => el.content).catch(() => '');

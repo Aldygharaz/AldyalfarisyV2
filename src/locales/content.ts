@@ -591,15 +591,22 @@ export const content = {
       ]
     },
     "calc": {
-      "title": "Hitung dulu waktu yang terpakai",
-      "hours": "Berapa jam per minggu habis untuk mencatat dan merekap manual?",
-      "people": "Berapa orang yang ikut mengerjakan?",
-      "share": "Perkiraan bagian yang bisa dibantu sistem",
-      "result": "Sekitar {x} jam per bulan terpakai untuk rekap manual.",
-      "saved": "Kalau {p} persennya dibantu sistem, itu sekitar {y} jam per bulan yang bisa dipakai untuk hal lain.",
-      "note": "Hitungan kasar dari angka Anda sendiri, bukan janji hasil.",
-      "send": "Kirim hitungan ini ke WhatsApp",
-      "waText": "Halo Aldy, saya hitung di web Anda: {h} jam per minggu untuk rekap manual, {o} orang, sekitar {x} jam per bulan. Saya mau tanya sistem yang bisa membantu. (web-hitung)"
+      "title": "Hitung dulu, gratis",
+      "q1": "Berapa lama rekap manual setiap hari?",
+      "q1Options": [
+        "15 menit",
+        "30 menit",
+        "1 jam",
+        "2 jam atau lebih"
+      ],
+      "q2": "Berapa orang yang ikut merekap?",
+      "resultPrefix": "Sekitar",
+      "resultSuffix": "jam sebulan",
+      "days": "setara {d} hari kerja",
+      "note": "Hitungan kasar dari angka Anda sendiri.",
+      "add": "Masukkan hitungan ini ke pesan",
+      "added": "Sudah masuk ke ringkasan",
+      "summaryLine": "Rekap manual sekitar {x} jam sebulan, {o} orang"
     },
     "contact": {
       "eyebrow": "Kontak",
@@ -1561,15 +1568,22 @@ export const content = {
       ]
     },
     "calc": {
-      "title": "First, count the time it takes",
-      "hours": "How many hours a week go into manual recording and recaps?",
-      "people": "How many people are involved?",
-      "share": "Rough share a system could help with",
-      "result": "About {x} hours a month go into manual recaps.",
-      "saved": "If {p} percent of that is handled by a system, that is about {y} hours a month for other things.",
-      "note": "A rough count from your own numbers, not a promised result.",
-      "send": "Send this count on WhatsApp",
-      "waText": "Hi Aldy, I counted on your site: {h} hours a week on manual recaps, {o} people, about {x} hours a month. I'd like to ask about a system that could help. (web-count)"
+      "title": "Quick count, free",
+      "q1": "How long does manual record keeping take each day?",
+      "q1Options": [
+        "15 min",
+        "30 min",
+        "1 hour",
+        "2 hours or more"
+      ],
+      "q2": "How many people do it?",
+      "resultPrefix": "About",
+      "resultSuffix": "hours a month",
+      "days": "about {d} working days",
+      "note": "A rough count from your own numbers.",
+      "add": "Add this to my message",
+      "added": "Added to the summary",
+      "summaryLine": "Manual record keeping takes about {x} hours a month, {o} people"
     },
     "contact": {
       "eyebrow": "Contact",

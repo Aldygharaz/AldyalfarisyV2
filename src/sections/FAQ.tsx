@@ -1,308 +1,167 @@
 import { useState, useMemo } from 'react';
-import { ChevronDown, ChevronUp, MessageCircle } from 'lucide-react';
+import { ChevronDown, ChevronUp, MessageCircle, Search } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { track } from '../lib/analytics';
-import { Section } from '../ui/Section';
-import { Container } from '../ui/Container';
-import { TombolWA } from '../ui/TombolWA';
+import { Section, Container, Dialog, TombolWA } from '../ui';
+import styles from './FAQ.module.css';
 
 interface FaqItem {
   readonly q: string;
   readonly a: string;
 }
 
-interface FaqGroup {
-  readonly title: string;
-  readonly items: readonly FaqItem[];
-}
-
 export default function FAQ() {
   const { locale } = useLocale();
+  const isEn = locale === 'en';
   const faq = content[locale].faq;
 
-  // Pertanyaan pertama terbuka default
-  const [openKey, setOpenKey] = useState<string>('0-0');
-  const [showAll, setShowAll] = useState(false);
-
-  const totalQuestions = useMemo(() => {
-    return faq.groups.reduce((acc, g) => acc + g.items.length, 0);
+  // Flatten all items
+  const allQuestions = useMemo<FaqItem[]>(() => {
+    return faq.groups.flatMap((g) => g.items.map((it) => ({ q: it.q, a: it.a })));
   }, [faq.groups]);
 
-  // Saring 6 pertanyaan awal jika showAll masih false
-  const displayedGroups = useMemo<readonly FaqGroup[]>(() => {
-    if (showAll) return faq.groups;
+  // 5 Top Questions sesuai Master Plan B8:
+  // 1: biaya, 2: kenapa harga tidak ditulis, 3: berapa lama jadinya, 4: kalau sistem bermasalah, 5: data milik siapa
+  const topFiveQuestions = useMemo<FaqItem[]>(() => {
+    const list: FaqItem[] = [];
+    const q1 = allQuestions.find((item) => /biaya|cost/i.test(item.q));
+    const q2 = allQuestions.find((item) => /tidak ditulis|not listed|transparent/i.test(item.q));
+    const q3 = allQuestions.find((item) => /lama|how long/i.test(item.q));
+    const q4 = allQuestions.find((item) => /bermasalah|issues|trouble/i.test(item.q));
+    const q5 = allQuestions.find((item) => /data/i.test(item.q));
 
-    return faq.groups.map((group, gIdx) => {
-      let filteredItems: readonly FaqItem[] = group.items;
-      if (gIdx === 0) {
-        // Berapa biayanya, Bayarnya gimana
-        filteredItems = group.items.slice(0, 2);
-      } else if (gIdx === 1) {
-        // Berapa lama jadinya, Kalau sistemnya bermasalah
-        filteredItems = group.items.slice(0, 2);
-      } else if (gIdx === 2) {
-        // Kerja sendirian & pakai AI (index 1), Data usaha saya (index 3)
-        filteredItems = group.items.filter((_, idx) => idx === 1 || idx === 3);
+    if (q1) list.push(q1);
+    if (q2) list.push(q2);
+    if (q3) list.push(q3);
+    if (q4) list.push(q4);
+    if (q5) list.push(q5);
+
+    // Fallback jika ada yang belum mencukupi 5 pertanyaan
+    for (const item of allQuestions) {
+      if (list.length >= 5) break;
+      if (!list.includes(item)) {
+        list.push(item);
       }
-      return {
-        title: group.title,
-        items: filteredItems,
-      };
-    });
-  }, [faq.groups, showAll]);
+    }
+
+    return list;
+  }, [allQuestions]);
+
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalSearch, setModalSearch] = useState('');
+  const [modalOpenKey, setModalOpenKey] = useState<number | null>(null);
+
+  const filteredModalQuestions = useMemo(() => {
+    if (!modalSearch.trim()) return allQuestions;
+    const q = modalSearch.toLowerCase();
+    return allQuestions.filter(
+      (item) => item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)
+    );
+  }, [allQuestions, modalSearch]);
 
   return (
-    <Section tone="kertas" id="faq" aria-labelledby="faq-title" className="faq-section">
-      <style>{`
-        .faq-section {
-          background: var(--kertas);
-        }
-
-        .faq-layout {
-          display: grid;
-          gap: 40px;
-        }
-
-        @media (min-width: 960px) {
-          .faq-layout {
-            grid-template-columns: 360px 1fr;
-            gap: 64px;
-            align-items: flex-start;
-          }
-        }
-
-        .faq-left {
-          position: relative;
-        }
-
-        @media (min-width: 960px) {
-          .faq-left {
-            position: sticky;
-            top: 104px;
-          }
-        }
-
-        .faq-left h2 {
-          font-family: var(--font-display);
-          font-size: clamp(28px, 2.2vw + 16px, 44px);
-          font-weight: 600;
-          color: var(--tinta);
-          line-height: 1.15;
-          margin: 0;
-        }
-
-        .faq-ask-text {
-          color: var(--abu);
-          font-size: 16px;
-          line-height: 1.5;
-          margin: 14px 0 24px;
-          max-width: 32ch;
-        }
-
-        .faq-wa-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          padding: 12px 20px;
-          border-radius: 12px;
-          border: 1px solid var(--garis);
-          background: var(--putih);
-          color: var(--tinta);
-          font-size: 15px;
-          font-weight: 500;
-          text-decoration: none;
-          transition: background 0.18s ease, border-color 0.18s ease;
-        }
-
-        .faq-wa-btn:hover {
-          border-color: var(--biru);
-          background: var(--biru-muda);
-          color: var(--biru);
-        }
-
-        .faq-right {
-          display: flex;
-          flex-direction: column;
-          gap: 36px;
-        }
-
-        .faq-group {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-
-        .faq-group-title {
-          font-family: var(--font-display);
-          font-size: 16px;
-          font-weight: 600;
-          text-transform: none;
-          letter-spacing: 0;
-          color: var(--tinta);
-          margin: 0 0 6px;
-        }
-
-        .faq-item {
-          border-radius: 14px;
-          border: 1px solid var(--garis);
-          background: var(--putih);
-          overflow: hidden;
-          transition: border-color 0.18s ease;
-        }
-
-        .faq-item.is-open {
-          border-color: color-mix(in srgb, var(--biru) 40%, var(--garis));
-        }
-
-        .faq-heading {
-          margin: 0;
-        }
-
-        .faq-q-btn {
-          width: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-          padding: 18px 20px;
-          background: none;
-          border: none;
-          text-align: left;
-          font-size: 16px;
-          font-weight: 500;
-          color: var(--tinta);
-          cursor: pointer;
-          line-height: 1.4;
-        }
-
-        .faq-q-btn:hover {
-          color: var(--biru);
-        }
-
-        .faq-q-btn:focus-visible {
-          outline: 2px solid var(--biru);
-          outline-offset: -2px;
-        }
-
-        .faq-icon-box {
-          flex-shrink: 0;
-          color: var(--abu);
-          display: grid;
-          place-items: center;
-          transition: transform 0.2s ease, color 0.2s ease;
-        }
-
-        .faq-item.is-open .faq-icon-box {
-          color: var(--biru);
-        }
-
-        .faq-answer {
-          padding: 0 20px 20px;
-          color: var(--abu);
-          font-size: 15px;
-          line-height: 1.6;
-        }
-
-        .faq-show-more-row {
-          margin-top: 12px;
-        }
-
-        .faq-show-more-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          padding: 12px 24px;
-          border-radius: 12px;
-          border: 1px solid var(--garis);
-          background: var(--putih);
-          color: var(--biru);
-          font-size: 15px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: background 0.18s ease, border-color 0.18s ease;
-        }
-
-        .faq-show-more-btn:hover {
-          background: var(--biru-muda);
-          border-color: var(--biru);
-        }
-      `}</style>
-
+    <Section tone="kertas" id="faq" data-snap="true" aria-labelledby="faq-title" className={styles.sectionWrapper}>
       <Container>
-        <div className="faq-layout">
-          <div className="faq-left">
-            <h2 id="faq-title">{faq.title}</h2>
-            <p className="faq-ask-text">{faq.ask}</p>
+        <div className={styles.faqLayout}>
+          {/* Kolom Kiri: Judul & CTA WA */}
+          <div className={styles.leftCol}>
+            <h2 id="faq-title" className={styles.title}>{faq.title}</h2>
+            <p className={styles.lead}>{faq.ask}</p>
             <TombolWA
               sumber="faq"
-              className="faq-wa-btn"
+              className={styles.btnWa}
               onClick={() => track('wa_click', { location: 'faq' })}
             >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>{locale === 'en' ? 'Ask on WhatsApp' : 'Tanya di WhatsApp'}</span>
+              <MessageCircle size={15} />
+              <span>{isEn ? 'Ask on WhatsApp' : 'Tanya di WhatsApp'}</span>
             </TombolWA>
           </div>
 
-          <div className="faq-right">
-            {displayedGroups.map((group, gIdx) => (
-              <div className="faq-group" key={group.title}>
-                <h3 className="faq-group-title">{group.title}</h3>
-                {group.items.map((item, iIdx) => {
-                  const key = `${gIdx}-${iIdx}`;
-                  const isOpen = openKey === key;
-
-                  return (
-                    <div className={`faq-item ${isOpen ? 'open is-open' : ''}`} key={item.q}>
-                      <h4 className="faq-heading">
-                        <button
-                          type="button"
-                          className="faq-q-btn faq-q"
-                          id={`faq-q-${key}`}
-                          aria-expanded={isOpen}
-                          aria-controls={`faq-a-${key}`}
-                          onClick={() => setOpenKey(isOpen ? '' : key)}
-                        >
-                          <span>{item.q}{'\n'}</span>
-                          <span className="faq-icon-box" aria-hidden="true">
-                            {isOpen ? (
-                              <ChevronUp className="w-4 h-4" />
-                            ) : (
-                              <ChevronDown className="w-4 h-4" />
-                            )}
-                          </span>
-                        </button>
-                      </h4>
-                      {isOpen && (
-                        <div
-                          className="faq-answer"
-                          id={`faq-a-${key}`}
-                          role="region"
-                          aria-labelledby={`faq-q-${key}`}
-                        >
-                          <p style={{ margin: 0 }}>{item.a}</p>
-                        </div>
-                      )}
+          {/* Kolom Kanan: 5 Pertanyaan Teratas + Tombol Modal */}
+          <div className={styles.rightCol}>
+            {topFiveQuestions.map((item, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div key={idx} className={`${styles.faqItem} ${isOpen ? styles.faqItemOpen : ''}`}>
+                  <button
+                    type="button"
+                    className={`${styles.faqBtn} faq-q`}
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  >
+                    <span>{item.q}</span>
+                    <span className={styles.faqIcon}>
+                      {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className={`${styles.faqAnswer} faq-a-inner`} role="region">
+                      <p style={{ margin: 0 }}>{item.a}</p>
                     </div>
-                  );
-                })}
-              </div>
-            ))}
+                  )}
+                </div>
+              );
+            })}
 
-            {!showAll && (
-              <div className="faq-show-more-row">
-                <button
-                  type="button"
-                  className="faq-show-more-btn"
-                  onClick={() => setShowAll(true)}
-                >
-                  <span>{faq.showAll.replace('{n}', String(totalQuestions))}</span>
-                  <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            )}
+            <button
+              type="button"
+              className={styles.showAllBtn}
+              onClick={() => {
+                setIsModalOpen(true);
+                track('menu_open', { target: 'faq' });
+              }}
+            >
+              <span>{isEn ? `See all questions (${allQuestions.length})` : `Lihat semua pertanyaan (${allQuestions.length})`}</span>
+              <ChevronDown size={14} />
+            </button>
           </div>
         </div>
+
+        {/* Modal Semua Pertanyaan */}
+        <Dialog
+          open={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          title={isEn ? `All Questions (${allQuestions.length})` : `Semua Pertanyaan (${allQuestions.length})`}
+        >
+          <div style={{ position: 'relative' }}>
+            <input
+              type="text"
+              placeholder={isEn ? 'Search question...' : 'Cari pertanyaan...'}
+              value={modalSearch}
+              onChange={(e) => setModalSearch(e.target.value)}
+              className={styles.dialogSearch}
+              aria-label={isEn ? 'Search questions' : 'Cari pertanyaan'}
+            />
+            <Search size={16} style={{ position: 'absolute', right: '12px', top: '12px', color: 'var(--abu)', pointerEvents: 'none' }} />
+          </div>
+
+          <div className={styles.dialogList}>
+            {filteredModalQuestions.map((item, idx) => {
+              const isOpen = modalOpenKey === idx;
+              return (
+                <div key={idx} className={`${styles.faqItem} ${isOpen ? styles.faqItemOpen : ''}`}>
+                  <button
+                    type="button"
+                    className={styles.faqBtn}
+                    onClick={() => setModalOpenKey(isOpen ? null : idx)}
+                  >
+                    <span>{item.q}</span>
+                    <span className={styles.faqIcon}>
+                      {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className={styles.faqAnswer}>
+                      <p style={{ margin: 0 }}>{item.a}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </Dialog>
       </Container>
     </Section>
   );

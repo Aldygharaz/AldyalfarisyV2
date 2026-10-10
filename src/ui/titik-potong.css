@@ -1,0 +1,4 @@
+@custom-media --hp (max-width: 767px), (orientation: portrait) and (max-width: 899px);
+@custom-media --desktop (min-width: 900px) and (orientation: landscape), (min-width: 1024px);
+@custom-media --desktop-pendek (min-width: 900px) and (orientation: landscape) and (max-height: 760px);
+@custom-media --desktop-sempit (min-width: 900px) and (max-width: 1199px) and (orientation: landscape);

@@ -4,6 +4,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { ThemeProvider } from './context/ThemeContext';
 import '@fontsource-variable/jost';
 import '@fontsource-variable/inter';
+import './ui/titik-potong.css';
 import './ui/tokens.css';
 import './index.css';
 import App from './App.tsx';
@@ -35,11 +36,11 @@ function RootRouter() {
 
   if (route.name === 'case-study') {
     if (LoadedCaseStudyPage) {
-      return <LoadedCaseStudyPage slug={route.slug} locale={route.locale} />;
+      return <LoadedCaseStudyPage key={`${route.locale}-${route.slug}`} slug={route.slug} locale={route.locale} />;
     }
     return (
       <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--kertas)' }} />}>
-        <LazyCaseStudy slug={route.slug} locale={route.locale} />
+        <LazyCaseStudy key={`${route.locale}-${route.slug}`} slug={route.slug} locale={route.locale} />
       </Suspense>
     );
   }

@@ -1,6 +1,6 @@
 {
  "/@1440": {
-  "kontrol": 116,
+  "kontrol": 101,
   "masalah": [],
   "js": [],
   "semua": [
@@ -13,7 +13,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "tautan-halaman-sendiri"
    },
    {
     "i": 1,
@@ -24,7 +24,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#work,gulir"
+    "hasil": "anchor-valid:#work"
    },
    {
     "i": 2,
@@ -35,7 +35,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#keahlian,gulir"
+    "hasil": "anchor-valid:#keahlian"
    },
    {
     "i": 3,
@@ -46,7 +46,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#process,gulir"
+    "hasil": "anchor-valid:#process"
    },
    {
     "i": 4,
@@ -57,7 +57,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#about,gulir"
+    "hasil": "anchor-valid:#about"
    },
    {
     "i": 5,
@@ -68,7 +68,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#paket,gulir"
+    "hasil": "anchor-valid:#paket"
    },
    {
     "i": 6,
@@ -79,7 +79,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#faq,gulir"
+    "hasil": "anchor-valid:#faq"
    },
    {
     "i": 7,
@@ -90,7 +90,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/en,isi"
+    "hasil": "pindah:/en,status,isi"
    },
    {
     "i": 8,
@@ -108,7 +108,7 @@
     "text": "Tanya di WhatsApp",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-hero)",
     "target": "_blank",
-    "y": 423,
+    "y": 366,
     "active": false,
     "disabled": false,
     "sec": "introHero",
@@ -119,1171 +119,1006 @@
     "text": "Coba sistemnya",
     "href": "#work",
     "target": null,
-    "y": 427,
+    "y": 367,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "gulir"
+    "hasil": "anchor-valid:#work"
    },
    {
     "i": 11,
     "text": "Lihat contoh ini",
     "href": "/contoh/kasir",
     "target": null,
-    "y": 510,
+    "y": 456,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/contoh/kasir"
    },
    {
     "i": 12,
     "text": "Kasir offline",
     "href": "/contoh/kasir",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/contoh/kasir"
    },
    {
     "i": 13,
     "text": "Toko online",
     "href": "/contoh/toko-online",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/toko-online,gulir,status,isi"
+    "hasil": "pindah:/contoh/toko-online"
    },
    {
     "i": 14,
     "text": "Pembukuan",
     "href": "/contoh/pembukuan",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/pembukuan,gulir,status,isi"
+    "hasil": "pindah:/contoh/pembukuan"
    },
    {
     "i": 15,
     "text": "Absensi dan gaji",
     "href": "/contoh/absensi-gaji",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/absensi-gaji,gulir,status,isi"
+    "hasil": "pindah:/contoh/absensi-gaji"
    },
    {
     "i": 16,
     "text": "Pelanggan (CRM)",
     "href": "/contoh/pelanggan",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/pelanggan,gulir,status,isi"
+    "hasil": "pindah:/contoh/pelanggan"
    },
    {
     "i": 17,
     "text": "Booking spa",
     "href": "/contoh/booking-spa",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/booking-spa,gulir,status,isi"
+    "hasil": "pindah:/contoh/booking-spa"
    },
    {
     "i": 18,
     "text": "Kelas online",
     "href": "/contoh/kelas-online",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/kelas-online,gulir,status,isi"
+    "hasil": "pindah:/contoh/kelas-online"
    },
    {
     "i": 19,
     "text": "Toko dan minimarket",
     "href": null,
     "target": null,
-    "y": 1069,
+    "y": 1130,
     "active": true,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "sudah-aktif"
    },
    {
     "i": 20,
     "text": "Kafe dan resto",
     "href": null,
     "target": null,
-    "y": 1069,
+    "y": 1130,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 21,
     "text": "Klinik dan salon",
     "href": null,
     "target": null,
-    "y": 1069,
+    "y": 1182,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 22,
     "text": "Distributor dan grosir",
     "href": null,
     "target": null,
-    "y": 1069,
+    "y": 1182,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 23,
     "text": "Sekolah dan kursus",
     "href": null,
     "target": null,
-    "y": 1069,
+    "y": 1234,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 24,
     "text": "Brand dan toko online",
     "href": null,
     "target": null,
-    "y": 1069,
+    "y": 1234,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 25,
     "text": "08.00",
     "href": null,
     "target": null,
-    "y": 1342,
-    "active": false,
+    "y": 1457,
+    "active": true,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "sudah-aktif"
    },
    {
     "i": 26,
     "text": "13.00",
     "href": null,
     "target": null,
-    "y": 1380,
+    "y": 1457,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 27,
     "text": "21.00",
     "href": null,
     "target": null,
-    "y": 1417,
+    "y": 1457,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 28,
     "text": "Lihat contohnya",
-    "href": null,
+    "href": "#work",
     "target": null,
-    "y": 1338,
+    "y": 1385,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "anchor-valid:#work"
    },
    {
     "i": 29,
-    "text": "Lihat contohnya",
+    "text": "Momen berikutnya",
     "href": null,
     "target": null,
-    "y": 1612,
+    "y": 1387,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "status,isi"
    },
    {
     "i": 30,
-    "text": "Lihat contohnya",
-    "href": null,
+    "text": "Hitung waktu yang hilang di usaha Anda",
+    "href": "#pesan",
     "target": null,
-    "y": 1909,
+    "y": 1475,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "anchor-valid:#pesan"
    },
    {
     "i": 31,
-    "text": "Kirim hitungan ini ke WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20hitung%20di%20web%20Anda%3A%206%20jam%20per%20minggu%20untuk%20rekap%20manual%2C%201%20orang%2C%20sekitar%2026%20jam%20per%20bulan.%20Saya%20mau%20tanya%20sistem%20yang%20bisa%20membantu.%20(web-hitung)",
-    "target": "_blank",
-    "y": 2531,
+    "text": "Tampilan teknis",
+    "href": null,
+    "target": null,
+    "y": 1797,
     "active": false,
     "disabled": false,
-    "sec": "masalah",
-    "hasil": "eksternal"
+    "sec": "work",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 32,
-    "text": "Semua",
+    "text": "Sokara POS EVO Cocok untuk toko, minimarket, kafe",
     "href": null,
     "target": null,
-    "y": 3020,
+    "y": 1878,
     "active": true,
     "disabled": false,
     "sec": "work",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "sudah-aktif"
    },
    {
     "i": 33,
-    "text": "Toko dan minimarket",
+    "text": "KAVANA Dari daftar akun sampai nomor resi",
     "href": null,
     "target": null,
-    "y": 3020,
+    "y": 1947,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 34,
-    "text": "Kafe dan resto",
+    "text": "Sokara Accounting Cocok untuk distributor dan grosir",
     "href": null,
     "target": null,
-    "y": 3020,
+    "y": 2017,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 35,
-    "text": "Klinik dan salon",
+    "text": "Sokara HRMS Cocok untuk usaha dengan banyak shift",
     "href": null,
     "target": null,
-    "y": 3020,
+    "y": 2086,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 36,
-    "text": "Distributor dan grosir",
+    "text": "Sokara CRM Cocok untuk tim penjualan",
     "href": null,
     "target": null,
-    "y": 3020,
+    "y": 2155,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 37,
-    "text": "Sekolah dan kursus",
+    "text": "Sokara Sanctuary Cocok untuk spa, salon, klinik",
     "href": null,
     "target": null,
-    "y": 3020,
+    "y": 2224,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 38,
-    "text": "Brand dan toko online",
+    "text": "Sokara LMS Cocok untuk sekolah dan lembaga kursus",
     "href": null,
     "target": null,
-    "y": 3020,
+    "y": 2294,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 39,
-    "text": "Pemilik usaha",
-    "href": null,
-    "target": null,
-    "y": 3018,
-    "active": true,
-    "disabled": false,
-    "sec": "work",
-    "hasil": "TIDAK-ADA-REAKSI"
-   },
-   {
-    "i": 40,
-    "text": "Orang teknis",
-    "href": null,
-    "target": null,
-    "y": 3018,
-    "active": false,
-    "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
-   },
-   {
-    "i": 41,
     "text": "Buka demonya",
     "href": "https://pos.aldyalfarisy.my.id/",
     "target": "_blank",
-    "y": 3390,
+    "y": 2353,
     "active": false,
     "disabled": false,
     "sec": "work",
     "hasil": "eksternal"
+   },
+   {
+    "i": 40,
+    "text": "Baca studi kasusnya",
+    "href": "/contoh/kasir",
+    "target": null,
+    "y": 2353,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "pindah:/contoh/kasir"
+   },
+   {
+    "i": 41,
+    "text": "Tetap jalan walau internet mati Kasir dan operasional tetap ",
+    "href": "/contoh/kasir",
+    "target": null,
+    "y": 2774,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/kasir"
    },
    {
     "i": 42,
-    "text": "Baca studi kasusnya →",
-    "href": "/contoh/kasir",
+    "text": "Pembukuan rapi dan cocok Catatan keuangan otomatis seimbang ",
+    "href": "/contoh/pembukuan",
     "target": null,
-    "y": 3476,
+    "y": 2774,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/pembukuan"
    },
    {
     "i": 43,
-    "text": "Sebelumnya",
-    "href": null,
+    "text": "Booking tidak bentrok Jadwal terapis, ruangan, dan slot pela",
+    "href": "/contoh/booking-spa",
     "target": null,
-    "y": 3577,
+    "y": 2774,
     "active": false,
-    "disabled": true,
-    "sec": "work",
-    "hasil": "nonaktif"
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/booking-spa"
    },
    {
     "i": 44,
-    "text": "Berikutnya",
-    "href": null,
+    "text": "Toko online & checkout Katalog responsif, kalkulasi keranjan",
+    "href": "/contoh/toko-online",
     "target": null,
-    "y": 3577,
+    "y": 2774,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/toko-online"
    },
    {
     "i": 45,
-    "text": "Sokara POS EVO (1/7)",
-    "href": null,
+    "text": "Absensi, gaji, dan shift Kelola shift kerja, kalkulasi upah ",
+    "href": "/contoh/absensi-gaji",
     "target": null,
-    "y": 3597,
-    "active": true,
+    "y": 2975,
+    "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/absensi-gaji"
    },
    {
     "i": 46,
-    "text": "KAVANA (2/7)",
-    "href": null,
+    "text": "Kelas online & kuis Materi terstruktur dengan pelacakan prog",
+    "href": "/contoh/kelas-online",
     "target": null,
-    "y": 3597,
+    "y": 2975,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/kelas-online"
    },
    {
     "i": 47,
-    "text": "Sokara Accounting (3/7)",
+    "text": "Tetap jalan saat internet putus",
     "href": null,
     "target": null,
-    "y": 3597,
+    "y": 3191,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 48,
-    "text": "Sokara HRMS (4/7)",
+    "text": "Angka uang dihitung teliti",
     "href": null,
     "target": null,
-    "y": 3597,
+    "y": 3191,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 49,
-    "text": "Sokara CRM (5/7)",
+    "text": "Salah input dicegah sebelum terjadi",
     "href": null,
     "target": null,
-    "y": 3597,
+    "y": 3191,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 50,
-    "text": "Sokara Sanctuary (6/7)",
+    "text": "Lihat semua yang termasuk",
     "href": null,
     "target": null,
-    "y": 3597,
+    "y": 5595,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "paket",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 51,
-    "text": "Sokara LMS (7/7)",
-    "href": null,
-    "target": null,
-    "y": 3597,
-    "active": false,
-    "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
-   },
-   {
-    "i": 52,
-    "text": "Tanya di WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-etalase_footer)",
-    "target": "_blank",
-    "y": 3666,
-    "active": false,
-    "disabled": false,
-    "sec": "work",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 53,
-    "text": "Lihat contohnya",
-    "href": "/contoh/kasir",
-    "target": null,
-    "y": 5107,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
-   },
-   {
-    "i": 54,
-    "text": "Lihat contohnya",
-    "href": "/contoh/pembukuan",
-    "target": null,
-    "y": 4568,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/pembukuan,gulir,status,isi"
-   },
-   {
-    "i": 55,
-    "text": "Lihat contohnya",
-    "href": "/contoh/booking-spa",
-    "target": null,
-    "y": 5107,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/booking-spa,gulir,status,isi"
-   },
-   {
-    "i": 56,
-    "text": "Lihat contohnya",
-    "href": "/contoh/toko-online",
-    "target": null,
-    "y": 5641,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/toko-online,gulir,status,isi"
-   },
-   {
-    "i": 57,
-    "text": "Lihat contohnya",
-    "href": "/contoh/absensi-gaji",
-    "target": null,
-    "y": 5641,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/absensi-gaji,gulir,status,isi"
-   },
-   {
-    "i": 58,
-    "text": "Lihat contohnya",
-    "href": "/contoh/kelas-online",
-    "target": null,
-    "y": 5641,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/kelas-online,gulir,status,isi"
-   },
-   {
-    "i": 59,
-    "text": "Lihat dalam mode teknis",
-    "href": null,
-    "target": null,
-    "y": 5775,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 60,
-    "text": "Kasir offline",
-    "href": "/contoh/kasir",
-    "target": null,
-    "y": 6486,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
-   },
-   {
-    "i": 61,
-    "text": "Absensi dan gaji",
-    "href": "/contoh/absensi-gaji",
-    "target": null,
-    "y": 6486,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/absensi-gaji,gulir,status,isi"
-   },
-   {
-    "i": 62,
-    "text": "Kelas online",
-    "href": "/contoh/kelas-online",
-    "target": null,
-    "y": 6536,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/kelas-online,gulir,status,isi"
-   },
-   {
-    "i": 63,
-    "text": "Pembukuan",
-    "href": "/contoh/pembukuan",
-    "target": null,
-    "y": 6536,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/pembukuan,gulir,status,isi"
-   },
-   {
-    "i": 64,
-    "text": "Toko online",
-    "href": "/contoh/toko-online",
-    "target": null,
-    "y": 6536,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/toko-online,gulir,status,isi"
-   },
-   {
-    "i": 65,
-    "text": "Pembukuan",
-    "href": "/contoh/pembukuan",
-    "target": null,
-    "y": 6486,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/pembukuan,gulir,status,isi"
-   },
-   {
-    "i": 66,
-    "text": "Booking spa",
-    "href": "/contoh/booking-spa",
-    "target": null,
-    "y": 6486,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/booking-spa,gulir,status,isi"
-   },
-   {
-    "i": 67,
-    "text": "Pelanggan (CRM)",
-    "href": "/contoh/pelanggan",
-    "target": null,
-    "y": 6536,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/pelanggan,gulir,status,isi"
-   },
-   {
-    "i": 68,
-    "text": "Lihat contoh website",
-    "href": "/contoh-website/kedai-kopi/",
-    "target": "_blank",
-    "y": 9733,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "tab-baru"
-   },
-   {
-    "i": 69,
     "text": "Tanya harga paket ini",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20paket%20Website%20Usaha.%20Boleh%20minta%20gambaran%20harga%20tertulisnya%3F%20(web-package_website)",
     "target": "_blank",
-    "y": 10045,
+    "y": 5633,
     "active": false,
     "disabled": false,
     "sec": "paket",
     "hasil": "eksternal"
    },
    {
-    "i": 70,
+    "i": 52,
     "text": "Lihat semua yang termasuk",
     "href": null,
     "target": null,
-    "y": 9976,
+    "y": 5595,
     "active": false,
     "disabled": false,
     "sec": "paket",
-    "hasil": "status,isi"
+    "hasil": "gulir,status,ubah-state,isi"
    },
    {
-    "i": 71,
+    "i": 53,
     "text": "Tanya harga paket ini",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20paket%20Aplikasi%20Usaha.%20Boleh%20minta%20gambaran%20harga%20tertulisnya%3F%20(web-package_aplikasi)",
     "target": "_blank",
-    "y": 10044,
+    "y": 5633,
     "active": false,
     "disabled": false,
     "sec": "paket",
     "hasil": "eksternal"
    },
    {
-    "i": 72,
+    "i": 54,
     "text": "Lihat semua yang termasuk",
     "href": null,
     "target": null,
-    "y": 9975,
+    "y": 5558,
     "active": false,
     "disabled": false,
     "sec": "paket",
-    "hasil": "status,isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 73,
+    "i": 55,
     "text": "Tanya harga paket ini",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20paket%20Sistem%20Lengkap.%20Boleh%20minta%20gambaran%20harga%20tertulisnya%3F%20(web-package_lengkap)",
     "target": "_blank",
-    "y": 10045,
+    "y": 5633,
     "active": false,
     "disabled": false,
     "sec": "paket",
     "hasil": "eksternal"
    },
    {
-    "i": 74,
-    "text": "Detail cara bayar",
-    "href": null,
-    "target": null,
-    "y": 10162,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "status,isi"
-   },
-   {
-    "i": 75,
+    "i": 56,
     "text": "Detail",
     "href": null,
     "target": null,
-    "y": 10261,
+    "y": 5728,
     "active": false,
     "disabled": false,
     "sec": "paket",
-    "hasil": "status,isi"
+    "hasil": "gulir,isi"
    },
    {
-    "i": 76,
+    "i": 57,
     "text": "Tanya program ini",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20program%20klien%20pertama%20untuk%20usaha%20saya.%20(web-klien-pertama)",
     "target": "_blank",
-    "y": 10261,
+    "y": 5730,
     "active": false,
     "disabled": false,
     "sec": "paket",
     "hasil": "eksternal"
    },
    {
-    "i": 77,
+    "i": 58,
     "text": "Tanya di WhatsApp",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-faq)",
     "target": "_blank",
-    "y": 10765,
+    "y": 6209,
     "active": false,
     "disabled": false,
     "sec": "faq",
     "hasil": "eksternal"
    },
    {
-    "i": 78,
+    "i": 59,
     "text": "Berapa biayanya? Takut mahal.",
     "href": null,
     "target": null,
-    "y": 10616,
+    "y": 6056,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "status,isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 79,
+    "i": 60,
     "text": "Kenapa harganya tidak ditulis langsung di situs?",
     "href": null,
     "target": null,
-    "y": 10805,
+    "y": 6209,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 80,
+    "i": 61,
     "text": "Berapa lama jadinya?",
     "href": null,
     "target": null,
-    "y": 10938,
+    "y": 6267,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 81,
+    "i": 62,
     "text": "Kalau sistemnya bermasalah dan saya nggak bisa apa-apa?",
     "href": null,
     "target": null,
-    "y": 11011,
+    "y": 6326,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 82,
-    "text": "Kerja sendirian dan pakai AI, gimana caranya percaya hasilny",
-    "href": null,
-    "target": null,
-    "y": 11144,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "isi"
-   },
-   {
-    "i": 83,
+    "i": 63,
     "text": "Data usaha dan transaksi saya nanti punya siapa?",
     "href": null,
     "target": null,
-    "y": 11217,
+    "y": 6384,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "gulir,isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 84,
+    "i": 64,
     "text": "Lihat semua pertanyaan (14)",
     "href": null,
     "target": null,
-    "y": 11324,
+    "y": 6447,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "gulir,isi"
+    "hasil": "dialog,isi"
    },
    {
-    "i": 85,
+    "i": 65,
+    "text": "15 menit",
+    "href": null,
+    "target": null,
+    "y": 7046,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 66,
+    "text": "30 menit",
+    "href": null,
+    "target": null,
+    "y": 7046,
+    "active": true,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 67,
+    "text": "1 jam",
+    "href": null,
+    "target": null,
+    "y": 7046,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 68,
+    "text": "2 jam atau lebih",
+    "href": null,
+    "target": null,
+    "y": 7046,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 69,
+    "text": "Kurang orang",
+    "href": null,
+    "target": null,
+    "y": 7104,
+    "active": false,
+    "disabled": true,
+    "sec": "pesan",
+    "hasil": "nonaktif"
+   },
+   {
+    "i": 70,
+    "text": "Tambah orang",
+    "href": null,
+    "target": null,
+    "y": 7104,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "isi"
+   },
+   {
+    "i": 71,
+    "text": "Masukkan hitungan ini ke pesan",
+    "href": null,
+    "target": null,
+    "y": 7240,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "ubah-state,isi"
+   },
+   {
+    "i": 72,
+    "text": "WhatsApp langsung",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-orderflow_direct)",
+    "target": "_blank",
+    "y": 7364,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 73,
     "text": "aldyalfarisy24@gmail.com",
     "href": "mailto:aldyalfarisy24@gmail.com",
     "target": null,
-    "y": 11949,
+    "y": 7376,
     "active": false,
     "disabled": false,
     "sec": "pesan",
     "hasil": "mailto/tel"
    },
    {
-    "i": 86,
+    "i": 74,
+    "text": "Ulang",
+    "href": null,
+    "target": null,
+    "y": 6804,
+    "active": false,
+    "disabled": true,
+    "sec": "pesan",
+    "hasil": "nonaktif"
+   },
+   {
+    "i": 75,
     "text": "Toko dan minimarket",
     "href": null,
     "target": null,
-    "y": 11827,
+    "y": 6873,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "gulir,isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 87,
+    "i": 76,
     "text": "Kafe dan resto",
     "href": null,
     "target": null,
-    "y": 11827,
+    "y": 6873,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 88,
+    "i": 77,
     "text": "Klinik dan salon",
     "href": null,
     "target": null,
-    "y": 11887,
+    "y": 6924,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 89,
+    "i": 78,
     "text": "Distributor dan grosir",
     "href": null,
     "target": null,
-    "y": 11887,
+    "y": 6924,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 90,
+    "i": 79,
     "text": "Sekolah dan kursus",
     "href": null,
     "target": null,
-    "y": 11948,
+    "y": 6975,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 91,
+    "i": 80,
     "text": "Brand dan toko online",
     "href": null,
     "target": null,
-    "y": 11948,
+    "y": 6975,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "gulir,isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 92,
-    "text": "Usaha lain",
+    "i": 81,
+    "text": "Usaha lain / cara kerja khusus",
     "href": null,
     "target": null,
-    "y": 12008,
+    "y": 7025,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 93,
-    "text": "Aldy Alfarisy Sokara, aplikasi untuk usaha",
-    "href": "/#main",
-    "target": null,
-    "y": 12351,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/#main,gulir"
-   },
-   {
-    "i": 94,
+    "i": 82,
     "text": "Tanya di WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer_brand)",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer)",
     "target": "_blank",
-    "y": 12473,
+    "y": 7658,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 95,
+    "i": 83,
     "text": "Contoh sistem",
     "href": "/#work",
     "target": null,
-    "y": 12388,
+    "y": 7587,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#work,gulir"
+    "hasil": "anchor-valid:#work"
    },
    {
-    "i": 96,
+    "i": 84,
     "text": "Keahlian",
     "href": "/#keahlian",
     "target": null,
-    "y": 12442,
+    "y": 7621,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#keahlian,gulir"
+    "hasil": "anchor-valid:#keahlian"
    },
    {
-    "i": 97,
+    "i": 85,
     "text": "Cara kerja",
     "href": "/#process",
     "target": null,
-    "y": 12496,
+    "y": 7655,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#process,gulir"
+    "hasil": "anchor-valid:#process"
    },
    {
-    "i": 98,
+    "i": 86,
     "text": "Tentang saya",
     "href": "/#about",
     "target": null,
-    "y": 12550,
+    "y": 7689,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#about,gulir"
+    "hasil": "anchor-valid:#about"
    },
    {
-    "i": 99,
+    "i": 87,
     "text": "Paket",
     "href": "/#paket",
     "target": null,
-    "y": 12604,
+    "y": 7723,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#paket,gulir"
+    "hasil": "anchor-valid:#paket"
    },
    {
-    "i": 100,
+    "i": 88,
     "text": "Tanya jawab",
     "href": "/#faq",
     "target": null,
-    "y": 12658,
+    "y": 7757,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#faq,gulir"
+    "hasil": "anchor-valid:#faq"
    },
    {
-    "i": 101,
+    "i": 89,
     "text": "Kasir offline",
     "href": "/contoh/kasir",
     "target": null,
-    "y": 12388,
+    "y": 7587,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/contoh/kasir"
    },
    {
-    "i": 102,
+    "i": 90,
     "text": "Toko online",
     "href": "/contoh/toko-online",
     "target": null,
-    "y": 12442,
+    "y": 7621,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/toko-online,gulir,status,isi"
+    "hasil": "pindah:/contoh/toko-online"
    },
    {
-    "i": 103,
+    "i": 91,
     "text": "Pembukuan",
     "href": "/contoh/pembukuan",
     "target": null,
-    "y": 12496,
+    "y": 7655,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/pembukuan,gulir,status,isi"
+    "hasil": "pindah:/contoh/pembukuan"
    },
    {
-    "i": 104,
+    "i": 92,
     "text": "Absensi dan gaji",
     "href": "/contoh/absensi-gaji",
     "target": null,
-    "y": 12550,
+    "y": 7689,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/absensi-gaji,gulir,status,isi"
+    "hasil": "pindah:/contoh/absensi-gaji"
    },
    {
-    "i": 105,
+    "i": 93,
     "text": "Pelanggan (CRM)",
     "href": "/contoh/pelanggan",
     "target": null,
-    "y": 12604,
+    "y": 7723,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/pelanggan,gulir,status,isi"
+    "hasil": "pindah:/contoh/pelanggan"
    },
    {
-    "i": 106,
-    "text": "Booking spa",
-    "href": "/contoh/booking-spa",
-    "target": null,
-    "y": 12658,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/contoh/booking-spa,gulir,status,isi"
-   },
-   {
-    "i": 107,
-    "text": "Kelas online",
-    "href": "/contoh/kelas-online",
-    "target": null,
-    "y": 12712,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/contoh/kelas-online,gulir,status,isi"
-   },
-   {
-    "i": 108,
-    "text": "WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer_contact)",
-    "target": "_blank",
-    "y": 12388,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 109,
-    "text": "Email",
+    "i": 94,
+    "text": "aldyalfarisy24@gmail.com",
     "href": "mailto:aldyalfarisy24@gmail.com",
     "target": null,
-    "y": 12442,
+    "y": 7587,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "mailto/tel"
    },
    {
-    "i": 110,
+    "i": 95,
     "text": "GitHub",
     "href": "https://github.com/aldyalfarisy",
     "target": "_blank",
-    "y": 12496,
+    "y": 7621,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 111,
+    "i": 96,
     "text": "LinkedIn",
     "href": "https://www.linkedin.com/in/aldyalfarisy/",
     "target": "_blank",
-    "y": 12550,
+    "y": 7655,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 112,
+    "i": 97,
     "text": "YouTube",
     "href": "https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w",
     "target": "_blank",
-    "y": 12604,
+    "y": 7689,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 113,
+    "i": 98,
     "text": "ID",
     "href": null,
     "target": null,
-    "y": 12840,
+    "y": 7830,
     "active": true,
     "disabled": false,
     "sec": "footer",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "pindah:/en/contoh/pelanggan,gulir,status,ubah-state,isi"
    },
    {
-    "i": 114,
+    "i": 99,
     "text": "EN",
     "href": null,
     "target": null,
-    "y": 12840,
+    "y": 7830,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en,gulir,isi"
+    "hasil": "tidak-ditemukan"
    },
    {
-    "i": 115,
+    "i": 100,
     "text": "Kembali ke atas",
     "href": null,
     "target": null,
-    "y": 12840,
+    "y": 7830,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "gulir"
+    "hasil": "tidak-ditemukan"
    }
   ]
  },
  "/@390": {
-  "kontrol": 90,
+  "kontrol": 107,
   "masalah": [],
   "js": [],
   "semua": [
@@ -1292,18 +1127,18 @@
     "text": "Aldy Alfarisy",
     "href": "/",
     "target": null,
-    "y": -18,
+    "y": 7,
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "tautan-halaman-sendiri"
    },
    {
     "i": 1,
     "text": "Menu",
     "href": null,
     "target": null,
-    "y": -18,
+    "y": 7,
     "active": false,
     "disabled": false,
     "sec": "nav",
@@ -1314,7 +1149,7 @@
     "text": "Tanya di WhatsApp",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-hero)",
     "target": "_blank",
-    "y": 463,
+    "y": 241,
     "active": false,
     "disabled": false,
     "sec": "introHero",
@@ -1325,962 +1160,1149 @@
     "text": "Coba sistemnya",
     "href": "#work",
     "target": null,
-    "y": 535,
+    "y": 241,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "gulir"
+    "hasil": "anchor-valid:#work"
    },
    {
     "i": 4,
     "text": "Lihat contoh ini",
     "href": "/contoh/kasir",
     "target": null,
-    "y": 1059,
+    "y": 591,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/contoh/kasir"
    },
    {
     "i": 5,
     "text": "Kasir offline",
     "href": "/contoh/kasir",
     "target": null,
-    "y": 1178,
+    "y": 664,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/contoh/kasir"
    },
    {
     "i": 6,
     "text": "Toko online",
     "href": "/contoh/toko-online",
     "target": null,
-    "y": 1178,
+    "y": 664,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/toko-online,gulir,status,isi"
+    "hasil": "pindah:/contoh/toko-online"
    },
    {
     "i": 7,
     "text": "Pembukuan",
     "href": "/contoh/pembukuan",
     "target": null,
-    "y": 1178,
+    "y": 664,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/pembukuan,gulir,status,isi"
+    "hasil": "pindah:/contoh/pembukuan"
    },
    {
     "i": 8,
     "text": "Absensi dan gaji",
     "href": "/contoh/absensi-gaji",
     "target": null,
-    "y": 1178,
+    "y": 694,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/absensi-gaji,gulir,status,isi"
+    "hasil": "pindah:/contoh/absensi-gaji"
    },
    {
     "i": 9,
     "text": "Pelanggan (CRM)",
     "href": "/contoh/pelanggan",
     "target": null,
-    "y": 1178,
+    "y": 694,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/pelanggan,gulir,status,isi"
+    "hasil": "pindah:/contoh/pelanggan"
    },
    {
     "i": 10,
     "text": "Booking spa",
     "href": "/contoh/booking-spa",
     "target": null,
-    "y": 1178,
+    "y": 724,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/booking-spa,gulir,status,isi"
+    "hasil": "pindah:/contoh/booking-spa"
    },
    {
     "i": 11,
     "text": "Kelas online",
     "href": "/contoh/kelas-online",
     "target": null,
-    "y": 1178,
+    "y": 724,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/contoh/kelas-online,gulir,status,isi"
+    "hasil": "pindah:/contoh/kelas-online"
    },
    {
     "i": 12,
     "text": "Toko dan minimarket",
     "href": null,
     "target": null,
-    "y": 1442,
+    "y": 937,
     "active": true,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "sudah-aktif"
    },
    {
     "i": 13,
     "text": "Kafe dan resto",
     "href": null,
     "target": null,
-    "y": 1442,
+    "y": 937,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 14,
     "text": "Klinik dan salon",
     "href": null,
     "target": null,
-    "y": 1442,
+    "y": 937,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 15,
     "text": "Distributor dan grosir",
     "href": null,
     "target": null,
-    "y": 1442,
+    "y": 937,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 16,
     "text": "Sekolah dan kursus",
     "href": null,
     "target": null,
-    "y": 1442,
+    "y": 937,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 17,
     "text": "Brand dan toko online",
     "href": null,
     "target": null,
-    "y": 1442,
+    "y": 937,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 18,
-    "text": "Lihat contohnya",
+    "text": "08.00",
     "href": null,
     "target": null,
-    "y": 1748,
-    "active": false,
+    "y": 1162,
+    "active": true,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "sudah-aktif"
    },
    {
     "i": 19,
-    "text": "Lihat contohnya",
+    "text": "13.00",
     "href": null,
     "target": null,
-    "y": 2074,
+    "y": 1162,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 20,
-    "text": "Lihat contohnya",
+    "text": "21.00",
     "href": null,
     "target": null,
-    "y": 2399,
+    "y": 1162,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir,isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 21,
-    "text": "Kirim hitungan ini ke WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20hitung%20di%20web%20Anda%3A%206%20jam%20per%20minggu%20untuk%20rekap%20manual%2C%201%20orang%2C%20sekitar%2026%20jam%20per%20bulan.%20Saya%20mau%20tanya%20sistem%20yang%20bisa%20membantu.%20(web-hitung)",
-    "target": "_blank",
-    "y": 3427,
+    "text": "Lihat contohnya",
+    "href": "#work",
+    "target": null,
+    "y": 1524,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "eksternal"
+    "hasil": "anchor-valid:#work"
    },
    {
     "i": 22,
-    "text": "Pemilik usaha",
+    "text": "Momen berikutnya",
     "href": null,
     "target": null,
-    "y": 3931,
-    "active": true,
+    "y": 1580,
+    "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "sec": "masalah",
+    "hasil": "status,isi"
    },
    {
     "i": 23,
-    "text": "Orang teknis",
-    "href": null,
+    "text": "Hitung waktu yang hilang di usaha Anda",
+    "href": "#pesan",
     "target": null,
-    "y": 3931,
+    "y": 1665,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "masalah",
+    "hasil": "anchor-valid:#pesan"
    },
    {
     "i": 24,
-    "text": "Buka demonya",
-    "href": "https://pos.aldyalfarisy.my.id/",
-    "target": "_blank",
-    "y": 4459,
+    "text": "Tampilan teknis",
+    "href": null,
+    "target": null,
+    "y": 1898,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "eksternal"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 25,
-    "text": "Baca studi kasusnya →",
-    "href": "/contoh/kasir",
-    "target": null,
-    "y": 4559,
+    "text": "Buka demo",
+    "href": "https://pos.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2155,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
+    "hasil": "eksternal"
    },
    {
     "i": 26,
-    "text": "Lihat contohnya",
+    "text": "Studi kasus",
     "href": "/contoh/kasir",
     "target": null,
-    "y": 5368,
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
+    "sec": "work",
+    "hasil": "pindah:/contoh/kasir"
    },
    {
     "i": 27,
-    "text": "Lihat contohnya",
-    "href": "/contoh/pembukuan",
-    "target": null,
-    "y": 5891,
+    "text": "Buka demo",
+    "href": "https://kavana.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/pembukuan,gulir,status,isi"
+    "sec": "work",
+    "hasil": "eksternal"
    },
    {
     "i": 28,
-    "text": "Lihat contohnya",
-    "href": "/contoh/booking-spa",
+    "text": "Studi kasus",
+    "href": "/contoh/toko-online",
     "target": null,
-    "y": 6387,
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/booking-spa,gulir,status,isi"
+    "sec": "work",
+    "hasil": "pindah:/contoh/toko-online"
    },
    {
     "i": 29,
-    "text": "Lihat contohnya",
-    "href": "/contoh/toko-online",
-    "target": null,
-    "y": 6909,
+    "text": "Buka demo",
+    "href": "https://sokaraaccountingdemo.netlify.app/",
+    "target": "_blank",
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/toko-online,gulir,status,isi"
+    "sec": "work",
+    "hasil": "eksternal"
    },
    {
     "i": 30,
-    "text": "Lihat contohnya",
-    "href": "/contoh/absensi-gaji",
+    "text": "Studi kasus",
+    "href": "/contoh/pembukuan",
     "target": null,
-    "y": 7431,
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/absensi-gaji,gulir,status,isi"
+    "sec": "work",
+    "hasil": "pindah:/contoh/pembukuan"
    },
    {
     "i": 31,
-    "text": "Lihat contohnya",
-    "href": "/contoh/kelas-online",
-    "target": null,
-    "y": 7927,
+    "text": "Buka demo",
+    "href": "https://hrms.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/contoh/kelas-online,gulir,status,isi"
+    "sec": "work",
+    "hasil": "eksternal"
    },
    {
     "i": 32,
-    "text": "Lihat dalam mode teknis",
-    "href": null,
+    "text": "Studi kasus",
+    "href": "/contoh/absensi-gaji",
     "target": null,
-    "y": 8118,
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "gulir,isi"
+    "sec": "work",
+    "hasil": "pindah:/contoh/absensi-gaji"
    },
    {
     "i": 33,
-    "text": "Kasir offline",
-    "href": "/contoh/kasir",
-    "target": null,
-    "y": 8680,
+    "text": "Buka demo",
+    "href": "https://crm.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
+    "sec": "work",
+    "hasil": "eksternal"
    },
    {
     "i": 34,
-    "text": "Absensi dan gaji",
-    "href": "/contoh/absensi-gaji",
+    "text": "Studi kasus",
+    "href": "/contoh/pelanggan",
     "target": null,
-    "y": 8680,
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/absensi-gaji,gulir,status,isi"
+    "sec": "work",
+    "hasil": "pindah:/contoh/pelanggan"
    },
    {
     "i": 35,
-    "text": "Kelas online",
-    "href": "/contoh/kelas-online",
-    "target": null,
-    "y": 8730,
+    "text": "Buka demo",
+    "href": "https://spa.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/kelas-online,gulir,status,isi"
+    "sec": "work",
+    "hasil": "eksternal"
    },
    {
     "i": 36,
-    "text": "Pembukuan",
-    "href": "/contoh/pembukuan",
+    "text": "Studi kasus",
+    "href": "/contoh/booking-spa",
     "target": null,
-    "y": 9101,
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/pembukuan,gulir,status,isi"
+    "sec": "work",
+    "hasil": "pindah:/contoh/booking-spa"
    },
    {
     "i": 37,
-    "text": "Toko online",
-    "href": "/contoh/toko-online",
-    "target": null,
-    "y": 9101,
+    "text": "Buka demo",
+    "href": "https://lms.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/toko-online,gulir,status,isi"
+    "sec": "work",
+    "hasil": "eksternal"
    },
    {
     "i": 38,
-    "text": "Pembukuan",
-    "href": "/contoh/pembukuan",
+    "text": "Studi kasus",
+    "href": "/contoh/kelas-online",
     "target": null,
-    "y": 9498,
+    "y": 2155,
     "active": false,
     "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/pembukuan,gulir,status,isi"
+    "sec": "work",
+    "hasil": "pindah:/contoh/kelas-online"
    },
    {
     "i": 39,
-    "text": "Booking spa",
-    "href": "/contoh/booking-spa",
+    "text": "Slide 1",
+    "href": null,
     "target": null,
-    "y": 9498,
-    "active": false,
+    "y": 2244,
+    "active": true,
     "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/booking-spa,gulir,status,isi"
+    "sec": "work",
+    "hasil": "sudah-aktif"
    },
    {
     "i": 40,
-    "text": "Pelanggan (CRM)",
-    "href": "/contoh/pelanggan",
+    "text": "Slide 2",
+    "href": null,
     "target": null,
-    "y": 9548,
+    "y": 2244,
     "active": false,
     "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/contoh/pelanggan,gulir,status,isi"
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
    },
    {
     "i": 41,
-    "text": "Lihat contoh website",
-    "href": "/contoh-website/kedai-kopi/",
-    "target": "_blank",
-    "y": 14419,
+    "text": "Slide 3",
+    "href": null,
+    "target": null,
+    "y": 2244,
     "active": false,
     "disabled": false,
-    "sec": "paket",
-    "hasil": "tab-baru"
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
    },
    {
     "i": 42,
-    "text": "Tanya harga paket ini",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20paket%20Website%20Usaha.%20Boleh%20minta%20gambaran%20harga%20tertulisnya%3F%20(web-package_website)",
-    "target": "_blank",
-    "y": 14699,
+    "text": "Slide 4",
+    "href": null,
+    "target": null,
+    "y": 2244,
     "active": false,
     "disabled": false,
-    "sec": "paket",
-    "hasil": "eksternal"
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
    },
    {
     "i": 43,
-    "text": "Lihat semua yang termasuk",
+    "text": "Slide 5",
     "href": null,
     "target": null,
-    "y": 15303,
+    "y": 2244,
     "active": false,
     "disabled": false,
-    "sec": "paket",
-    "hasil": "status,isi"
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
    },
    {
     "i": 44,
-    "text": "Tanya harga paket ini",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20paket%20Aplikasi%20Usaha.%20Boleh%20minta%20gambaran%20harga%20tertulisnya%3F%20(web-package_aplikasi)",
-    "target": "_blank",
-    "y": 15371,
+    "text": "Slide 6",
+    "href": null,
+    "target": null,
+    "y": 2244,
     "active": false,
     "disabled": false,
-    "sec": "paket",
-    "hasil": "eksternal"
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
    },
    {
     "i": 45,
-    "text": "Lihat semua yang termasuk",
+    "text": "Slide 7",
     "href": null,
     "target": null,
-    "y": 15953,
+    "y": 2244,
     "active": false,
     "disabled": false,
-    "sec": "paket",
-    "hasil": "status,isi"
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
    },
    {
     "i": 46,
-    "text": "Tanya harga paket ini",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20paket%20Sistem%20Lengkap.%20Boleh%20minta%20gambaran%20harga%20tertulisnya%3F%20(web-package_lengkap)",
-    "target": "_blank",
-    "y": 16021,
+    "text": "Tetap jalan saat internet putus",
+    "href": null,
+    "target": null,
+    "y": 2583,
     "active": false,
     "disabled": false,
-    "sec": "paket",
-    "hasil": "eksternal"
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 47,
-    "text": "Detail cara bayar",
+    "text": "Angka uang dihitung teliti",
     "href": null,
     "target": null,
-    "y": 16262,
+    "y": 2622,
     "active": false,
     "disabled": false,
-    "sec": "paket",
-    "hasil": "status,isi"
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 48,
-    "text": "Detail",
+    "text": "Salah input dicegah sebelum terjadi",
     "href": null,
     "target": null,
-    "y": 16436,
+    "y": 2661,
     "active": false,
     "disabled": false,
-    "sec": "paket",
-    "hasil": "status,isi"
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 49,
-    "text": "Tanya program ini",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20program%20klien%20pertama%20untuk%20usaha%20saya.%20(web-klien-pertama)",
+    "text": "Tetap jalan walau internet mati Kasir dan operasional tetap ",
+    "href": "/contoh/kasir",
+    "target": null,
+    "y": 2706,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/kasir"
+   },
+   {
+    "i": 50,
+    "text": "Pembukuan rapi dan cocok Catatan keuangan otomatis seimbang ",
+    "href": "/contoh/pembukuan",
+    "target": null,
+    "y": 2706,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/pembukuan"
+   },
+   {
+    "i": 51,
+    "text": "Booking tidak bentrok Jadwal terapis, ruangan, dan slot pela",
+    "href": "/contoh/booking-spa",
+    "target": null,
+    "y": 2706,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/booking-spa"
+   },
+   {
+    "i": 52,
+    "text": "Toko online & checkout Katalog responsif, kalkulasi keranjan",
+    "href": "/contoh/toko-online",
+    "target": null,
+    "y": 2706,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/toko-online"
+   },
+   {
+    "i": 53,
+    "text": "Absensi, gaji, dan shift Kelola shift kerja, kalkulasi upah ",
+    "href": "/contoh/absensi-gaji",
+    "target": null,
+    "y": 2706,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/absensi-gaji"
+   },
+   {
+    "i": 54,
+    "text": "Kelas online & kuis Materi terstruktur dengan pelacakan prog",
+    "href": "/contoh/kelas-online",
+    "target": null,
+    "y": 2706,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/contoh/kelas-online"
+   },
+   {
+    "i": 55,
+    "text": "Lihat semua yang termasuk",
+    "href": null,
+    "target": null,
+    "y": 5514,
+    "active": false,
+    "disabled": false,
+    "sec": "paket",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 56,
+    "text": "Tanya harga paket ini",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20paket%20Website%20Usaha.%20Boleh%20minta%20gambaran%20harga%20tertulisnya%3F%20(web-package_website)",
     "target": "_blank",
-    "y": 16436,
+    "y": 5541,
     "active": false,
     "disabled": false,
     "sec": "paket",
     "hasil": "eksternal"
    },
    {
-    "i": 50,
-    "text": "Tanya di WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-faq)",
-    "target": "_blank",
-    "y": 16792,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 51,
-    "text": "Berapa biayanya? Takut mahal.",
-    "href": null,
-    "target": null,
-    "y": 16917,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "status,isi"
-   },
-   {
-    "i": 52,
-    "text": "Kenapa harganya tidak ditulis langsung di situs?",
-    "href": null,
-    "target": null,
-    "y": 17225,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "isi"
-   },
-   {
-    "i": 53,
-    "text": "Berapa lama jadinya?",
-    "href": null,
-    "target": null,
-    "y": 17381,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "isi"
-   },
-   {
-    "i": 54,
-    "text": "Kalau sistemnya bermasalah dan saya nggak bisa apa-apa?",
-    "href": null,
-    "target": null,
-    "y": 17454,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "isi"
-   },
-   {
-    "i": 55,
-    "text": "Kerja sendirian dan pakai AI, gimana caranya percaya hasilny",
-    "href": null,
-    "target": null,
-    "y": 17610,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 56,
-    "text": "Data usaha dan transaksi saya nanti punya siapa?",
-    "href": null,
-    "target": null,
-    "y": 17727,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "gulir,isi"
-   },
-   {
     "i": 57,
-    "text": "Lihat semua pertanyaan (14)",
+    "text": "Lihat semua yang termasuk",
     "href": null,
     "target": null,
-    "y": 17857,
+    "y": 5811,
     "active": false,
     "disabled": false,
-    "sec": "faq",
-    "hasil": "gulir,isi"
+    "sec": "paket",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 58,
-    "text": "aldyalfarisy24@gmail.com",
-    "href": "mailto:aldyalfarisy24@gmail.com",
-    "target": null,
-    "y": 18331,
+    "text": "Tanya harga paket ini",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20paket%20Aplikasi%20Usaha.%20Boleh%20minta%20gambaran%20harga%20tertulisnya%3F%20(web-package_aplikasi)",
+    "target": "_blank",
+    "y": 5838,
     "active": false,
     "disabled": false,
-    "sec": "pesan",
-    "hasil": "mailto/tel"
+    "sec": "paket",
+    "hasil": "eksternal"
    },
    {
     "i": 59,
-    "text": "Toko dan minimarket",
+    "text": "Lihat semua yang termasuk",
     "href": null,
     "target": null,
-    "y": 18667,
+    "y": 6095,
     "active": false,
     "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
+    "sec": "paket",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 60,
-    "text": "Kafe dan resto",
-    "href": null,
-    "target": null,
-    "y": 18728,
+    "text": "Tanya harga paket ini",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20paket%20Sistem%20Lengkap.%20Boleh%20minta%20gambaran%20harga%20tertulisnya%3F%20(web-package_lengkap)",
+    "target": "_blank",
+    "y": 6122,
     "active": false,
     "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
+    "sec": "paket",
+    "hasil": "eksternal"
    },
    {
     "i": 61,
-    "text": "Klinik dan salon",
+    "text": "Detail",
     "href": null,
     "target": null,
-    "y": 18788,
+    "y": 6210,
     "active": false,
     "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
+    "sec": "paket",
+    "hasil": "isi"
    },
    {
     "i": 62,
-    "text": "Distributor dan grosir",
+    "text": "Tanya program ini",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20tertarik%20dengan%20program%20klien%20pertama%20untuk%20usaha%20saya.%20(web-klien-pertama)",
+    "target": "_blank",
+    "y": 6234,
+    "active": false,
+    "disabled": false,
+    "sec": "paket",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 63,
+    "text": "Tanya di WhatsApp",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-faq)",
+    "target": "_blank",
+    "y": 6481,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 64,
+    "text": "Berapa biayanya? Takut mahal.",
     "href": null,
     "target": null,
-    "y": 18849,
+    "y": 6550,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 65,
+    "text": "Kenapa harganya tidak ditulis langsung di situs?",
+    "href": null,
+    "target": null,
+    "y": 6762,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 66,
+    "text": "Berapa lama jadinya?",
+    "href": null,
+    "target": null,
+    "y": 6840,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 67,
+    "text": "Kalau sistemnya bermasalah dan saya nggak bisa apa-apa?",
+    "href": null,
+    "target": null,
+    "y": 6897,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 68,
+    "text": "Data usaha dan transaksi saya nanti punya siapa?",
+    "href": null,
+    "target": null,
+    "y": 6974,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 69,
+    "text": "Lihat semua pertanyaan (14)",
+    "href": null,
+    "target": null,
+    "y": 7057,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "dialog,isi"
+   },
+   {
+    "i": 70,
+    "text": "15 menit",
+    "href": null,
+    "target": null,
+    "y": 7400,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 71,
+    "text": "30 menit",
+    "href": null,
+    "target": null,
+    "y": 7400,
+    "active": true,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 72,
+    "text": "1 jam",
+    "href": null,
+    "target": null,
+    "y": 7400,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 73,
+    "text": "2 jam atau lebih",
+    "href": null,
+    "target": null,
+    "y": 7400,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 74,
+    "text": "Kurang orang",
+    "href": null,
+    "target": null,
+    "y": 7458,
+    "active": false,
+    "disabled": true,
+    "sec": "pesan",
+    "hasil": "nonaktif"
+   },
+   {
+    "i": 75,
+    "text": "Tambah orang",
+    "href": null,
+    "target": null,
+    "y": 7458,
     "active": false,
     "disabled": false,
     "sec": "pesan",
     "hasil": "isi"
    },
    {
-    "i": 63,
-    "text": "Sekolah dan kursus",
-    "href": null,
-    "target": null,
-    "y": 18909,
-    "active": false,
-    "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 64,
-    "text": "Brand dan toko online",
-    "href": null,
-    "target": null,
-    "y": 18970,
-    "active": false,
-    "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 65,
-    "text": "Usaha lain",
-    "href": null,
-    "target": null,
-    "y": 19030,
-    "active": false,
-    "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 66,
-    "text": "Aldy Alfarisy Sokara, aplikasi untuk usaha",
-    "href": "/#main",
-    "target": null,
-    "y": 19253,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/#main,gulir"
-   },
-   {
-    "i": 67,
-    "text": "Tanya di WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer_brand)",
-    "target": "_blank",
-    "y": 19398,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 68,
-    "text": "Contoh sistem",
-    "href": "/#work",
-    "target": null,
-    "y": 19504,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/#work,gulir"
-   },
-   {
-    "i": 69,
-    "text": "Keahlian",
-    "href": "/#keahlian",
-    "target": null,
-    "y": 19558,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/#keahlian,gulir"
-   },
-   {
-    "i": 70,
-    "text": "Cara kerja",
-    "href": "/#process",
-    "target": null,
-    "y": 19612,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/#process,gulir"
-   },
-   {
-    "i": 71,
-    "text": "Tentang saya",
-    "href": "/#about",
-    "target": null,
-    "y": 19666,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/#about,gulir"
-   },
-   {
-    "i": 72,
-    "text": "Paket",
-    "href": "/#paket",
-    "target": null,
-    "y": 19720,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/#paket,gulir"
-   },
-   {
-    "i": 73,
-    "text": "Tanya jawab",
-    "href": "/#faq",
-    "target": null,
-    "y": 19774,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/#faq,gulir"
-   },
-   {
-    "i": 74,
-    "text": "Contoh sistem (7)",
-    "href": null,
-    "target": null,
-    "y": 19855,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "status,isi"
-   },
-   {
-    "i": 75,
-    "text": "Kasir offline",
-    "href": "/contoh/kasir",
-    "target": null,
-    "y": 19911,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/contoh/kasir,gulir,status,isi"
-   },
-   {
     "i": 76,
-    "text": "Toko online",
-    "href": "/contoh/toko-online",
+    "text": "Masukkan hitungan ini ke pesan",
+    "href": null,
     "target": null,
-    "y": 19965,
+    "y": 7610,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/contoh/toko-online,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "ubah-state,isi"
    },
    {
     "i": 77,
-    "text": "Pembukuan",
-    "href": "/contoh/pembukuan",
-    "target": null,
-    "y": 20019,
+    "text": "WhatsApp langsung",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-orderflow_direct)",
+    "target": "_blank",
+    "y": 7731,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/contoh/pembukuan,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "eksternal"
    },
    {
     "i": 78,
-    "text": "Absensi dan gaji",
-    "href": "/contoh/absensi-gaji",
+    "text": "aldyalfarisy24@gmail.com",
+    "href": "mailto:aldyalfarisy24@gmail.com",
     "target": null,
-    "y": 20073,
+    "y": 7783,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/contoh/absensi-gaji,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "mailto/tel"
    },
    {
     "i": 79,
-    "text": "Pelanggan (CRM)",
-    "href": "/contoh/pelanggan",
+    "text": "Ulang",
+    "href": null,
     "target": null,
-    "y": 20127,
+    "y": 7922,
     "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/contoh/pelanggan,gulir,status,isi"
+    "disabled": true,
+    "sec": "pesan",
+    "hasil": "nonaktif"
    },
    {
     "i": 80,
-    "text": "Booking spa",
-    "href": "/contoh/booking-spa",
+    "text": "Toko dan minimarket",
+    "href": null,
     "target": null,
-    "y": 20181,
+    "y": 7989,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/contoh/booking-spa,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "gulir,status,ubah-state,isi"
    },
    {
     "i": 81,
-    "text": "Kelas online",
-    "href": "/contoh/kelas-online",
+    "text": "Kafe dan resto",
+    "href": null,
     "target": null,
-    "y": 20235,
+    "y": 7989,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/contoh/kelas-online,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
    },
    {
     "i": 82,
-    "text": "WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer_contact)",
+    "text": "Klinik dan salon",
+    "href": null,
+    "target": null,
+    "y": 8061,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 83,
+    "text": "Distributor dan grosir",
+    "href": null,
+    "target": null,
+    "y": 8061,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 84,
+    "text": "Sekolah dan kursus",
+    "href": null,
+    "target": null,
+    "y": 8133,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 85,
+    "text": "Brand dan toko online",
+    "href": null,
+    "target": null,
+    "y": 8133,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 86,
+    "text": "Usaha lain / cara kerja khusus",
+    "href": null,
+    "target": null,
+    "y": 8205,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 87,
+    "text": "Tanya di WhatsApp",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer)",
     "target": "_blank",
-    "y": 20354,
+    "y": 8461,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 83,
-    "text": "Email",
+    "i": 88,
+    "text": "Contoh sistem",
+    "href": "/#work",
+    "target": null,
+    "y": 8546,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#work"
+   },
+   {
+    "i": 89,
+    "text": "Keahlian",
+    "href": "/#keahlian",
+    "target": null,
+    "y": 8596,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#keahlian"
+   },
+   {
+    "i": 90,
+    "text": "Cara kerja",
+    "href": "/#process",
+    "target": null,
+    "y": 8646,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#process"
+   },
+   {
+    "i": 91,
+    "text": "Tentang saya",
+    "href": "/#about",
+    "target": null,
+    "y": 8696,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#about"
+   },
+   {
+    "i": 92,
+    "text": "Paket",
+    "href": "/#paket",
+    "target": null,
+    "y": 8746,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#paket"
+   },
+   {
+    "i": 93,
+    "text": "Tanya jawab",
+    "href": "/#faq",
+    "target": null,
+    "y": 8796,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#faq"
+   },
+   {
+    "i": 94,
+    "text": "Contoh Sistem",
+    "href": null,
+    "target": null,
+    "y": 8869,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/#keahlian,gulir,isi"
+   },
+   {
+    "i": 95,
+    "text": "Kasir offline",
+    "href": "/contoh/kasir",
+    "target": null,
+    "y": 8939,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/contoh/kasir"
+   },
+   {
+    "i": 96,
+    "text": "Toko online",
+    "href": "/contoh/toko-online",
+    "target": null,
+    "y": 8989,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/contoh/toko-online"
+   },
+   {
+    "i": 97,
+    "text": "Pembukuan",
+    "href": "/contoh/pembukuan",
+    "target": null,
+    "y": 9039,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/contoh/pembukuan"
+   },
+   {
+    "i": 98,
+    "text": "Absensi dan gaji",
+    "href": "/contoh/absensi-gaji",
+    "target": null,
+    "y": 9089,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/contoh/absensi-gaji"
+   },
+   {
+    "i": 99,
+    "text": "Pelanggan (CRM)",
+    "href": "/contoh/pelanggan",
+    "target": null,
+    "y": 9139,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/contoh/pelanggan"
+   },
+   {
+    "i": 100,
+    "text": "aldyalfarisy24@gmail.com",
     "href": "mailto:aldyalfarisy24@gmail.com",
     "target": null,
-    "y": 20408,
+    "y": 8968,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "mailto/tel"
    },
    {
-    "i": 84,
+    "i": 101,
     "text": "GitHub",
     "href": "https://github.com/aldyalfarisy",
     "target": "_blank",
-    "y": 20462,
+    "y": 9018,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 85,
+    "i": 102,
     "text": "LinkedIn",
     "href": "https://www.linkedin.com/in/aldyalfarisy/",
     "target": "_blank",
-    "y": 20516,
+    "y": 9068,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 86,
+    "i": 103,
     "text": "YouTube",
     "href": "https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w",
     "target": "_blank",
-    "y": 20570,
+    "y": 9118,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 87,
+    "i": 104,
     "text": "ID",
     "href": null,
     "target": null,
-    "y": 20735,
+    "y": 9236,
     "active": true,
     "disabled": false,
     "sec": "footer",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "pindah:/contoh/pelanggan,gulir,status,geser,ubah-state,isi"
    },
    {
-    "i": 88,
+    "i": 105,
     "text": "EN",
     "href": null,
     "target": null,
-    "y": 20735,
+    "y": 9236,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en,gulir,isi"
+    "hasil": "tidak-ditemukan"
    },
    {
-    "i": 89,
+    "i": 106,
     "text": "Kembali ke atas",
     "href": null,
     "target": null,
-    "y": 20798,
+    "y": 9236,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "gulir"
+    "hasil": "tidak-ditemukan"
    }
   ]
  },
  "/contoh/kasir@1440": {
-  "kontrol": 40,
+  "kontrol": 36,
   "masalah": [],
   "js": [],
   "semua": [
@@ -2293,7 +2315,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/,status,isi"
+    "hasil": "pindah:/"
    },
    {
     "i": 1,
@@ -2304,7 +2326,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#work,gulir,status,isi"
+    "hasil": "pindah:/#work"
    },
    {
     "i": 2,
@@ -2315,7 +2337,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#keahlian,gulir,status,isi"
+    "hasil": "pindah:/#keahlian"
    },
    {
     "i": 3,
@@ -2326,7 +2348,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#process,gulir,status,isi"
+    "hasil": "pindah:/#process"
    },
    {
     "i": 4,
@@ -2337,7 +2359,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#about,gulir,status,isi"
+    "hasil": "pindah:/#about"
    },
    {
     "i": 5,
@@ -2348,7 +2370,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#paket,gulir,status,isi"
+    "hasil": "pindah:/#paket"
    },
    {
     "i": 6,
@@ -2359,7 +2381,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#faq,gulir,status,isi"
+    "hasil": "pindah:/#faq"
    },
    {
     "i": 7,
@@ -2370,7 +2392,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/en/contoh/kasir,isi"
+    "hasil": "pindah:/en/contoh/kasir,status,ubah-state,isi"
    },
    {
     "i": 8,
@@ -2388,29 +2410,29 @@
     "text": "Beranda",
     "href": "/",
     "target": null,
-    "y": 104,
+    "y": 96,
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/,status,isi"
+    "hasil": "pindah:/"
    },
    {
     "i": 10,
     "text": "Contoh sistem",
     "href": "/#work",
     "target": null,
-    "y": 104,
+    "y": 96,
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#work,gulir,status,isi"
+    "hasil": "pindah:/#work"
    },
    {
     "i": 11,
     "text": "Buka demonya",
     "href": "https://pos.aldyalfarisy.my.id/",
     "target": "_blank",
-    "y": 346,
+    "y": 338,
     "active": false,
     "disabled": false,
     "sec": "",
@@ -2421,7 +2443,7 @@
     "text": "Tanya soal sistem seperti ini",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20baru%20lihat%20contoh%20Kasir%20offline%20di%20web%20Anda.%20Bisa%20dibuat%20yang%20mirip%20untuk%20usaha%20saya%3F%20(web-kasus-kasus_kasir)",
     "target": "_blank",
-    "y": 346,
+    "y": 338,
     "active": false,
     "disabled": false,
     "sec": "",
@@ -2432,7 +2454,7 @@
     "text": "Buka demonya",
     "href": "https://pos.aldyalfarisy.my.id/",
     "target": "_blank",
-    "y": 1976,
+    "y": 1916,
     "active": false,
     "disabled": false,
     "sec": "",
@@ -2443,7 +2465,7 @@
     "text": "Tanya di WhatsApp",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20baru%20lihat%20contoh%20Kasir%20offline%20di%20web%20Anda.%20Bisa%20dibuat%20yang%20mirip%20untuk%20usaha%20saya%3F%20(web-kasus-kasus_bawah_kasir)",
     "target": "_blank",
-    "y": 1998,
+    "y": 1938,
     "active": false,
     "disabled": false,
     "sec": "",
@@ -2454,194 +2476,194 @@
     "text": "Baca studi kasus",
     "href": "/contoh/toko-online",
     "target": null,
-    "y": 2495,
+    "y": 2331,
     "active": false,
     "disabled": false,
     "sec": "",
-    "hasil": "pindah:/contoh/toko-online,gulir,isi"
+    "hasil": "pindah:/contoh/toko-online"
    },
    {
     "i": 16,
     "text": "Baca studi kasus",
     "href": "/contoh/pembukuan",
     "target": null,
-    "y": 2495,
+    "y": 2331,
     "active": false,
     "disabled": false,
     "sec": "",
-    "hasil": "pindah:/contoh/pembukuan,gulir,isi"
+    "hasil": "pindah:/contoh/pembukuan"
    },
    {
     "i": 17,
-    "text": "Aldy Alfarisy Sokara, aplikasi untuk usaha",
-    "href": "/#main",
-    "target": null,
-    "y": 2821,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/#main,gulir,status,isi"
-   },
-   {
-    "i": 18,
     "text": "Tanya di WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer_brand)",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer)",
     "target": "_blank",
-    "y": 2943,
+    "y": 2609,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 19,
+    "i": 18,
     "text": "Contoh sistem",
     "href": "/#work",
     "target": null,
-    "y": 2858,
+    "y": 2539,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#work,gulir,status,isi"
+    "hasil": "pindah:/#work"
    },
    {
-    "i": 20,
+    "i": 19,
     "text": "Keahlian",
     "href": "/#keahlian",
     "target": null,
-    "y": 2912,
+    "y": 2573,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#keahlian,gulir,status,isi"
+    "hasil": "pindah:/#keahlian"
    },
    {
-    "i": 21,
+    "i": 20,
     "text": "Cara kerja",
     "href": "/#process",
     "target": null,
-    "y": 2966,
+    "y": 2607,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#process,gulir,status,isi"
+    "hasil": "pindah:/#process"
    },
    {
-    "i": 22,
+    "i": 21,
     "text": "Tentang saya",
     "href": "/#about",
     "target": null,
-    "y": 3020,
+    "y": 2641,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#about,gulir,status,isi"
+    "hasil": "pindah:/#about"
    },
    {
-    "i": 23,
+    "i": 22,
     "text": "Paket",
     "href": "/#paket",
     "target": null,
-    "y": 3074,
+    "y": 2675,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#paket,gulir,status,isi"
+    "hasil": "pindah:/#paket"
    },
    {
-    "i": 24,
+    "i": 23,
     "text": "Tanya jawab",
     "href": "/#faq",
     "target": null,
-    "y": 3128,
+    "y": 2709,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#faq,gulir,status,isi"
+    "hasil": "pindah:/#faq"
    },
    {
-    "i": 25,
+    "i": 24,
     "text": "Kasir offline",
     "href": "/contoh/kasir",
     "target": null,
-    "y": 2858,
+    "y": 2539,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "tautan-halaman-sendiri"
    },
    {
-    "i": 26,
+    "i": 25,
     "text": "Toko online",
     "href": "/contoh/toko-online",
     "target": null,
-    "y": 2912,
+    "y": 2573,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/toko-online,gulir,isi"
+    "hasil": "pindah:/contoh/toko-online"
    },
    {
-    "i": 27,
+    "i": 26,
     "text": "Pembukuan",
     "href": "/contoh/pembukuan",
     "target": null,
-    "y": 2966,
+    "y": 2607,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/pembukuan,gulir,isi"
+    "hasil": "pindah:/contoh/pembukuan"
    },
    {
-    "i": 28,
+    "i": 27,
     "text": "Absensi dan gaji",
     "href": "/contoh/absensi-gaji",
     "target": null,
-    "y": 3020,
+    "y": 2641,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/absensi-gaji,gulir,isi"
+    "hasil": "pindah:/contoh/absensi-gaji"
    },
    {
-    "i": 29,
+    "i": 28,
     "text": "Pelanggan (CRM)",
     "href": "/contoh/pelanggan",
     "target": null,
-    "y": 3074,
+    "y": 2675,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/pelanggan,gulir,isi"
+    "hasil": "pindah:/contoh/pelanggan"
+   },
+   {
+    "i": 29,
+    "text": "aldyalfarisy24@gmail.com",
+    "href": "mailto:aldyalfarisy24@gmail.com",
+    "target": null,
+    "y": 2539,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "mailto/tel"
    },
    {
     "i": 30,
-    "text": "Booking spa",
-    "href": "/contoh/booking-spa",
-    "target": null,
-    "y": 3128,
+    "text": "GitHub",
+    "href": "https://github.com/aldyalfarisy",
+    "target": "_blank",
+    "y": 2573,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/booking-spa,gulir,isi"
+    "hasil": "eksternal"
    },
    {
     "i": 31,
-    "text": "Kelas online",
-    "href": "/contoh/kelas-online",
-    "target": null,
-    "y": 3182,
+    "text": "LinkedIn",
+    "href": "https://www.linkedin.com/in/aldyalfarisy/",
+    "target": "_blank",
+    "y": 2607,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/kelas-online,gulir,isi"
+    "hasil": "eksternal"
    },
    {
     "i": 32,
-    "text": "WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer_contact)",
+    "text": "YouTube",
+    "href": "https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w",
     "target": "_blank",
-    "y": 2858,
+    "y": 2641,
     "active": false,
     "disabled": false,
     "sec": "footer",
@@ -2649,76 +2671,32 @@
    },
    {
     "i": 33,
-    "text": "Email",
-    "href": "mailto:aldyalfarisy24@gmail.com",
-    "target": null,
-    "y": 2912,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "mailto/tel"
-   },
-   {
-    "i": 34,
-    "text": "GitHub",
-    "href": "https://github.com/aldyalfarisy",
-    "target": "_blank",
-    "y": 2966,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 35,
-    "text": "LinkedIn",
-    "href": "https://www.linkedin.com/in/aldyalfarisy/",
-    "target": "_blank",
-    "y": 3020,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 36,
-    "text": "YouTube",
-    "href": "https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w",
-    "target": "_blank",
-    "y": 3074,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 37,
     "text": "ID",
     "href": null,
     "target": null,
-    "y": 3310,
+    "y": 2782,
     "active": true,
     "disabled": false,
     "sec": "footer",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "pindah:/contoh/kasir,gulir,status,ubah-state,isi"
    },
    {
-    "i": 38,
+    "i": 34,
     "text": "EN",
     "href": null,
     "target": null,
-    "y": 3310,
+    "y": 2782,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en/contoh/kasir,gulir,isi"
+    "hasil": "pindah:/en/contoh/kasir,gulir,status,ubah-state,isi"
    },
    {
-    "i": 39,
+    "i": 35,
     "text": "Kembali ke atas",
     "href": null,
     "target": null,
-    "y": 3310,
+    "y": 2782,
     "active": false,
     "disabled": false,
     "sec": "footer",
@@ -2727,7 +2705,7 @@
   ]
  },
  "/contoh/kasir@390": {
-  "kontrol": 34,
+  "kontrol": 30,
   "masalah": [],
   "js": [],
   "semua": [
@@ -2736,18 +2714,18 @@
     "text": "Aldy Alfarisy",
     "href": "/",
     "target": null,
-    "y": -10,
+    "y": 8,
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/,status,isi"
+    "hasil": "pindah:/"
    },
    {
     "i": 1,
     "text": "Menu",
     "href": null,
     "target": null,
-    "y": -10,
+    "y": 8,
     "active": false,
     "disabled": false,
     "sec": "nav",
@@ -2758,29 +2736,29 @@
     "text": "Beranda",
     "href": "/",
     "target": null,
-    "y": 96,
+    "y": 88,
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/,status,isi"
+    "hasil": "pindah:/"
    },
    {
     "i": 3,
     "text": "Contoh sistem",
     "href": "/#work",
     "target": null,
-    "y": 96,
+    "y": 88,
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/#work,gulir,status,isi"
+    "hasil": "pindah:/#work"
    },
    {
     "i": 4,
     "text": "Buka demonya",
     "href": "https://pos.aldyalfarisy.my.id/",
     "target": "_blank",
-    "y": 411,
+    "y": 403,
     "active": false,
     "disabled": false,
     "sec": "",
@@ -2791,7 +2769,7 @@
     "text": "Tanya soal sistem seperti ini",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20baru%20lihat%20contoh%20Kasir%20offline%20di%20web%20Anda.%20Bisa%20dibuat%20yang%20mirip%20untuk%20usaha%20saya%3F%20(web-kasus-kasus_kasir)",
     "target": "_blank",
-    "y": 495,
+    "y": 487,
     "active": false,
     "disabled": false,
     "sec": "",
@@ -2802,7 +2780,7 @@
     "text": "Buka demonya",
     "href": "https://pos.aldyalfarisy.my.id/",
     "target": "_blank",
-    "y": 1857,
+    "y": 1853,
     "active": false,
     "disabled": false,
     "sec": "",
@@ -2813,7 +2791,7 @@
     "text": "Tanya di WhatsApp",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20baru%20lihat%20contoh%20Kasir%20offline%20di%20web%20Anda.%20Bisa%20dibuat%20yang%20mirip%20untuk%20usaha%20saya%3F%20(web-kasus-kasus_bawah_kasir)",
     "target": "_blank",
-    "y": 2590,
+    "y": 2586,
     "active": false,
     "disabled": false,
     "sec": "",
@@ -2824,205 +2802,205 @@
     "text": "Baca studi kasus",
     "href": "/contoh/toko-online",
     "target": null,
-    "y": 2974,
+    "y": 2978,
     "active": false,
     "disabled": false,
     "sec": "",
-    "hasil": "pindah:/contoh/toko-online,gulir,isi"
+    "hasil": "pindah:/contoh/toko-online"
    },
    {
     "i": 9,
     "text": "Baca studi kasus",
     "href": "/contoh/pembukuan",
     "target": null,
-    "y": 3208,
+    "y": 3212,
     "active": false,
     "disabled": false,
     "sec": "",
-    "hasil": "pindah:/contoh/pembukuan,gulir,isi"
+    "hasil": "pindah:/contoh/pembukuan"
    },
    {
     "i": 10,
-    "text": "Aldy Alfarisy Sokara, aplikasi untuk usaha",
-    "href": "/#main",
-    "target": null,
-    "y": 3422,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/#main,gulir,status,isi"
-   },
-   {
-    "i": 11,
     "text": "Tanya di WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer_brand)",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer)",
     "target": "_blank",
-    "y": 3568,
+    "y": 3488,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 12,
+    "i": 11,
     "text": "Contoh sistem",
     "href": "/#work",
     "target": null,
-    "y": 3673,
+    "y": 3572,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#work,gulir,status,isi"
+    "hasil": "pindah:/#work"
    },
    {
-    "i": 13,
+    "i": 12,
     "text": "Keahlian",
     "href": "/#keahlian",
     "target": null,
-    "y": 3727,
+    "y": 3622,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#keahlian,gulir,status,isi"
+    "hasil": "pindah:/#keahlian"
    },
    {
-    "i": 14,
+    "i": 13,
     "text": "Cara kerja",
     "href": "/#process",
     "target": null,
-    "y": 3781,
+    "y": 3672,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#process,gulir,status,isi"
+    "hasil": "pindah:/#process"
    },
    {
-    "i": 15,
+    "i": 14,
     "text": "Tentang saya",
     "href": "/#about",
     "target": null,
-    "y": 3835,
+    "y": 3722,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#about,gulir,status,isi"
+    "hasil": "pindah:/#about"
    },
    {
-    "i": 16,
+    "i": 15,
     "text": "Paket",
     "href": "/#paket",
     "target": null,
-    "y": 3889,
+    "y": 3772,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#paket,gulir,status,isi"
+    "hasil": "pindah:/#paket"
    },
    {
-    "i": 17,
+    "i": 16,
     "text": "Tanya jawab",
     "href": "/#faq",
     "target": null,
-    "y": 3943,
+    "y": 3822,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/#faq,gulir,status,isi"
+    "hasil": "pindah:/#faq"
    },
    {
-    "i": 18,
-    "text": "Contoh sistem (7)",
+    "i": 17,
+    "text": "Contoh Sistem",
     "href": null,
     "target": null,
-    "y": 4024,
+    "y": 3895,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "status,isi"
    },
    {
-    "i": 19,
+    "i": 18,
     "text": "Kasir offline",
     "href": "/contoh/kasir",
     "target": null,
-    "y": 4080,
+    "y": 3966,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "tautan-halaman-sendiri"
    },
    {
-    "i": 20,
+    "i": 19,
     "text": "Toko online",
     "href": "/contoh/toko-online",
     "target": null,
-    "y": 4134,
+    "y": 4016,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/toko-online,gulir,isi"
+    "hasil": "pindah:/contoh/toko-online"
    },
    {
-    "i": 21,
+    "i": 20,
     "text": "Pembukuan",
     "href": "/contoh/pembukuan",
     "target": null,
-    "y": 4188,
+    "y": 4066,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/pembukuan,gulir,isi"
+    "hasil": "pindah:/contoh/pembukuan"
    },
    {
-    "i": 22,
+    "i": 21,
     "text": "Absensi dan gaji",
     "href": "/contoh/absensi-gaji",
     "target": null,
-    "y": 4242,
+    "y": 4116,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/absensi-gaji,gulir,isi"
+    "hasil": "pindah:/contoh/absensi-gaji"
    },
    {
-    "i": 23,
+    "i": 22,
     "text": "Pelanggan (CRM)",
     "href": "/contoh/pelanggan",
     "target": null,
-    "y": 4296,
+    "y": 4166,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/pelanggan,gulir,isi"
+    "hasil": "pindah:/contoh/pelanggan"
+   },
+   {
+    "i": 23,
+    "text": "aldyalfarisy24@gmail.com",
+    "href": "mailto:aldyalfarisy24@gmail.com",
+    "target": null,
+    "y": 3995,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "mailto/tel"
    },
    {
     "i": 24,
-    "text": "Booking spa",
-    "href": "/contoh/booking-spa",
-    "target": null,
-    "y": 4350,
+    "text": "GitHub",
+    "href": "https://github.com/aldyalfarisy",
+    "target": "_blank",
+    "y": 4045,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/booking-spa,gulir,isi"
+    "hasil": "eksternal"
    },
    {
     "i": 25,
-    "text": "Kelas online",
-    "href": "/contoh/kelas-online",
-    "target": null,
-    "y": 4404,
+    "text": "LinkedIn",
+    "href": "https://www.linkedin.com/in/aldyalfarisy/",
+    "target": "_blank",
+    "y": 4095,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/contoh/kelas-online,gulir,isi"
+    "hasil": "eksternal"
    },
    {
     "i": 26,
-    "text": "WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20sistem%20atau%20website%20untuk%20usaha%20saya.%20(web-footer_contact)",
+    "text": "YouTube",
+    "href": "https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w",
     "target": "_blank",
-    "y": 4523,
+    "y": 4145,
     "active": false,
     "disabled": false,
     "sec": "footer",
@@ -3030,76 +3008,32 @@
    },
    {
     "i": 27,
-    "text": "Email",
-    "href": "mailto:aldyalfarisy24@gmail.com",
-    "target": null,
-    "y": 4577,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "mailto/tel"
-   },
-   {
-    "i": 28,
-    "text": "GitHub",
-    "href": "https://github.com/aldyalfarisy",
-    "target": "_blank",
-    "y": 4631,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 29,
-    "text": "LinkedIn",
-    "href": "https://www.linkedin.com/in/aldyalfarisy/",
-    "target": "_blank",
-    "y": 4685,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 30,
-    "text": "YouTube",
-    "href": "https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w",
-    "target": "_blank",
-    "y": 4739,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 31,
     "text": "ID",
     "href": null,
     "target": null,
-    "y": 4904,
+    "y": 4263,
     "active": true,
     "disabled": false,
     "sec": "footer",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "sudah-aktif"
    },
    {
-    "i": 32,
+    "i": 28,
     "text": "EN",
     "href": null,
     "target": null,
-    "y": 4904,
+    "y": 4263,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en/contoh/kasir,gulir,isi"
+    "hasil": "pindah:/en/contoh/kasir,gulir,status,ubah-state,isi"
    },
    {
-    "i": 33,
+    "i": 29,
     "text": "Kembali ke atas",
     "href": null,
     "target": null,
-    "y": 4967,
+    "y": 4263,
     "active": false,
     "disabled": false,
     "sec": "footer",
@@ -3108,7 +3042,7 @@
   ]
  },
  "/en@1440": {
-  "kontrol": 116,
+  "kontrol": 101,
   "masalah": [],
   "js": [],
   "semua": [
@@ -3121,7 +3055,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "tautan-halaman-sendiri"
    },
    {
     "i": 1,
@@ -3132,7 +3066,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/en#work,gulir"
+    "hasil": "anchor-valid:#work"
    },
    {
     "i": 2,
@@ -3143,7 +3077,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/en#keahlian,gulir"
+    "hasil": "anchor-valid:#keahlian"
    },
    {
     "i": 3,
@@ -3154,7 +3088,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/en#process,gulir"
+    "hasil": "anchor-valid:#process"
    },
    {
     "i": 4,
@@ -3165,7 +3099,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/en#about,gulir"
+    "hasil": "anchor-valid:#about"
    },
    {
     "i": 5,
@@ -3176,7 +3110,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/en#paket,gulir"
+    "hasil": "anchor-valid:#paket"
    },
    {
     "i": 6,
@@ -3187,7 +3121,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/en#faq,gulir"
+    "hasil": "anchor-valid:#faq"
    },
    {
     "i": 7,
@@ -3198,7 +3132,7 @@
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "pindah:/,isi"
+    "hasil": "pindah:/,status,isi"
    },
    {
     "i": 8,
@@ -3216,7 +3150,7 @@
     "text": "Ask on WhatsApp",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-hero)",
     "target": "_blank",
-    "y": 423,
+    "y": 366,
     "active": false,
     "disabled": false,
     "sec": "introHero",
@@ -3227,1171 +3161,1006 @@
     "text": "Try the systems",
     "href": "#work",
     "target": null,
-    "y": 427,
+    "y": 367,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "gulir"
+    "hasil": "anchor-valid:#work"
    },
    {
     "i": 11,
     "text": "Explore case study",
     "href": "/en/contoh/kasir",
     "target": null,
-    "y": 510,
+    "y": 456,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/kasir"
    },
    {
     "i": 12,
     "text": "Offline POS",
     "href": "/en/contoh/kasir",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/kasir"
    },
    {
     "i": 13,
     "text": "Online store",
     "href": "/en/contoh/toko-online",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/toko-online,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/toko-online"
    },
    {
     "i": 14,
     "text": "Accounting",
     "href": "/en/contoh/pembukuan",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/pembukuan,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/pembukuan"
    },
    {
     "i": 15,
     "text": "HR & Payroll",
     "href": "/en/contoh/absensi-gaji",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/absensi-gaji,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/absensi-gaji"
    },
    {
     "i": 16,
     "text": "Customer CRM",
     "href": "/en/contoh/pelanggan",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/pelanggan,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/pelanggan"
    },
    {
     "i": 17,
     "text": "Spa booking",
     "href": "/en/contoh/booking-spa",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/booking-spa,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/booking-spa"
    },
    {
     "i": 18,
     "text": "Online academy",
     "href": "/en/contoh/kelas-online",
     "target": null,
-    "y": 701,
+    "y": 797,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/kelas-online,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/kelas-online"
    },
    {
     "i": 19,
     "text": "Shops and minimarkets",
     "href": null,
     "target": null,
-    "y": 1040,
+    "y": 1115,
     "active": true,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "sudah-aktif"
    },
    {
     "i": 20,
     "text": "Cafes and restaurants",
     "href": null,
     "target": null,
-    "y": 1040,
+    "y": 1115,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 21,
     "text": "Clinics and salons",
     "href": null,
     "target": null,
-    "y": 1040,
+    "y": 1167,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 22,
     "text": "Distributors and wholesalers",
     "href": null,
     "target": null,
-    "y": 1040,
+    "y": 1167,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 23,
     "text": "Schools and courses",
     "href": null,
     "target": null,
-    "y": 1040,
+    "y": 1219,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 24,
     "text": "Brands and online stores",
     "href": null,
     "target": null,
-    "y": 1040,
+    "y": 1219,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 25,
     "text": "08.00",
     "href": null,
     "target": null,
-    "y": 1313,
-    "active": false,
+    "y": 1442,
+    "active": true,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "sudah-aktif"
    },
    {
     "i": 26,
     "text": "13.00",
     "href": null,
     "target": null,
-    "y": 1350,
+    "y": 1442,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 27,
     "text": "21.00",
     "href": null,
     "target": null,
-    "y": 1388,
+    "y": 1442,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 28,
     "text": "See the example",
-    "href": null,
+    "href": "#work",
     "target": null,
-    "y": 1309,
+    "y": 1371,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "anchor-valid:#work"
    },
    {
     "i": 29,
-    "text": "See the example",
+    "text": "Next moment",
     "href": null,
     "target": null,
-    "y": 1583,
+    "y": 1373,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "status,isi"
    },
    {
     "i": 30,
-    "text": "See the example",
-    "href": null,
+    "text": "Calculate time lost in your business",
+    "href": "#pesan",
     "target": null,
-    "y": 1857,
+    "y": 1461,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "anchor-valid:#pesan"
    },
    {
     "i": 31,
-    "text": "Send this count on WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I%20counted%20on%20your%20site%3A%206%20hours%20a%20week%20on%20manual%20recaps%2C%201%20people%2C%20about%2026%20hours%20a%20month.%20I'd%20like%20to%20ask%20about%20a%20system%20that%20could%20help.%20(web-count)",
-    "target": "_blank",
-    "y": 2457,
+    "text": "Technical view toggle",
+    "href": null,
+    "target": null,
+    "y": 1787,
     "active": false,
     "disabled": false,
-    "sec": "masalah",
-    "hasil": "eksternal"
+    "sec": "work",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 32,
-    "text": "All",
+    "text": "Sokara POS EVO Good for shops, minimarkets, cafes",
     "href": null,
     "target": null,
-    "y": 2946,
+    "y": 1868,
     "active": true,
     "disabled": false,
     "sec": "work",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "sudah-aktif"
    },
    {
     "i": 33,
-    "text": "Shops and minimarkets",
+    "text": "KAVANA From sign-up to tracking number",
     "href": null,
     "target": null,
-    "y": 2946,
+    "y": 1938,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 34,
-    "text": "Cafes and restaurants",
+    "text": "Sokara Accounting Good for distributors and wholesalers",
     "href": null,
     "target": null,
-    "y": 2946,
+    "y": 2007,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 35,
-    "text": "Clinics and salons",
+    "text": "Sokara HRMS Good for businesses with many shifts",
     "href": null,
     "target": null,
-    "y": 2946,
+    "y": 2076,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 36,
-    "text": "Distributors and wholesalers",
+    "text": "Sokara CRM Good for sales teams",
     "href": null,
     "target": null,
-    "y": 2946,
+    "y": 2146,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 37,
-    "text": "Schools and courses",
+    "text": "Sokara Sanctuary Good for spas, salons, clinics",
     "href": null,
     "target": null,
-    "y": 2946,
+    "y": 2215,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 38,
-    "text": "Brands and online stores",
+    "text": "Sokara LMS Good for schools and course providers",
     "href": null,
     "target": null,
-    "y": 2946,
+    "y": 2284,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 39,
-    "text": "Business owner",
-    "href": null,
-    "target": null,
-    "y": 2944,
-    "active": true,
+    "text": "Open live demo",
+    "href": "https://pos.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2353,
+    "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "eksternal"
    },
    {
     "i": 40,
-    "text": "Technical",
-    "href": null,
+    "text": "Read case study",
+    "href": "/en/contoh/kasir",
     "target": null,
-    "y": 2944,
+    "y": 2353,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "isi"
+    "hasil": "pindah:/en/contoh/kasir"
    },
    {
     "i": 41,
-    "text": "Open demo",
-    "href": "https://pos.aldyalfarisy.my.id/",
-    "target": "_blank",
-    "y": 3339,
+    "text": "Keeps running even without internet POS and floor operations",
+    "href": "/en/contoh/kasir",
+    "target": null,
+    "y": 2774,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "eksternal"
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/kasir"
    },
    {
     "i": 42,
-    "text": "Read case study →",
-    "href": "/en/contoh/kasir",
+    "text": "Bookkeeping that always balances Automated double-entry bala",
+    "href": "/en/contoh/pembukuan",
     "target": null,
-    "y": 3425,
+    "y": 2774,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/pembukuan"
    },
    {
     "i": 43,
-    "text": "Previous",
-    "href": null,
+    "text": "Conflict-free appointment booking Therapist schedules, priva",
+    "href": "/en/contoh/booking-spa",
     "target": null,
-    "y": 3526,
+    "y": 2774,
     "active": false,
-    "disabled": true,
-    "sec": "work",
-    "hasil": "nonaktif"
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/booking-spa"
    },
    {
     "i": 44,
-    "text": "Next",
-    "href": null,
+    "text": "Storefront with promos & checkout Responsive catalog, instan",
+    "href": "/en/contoh/toko-online",
     "target": null,
-    "y": 3526,
+    "y": 2774,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/toko-online"
    },
    {
     "i": 45,
-    "text": "Sokara POS EVO (1/7)",
-    "href": null,
+    "text": "HR, payroll & shift scheduling Manage work shifts, calculate",
+    "href": "/en/contoh/absensi-gaji",
     "target": null,
-    "y": 3546,
-    "active": true,
+    "y": 2975,
+    "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/absensi-gaji"
    },
    {
     "i": 46,
-    "text": "KAVANA (2/7)",
-    "href": null,
+    "text": "Online academy & learning modules Structured learning platfo",
+    "href": "/en/contoh/kelas-online",
     "target": null,
-    "y": 3546,
+    "y": 2975,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/kelas-online"
    },
    {
     "i": 47,
-    "text": "Sokara Accounting (3/7)",
+    "text": "Runs offline when connection drops",
     "href": null,
     "target": null,
-    "y": 3546,
+    "y": 3191,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 48,
-    "text": "Sokara HRMS (4/7)",
+    "text": "Money calculated with high precision",
     "href": null,
     "target": null,
-    "y": 3546,
+    "y": 3191,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 49,
-    "text": "Sokara CRM (5/7)",
+    "text": "Input errors prevented before submit",
     "href": null,
     "target": null,
-    "y": 3546,
+    "y": 3191,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 50,
-    "text": "Sokara Sanctuary (6/7)",
+    "text": "See everything included",
     "href": null,
     "target": null,
-    "y": 3546,
+    "y": 5584,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "paket",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 51,
-    "text": "Sokara LMS (7/7)",
-    "href": null,
-    "target": null,
-    "y": 3546,
-    "active": false,
-    "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
-   },
-   {
-    "i": 52,
-    "text": "Ask on WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-etalase_footer)",
-    "target": "_blank",
-    "y": 3615,
-    "active": false,
-    "disabled": false,
-    "sec": "work",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 53,
-    "text": "Try this example",
-    "href": "/en/contoh/kasir",
-    "target": null,
-    "y": 5027,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
-   },
-   {
-    "i": 54,
-    "text": "Try this example",
-    "href": "/en/contoh/pembukuan",
-    "target": null,
-    "y": 4487,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/pembukuan,gulir,status,isi"
-   },
-   {
-    "i": 55,
-    "text": "Try this example",
-    "href": "/en/contoh/booking-spa",
-    "target": null,
-    "y": 5027,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/booking-spa,gulir,status,isi"
-   },
-   {
-    "i": 56,
-    "text": "Try this example",
-    "href": "/en/contoh/toko-online",
-    "target": null,
-    "y": 5561,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/toko-online,gulir,status,isi"
-   },
-   {
-    "i": 57,
-    "text": "Try this example",
-    "href": "/en/contoh/absensi-gaji",
-    "target": null,
-    "y": 5561,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/absensi-gaji,gulir,status,isi"
-   },
-   {
-    "i": 58,
-    "text": "Try this example",
-    "href": "/en/contoh/kelas-online",
-    "target": null,
-    "y": 5561,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/kelas-online,gulir,status,isi"
-   },
-   {
-    "i": 59,
-    "text": "View in tech mode",
-    "href": null,
-    "target": null,
-    "y": 5695,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 60,
-    "text": "Offline POS",
-    "href": "/en/contoh/kasir",
-    "target": null,
-    "y": 6405,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
-   },
-   {
-    "i": 61,
-    "text": "HR & Payroll",
-    "href": "/en/contoh/absensi-gaji",
-    "target": null,
-    "y": 6405,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/absensi-gaji,gulir,status,isi"
-   },
-   {
-    "i": 62,
-    "text": "Online academy",
-    "href": "/en/contoh/kelas-online",
-    "target": null,
-    "y": 6455,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/kelas-online,gulir,status,isi"
-   },
-   {
-    "i": 63,
-    "text": "Accounting",
-    "href": "/en/contoh/pembukuan",
-    "target": null,
-    "y": 6455,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/pembukuan,gulir,status,isi"
-   },
-   {
-    "i": 64,
-    "text": "Online store",
-    "href": "/en/contoh/toko-online",
-    "target": null,
-    "y": 6455,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/toko-online,gulir,status,isi"
-   },
-   {
-    "i": 65,
-    "text": "Accounting",
-    "href": "/en/contoh/pembukuan",
-    "target": null,
-    "y": 6405,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/pembukuan,gulir,status,isi"
-   },
-   {
-    "i": 66,
-    "text": "Spa booking",
-    "href": "/en/contoh/booking-spa",
-    "target": null,
-    "y": 6405,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/booking-spa,gulir,status,isi"
-   },
-   {
-    "i": 67,
-    "text": "Customer CRM",
-    "href": "/en/contoh/pelanggan",
-    "target": null,
-    "y": 6455,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/pelanggan,gulir,status,isi"
-   },
-   {
-    "i": 68,
-    "text": "See a sample website",
-    "href": "/contoh-website/kedai-kopi/",
-    "target": "_blank",
-    "y": 9676,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "tab-baru"
-   },
-   {
-    "i": 69,
     "text": "Ask the price for this package",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20interested%20in%20the%20Business%20Website%20package.%20May%20I%20get%20a%20written%20price%20quote%3F%20(web-package_website)",
     "target": "_blank",
-    "y": 9989,
+    "y": 5624,
     "active": false,
     "disabled": false,
     "sec": "paket",
     "hasil": "eksternal"
    },
    {
-    "i": 70,
+    "i": 52,
     "text": "See everything included",
     "href": null,
     "target": null,
-    "y": 9920,
+    "y": 5586,
     "active": false,
     "disabled": false,
     "sec": "paket",
-    "hasil": "status,isi"
+    "hasil": "gulir,status,ubah-state,isi"
    },
    {
-    "i": 71,
+    "i": 53,
     "text": "Ask the price for this package",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20interested%20in%20the%20Business%20App%20package.%20May%20I%20get%20a%20written%20price%20quote%3F%20(web-package_aplikasi)",
     "target": "_blank",
-    "y": 9988,
+    "y": 5624,
     "active": false,
     "disabled": false,
     "sec": "paket",
     "hasil": "eksternal"
    },
    {
-    "i": 72,
+    "i": 54,
     "text": "See everything included",
     "href": null,
     "target": null,
-    "y": 9875,
+    "y": 5567,
     "active": false,
     "disabled": false,
     "sec": "paket",
-    "hasil": "status,isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 73,
+    "i": 55,
     "text": "Ask the price for this package",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20interested%20in%20the%20Complete%20System%20package.%20May%20I%20get%20a%20written%20price%20quote%3F%20(web-package_lengkap)",
     "target": "_blank",
-    "y": 9989,
+    "y": 5624,
     "active": false,
     "disabled": false,
     "sec": "paket",
     "hasil": "eksternal"
    },
    {
-    "i": 74,
-    "text": "Payment details",
+    "i": 56,
+    "text": "Details",
     "href": null,
     "target": null,
-    "y": 10105,
+    "y": 5719,
     "active": false,
     "disabled": false,
     "sec": "paket",
-    "hasil": "status,isi"
+    "hasil": "gulir,isi"
    },
    {
-    "i": 75,
-    "text": "Detail",
-    "href": null,
-    "target": null,
-    "y": 10204,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "status,isi"
-   },
-   {
-    "i": 76,
+    "i": 57,
     "text": "Ask about this program",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I'm%20interested%20in%20the%20first%20client%20program%20for%20my%20business.%20(web-first-client)",
     "target": "_blank",
-    "y": 10204,
+    "y": 5721,
     "active": false,
     "disabled": false,
     "sec": "paket",
     "hasil": "eksternal"
    },
    {
-    "i": 77,
+    "i": 58,
     "text": "Ask on WhatsApp",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-faq)",
     "target": "_blank",
-    "y": 10685,
+    "y": 6209,
     "active": false,
     "disabled": false,
     "sec": "faq",
     "hasil": "eksternal"
    },
    {
-    "i": 78,
+    "i": 59,
     "text": "How much does it cost? I'm afraid it's expensive.",
     "href": null,
     "target": null,
-    "y": 10560,
+    "y": 6056,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "status,isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 79,
+    "i": 60,
     "text": "Why is the price not listed directly on the site?",
     "href": null,
     "target": null,
-    "y": 10748,
+    "y": 6209,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 80,
+    "i": 61,
     "text": "How long will it take?",
     "href": null,
     "target": null,
-    "y": 10882,
+    "y": 6267,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 81,
-    "text": "What if the system has a problem and I can't do anything?",
-    "href": null,
-    "target": null,
-    "y": 10954,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "isi"
-   },
-   {
-    "i": 82,
-    "text": "You work alone and use AI. How do I know the result is relia",
-    "href": null,
-    "target": null,
-    "y": 11087,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "isi"
-   },
-   {
-    "i": 83,
+    "i": 62,
     "text": "Who owns my business data and customer records?",
     "href": null,
     "target": null,
-    "y": 11160,
+    "y": 6326,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "gulir,isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 84,
+    "i": 63,
+    "text": "How do I pay? Do I pay everything up front?",
+    "href": null,
+    "target": null,
+    "y": 6384,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 64,
     "text": "See all questions (14)",
     "href": null,
     "target": null,
-    "y": 11267,
+    "y": 6447,
     "active": false,
     "disabled": false,
     "sec": "faq",
-    "hasil": "gulir,isi"
+    "hasil": "dialog,isi"
    },
    {
-    "i": 85,
+    "i": 65,
+    "text": "15 min",
+    "href": null,
+    "target": null,
+    "y": 7021,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 66,
+    "text": "30 min",
+    "href": null,
+    "target": null,
+    "y": 7021,
+    "active": true,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 67,
+    "text": "1 hour",
+    "href": null,
+    "target": null,
+    "y": 7021,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 68,
+    "text": "2 hours or more",
+    "href": null,
+    "target": null,
+    "y": 7021,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 69,
+    "text": "Kurang orang",
+    "href": null,
+    "target": null,
+    "y": 7080,
+    "active": false,
+    "disabled": true,
+    "sec": "pesan",
+    "hasil": "nonaktif"
+   },
+   {
+    "i": 70,
+    "text": "Tambah orang",
+    "href": null,
+    "target": null,
+    "y": 7080,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "isi"
+   },
+   {
+    "i": 71,
+    "text": "Add this to my message",
+    "href": null,
+    "target": null,
+    "y": 7215,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "ubah-state,isi"
+   },
+   {
+    "i": 72,
+    "text": "WhatsApp directly",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-orderflow_direct)",
+    "target": "_blank",
+    "y": 7339,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 73,
     "text": "aldyalfarisy24@gmail.com",
     "href": "mailto:aldyalfarisy24@gmail.com",
     "target": null,
-    "y": 11892,
+    "y": 7351,
     "active": false,
     "disabled": false,
     "sec": "pesan",
     "hasil": "mailto/tel"
    },
    {
-    "i": 86,
+    "i": 74,
+    "text": "Reset",
+    "href": null,
+    "target": null,
+    "y": 6829,
+    "active": false,
+    "disabled": true,
+    "sec": "pesan",
+    "hasil": "nonaktif"
+   },
+   {
+    "i": 75,
     "text": "Shops and minimarkets",
     "href": null,
     "target": null,
-    "y": 11770,
+    "y": 6897,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "gulir,isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
-    "i": 87,
+    "i": 76,
     "text": "Cafes and restaurants",
     "href": null,
     "target": null,
-    "y": 11770,
+    "y": 6897,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "gulir,isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 88,
+    "i": 77,
     "text": "Clinics and salons",
     "href": null,
     "target": null,
-    "y": 11830,
+    "y": 6948,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "gulir,isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 89,
+    "i": 78,
     "text": "Distributors and wholesalers",
     "href": null,
     "target": null,
-    "y": 11830,
+    "y": 6948,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "gulir,isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 90,
+    "i": 79,
     "text": "Schools and courses",
     "href": null,
     "target": null,
-    "y": 11891,
+    "y": 6999,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 91,
+    "i": 80,
     "text": "Brands and online stores",
     "href": null,
     "target": null,
-    "y": 11891,
+    "y": 6999,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 92,
-    "text": "Other business",
+    "i": 81,
+    "text": "Other business / custom workflow",
     "href": null,
     "target": null,
-    "y": 11951,
+    "y": 7050,
     "active": false,
     "disabled": false,
     "sec": "pesan",
-    "hasil": "isi"
+    "hasil": "status,ubah-state"
    },
    {
-    "i": 93,
-    "text": "Aldy Alfarisy Sokara, aplikasi untuk usaha",
-    "href": "/en#main",
-    "target": null,
-    "y": 12294,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en#main,gulir"
-   },
-   {
-    "i": 94,
+    "i": 82,
     "text": "Ask on WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-footer_brand)",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-footer)",
     "target": "_blank",
-    "y": 12416,
+    "y": 7658,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 95,
+    "i": 83,
     "text": "Live demos",
     "href": "/en#work",
     "target": null,
-    "y": 12332,
+    "y": 7587,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en#work,gulir"
+    "hasil": "anchor-valid:#work"
    },
    {
-    "i": 96,
+    "i": 84,
     "text": "Capabilities",
     "href": "/en#keahlian",
     "target": null,
-    "y": 12386,
+    "y": 7621,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en#keahlian,gulir"
+    "hasil": "anchor-valid:#keahlian"
    },
    {
-    "i": 97,
+    "i": 85,
     "text": "How it works",
     "href": "/en#process",
     "target": null,
-    "y": 12440,
+    "y": 7655,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en#process,gulir"
+    "hasil": "anchor-valid:#process"
    },
    {
-    "i": 98,
+    "i": 86,
     "text": "About me",
     "href": "/en#about",
     "target": null,
-    "y": 12494,
+    "y": 7689,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en#about,gulir"
+    "hasil": "anchor-valid:#about"
    },
    {
-    "i": 99,
+    "i": 87,
     "text": "Packages",
     "href": "/en#paket",
     "target": null,
-    "y": 12548,
+    "y": 7723,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en#paket,gulir"
+    "hasil": "anchor-valid:#paket"
    },
    {
-    "i": 100,
+    "i": 88,
     "text": "FAQ",
     "href": "/en#faq",
     "target": null,
-    "y": 12602,
+    "y": 7757,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en#faq,gulir"
+    "hasil": "anchor-valid:#faq"
    },
    {
-    "i": 101,
+    "i": 89,
     "text": "Offline POS",
     "href": "/en/contoh/kasir",
     "target": null,
-    "y": 12332,
+    "y": 7587,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/kasir"
    },
    {
-    "i": 102,
+    "i": 90,
     "text": "Online store",
     "href": "/en/contoh/toko-online",
     "target": null,
-    "y": 12386,
+    "y": 7621,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en/contoh/toko-online,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/toko-online"
    },
    {
-    "i": 103,
+    "i": 91,
     "text": "Accounting",
     "href": "/en/contoh/pembukuan",
     "target": null,
-    "y": 12440,
+    "y": 7655,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en/contoh/pembukuan,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/pembukuan"
    },
    {
-    "i": 104,
+    "i": 92,
     "text": "HR & Payroll",
     "href": "/en/contoh/absensi-gaji",
     "target": null,
-    "y": 12494,
+    "y": 7689,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en/contoh/absensi-gaji,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/absensi-gaji"
    },
    {
-    "i": 105,
+    "i": 93,
     "text": "Customer CRM",
     "href": "/en/contoh/pelanggan",
     "target": null,
-    "y": 12548,
+    "y": 7723,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/en/contoh/pelanggan,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/pelanggan"
    },
    {
-    "i": 106,
-    "text": "Spa booking",
-    "href": "/en/contoh/booking-spa",
-    "target": null,
-    "y": 12602,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en/contoh/booking-spa,gulir,status,isi"
-   },
-   {
-    "i": 107,
-    "text": "Online academy",
-    "href": "/en/contoh/kelas-online",
-    "target": null,
-    "y": 12656,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en/contoh/kelas-online,gulir,status,isi"
-   },
-   {
-    "i": 108,
-    "text": "WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-footer_contact)",
-    "target": "_blank",
-    "y": 12332,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 109,
-    "text": "Email",
+    "i": 94,
+    "text": "aldyalfarisy24@gmail.com",
     "href": "mailto:aldyalfarisy24@gmail.com",
     "target": null,
-    "y": 12386,
+    "y": 7587,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "mailto/tel"
    },
    {
-    "i": 110,
+    "i": 95,
     "text": "GitHub",
     "href": "https://github.com/aldyalfarisy",
     "target": "_blank",
-    "y": 12440,
+    "y": 7621,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 111,
+    "i": 96,
     "text": "LinkedIn",
     "href": "https://www.linkedin.com/in/aldyalfarisy/",
     "target": "_blank",
-    "y": 12494,
+    "y": 7655,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 112,
+    "i": 97,
     "text": "YouTube",
     "href": "https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w",
     "target": "_blank",
-    "y": 12548,
+    "y": 7689,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 113,
+    "i": 98,
     "text": "ID",
     "href": null,
     "target": null,
-    "y": 12784,
+    "y": 7830,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/,gulir,isi"
+    "hasil": "pindah:/contoh/pelanggan,gulir,status,ubah-state,isi"
    },
    {
-    "i": 114,
+    "i": 99,
     "text": "EN",
     "href": null,
     "target": null,
-    "y": 12784,
+    "y": 7830,
     "active": true,
     "disabled": false,
     "sec": "footer",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "tidak-ditemukan"
    },
    {
-    "i": 115,
+    "i": 100,
     "text": "Back to top",
     "href": null,
     "target": null,
-    "y": 12784,
+    "y": 7830,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "gulir"
+    "hasil": "tidak-ditemukan"
    }
   ]
  },
  "/en@390": {
-  "kontrol": 90,
+  "kontrol": 107,
   "masalah": [],
   "js": [],
   "semua": [
@@ -4400,18 +4169,18 @@
     "text": "Aldy Alfarisy",
     "href": "/en",
     "target": null,
-    "y": -12,
+    "y": 5,
     "active": false,
     "disabled": false,
     "sec": "nav",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "tautan-halaman-sendiri"
    },
    {
     "i": 1,
     "text": "Menu",
     "href": null,
     "target": null,
-    "y": -12,
+    "y": 5,
     "active": false,
     "disabled": false,
     "sec": "nav",
@@ -4422,7 +4191,7 @@
     "text": "Ask on WhatsApp",
     "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-hero)",
     "target": "_blank",
-    "y": 451,
+    "y": 241,
     "active": false,
     "disabled": false,
     "sec": "introHero",
@@ -4433,957 +4202,1144 @@
     "text": "Try the systems",
     "href": "#work",
     "target": null,
-    "y": 523,
+    "y": 241,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "gulir"
+    "hasil": "anchor-valid:#work"
    },
    {
     "i": 4,
     "text": "Explore case study",
     "href": "/en/contoh/kasir",
     "target": null,
-    "y": 1034,
+    "y": 591,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/kasir"
    },
    {
     "i": 5,
     "text": "Offline POS",
     "href": "/en/contoh/kasir",
     "target": null,
-    "y": 1153,
+    "y": 664,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/kasir"
    },
    {
     "i": 6,
     "text": "Online store",
     "href": "/en/contoh/toko-online",
     "target": null,
-    "y": 1153,
+    "y": 664,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/toko-online,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/toko-online"
    },
    {
     "i": 7,
     "text": "Accounting",
     "href": "/en/contoh/pembukuan",
     "target": null,
-    "y": 1153,
+    "y": 664,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/pembukuan,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/pembukuan"
    },
    {
     "i": 8,
     "text": "HR & Payroll",
     "href": "/en/contoh/absensi-gaji",
     "target": null,
-    "y": 1153,
+    "y": 694,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/absensi-gaji,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/absensi-gaji"
    },
    {
     "i": 9,
     "text": "Customer CRM",
     "href": "/en/contoh/pelanggan",
     "target": null,
-    "y": 1153,
+    "y": 694,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/pelanggan,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/pelanggan"
    },
    {
     "i": 10,
     "text": "Spa booking",
     "href": "/en/contoh/booking-spa",
     "target": null,
-    "y": 1153,
+    "y": 694,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/booking-spa,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/booking-spa"
    },
    {
     "i": 11,
     "text": "Online academy",
     "href": "/en/contoh/kelas-online",
     "target": null,
-    "y": 1153,
+    "y": 724,
     "active": false,
     "disabled": false,
     "sec": "introHero",
-    "hasil": "pindah:/en/contoh/kelas-online,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/kelas-online"
    },
    {
     "i": 12,
     "text": "Shops and minimarkets",
     "href": null,
     "target": null,
-    "y": 1417,
+    "y": 937,
     "active": true,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "sudah-aktif"
    },
    {
     "i": 13,
     "text": "Cafes and restaurants",
     "href": null,
     "target": null,
-    "y": 1417,
+    "y": 937,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 14,
     "text": "Clinics and salons",
     "href": null,
     "target": null,
-    "y": 1417,
+    "y": 937,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 15,
     "text": "Distributors and wholesalers",
     "href": null,
     "target": null,
-    "y": 1417,
+    "y": 937,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 16,
     "text": "Schools and courses",
     "href": null,
     "target": null,
-    "y": 1417,
+    "y": 937,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 17,
     "text": "Brands and online stores",
     "href": null,
     "target": null,
-    "y": 1417,
+    "y": 937,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 18,
-    "text": "See the example",
+    "text": "08.00",
     "href": null,
     "target": null,
-    "y": 1723,
-    "active": false,
+    "y": 1162,
+    "active": true,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "sudah-aktif"
    },
    {
     "i": 19,
-    "text": "See the example",
+    "text": "13.00",
     "href": null,
     "target": null,
-    "y": 2048,
+    "y": 1162,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 20,
-    "text": "See the example",
+    "text": "21.00",
     "href": null,
     "target": null,
-    "y": 2374,
+    "y": 1162,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "gulir,isi"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 21,
-    "text": "Send this count on WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I%20counted%20on%20your%20site%3A%206%20hours%20a%20week%20on%20manual%20recaps%2C%201%20people%2C%20about%2026%20hours%20a%20month.%20I'd%20like%20to%20ask%20about%20a%20system%20that%20could%20help.%20(web-count)",
-    "target": "_blank",
-    "y": 3378,
+    "text": "See the example",
+    "href": "#work",
+    "target": null,
+    "y": 1524,
     "active": false,
     "disabled": false,
     "sec": "masalah",
-    "hasil": "eksternal"
+    "hasil": "anchor-valid:#work"
    },
    {
     "i": 22,
-    "text": "Business owner",
+    "text": "Next moment",
     "href": null,
     "target": null,
-    "y": 3820,
-    "active": true,
+    "y": 1526,
+    "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "sec": "masalah",
+    "hasil": "status,isi"
    },
    {
     "i": 23,
-    "text": "Technical",
-    "href": null,
+    "text": "Calculate time lost in your business",
+    "href": "#pesan",
     "target": null,
-    "y": 3820,
+    "y": 1613,
     "active": false,
     "disabled": false,
-    "sec": "work",
-    "hasil": "isi"
+    "sec": "masalah",
+    "hasil": "anchor-valid:#pesan"
    },
    {
     "i": 24,
-    "text": "Open demo",
+    "text": "Technical view toggle",
+    "href": null,
+    "target": null,
+    "y": 1846,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 25,
+    "text": "Demo",
     "href": "https://pos.aldyalfarisy.my.id/",
     "target": "_blank",
-    "y": 4348,
+    "y": 2104,
     "active": false,
     "disabled": false,
     "sec": "work",
     "hasil": "eksternal"
    },
    {
-    "i": 25,
-    "text": "Read case study →",
+    "i": 26,
+    "text": "Case study",
     "href": "/en/contoh/kasir",
     "target": null,
-    "y": 4448,
+    "y": 2104,
     "active": false,
     "disabled": false,
     "sec": "work",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
-   },
-   {
-    "i": 26,
-    "text": "Try this example",
-    "href": "/en/contoh/kasir",
-    "target": null,
-    "y": 5283,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
+    "hasil": "pindah:/en/contoh/kasir"
    },
    {
     "i": 27,
-    "text": "Try this example",
-    "href": "/en/contoh/pembukuan",
-    "target": null,
-    "y": 5779,
+    "text": "Demo",
+    "href": "https://kavana.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2104,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/pembukuan,gulir,status,isi"
+    "sec": "work",
+    "hasil": "eksternal"
    },
    {
     "i": 28,
-    "text": "Try this example",
-    "href": "/en/contoh/booking-spa",
+    "text": "Case study",
+    "href": "/en/contoh/toko-online",
     "target": null,
-    "y": 6276,
+    "y": 2104,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/booking-spa,gulir,status,isi"
+    "sec": "work",
+    "hasil": "pindah:/en/contoh/toko-online"
    },
    {
     "i": 29,
-    "text": "Try this example",
-    "href": "/en/contoh/toko-online",
-    "target": null,
-    "y": 6798,
+    "text": "Demo",
+    "href": "https://sokaraaccountingdemo.netlify.app/",
+    "target": "_blank",
+    "y": 2104,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/toko-online,gulir,status,isi"
+    "sec": "work",
+    "hasil": "eksternal"
    },
    {
     "i": 30,
-    "text": "Try this example",
+    "text": "Case study",
+    "href": "/en/contoh/pembukuan",
+    "target": null,
+    "y": 2104,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "pindah:/en/contoh/pembukuan"
+   },
+   {
+    "i": 31,
+    "text": "Demo",
+    "href": "https://hrms.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2104,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 32,
+    "text": "Case study",
     "href": "/en/contoh/absensi-gaji",
+    "target": null,
+    "y": 2104,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "pindah:/en/contoh/absensi-gaji"
+   },
+   {
+    "i": 33,
+    "text": "Demo",
+    "href": "https://crm.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2104,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 34,
+    "text": "Case study",
+    "href": "/en/contoh/pelanggan",
+    "target": null,
+    "y": 2104,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "pindah:/en/contoh/pelanggan"
+   },
+   {
+    "i": 35,
+    "text": "Demo",
+    "href": "https://spa.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2104,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 36,
+    "text": "Case study",
+    "href": "/en/contoh/booking-spa",
+    "target": null,
+    "y": 2104,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "pindah:/en/contoh/booking-spa"
+   },
+   {
+    "i": 37,
+    "text": "Demo",
+    "href": "https://lms.aldyalfarisy.my.id/",
+    "target": "_blank",
+    "y": 2104,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 38,
+    "text": "Case study",
+    "href": "/en/contoh/kelas-online",
+    "target": null,
+    "y": 2104,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "pindah:/en/contoh/kelas-online"
+   },
+   {
+    "i": 39,
+    "text": "Slide 1",
+    "href": null,
+    "target": null,
+    "y": 2193,
+    "active": true,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "sudah-aktif"
+   },
+   {
+    "i": 40,
+    "text": "Slide 2",
+    "href": null,
+    "target": null,
+    "y": 2193,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
+   },
+   {
+    "i": 41,
+    "text": "Slide 3",
+    "href": null,
+    "target": null,
+    "y": 2193,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
+   },
+   {
+    "i": 42,
+    "text": "Slide 4",
+    "href": null,
+    "target": null,
+    "y": 2193,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
+   },
+   {
+    "i": 43,
+    "text": "Slide 5",
+    "href": null,
+    "target": null,
+    "y": 2193,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
+   },
+   {
+    "i": 44,
+    "text": "Slide 6",
+    "href": null,
+    "target": null,
+    "y": 2193,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
+   },
+   {
+    "i": 45,
+    "text": "Slide 7",
+    "href": null,
+    "target": null,
+    "y": 2193,
+    "active": false,
+    "disabled": false,
+    "sec": "work",
+    "hasil": "status,geser,ubah-state"
+   },
+   {
+    "i": 46,
+    "text": "Runs offline when connection drops",
+    "href": null,
+    "target": null,
+    "y": 2505,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 47,
+    "text": "Money calculated with high precision",
+    "href": null,
+    "target": null,
+    "y": 2545,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 48,
+    "text": "Input errors prevented before submit",
+    "href": null,
+    "target": null,
+    "y": 2584,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 49,
+    "text": "Keeps running even without internet POS and floor operations",
+    "href": "/en/contoh/kasir",
+    "target": null,
+    "y": 2629,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/kasir"
+   },
+   {
+    "i": 50,
+    "text": "Bookkeeping that always balances Automated double-entry bala",
+    "href": "/en/contoh/pembukuan",
+    "target": null,
+    "y": 2629,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/pembukuan"
+   },
+   {
+    "i": 51,
+    "text": "Conflict-free appointment booking Therapist schedules, priva",
+    "href": "/en/contoh/booking-spa",
+    "target": null,
+    "y": 2629,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/booking-spa"
+   },
+   {
+    "i": 52,
+    "text": "Storefront with promos & checkout Responsive catalog, instan",
+    "href": "/en/contoh/toko-online",
+    "target": null,
+    "y": 2629,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/toko-online"
+   },
+   {
+    "i": 53,
+    "text": "HR, payroll & shift scheduling Manage work shifts, calculate",
+    "href": "/en/contoh/absensi-gaji",
+    "target": null,
+    "y": 2629,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/absensi-gaji"
+   },
+   {
+    "i": 54,
+    "text": "Online academy & learning modules Structured learning platfo",
+    "href": "/en/contoh/kelas-online",
+    "target": null,
+    "y": 2629,
+    "active": false,
+    "disabled": false,
+    "sec": "keahlian",
+    "hasil": "pindah:/en/contoh/kelas-online"
+   },
+   {
+    "i": 55,
+    "text": "See everything included",
+    "href": null,
+    "target": null,
+    "y": 5430,
+    "active": false,
+    "disabled": false,
+    "sec": "paket",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 56,
+    "text": "Ask the price for this package",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20interested%20in%20the%20Business%20Website%20package.%20May%20I%20get%20a%20written%20price%20quote%3F%20(web-package_website)",
+    "target": "_blank",
+    "y": 5457,
+    "active": false,
+    "disabled": false,
+    "sec": "paket",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 57,
+    "text": "See everything included",
+    "href": null,
+    "target": null,
+    "y": 5713,
+    "active": false,
+    "disabled": false,
+    "sec": "paket",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 58,
+    "text": "Ask the price for this package",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20interested%20in%20the%20Business%20App%20package.%20May%20I%20get%20a%20written%20price%20quote%3F%20(web-package_aplikasi)",
+    "target": "_blank",
+    "y": 5740,
+    "active": false,
+    "disabled": false,
+    "sec": "paket",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 59,
+    "text": "See everything included",
+    "href": null,
+    "target": null,
+    "y": 5996,
+    "active": false,
+    "disabled": false,
+    "sec": "paket",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 60,
+    "text": "Ask the price for this package",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20interested%20in%20the%20Complete%20System%20package.%20May%20I%20get%20a%20written%20price%20quote%3F%20(web-package_lengkap)",
+    "target": "_blank",
+    "y": 6024,
+    "active": false,
+    "disabled": false,
+    "sec": "paket",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 61,
+    "text": "Details",
+    "href": null,
+    "target": null,
+    "y": 6111,
+    "active": false,
+    "disabled": false,
+    "sec": "paket",
+    "hasil": "isi"
+   },
+   {
+    "i": 62,
+    "text": "Ask about this program",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I'm%20interested%20in%20the%20first%20client%20program%20for%20my%20business.%20(web-first-client)",
+    "target": "_blank",
+    "y": 6136,
+    "active": false,
+    "disabled": false,
+    "sec": "paket",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 63,
+    "text": "Ask on WhatsApp",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-faq)",
+    "target": "_blank",
+    "y": 6335,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "eksternal"
+   },
+   {
+    "i": 64,
+    "text": "How much does it cost? I'm afraid it's expensive.",
+    "href": null,
+    "target": null,
+    "y": 6404,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 65,
+    "text": "Why is the price not listed directly on the site?",
+    "href": null,
+    "target": null,
+    "y": 6657,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 66,
+    "text": "How long will it take?",
+    "href": null,
+    "target": null,
+    "y": 6734,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 67,
+    "text": "Who owns my business data and customer records?",
+    "href": null,
+    "target": null,
+    "y": 6791,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 68,
+    "text": "How do I pay? Do I pay everything up front?",
+    "href": null,
+    "target": null,
+    "y": 6869,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "status,ubah-state,isi"
+   },
+   {
+    "i": 69,
+    "text": "See all questions (14)",
+    "href": null,
+    "target": null,
+    "y": 6951,
+    "active": false,
+    "disabled": false,
+    "sec": "faq",
+    "hasil": "dialog,isi"
+   },
+   {
+    "i": 70,
+    "text": "15 min",
+    "href": null,
     "target": null,
     "y": 7294,
     "active": false,
     "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/absensi-gaji,gulir,status,isi"
-   },
-   {
-    "i": 31,
-    "text": "Try this example",
-    "href": "/en/contoh/kelas-online",
-    "target": null,
-    "y": 7816,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "pindah:/en/contoh/kelas-online,gulir,status,isi"
-   },
-   {
-    "i": 32,
-    "text": "View in tech mode",
-    "href": null,
-    "target": null,
-    "y": 8007,
-    "active": false,
-    "disabled": false,
-    "sec": "keahlian",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 33,
-    "text": "Offline POS",
-    "href": "/en/contoh/kasir",
-    "target": null,
-    "y": 8595,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
-   },
-   {
-    "i": 34,
-    "text": "HR & Payroll",
-    "href": "/en/contoh/absensi-gaji",
-    "target": null,
-    "y": 8595,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/absensi-gaji,gulir,status,isi"
-   },
-   {
-    "i": 35,
-    "text": "Online academy",
-    "href": "/en/contoh/kelas-online",
-    "target": null,
-    "y": 8645,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/kelas-online,gulir,status,isi"
-   },
-   {
-    "i": 36,
-    "text": "Accounting",
-    "href": "/en/contoh/pembukuan",
-    "target": null,
-    "y": 9016,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/pembukuan,gulir,status,isi"
-   },
-   {
-    "i": 37,
-    "text": "Online store",
-    "href": "/en/contoh/toko-online",
-    "target": null,
-    "y": 9016,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/toko-online,gulir,status,isi"
-   },
-   {
-    "i": 38,
-    "text": "Accounting",
-    "href": "/en/contoh/pembukuan",
-    "target": null,
-    "y": 9386,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/pembukuan,gulir,status,isi"
-   },
-   {
-    "i": 39,
-    "text": "Spa booking",
-    "href": "/en/contoh/booking-spa",
-    "target": null,
-    "y": 9386,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/booking-spa,gulir,status,isi"
-   },
-   {
-    "i": 40,
-    "text": "Customer CRM",
-    "href": "/en/contoh/pelanggan",
-    "target": null,
-    "y": 9436,
-    "active": false,
-    "disabled": false,
-    "sec": "prinsip",
-    "hasil": "pindah:/en/contoh/pelanggan,gulir,status,isi"
-   },
-   {
-    "i": 41,
-    "text": "See a sample website",
-    "href": "/contoh-website/kedai-kopi/",
-    "target": "_blank",
-    "y": 14339,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "tab-baru"
-   },
-   {
-    "i": 42,
-    "text": "Ask the price for this package",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20interested%20in%20the%20Business%20Website%20package.%20May%20I%20get%20a%20written%20price%20quote%3F%20(web-package_website)",
-    "target": "_blank",
-    "y": 14619,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 43,
-    "text": "See everything included",
-    "href": null,
-    "target": null,
-    "y": 15223,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "status,isi"
-   },
-   {
-    "i": 44,
-    "text": "Ask the price for this package",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20interested%20in%20the%20Business%20App%20package.%20May%20I%20get%20a%20written%20price%20quote%3F%20(web-package_aplikasi)",
-    "target": "_blank",
-    "y": 15291,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 45,
-    "text": "See everything included",
-    "href": null,
-    "target": null,
-    "y": 15852,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "status,isi"
-   },
-   {
-    "i": 46,
-    "text": "Ask the price for this package",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20interested%20in%20the%20Complete%20System%20package.%20May%20I%20get%20a%20written%20price%20quote%3F%20(web-package_lengkap)",
-    "target": "_blank",
-    "y": 15920,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 47,
-    "text": "Payment details",
-    "href": null,
-    "target": null,
-    "y": 16138,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "status,isi"
-   },
-   {
-    "i": 48,
-    "text": "Detail",
-    "href": null,
-    "target": null,
-    "y": 16312,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "status,isi"
-   },
-   {
-    "i": 49,
-    "text": "Ask about this program",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I'm%20interested%20in%20the%20first%20client%20program%20for%20my%20business.%20(web-first-client)",
-    "target": "_blank",
-    "y": 16312,
-    "active": false,
-    "disabled": false,
-    "sec": "paket",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 50,
-    "text": "Ask on WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-faq)",
-    "target": "_blank",
-    "y": 16612,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 51,
-    "text": "How much does it cost? I'm afraid it's expensive.",
-    "href": null,
-    "target": null,
-    "y": 16737,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "status,isi"
-   },
-   {
-    "i": 52,
-    "text": "Why is the price not listed directly on the site?",
-    "href": null,
-    "target": null,
-    "y": 17068,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "isi"
-   },
-   {
-    "i": 53,
-    "text": "How long will it take?",
-    "href": null,
-    "target": null,
-    "y": 17224,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "isi"
-   },
-   {
-    "i": 54,
-    "text": "What if the system has a problem and I can't do anything?",
-    "href": null,
-    "target": null,
-    "y": 17296,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "isi"
-   },
-   {
-    "i": 55,
-    "text": "You work alone and use AI. How do I know the result is relia",
-    "href": null,
-    "target": null,
-    "y": 17452,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 56,
-    "text": "Who owns my business data and customer records?",
-    "href": null,
-    "target": null,
-    "y": 17547,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 57,
-    "text": "See all questions (14)",
-    "href": null,
-    "target": null,
-    "y": 17677,
-    "active": false,
-    "disabled": false,
-    "sec": "faq",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 58,
-    "text": "aldyalfarisy24@gmail.com",
-    "href": "mailto:aldyalfarisy24@gmail.com",
-    "target": null,
-    "y": 18181,
-    "active": false,
-    "disabled": false,
     "sec": "pesan",
-    "hasil": "mailto/tel"
-   },
-   {
-    "i": 59,
-    "text": "Shops and minimarkets",
-    "href": null,
-    "target": null,
-    "y": 18479,
-    "active": false,
-    "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 60,
-    "text": "Cafes and restaurants",
-    "href": null,
-    "target": null,
-    "y": 18539,
-    "active": false,
-    "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 61,
-    "text": "Clinics and salons",
-    "href": null,
-    "target": null,
-    "y": 18600,
-    "active": false,
-    "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 62,
-    "text": "Distributors and wholesalers",
-    "href": null,
-    "target": null,
-    "y": 18660,
-    "active": false,
-    "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 63,
-    "text": "Schools and courses",
-    "href": null,
-    "target": null,
-    "y": 18721,
-    "active": false,
-    "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 64,
-    "text": "Brands and online stores",
-    "href": null,
-    "target": null,
-    "y": 18781,
-    "active": false,
-    "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 65,
-    "text": "Other business",
-    "href": null,
-    "target": null,
-    "y": 18842,
-    "active": false,
-    "disabled": false,
-    "sec": "pesan",
-    "hasil": "gulir,isi"
-   },
-   {
-    "i": 66,
-    "text": "Aldy Alfarisy Sokara, aplikasi untuk usaha",
-    "href": "/en#main",
-    "target": null,
-    "y": 19064,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en#main,gulir"
-   },
-   {
-    "i": 67,
-    "text": "Ask on WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-footer_brand)",
-    "target": "_blank",
-    "y": 19210,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "eksternal"
-   },
-   {
-    "i": 68,
-    "text": "Live demos",
-    "href": "/en#work",
-    "target": null,
-    "y": 19316,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en#work,gulir"
-   },
-   {
-    "i": 69,
-    "text": "Capabilities",
-    "href": "/en#keahlian",
-    "target": null,
-    "y": 19370,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en#keahlian,gulir"
-   },
-   {
-    "i": 70,
-    "text": "How it works",
-    "href": "/en#process",
-    "target": null,
-    "y": 19424,
-    "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en#process,gulir"
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 71,
-    "text": "About me",
-    "href": "/en#about",
+    "text": "30 min",
+    "href": null,
     "target": null,
-    "y": 19478,
-    "active": false,
+    "y": 7294,
+    "active": true,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en#about,gulir"
+    "sec": "pesan",
+    "hasil": "status,ubah-state,isi"
    },
    {
     "i": 72,
-    "text": "Packages",
-    "href": "/en#paket",
+    "text": "1 hour",
+    "href": null,
     "target": null,
-    "y": 19532,
+    "y": 7294,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en#paket,gulir"
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
    },
    {
     "i": 73,
-    "text": "FAQ",
-    "href": "/en#faq",
+    "text": "2 hours or more",
+    "href": null,
     "target": null,
-    "y": 19586,
+    "y": 7294,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en#faq,gulir"
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
    },
    {
     "i": 74,
-    "text": "Live Systems (7)",
+    "text": "Kurang orang",
     "href": null,
     "target": null,
-    "y": 19667,
+    "y": 7353,
     "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "status,isi"
+    "disabled": true,
+    "sec": "pesan",
+    "hasil": "nonaktif"
    },
    {
     "i": 75,
-    "text": "Offline POS",
-    "href": "/en/contoh/kasir",
+    "text": "Tambah orang",
+    "href": null,
     "target": null,
-    "y": 19723,
+    "y": 7353,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en/contoh/kasir,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "isi"
    },
    {
     "i": 76,
-    "text": "Online store",
-    "href": "/en/contoh/toko-online",
+    "text": "Add this to my message",
+    "href": null,
     "target": null,
-    "y": 19777,
+    "y": 7504,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en/contoh/toko-online,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "ubah-state,isi"
    },
    {
     "i": 77,
-    "text": "Accounting",
-    "href": "/en/contoh/pembukuan",
-    "target": null,
-    "y": 19831,
+    "text": "WhatsApp directly",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-orderflow_direct)",
+    "target": "_blank",
+    "y": 7625,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en/contoh/pembukuan,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "eksternal"
    },
    {
     "i": 78,
-    "text": "HR & Payroll",
-    "href": "/en/contoh/absensi-gaji",
+    "text": "aldyalfarisy24@gmail.com",
+    "href": "mailto:aldyalfarisy24@gmail.com",
     "target": null,
-    "y": 19885,
+    "y": 7677,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en/contoh/absensi-gaji,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "mailto/tel"
    },
    {
     "i": 79,
-    "text": "Customer CRM",
-    "href": "/en/contoh/pelanggan",
+    "text": "Reset",
+    "href": null,
     "target": null,
-    "y": 19939,
+    "y": 7817,
     "active": false,
-    "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en/contoh/pelanggan,gulir,status,isi"
+    "disabled": true,
+    "sec": "pesan",
+    "hasil": "nonaktif"
    },
    {
     "i": 80,
-    "text": "Spa booking",
-    "href": "/en/contoh/booking-spa",
+    "text": "Shops and minimarkets",
+    "href": null,
     "target": null,
-    "y": 19993,
+    "y": 7884,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en/contoh/booking-spa,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "gulir,status,ubah-state,isi"
    },
    {
     "i": 81,
-    "text": "Online academy",
-    "href": "/en/contoh/kelas-online",
+    "text": "Cafes and restaurants",
+    "href": null,
     "target": null,
-    "y": 20047,
+    "y": 7884,
     "active": false,
     "disabled": false,
-    "sec": "footer",
-    "hasil": "pindah:/en/contoh/kelas-online,gulir,status,isi"
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
    },
    {
     "i": 82,
-    "text": "WhatsApp",
-    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-footer_contact)",
+    "text": "Clinics and salons",
+    "href": null,
+    "target": null,
+    "y": 7956,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 83,
+    "text": "Distributors and wholesalers",
+    "href": null,
+    "target": null,
+    "y": 7956,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 84,
+    "text": "Schools and courses",
+    "href": null,
+    "target": null,
+    "y": 8027,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 85,
+    "text": "Brands and online stores",
+    "href": null,
+    "target": null,
+    "y": 8027,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 86,
+    "text": "Other business / custom workflow",
+    "href": null,
+    "target": null,
+    "y": 8099,
+    "active": false,
+    "disabled": false,
+    "sec": "pesan",
+    "hasil": "status,ubah-state"
+   },
+   {
+    "i": 87,
+    "text": "Ask on WhatsApp",
+    "href": "https://api.whatsapp.com/send?phone=6281410538887&text=Hello%20Aldy%2C%20I%20am%20a%20business%20owner.%20I'd%20like%20to%20ask%20about%20custom%20software%20or%20a%20website%20for%20my%20business.%20(web-footer)",
     "target": "_blank",
-    "y": 20165,
+    "y": 8356,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 83,
-    "text": "Email",
+    "i": 88,
+    "text": "Live demos",
+    "href": "/en#work",
+    "target": null,
+    "y": 8440,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#work"
+   },
+   {
+    "i": 89,
+    "text": "Capabilities",
+    "href": "/en#keahlian",
+    "target": null,
+    "y": 8490,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#keahlian"
+   },
+   {
+    "i": 90,
+    "text": "How it works",
+    "href": "/en#process",
+    "target": null,
+    "y": 8540,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#process"
+   },
+   {
+    "i": 91,
+    "text": "About me",
+    "href": "/en#about",
+    "target": null,
+    "y": 8590,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#about"
+   },
+   {
+    "i": 92,
+    "text": "Packages",
+    "href": "/en#paket",
+    "target": null,
+    "y": 8640,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#paket"
+   },
+   {
+    "i": 93,
+    "text": "FAQ",
+    "href": "/en#faq",
+    "target": null,
+    "y": 8690,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "anchor-valid:#faq"
+   },
+   {
+    "i": 94,
+    "text": "Sample Systems",
+    "href": null,
+    "target": null,
+    "y": 8763,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/en#keahlian,gulir,isi"
+   },
+   {
+    "i": 95,
+    "text": "Offline POS",
+    "href": "/en/contoh/kasir",
+    "target": null,
+    "y": 8833,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/en/contoh/kasir"
+   },
+   {
+    "i": 96,
+    "text": "Online store",
+    "href": "/en/contoh/toko-online",
+    "target": null,
+    "y": 8883,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/en/contoh/toko-online"
+   },
+   {
+    "i": 97,
+    "text": "Accounting",
+    "href": "/en/contoh/pembukuan",
+    "target": null,
+    "y": 8933,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/en/contoh/pembukuan"
+   },
+   {
+    "i": 98,
+    "text": "HR & Payroll",
+    "href": "/en/contoh/absensi-gaji",
+    "target": null,
+    "y": 8983,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/en/contoh/absensi-gaji"
+   },
+   {
+    "i": 99,
+    "text": "Customer CRM",
+    "href": "/en/contoh/pelanggan",
+    "target": null,
+    "y": 9033,
+    "active": false,
+    "disabled": false,
+    "sec": "footer",
+    "hasil": "pindah:/en/contoh/pelanggan"
+   },
+   {
+    "i": 100,
+    "text": "aldyalfarisy24@gmail.com",
     "href": "mailto:aldyalfarisy24@gmail.com",
     "target": null,
-    "y": 20219,
+    "y": 8862,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "mailto/tel"
    },
    {
-    "i": 84,
+    "i": 101,
     "text": "GitHub",
     "href": "https://github.com/aldyalfarisy",
     "target": "_blank",
-    "y": 20273,
+    "y": 8912,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 85,
+    "i": 102,
     "text": "LinkedIn",
     "href": "https://www.linkedin.com/in/aldyalfarisy/",
     "target": "_blank",
-    "y": 20327,
+    "y": 8962,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 86,
+    "i": 103,
     "text": "YouTube",
     "href": "https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w",
     "target": "_blank",
-    "y": 20381,
+    "y": 9012,
     "active": false,
     "disabled": false,
     "sec": "footer",
     "hasil": "eksternal"
    },
    {
-    "i": 87,
+    "i": 104,
     "text": "ID",
     "href": null,
     "target": null,
-    "y": 20546,
+    "y": 9130,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "pindah:/,gulir,isi"
+    "hasil": "pindah:/en/contoh/pelanggan,gulir,status,geser,ubah-state,isi"
    },
    {
-    "i": 88,
+    "i": 105,
     "text": "EN",
     "href": null,
     "target": null,
-    "y": 20546,
+    "y": 9130,
     "active": true,
     "disabled": false,
     "sec": "footer",
-    "hasil": "TIDAK-ADA-REAKSI"
+    "hasil": "tidak-ditemukan"
    },
    {
-    "i": 89,
+    "i": 106,
     "text": "Back to top",
     "href": null,
     "target": null,
-    "y": 20609,
+    "y": 9130,
     "active": false,
     "disabled": false,
     "sec": "footer",
-    "hasil": "gulir"
+    "hasil": "tidak-ditemukan"
    }
   ]
  }

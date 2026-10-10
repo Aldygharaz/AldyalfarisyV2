@@ -6,330 +6,69 @@ import LanguageToggle from '../components/LanguageToggle';
 import { Link, pergiKeBagian } from '../lib/router';
 import { DEMOS } from '../lib/demos';
 import { EMAIL } from '../lib/kontak';
+import { useTataLetak } from '../hooks/useTataLetak';
+import styles from './Footer.module.css';
 
 const SOCIAL_LINKS = [
-  {
-    name: 'GitHub',
-    url: 'https://github.com/aldyalfarisy',
-  },
-  {
-    name: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/aldyalfarisy/',
-  },
-  {
-    name: 'YouTube',
-    url: 'https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w',
-  },
+  { name: 'GitHub', url: 'https://github.com/aldyalfarisy' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/aldyalfarisy/' },
+  { name: 'YouTube', url: 'https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w' },
 ];
 
 export default function Footer() {
   const { locale } = useLocale();
+  const isEn = locale === 'en';
   const footer = content[locale].footer;
+  const tataLetak = useTataLetak();
+  const isDesktop = tataLetak === 'desktop';
 
   const menuItems = [
-    { id: 'work', label: locale === 'en' ? 'Live demos' : 'Contoh sistem' },
-    { id: 'keahlian', label: locale === 'en' ? 'Capabilities' : 'Keahlian' },
-    { id: 'process', label: locale === 'en' ? 'How it works' : 'Cara kerja' },
-    { id: 'about', label: locale === 'en' ? 'About me' : 'Tentang saya' },
-    { id: 'paket', label: locale === 'en' ? 'Packages' : 'Paket' },
-    { id: 'faq', label: locale === 'en' ? 'FAQ' : 'Tanya jawab' },
+    { id: 'work', label: isEn ? 'Live demos' : 'Contoh sistem' },
+    { id: 'keahlian', label: isEn ? 'Capabilities' : 'Keahlian' },
+    { id: 'process', label: isEn ? 'How it works' : 'Cara kerja' },
+    { id: 'about', label: isEn ? 'About me' : 'Tentang saya' },
+    { id: 'paket', label: isEn ? 'Packages' : 'Paket' },
+    { id: 'faq', label: isEn ? 'FAQ' : 'Tanya jawab' },
   ];
 
   return (
-    <Section tone="malam" as="footer" id="footer" className="footer-section">
-      <style>{`
-        .footer-section {
-          background: #070F24;
-          border-top: 1px solid rgba(255, 255, 255, 0.08);
-          color: #AFC0DF;
-        }
-
-        .footer-grid-12 {
-          display: grid;
-          grid-template-columns: repeat(12, minmax(0, 1fr));
-          gap: 24px;
-        }
-
-        .footer-col-brand {
-          grid-column: span 12;
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 16px;
-        }
-
-        .footer-brand-header {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          min-height: 44px;
-          text-decoration: none;
-          color: #ffffff;
-        }
-
-        .footer-mark {
-          width: 36px;
-          height: 36px;
-          border-radius: 10px;
-          background: #ffffff;
-          display: grid;
-          place-items: center;
-          flex-shrink: 0;
-        }
-
-        .footer-brand-title {
-          font-family: var(--font-display);
-          font-size: 19px;
-          font-weight: 600;
-          line-height: 1.1;
-          color: #ffffff;
-          margin: 0;
-        }
-
-        .footer-brand-sub {
-          font-size: 13.5px;
-          color: #AFC0DF;
-          margin: 2px 0 0;
-        }
-
-        .footer-desc {
-          font-size: 14.5px;
-          line-height: 1.6;
-          color: #AFC0DF;
-          max-width: 38ch;
-          margin: 0;
-        }
-
-        .footer-wa-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          min-height: 44px;
-          padding: 10px 18px;
-          border-radius: 8px;
-          background: #2563EB;
-          color: #ffffff;
-          font-size: 14px;
-          font-weight: 600;
-          text-decoration: none;
-          transition: background 0.2s ease, transform 0.15s ease;
-        }
-
-        .footer-wa-btn:hover {
-          background: #1D4ED8;
-          transform: translateY(-1px);
-        }
-
-        .footer-col-title {
-          font-size: 14px;
-          font-weight: 600;
-          color: #ffffff;
-          margin: 0 0 16px;
-          text-transform: none;
-          letter-spacing: 0;
-        }
-
-        .footer-links-col {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        .footer-link {
-          font-size: 14.5px;
-          color: rgba(255, 255, 255, 0.72);
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          min-height: 44px;
-          line-height: 24px;
-          white-space: nowrap;
-          transition: color 0.18s ease;
-        }
-
-        .footer-social-link {
-          min-height: 44px;
-          line-height: 24px;
-          white-space: nowrap;
-        }
-
-        .footer-link:hover {
-          color: #ffffff;
-        }
-
-        /* Mobile two-column for menu and contact */
-        .footer-mobile-row {
-          display: contents;
-        }
-
-        .footer-col-menu {
-          grid-column: span 6;
-        }
-
-        .footer-col-contact {
-          grid-column: span 6;
-        }
-
-        .footer-col-demos {
-          grid-column: span 12;
-        }
-
-        .footer-demos-details {
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 10px;
-          padding: 12px 16px;
-          background: rgba(255, 255, 255, 0.02);
-        }
-
-        .footer-demos-summary {
-          cursor: pointer;
-          font-size: 14px;
-          font-weight: 600;
-          color: #ffffff;
-          user-select: none;
-          min-height: 44px;
-          display: flex;
-          align-items: center;
-        }
-
-        .footer-desktop-title {
-          display: none;
-        }
-
-        .footer-demos-list {
-          margin-top: 12px;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        /* Desktop Breakpoints (FT1) */
-        @media (min-width: 1024px) {
-          .footer-col-brand {
-            grid-column: span 5;
-          }
-          .footer-col-menu {
-            grid-column: span 2;
-          }
-          .footer-col-demos {
-            grid-column: span 3;
-          }
-          .footer-col-contact {
-            grid-column: span 2;
-          }
-
-          .footer-demos-details {
-            border: none;
-            padding: 0;
-            background: transparent;
-          }
-
-          .footer-demos-summary {
-            display: none;
-          }
-
-          .footer-desktop-title {
-            display: block;
-          }
-
-          .footer-demos-list {
-            margin-top: 0;
-          }
-        }
-
-        .footer-bottom {
-          margin-top: 56px;
-          padding-top: 24px;
-          border-top: 1px solid rgba(255, 255, 255, 0.08);
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 16px;
-          font-size: 13.5px;
-          color: #8A9BBF;
-        }
-
-        @media (min-width: 768px) {
-          .footer-bottom {
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-          }
-        }
-
-        .footer-back-to-top {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          background: transparent;
-          border: none;
-          color: #AFC0DF;
-          font-size: 13.5px;
-          font-weight: 500;
-          cursor: pointer;
-          min-height: 44px;
-          padding: 8px 12px;
-          transition: color 0.18s ease;
-        }
-
-        .footer-back-to-top:hover {
-          color: #ffffff;
-        }
-      `}</style>
-
+    <Section tone="malam" as="footer" id="footer" data-snap="true" className={styles.footerSection}>
       <Container>
-        <div className="footer-grid-12">
-          {/* Kolom 1-5: Brand & Keterangan */}
-          <div className="footer-col-brand">
-            <a
-              href={locale === 'en' ? '/en#main' : '/#main'}
-              className="footer-brand-header"
-              onClick={(e) => {
-                e.preventDefault();
-                pergiKeBagian('main', locale);
-              }}
-            >
-              <div className="footer-mark" aria-hidden="true">
-                <svg width="20" height="20" viewBox="40 40 100 100">
-                  <path
-                    d="M116 60C116 60 71 60 71 77C71 90 100 80 100 91C100 110 63 110 63 110"
-                    stroke="#070F24"
-                    strokeWidth="16"
-                    strokeLinecap="square"
-                    fill="none"
-                  />
+        <div className={styles.footerGrid}>
+          {/* Kolom 1: Merek Aldy Alfarisy */}
+          <div className={styles.colBrand}>
+            <div className={styles.brandHeader}>
+              <span className={styles.brandMark}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" fill="#0F172A" />
                 </svg>
-              </div>
+              </span>
               <div>
-                <p className="footer-brand-title">Aldy Alfarisy</p>
-                <p className="footer-brand-sub">Sokara, aplikasi untuk usaha</p>
+                <p className={styles.brandTitle}>Aldy Alfarisy</p>
               </div>
-            </a>
-            <p className="footer-desc">
-              {locale === 'en'
-                ? 'I build apps and websites tailored to how your business actually runs. Bandung, Indonesia.'
-                : 'Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda. Bandung, Indonesia.'}
+            </div>
+
+            <p className={styles.brandDesc}>
+              {isEn
+                ? 'Builder of resilient apps & websites for businesses. Bandung, Indonesia.'
+                : 'Pembuat aplikasi dan website untuk usaha yang siap pakai di lapangan. Bandung.'}
             </p>
-            <TombolWA
-              asLink
-              sumber="footer_brand"
-              className="footer-wa-btn"
-            >
-              <MessageCircle size={16} />
-              <span>{locale === 'en' ? 'Ask on WhatsApp' : 'Tanya di WhatsApp'}</span>
+
+            <TombolWA sumber="footer" className={styles.btnWa}>
+              <MessageCircle size={14} />
+              <span>{isEn ? 'Ask on WhatsApp' : 'Tanya di WhatsApp'}</span>
             </TombolWA>
           </div>
 
-          {/* Kolom 6-7: Menu */}
-          <div className="footer-col-menu">
-            <p className="footer-col-title">{footer.navLabel || 'Menu'}</p>
-            <nav className="footer-links-col" aria-label="Footer Navigation">
+          {/* Kolom 2: Menu Navigasi */}
+          <div>
+            <h3 className={styles.colTitle}>{footer.navLabel || (isEn ? 'Menu' : 'Menu')}</h3>
+            <div className={styles.linksList}>
               {menuItems.map((item) => (
                 <a
                   key={item.id}
-                  href={locale === 'en' ? `/en#${item.id}` : `/#${item.id}`}
-                  className="footer-link"
+                  href={isEn ? `/en#${item.id}` : `/#${item.id}`}
+                  className={styles.linkItem}
                   onClick={(e) => {
                     e.preventDefault();
                     pergiKeBagian(item.id, locale);
@@ -338,60 +77,47 @@ export default function Footer() {
                   {item.label}
                 </a>
               ))}
-            </nav>
+            </div>
           </div>
 
-          {/* Kolom 8-10: Contoh sistem (R5: Satu daftar saja) */}
-          <div className="footer-col-demos">
-            <details className="footer-demos-details" open>
-              <summary className="footer-demos-summary">
-                {locale === 'en' ? 'Live Systems (7)' : 'Contoh sistem (7)'}
-              </summary>
-              <p className="footer-col-title footer-desktop-title" style={{ margin: '0 0 16px' }}>
-                {locale === 'en' ? 'Live Systems' : 'Contoh sistem'}
-              </p>
-              <div className="footer-demos-list">
-                {DEMOS.map((demo) => (
+          {/* Kolom 3: Contoh Sistem */}
+          <div>
+            <details className={styles.demosDetails} open={isDesktop}>
+              <summary className={styles.demosSummary}>{isEn ? 'Sample Systems' : 'Contoh Sistem'}</summary>
+              <h3 className={`${styles.colTitle} footer-desktop-title`}>{isEn ? 'Sample Systems' : 'Contoh Sistem'}</h3>
+              <div className={styles.linksList} style={{ marginTop: '8px' }}>
+                {DEMOS.slice(0, 5).map((d) => (
                   <Link
-                    key={demo.id}
-                    href={locale === 'en' ? `/en/contoh/${demo.slug}` : `/contoh/${demo.slug}`}
-                    className="footer-link"
+                    key={d.id}
+                    href={isEn ? `/en/contoh/${d.slug}` : `/contoh/${d.slug}`}
+                    className={styles.linkItem}
                   >
-                    {demo.name[locale]}
+                    <span>{d.name[locale]}</span>
+                    <ArrowUpRight size={11} style={{ opacity: 0.6 }} />
                   </Link>
                 ))}
               </div>
             </details>
           </div>
 
-          {/* Kolom 11-12: Kontak */}
-          <div className="footer-col-contact">
-            <p className="footer-col-title">{locale === 'en' ? 'Contact' : 'Kontak'}</p>
-            <div className="footer-links-col">
-              <TombolWA
-                asLink
-                sumber="footer_contact"
-                className="footer-link"
-              >
-                WhatsApp
-              </TombolWA>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="footer-link"
-              >
-                Email
+          {/* Kolom 4: Kontak & Sosial */}
+          <div>
+            <h3 className={styles.colTitle}>{isEn ? 'Contact' : 'Kontak'}</h3>
+            <div className={styles.linksList}>
+              <a href={`mailto:${EMAIL}`} className={styles.linkItem}>
+                {EMAIL}
               </a>
-              <div className="footer-social" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {SOCIAL_LINKS.map((soc) => (
+              <div className="footer-social" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                {SOCIAL_LINKS.map((s) => (
                   <a
-                    key={soc.name}
-                    href={soc.url}
+                    key={s.name}
+                    href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="footer-link footer-social-link"
+                    className={styles.linkItem}
                   >
-                    <span>{soc.name}</span>
-                    <ArrowUpRight size={13} style={{ opacity: 0.7 }} />
+                    <span>{s.name}</span>
+                    <ArrowUpRight size={11} style={{ opacity: 0.6 }} />
                   </a>
                 ))}
               </div>
@@ -399,33 +125,22 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Baris Bawah: Hak Cipta, Toggle Bahasa, Kembali ke Atas */}
-        <div className="footer-bottom">
-          <p style={{ margin: 0 }}>© 2026 Aldy Alfarisy. Sokara.</p>
-          <LanguageToggle />
-          <button
-            type="button"
-            className="footer-back-to-top"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          >
-            <span>{locale === 'en' ? 'Back to top' : 'Kembali ke atas'}</span>
-            <ArrowUp size={14} />
-          </button>
+        {/* Baris Bawah Tipis */}
+        <div className={styles.footerBottom}>
+          <span>{footer.copyright}</span>
+          <div className={styles.footerBottomLinks}>
+            <LanguageToggle />
+            <button
+              type="button"
+              className={styles.btnBackToTop}
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            >
+              <span>{isEn ? 'Back to top' : 'Kembali ke atas'}</span>
+              <ArrowUp size={12} />
+            </button>
+          </div>
         </div>
       </Container>
-
-      <style>{`
-        @media (max-width: 1023px) {
-          .footer-desktop-only {
-            display: none !important;
-          }
-        }
-        @media (min-width: 1024px) {
-          .footer-mobile-details {
-            display: none !important;
-          }
-        }
-      `}</style>
     </Section>
   );
 }

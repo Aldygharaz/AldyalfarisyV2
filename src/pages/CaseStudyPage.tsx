@@ -193,7 +193,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 <BrowserFrame
                   id={caseData.id}
                   domain={caseData.domain}
-                  poster={caseData.poster}
+                  poster={caseData.poster800 || caseData.poster}
                   videoWebm={caseData.videoWebm}
                   videoMp4={caseData.videoMp4}
                   isActive={true}
@@ -208,7 +208,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
         </Section>
 
         {/* CERITA: SITUASI, YANG DIBUAT, HASIL */}
-        <Section tone="putih" style={{ padding: 'var(--ruang-bagian, 96px) 0' }}>
+        <Section tone="putih" style={{ padding: 'max(76px, var(--ruang-bagian, 96px)) 0' }}>
           <Container>
             <div className="case-study-grid">
               {/* Kolom Kiri: 8 Kolom Pembahasan */}
@@ -437,7 +437,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
 
         {/* CONTOH SISTEM TERKAIT */}
         {relatedDemos.length > 0 && (
-          <Section tone="kertas" style={{ padding: 'var(--ruang-bagian, 96px) 0', borderTop: '1px solid var(--garis)' }}>
+          <Section tone="kertas" style={{ padding: 'max(76px, var(--ruang-bagian, 96px)) 0', borderTop: '1px solid var(--garis)' }}>
             <Container>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 24px' }}>
                 {isEn ? 'Other Systems You Might Explore' : 'Contoh sistem lain yang mirip'}

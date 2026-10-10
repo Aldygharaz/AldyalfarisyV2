@@ -43,6 +43,14 @@ const template = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf-8');
 const serverEntryUrl = pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href;
 const { render } = await import(serverEntryUrl);
 
+const assetFiles = fs.readdirSync(path.join(root, 'dist/assets'));
+const jostFont = assetFiles.find((f) => f.startsWith('jost-latin-wght-normal-') && f.endsWith('.woff2'));
+const interFont = assetFiles.find((f) => f.startsWith('inter-latin-wght-normal-') && f.endsWith('.woff2'));
+const fontPreloads = [
+  jostFont ? `<link rel="preload" href="/assets/${jostFont}" as="font" type="font/woff2" crossorigin>` : '',
+  interFont ? `<link rel="preload" href="/assets/${interFont}" as="font" type="font/woff2" crossorigin>` : '',
+].filter(Boolean).join('\n');
+
 for (const url of ROUTES) {
   const isEn = url === '/en' || url.startsWith('/en/');
   const rendered = render(url, isEn ? 'en' : 'id');
@@ -58,8 +66,9 @@ for (const url of ROUTES) {
   let hoistedLinks = '';
   const matchLinks = rootHtml.match(/^(<link [^>]+>)+/);
   if (matchLinks) {
-    hoistedLinks = matchLinks[0];
-    rootHtml = rootHtml.slice(hoistedLinks.length);
+    const rawLinks = matchLinks[0].match(/<link [^>]+>/g) || [];
+    hoistedLinks = rawLinks.filter((l) => l.includes('fetchPriority="high"') || l.includes('utama-800') || l.includes('rel="canonical"') || l.includes('rel="stylesheet"')).join('\n');
+    rootHtml = rootHtml.slice(matchLinks[0].length);
   }
 
   // Sisipkan konten SSR ke dalam #root
@@ -85,7 +94,7 @@ for (const url of ROUTES) {
     }
 
     // Sisipkan metadata dan link hoisted baru sebelum </head>
-    const headInjection = [hoistedLinks, rendered.head].filter(Boolean).join('\n');
+    const headInjection = [fontPreloads, hoistedLinks, rendered.head].filter(Boolean).join('\n');
     pageHtml = pageHtml.replace('</head>', `${headInjection}\n</head>`);
   }
 
@@ -119,11 +128,18 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${ROUTES.map((r) => {
   const loc = `https://www.aldyalfarisy.my.id${r === '/' ? '' : r}`;
+  const slug = r.replace(/^\/(en\/)?contoh\//, '');
+  const isCaseStudy = r.includes('/contoh/');
+  const locId = isCaseStudy ? `https://www.aldyalfarisy.my.id/contoh/${slug}` : 'https://www.aldyalfarisy.my.id';
+  const locEn = isCaseStudy ? `https://www.aldyalfarisy.my.id/en/contoh/${slug}` : 'https://www.aldyalfarisy.my.id/en';
   return `  <url>
     <loc>${loc}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${r === '/' ? '1.0' : r.startsWith('/contoh') ? '0.8' : '0.6'}</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="${locId}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${locEn}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${locId}" />
   </url>`;
 }).join('\n')}
 </urlset>`;

@@ -4,15 +4,17 @@ import { useLocale } from '../context/LocaleContext';
 import { useSegment } from '../context/SegmentContext';
 import { track } from '../lib/analytics';
 import { TombolWA } from '../ui/TombolWA';
+import { useTataLetak } from '../hooks/useTataLetak';
 
 /**
- * Bilah bawah WhatsApp melayang khusus < 1024px (V39 & B8).
+ * Bilah bawah WhatsApp melayang khusus HP dan tablet (Putaran 9 A1).
  * Setinggi 56px berisi "Tanya di WhatsApp" dengan padding aman pada body.
  * Muncul setelah hero, sembunyi saat bagian Mulai atau footer terlihat.
  */
 export default function FloatingWhatsApp() {
   const { locale } = useLocale();
   const { segment } = useSegment();
+  const tataLetak = useTataLetak();
   const [pastHero, setPastHero] = useState(false);
   const [inMulaiSection, setInMulaiSection] = useState(false);
   const [overlayOpen, setOverlayOpen] = useState(false);
@@ -82,11 +84,11 @@ export default function FloatingWhatsApp() {
     return () => observer.disconnect();
   }, []);
 
-  const visible = pastHero && !inMulaiSection && !overlayOpen;
+  const visible = tataLetak !== 'desktop' && pastHero && !inMulaiSection && !overlayOpen;
 
   // Sinkronkan padding-bottom body dengan visibilitas bilah melayang (V39)
   useEffect(() => {
-    if (visible && window.innerWidth < 1024) {
+    if (visible) {
       document.body.classList.add('has-floating-wa');
     } else {
       document.body.classList.remove('has-floating-wa');
@@ -96,18 +98,21 @@ export default function FloatingWhatsApp() {
     };
   }, [visible]);
 
+  if (tataLetak === 'desktop' || !visible) return null;
+
   const label = locale === 'en' ? 'Ask on WhatsApp' : 'Tanya di WhatsApp';
 
   return (
-    <TombolWA
-      asLink
-      sumber="floating"
-      className={`floating-wa ${visible ? 'is-visible' : ''}`}
-      ariaLabel={label}
-      onClick={() => track('wa_click', { location: 'floating', segment: segment ?? 'none' })}
-    >
-      <MessageCircle size={20} aria-hidden="true" />
-      <span>{label}</span>
-    </TombolWA>
+    <div data-bilah-wa className={`floating-wa ${visible ? 'is-visible' : ''}`}>
+      <TombolWA
+        asLink
+        sumber="floating"
+        ariaLabel={label}
+        onClick={() => track('wa_click', { location: 'floating', segment: segment ?? 'none' })}
+      >
+        <MessageCircle size={20} aria-hidden="true" />
+        <span>{label}</span>
+      </TombolWA>
+    </div>
   );
 }

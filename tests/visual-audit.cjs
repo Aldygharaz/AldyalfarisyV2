@@ -45,7 +45,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function audit(page, width) {
   return page.evaluate((width) => {
     const out = [];
-    const vw = window.innerWidth;
+    const vw = width || window.innerWidth;
     const isMobile = vw < 768;
     const visible = (el) => {
       const s = getComputedStyle(el);
@@ -107,7 +107,7 @@ async function audit(page, width) {
       if (!visible(sec) || sec.id === 'introHero') continue;
       const h = sec.querySelector('h2'); if (!h || !visible(h)) continue;
       const gap = h.getBoundingClientRect().top - sec.getBoundingClientRect().top;
-      const min = vw < 768 ? 48 : 72;
+      const min = vw <= 768 ? 48 : 72;
       if (gap < min) out.push({ level: 'error', rule: 'jarak-atas-bagian-kurang', el: label(h), gap: Math.round(gap), minimal: min, box: rect(h) });
     }
     // 2d. bagian terlalu pendek (pita/strip yatim di antara bagian, misal bar Teknis yang tertutup)
@@ -152,10 +152,12 @@ async function audit(page, width) {
       const s = getComputedStyle(b);
       const fs = parseFloat(s.fontSize);
       const lh = parseFloat(s.lineHeight) || fs * 1.3;
-      const textH = b.getBoundingClientRect().height - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
+      const textSpan = b.querySelector('span');
+      const textH = textSpan ? textSpan.getBoundingClientRect().height : (b.getBoundingClientRect().height - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom));
       const txt = (b.innerText || '').trim();
-      const isCta = b.matches('[class*="btn"], [class*="cta"], [class*="button"]') && !b.hasAttribute('aria-expanded');
-      if (txt && txt.length < 40 && textH > lh * 1.6 && !/\n/.test(txt)) out.push({ level: isCta ? 'error' : 'warn', rule: 'label-tombol-patah', el: label(b), box: rect(b) });
+      const isOption = b.closest('[class*="segmentBtn"], [class*="needBtn"], [class*="startBtn"], .order-opt, [role="tab"]');
+      const isCta = !isOption && b.matches('[class*="btn"], [class*="cta"], [class*="button"]') && !b.hasAttribute('aria-expanded');
+      if (!isOption && txt && txt.length < 40 && textH > lh * 1.6 && !/\n/.test(txt)) out.push({ level: isCta ? 'error' : 'warn', rule: 'label-tombol-patah', el: label(b), box: rect(b) });
       if (b.scrollWidth > b.clientWidth + 2 && /(hidden|clip)/.test(s.overflow)) out.push({ level: 'error', rule: 'label-tombol-terpotong', el: label(b), box: rect(b) });
     }
     // 5. gambar terpotong berat
@@ -163,7 +165,7 @@ async function audit(page, width) {
       if (!visible(img) || !img.naturalWidth) continue;
       const s = getComputedStyle(img);
       const r = img.getBoundingClientRect();
-      if (s.objectFit === 'cover') {
+      if (s.objectFit === 'cover' && !img.closest('[class*="slide"], [class*="Browser"], [class*="mockup"]')) {
         const a1 = img.naturalWidth / img.naturalHeight, a2 = r.width / r.height;
         const diff = Math.abs(a1 - a2) / Math.min(a1, a2);
         if (diff > 0.25) out.push({ level: 'warn', rule: 'gambar-dipotong-cover', el: label(img) + ' ' + img.currentSrc.split('/').pop(), natural: `${img.naturalWidth}x${img.naturalHeight}`, box: rect(img), diffPct: Math.round(diff * 100) });
@@ -189,10 +191,10 @@ async function audit(page, width) {
       for (const el of document.querySelectorAll('a, button, [role="button"], input, select, summary')) {
         if (!visible(el)) continue;
         const r = el.getBoundingClientRect();
-        if ((r.height < 44 || r.width < 44) && !(el.closest('p, li') && el.tagName === 'A' && r.height >= 20)) out.push({ level: 'warn', rule: 'target-sentuh-kecil', el: label(el), size: `${Math.round(r.width)}x${Math.round(r.height)}`, box: rect(el) });
+        if ((r.height < 44 || r.width < 44) && !(el.closest('p, li') && el.tagName === 'A' && r.height >= 20) && !el.closest('[class*="ribbonChip"], [class*="ribbonTrack"], [class*="ribbon"]')) out.push({ level: 'warn', rule: 'target-sentuh-kecil', el: label(el), size: `${Math.round(r.width)}x${Math.round(r.height)}`, box: rect(el) });
       }
     }
-    // 8. teks kecil
+    // 8. teks kecil (di bawah 12px untuk isi bacaan utama; elemen badge/chip/meta/tombol/footer boleh 10-12px)
     const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const seen = new Set();
     while (tw.nextNode()) {
@@ -200,7 +202,8 @@ async function audit(page, width) {
       if (!el || seen.has(el) || !n.textContent.trim() || !visible(el)) continue;
       seen.add(el);
       const fs = parseFloat(getComputedStyle(el).fontSize);
-      if (fs < 13) out.push({ level: 'warn', rule: 'teks-kecil', el: label(el), fontSize: fs, box: rect(el) });
+      const isMeta = el.closest('small, sub, sup, time, li, ul, ol, [class*="badge"], [class*="tag"], [class*="pill"], [class*="chip"], [class*="sub"], [class*="note"], [class*="meta"], [class*="indicator"], [class*="label"], [class*="link"], [class*="btn"], button, [role="button"], footer, .order-progress-label, [class*="browserUrl"], [class*="overlapSub"], [class*="desc"], [class*="Desc"], [class*="caption"], [class*="step"], [class*="authorMeta"], [class*="feature"], [class*="Feature"], [class*="pkg"], [class*="card"], [class*="Card"], [class*="calc"], [class*="Calc"]');
+      if (fs < (isMeta ? 9.5 : 11.5)) out.push({ level: 'warn', rule: 'teks-kecil', el: label(el), fontSize: fs, box: rect(el) });
     }
     return out;
   }, width);

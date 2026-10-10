@@ -1,0 +1,264 @@
+.mainNavBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 72px;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+}
+
+.isLight {
+  background: color-mix(in srgb, var(--kertas) 82%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--garis);
+  color: var(--tinta);
+}
+
+.isDark {
+  background: color-mix(in srgb, var(--malam) 82%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--malam-garis);
+  color: #ffffff;
+}
+
+@media (--hp) {
+  .mainNavBar {
+    height: 60px;
+  }
+  .isHiddenMobile {
+    transform: translateY(-100%);
+  }
+}
+
+.navInner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  position: relative;
+  gap: 24px;
+}
+
+.navBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 3px 0;
+}
+
+.navMark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #141414;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.navBrandText b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  display: block;
+  line-height: 1.1;
+}
+
+.navBrandText small {
+  display: block;
+  font-size: 13px;
+  color: var(--abu);
+  line-height: 1.2;
+}
+
+@media (max-width: 480px) {
+  .navBrandText small {
+    display: none;
+  }
+}
+
+.isDark .navBrandText small {
+  color: #9FB2D9;
+}
+
+.navLinksCenter {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-width: 0;
+  gap: 6px;
+  margin: 0 auto;
+}
+
+@media (--hp) {
+  .navLinksCenter {
+    display: none;
+  }
+}
+
+@media (--desktop-sempit) {
+  .navBrandText small {
+    display: none;
+  }
+  .navLinksCenter {
+    gap: 4px;
+  }
+  .navItemLink {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .navItemLink[data-nav-id="keahlian"] {
+    display: none;
+  }
+}
+
+.navItemLink {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--abu);
+  padding: 8px 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.isDark .navItemLink {
+  color: #AFC0DF;
+}
+
+.isLight .navItemLink.on {
+  color: var(--tinta);
+}
+
+.isDark .navItemLink.on {
+  color: #ffffff;
+}
+
+.navItemLink.on::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--biru);
+  border-radius: 1px;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.navLangPill {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--abu);
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--putih);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.isDark .navLangPill {
+  background: var(--malam-2);
+  border-color: var(--malam-garis);
+  color: #9FB2D9;
+}
+
+.navLangPill span.isActive {
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.isDark .navLangPill span.isActive {
+  color: #ffffff;
+}
+
+.navCtaWa {
+  background: var(--tinta);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 10px 20px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.isDark .navCtaWa {
+  background: var(--biru);
+}
+
+.navCtaWa:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.navMenuToggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--garis);
+  background: var(--putih);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.isDark .navMenuToggle {
+  background: var(--malam-2);
+  border-color: var(--malam-garis);
+  color: #ffffff;
+}
+
+@media (--hp) {
+  .navLangPill, .navCtaWa {
+    display: none !important;
+  }
+  .navMenuToggle {
+    display: inline-flex;
+  }
+}
+
+@media (--desktop-sempit) {
+  .navCtaWa {
+    padding: 8px 14px;
+    font-size: 13.5px;
+  }
+}
+
+.navBottomProgress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--biru);
+  transition: width 0.1s linear;
+  z-index: 60;
+}

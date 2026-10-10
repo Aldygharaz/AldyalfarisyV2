@@ -1,0 +1,437 @@
+.etalaseSection {
+  background: var(--malam, #0B1528);
+  color: #ffffff;
+  overflow: hidden;
+  position: relative;
+  outline: none;
+  box-sizing: border-box;
+  padding-top: var(--ruang-bagian);
+  padding-bottom: var(--ruang-bagian);
+}
+
+.etalaseSection::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 60%;
+  background: radial-gradient(60% 70% at 50% 100%, rgba(29, 78, 216, 0.35), transparent 70%);
+  pointer-events: none;
+}
+
+@media (--desktop) {
+  .etalaseSection {
+    min-height: calc(100svh - var(--tinggi-nav));
+    max-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(20px, 3svh, 40px);
+    padding-bottom: clamp(20px, 3svh, 40px);
+  }
+}
+
+@media (--desktop-pendek) {
+  .etalaseSection {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: var(--ruang-judul-isi);
+}
+
+.titleCol {
+  flex: 1;
+  min-width: 280px;
+}
+
+.titleCol h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--judul-h2);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.titleCol p {
+  color: #AFC0DF;
+  margin-top: 8px;
+  font-size: clamp(14px, 1.6svh, 16px);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.controlsCol {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Dropdown Filter Usaha */
+.selectFilterWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.selectFilter {
+  appearance: none;
+  background: #132347;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 8px 36px 8px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.selectFilter:hover,
+.selectFilter:focus {
+  border-color: #3B82F6;
+  background: #1B2F5E;
+}
+
+.selectChevron {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  color: #AFC0DF;
+}
+
+/* Tombol Mode Teknis </> */
+.btnTechToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #132347;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #AFC0DF;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnTechToggle:hover {
+  color: #ffffff;
+  border-color: #3B82F6;
+}
+
+.btnTechToggleActive {
+  background: #2563EB;
+  border-color: #3B82F6;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.5);
+}
+
+/* Grid Desktop: 4 kolom Kiri vs 8 kolom Kanan */
+.stageGrid {
+  display: none;
+}
+
+@media (--desktop) {
+  .stageGrid {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: clamp(24px, 3.5vw, 48px);
+    align-items: stretch;
+  }
+}
+
+/* Kolom Kiri: Daftar 7 Sistem */
+.systemList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(15, 30, 67, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.systemRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #AFC0DF;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  position: relative;
+  outline: none;
+  user-select: none;
+}
+
+.systemRow:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.systemRowActive {
+  background: #182B57;
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.systemRowDimmed {
+  opacity: 0.38;
+}
+
+.systemRowIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #AFC0DF;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.systemRowActive .systemRowIcon {
+  background: #2563EB;
+  color: #ffffff;
+}
+
+.systemRowInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.systemRowName {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.systemRowRole {
+  font-size: 12px;
+  color: #8CA3CF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  margin-top: 1px;
+}
+
+@media (--desktop-pendek) {
+  .systemRow {
+    padding: 7px 10px;
+  }
+  .systemRowRole {
+    display: none;
+  }
+}
+
+/* Kolom Kanan: Panggung Pameran */
+.stageCanvas {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.frameWrap {
+  width: 100%;
+  max-height: var(--tinggi-bingkai);
+  position: relative;
+}
+
+.projectInfoBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #112044;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+}
+
+.infoDetails {
+  flex: 1;
+  min-width: 280px;
+}
+
+.infoTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.metricsRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #AFC0DF;
+}
+
+.metricItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.metricItem b {
+  color: #38BDF8;
+}
+
+.actionButtonGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.btnPrimaryDemo {
+  background: #2563EB;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  min-height: 40px;
+}
+
+.btnPrimaryDemo:hover {
+  background: #1D4ED8;
+  transform: translateY(-1px);
+}
+
+.btnCaseStudy {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #AFC0DF;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  min-height: 40px;
+}
+
+.btnCaseStudy:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Versi HP: Carousel Horizontal Sederhana */
+.mobileContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (--desktop) {
+  .mobileContainer {
+    display: none;
+  }
+}
+
+.mobileTrack {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 12px;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.mobileCard {
+  flex: 0 0 calc(100vw - 44px);
+  max-width: 380px;
+  scroll-snap-align: center;
+  background: #112044;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobileCardTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.mobileCardMetrics {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #AFC0DF;
+}
+
+.mobileDotsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mobileDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  padding: 12px 6px;
+  background-clip: content-box;
+  box-sizing: content-box;
+  cursor: pointer;
+}
+
+.mobileDotActive {
+  background: #3B82F6;
+  width: 20px;
+  border-radius: 999px;
+  background-clip: content-box;
+}

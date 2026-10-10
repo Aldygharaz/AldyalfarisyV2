@@ -10,7 +10,6 @@ import { useMagneticHover } from './hooks/useMagneticHover';
 
 import Masalah from './sections/Masalah';
 import Etalase from './sections/Etalase/Etalase';
-import Prinsip from './sections/Prinsip';
 import Process from './sections/Process';
 import About from './sections/About';
 import Keahlian from './sections/Keahlian';
@@ -65,7 +64,6 @@ function App() {
         <Masalah />
         <Etalase />
         <Keahlian />
-        <Prinsip />
         <Process />
         <About />
         <Packages />

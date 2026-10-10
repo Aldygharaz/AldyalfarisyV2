@@ -25,6 +25,7 @@ export interface CaseStudyData {
   videoWebm: string;
   videoMp4: string;
   poster: string;
+  poster800: string;
   link: string;
   domain: string;
   situation: { id: string; en: string };
@@ -67,6 +68,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     videoWebm: posDemo.video.webm,
     videoMp4: posDemo.video.mp4,
     poster: posDemo.gambar.utama,
+    poster800: posDemo.gambar.utama800,
     link: posDemo.url,
     domain: posDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
@@ -131,6 +133,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     videoWebm: kavanaDemo.video.webm,
     videoMp4: kavanaDemo.video.mp4,
     poster: kavanaDemo.gambar.utama,
+    poster800: kavanaDemo.gambar.utama800,
     link: kavanaDemo.url,
     domain: kavanaDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
@@ -195,6 +198,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     videoWebm: accountingDemo.video.webm,
     videoMp4: accountingDemo.video.mp4,
     poster: accountingDemo.gambar.utama,
+    poster800: accountingDemo.gambar.utama800,
     link: accountingDemo.url,
     domain: accountingDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
@@ -259,6 +263,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     videoWebm: hrmsDemo.video.webm,
     videoMp4: hrmsDemo.video.mp4,
     poster: hrmsDemo.gambar.utama,
+    poster800: hrmsDemo.gambar.utama800,
     link: hrmsDemo.url,
     domain: hrmsDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
@@ -323,6 +328,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     videoWebm: crmDemo.video.webm,
     videoMp4: crmDemo.video.mp4,
     poster: crmDemo.gambar.utama,
+    poster800: crmDemo.gambar.utama800,
     link: crmDemo.url,
     domain: crmDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
@@ -387,6 +393,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     videoWebm: sanctuaryDemo.video.webm,
     videoMp4: sanctuaryDemo.video.mp4,
     poster: sanctuaryDemo.gambar.utama,
+    poster800: sanctuaryDemo.gambar.utama800,
     link: sanctuaryDemo.url,
     domain: sanctuaryDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
@@ -451,6 +458,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     videoWebm: lmsDemo.video.webm,
     videoMp4: lmsDemo.video.mp4,
     poster: lmsDemo.gambar.utama,
+    poster800: lmsDemo.gambar.utama800,
     link: lmsDemo.url,
     domain: lmsDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
