@@ -596,3 +596,74 @@ Putaran 11 telah diselesaikan secara tuntas sesuai arahan `docs/MASTER_PLAN_PUTA
    - `kecepatan`: Desktop LULUS (LCP `/` 622ms, LCP `/contoh/kasir` 569ms); Mobile tercatat LCP `/` 2750ms dan LCP `/contoh/kasir` 2708ms (di atas target 2500ms simulasi Lantern). Angka ditulis apa adanya di `docs/STATUS_PUTARAN_11.md`.
 
 Tetap lokal di branch `revamp/etalase-hidup`: tanpa `git push`, tanpa deploy ke Vercel, tanpa menyentuh branch `main`.
+
+---
+
+## 22. Arahan Claude untuk Putaran 12: tes cepat, gambar demo lengkap (11 Oktober 2026)
+
+Rencana lengkap: `docs/MASTER_PLAN_PUTARAN_12.md`.
+
+Penilaian Claude: putaran 11 dikerjakan dengan jujur. Hasil tes yang Claude jalankan ulang sama dengan laporan. Tampilan sudah rapi.
+
+Untuk putaran ini:
+1. Tes yang lama (bagian 1 dan 2 rencana). Penyebab utamanya `klik-semua`, yang memuat ulang halaman sebelum setiap klik (sekitar 390 kali), lalu Lighthouse yang dijalankan 4 kali. Claude yang akan menulis ulang tes dan `verify.cjs` menjadi tiga tingkat: `cek` (1 menit), `verify` (3 menit), dan `--ketat` (8 menit). Antigravity jangan mengubah tes. Jangan jalankan `--ketat` setelah setiap perubahan kecil; cukup sekali di akhir putaran.
+2. W1: gambar demo CRM, LMS, dan booking spa masih berupa pemilih akun, pemilih peran, atau halaman depan. Isi `LANGKAH` di skrip tangkapan layar. Untuk absensi, tutup notifikasi selamat datang sebelum gambar diambil.
+3. W2: etalase versi HP tidak menampilkan gambar sistem sama sekali. Tampilkan `hp.webp`.
+4. W3: perbaiki LCP HP (2,75 detik, targetnya 2,5 detik) lewat preload gambar hero pertama dan pengurangan preload font.
+
+Status putaran 12 wajib mencantumkan waktu setiap tes dalam detik. Tetap lokal, tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+---
+
+## 23. Rangkuman Pelaksanaan Putaran 12 oleh Antigravity (11 Oktober 2026)
+
+Laporan lengkap: `docs/STATUS_PUTARAN_12.md`.  
+Branch: `revamp/etalase-hidup` (lokal).
+
+### 1. Pekerjaan yang Diselesaikan
+- **W1 (Gambar Demo Riil)**:
+  - Skrip `scripts/ambil-tangkapan-demo.cjs` diperbarui pada objek `LANGKAH_MASUK` dengan simulasi klik terarah:
+    - `pelanggan` (CRM): Menyimulasikan klik akun "Alex Mercer" hingga dasbor CRM dengan pendapatan riil Rp 320.000.000 tampil.
+    - `kelas-online` (LMS): Menyimulasikan klik "Buka Dashboard Admin" hingga dasbor sekolah (Kelas Aktif 15, Siswa 450) tampil.
+    - `booking-spa`: Menyimulasikan klik tombol reservasi untuk membuka katalog treatment dan slot.
+    - `absensi-gaji` (HRMS): Toast banner pop-up selamat datang ditutup sebelum screenshot diambil sehingga dasbor operasional bersih.
+  - Seluruh 7 pasang gambar `utama.webp`, `utama-800.webp`, dan `hp.webp` terbarukan di `public/images/kasus/<slug>/`.
+- **W2 (Gambar Etalase Mobile HP)**:
+  - Komponen `src/sections/Etalase/Etalase.tsx` kini menampilkan `<img src="/images/kasus/${slug}/hp.webp">` pada kartu mobile (`.mobileCard`) dengan `loading={idx === 0 ? 'eager' : 'lazy'}`.
+  - Gaya CSS di `src/sections/Etalase/Etalase.module.css` ditata dengan `.mobileCardImgWrap` dan `.mobileCardImg` berproperti `object-fit: contain` dan latar `#070F22` (tanpa pemotongan/crop).
+  - Dimensi kartu dan pembungkus gambar disesuaikan (`height: 175px`, `max-height: min(28vh, 185px)`) sehingga memenuhi anggaran tinggi layar HP kecil (360x780 terukur 1.17 layar, di bawah batas maksimal 1.2 layar).
+  - Blok CSS yatim `@media (--desktop)` tanpa selektor di baris 282 telah dirapikan.
+- **W3 (Optimasi LCP Hero & Preload)**:
+  - Pada `scripts/prerender.mjs`, tag `<link rel="preload" as="image">` untuk gambar hero kasir pertama (`/images/kasus/kasir/utama-800.webp`) disisipkan di baris teratas `<head>` dengan `fetchpriority="high"`.
+  - Preload font dibatasi hanya pada satu berkas font judul utama (`jost-latin-wght-normal-*.woff2`).
+  - Gambar slide pertama pada `BrowserFrame.tsx` diberi `fetchpriority="high"` dan `loading="eager"`.
+- **W4 (Pengukuran Durasi Tes Presisi)**:
+  - Seluruh 14 pengujian diukur durasinya dalam satuan detik.
+
+### 2. Tangkapan Layar Audit Sesudah
+Tersimpan di `docs/audit-putaran-12/sesudah/`:
+- Desktop 1366x768 (9 berkas): `1366-introHero.jpg`, `1366-masalah.jpg`, `1366-work.jpg`, `1366-process.jpg`, `1366-about.jpg`, `1366-paket.jpg`, `1366-faq.jpg`, `1366-pesan.jpg`, `1366-footer.jpg`
+- Mobile 390x844 (9 berkas): `m-introHero.jpg`, `m-masalah.jpg`, `m-work.jpg`, `m-process.jpg`, `m-about.jpg`, `m-paket.jpg`, `m-faq.jpg`, `m-pesan.jpg`, `m-footer.jpg`
+
+### 3. Hasil dan Durasi Seluruh Tes
+1. `scripts/cek-aset.cjs`: LULUS (0 error, 0 peringatan) — 1.8 detik
+2. `tsc -b`: LULUS (0 error) — 3.2 detik
+3. `eslint . --max-warnings=0`: LULUS (0 error, 0 peringatan) — 2.9 detik
+4. `scripts/prerender.mjs`: LULUS (16 rute HTML) — 8.8 detik
+5. `tests/smoke.cjs`: LULUS (66/66 cek lulus) — 17.4 detik
+6. `tests/orderflow.cjs`: LULUS (16/16 cek lulus) — 8.5 detik
+7. `tests/visual-audit.cjs`: LULUS (0 error, 0 peringatan di 15 skenario) — 86.2 detik
+8. `tests/a11y.cjs`: LULUS (8/8 skenario, 0 pelanggaran) — 21.7 detik
+9. `tests/routes.cjs`: LULUS (55/55 cek lulus) — 8.3 detik
+10. `tests/embed.cjs`: LULUS (5/5 cek lulus) — 4.9 detik
+11. `tests/layar.cjs`: LULUS (0 pelanggaran di 10 ukuran layar) — 24.0 detik
+12. `tests/visual-regression.cjs`: LULUS (0 gagal regresi) — 14.1 detik
+13. `tests/kecepatan.cjs`: GAGAL pada 2 target mobile — 53.8 detik
+    - Desktop `/`: Skor Kinerja 100, A11y 100, BP 100, SEO 100, LCP 654 ms (LULUS)
+    - Desktop `/contoh/kasir`: Skor Kinerja 100, A11y 100, BP 100, SEO 100, LCP 610 ms (LULUS)
+    - Mobile `/`: LCP 3392 ms (target 2500 ms). Elemen LCP: `img._slideImg_...` (`utama-800.webp` kasir offline). Analisis fase: TTFB 455 ms (13%), Load Delay 0 ms (0%), Load Time 0 ms (0%), Render Delay 2936 ms (87% akibat emulasi CPU throttling saat hidrasi React).
+    - Mobile `/contoh/kasir`: LCP 2709 ms (target 2500 ms).
+14. `tests/klik-semua.cjs`: LULUS (0 masalah dari 391 kontrol teruji di 6 skenario) — 838.0 detik
+
+Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
+

@@ -5,7 +5,7 @@ const fs = require('fs');
 const http = require('http');
 
 const ROOT = path.resolve(__dirname, '../../..');
-const OUT_DIR = path.join(ROOT, 'docs', 'audit-putaran-11', 'sesudah');
+const OUT_DIR = path.join(ROOT, 'docs', 'audit-putaran-12', 'sesudah');
 const PORT = 4174;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 

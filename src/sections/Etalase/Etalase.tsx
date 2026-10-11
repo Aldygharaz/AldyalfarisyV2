@@ -274,10 +274,32 @@ export default function Etalase() {
         {/* Mobile View: Carousel Geser Ringkas */}
         <div className={styles.mobileContainer}>
           <div ref={mobileTrackRef} className={styles.mobileTrack}>
-            {allProjects.map((p) => {
+            {allProjects.map((p, idx) => {
               const IconComp = PROJECT_ICONS[p.id] || Store;
+              const slugMap: Record<string, string> = {
+                'sokara-pos-evo': 'kasir',
+                'kavana-lifestyle': 'toko-online',
+                'sokara-accounting': 'pembukuan',
+                'sokara-hrms': 'absensi-gaji',
+                'sokara-crm': 'pelanggan',
+                'sokara-sanctuary': 'booking-spa',
+                'sokara-lms': 'kelas-online',
+              };
+              const slug = slugMap[p.id] || 'kasir';
+
               return (
                 <div key={p.id} className={styles.mobileCard}>
+                  <div className={styles.mobileCardImgWrap}>
+                    <img
+                      src={`/images/kasus/${slug}/hp.webp`}
+                      alt={p.title}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className={styles.mobileCardImg}
+                      width="380"
+                      height="220"
+                    />
+                  </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ color: '#38BDF8', display: 'flex' }}>
                       <IconComp size={16} />

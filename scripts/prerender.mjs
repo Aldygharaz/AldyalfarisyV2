@@ -43,6 +43,10 @@ const template = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf-8');
 const serverEntryUrl = pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href;
 const { render } = await import(serverEntryUrl);
 
+const assetFiles = fs.readdirSync(path.join(root, 'dist/assets'));
+const jostFont = assetFiles.find((f) => f.startsWith('jost-latin-wght-normal-') && f.endsWith('.woff2'));
+const jostFontPreload = jostFont ? `<link rel="preload" href="/assets/${jostFont}" as="font" type="font/woff2" crossorigin>` : '';
+
 for (const url of ROUTES) {
   const isEn = url === '/en' || url.startsWith('/en/');
   const rendered = render(url, isEn ? 'en' : 'id');
@@ -52,14 +56,31 @@ for (const url of ROUTES) {
   // Atur lang attribute
   pageHtml = pageHtml.replace('<html lang="id">', `<html lang="${rendered.lang}">`);
 
+  // Preload gambar LCP spesifik dan font judul (Jost) di bagian paling atas <head> (W3 Putaran 12)
+  let lcpImagePreload = '';
+  if (url === '/' || url === '/en') {
+    lcpImagePreload = '<link rel="preload" as="image" href="/images/kasus/kasir/utama-800.webp" imagesrcset="/images/kasus/kasir/utama-800.webp 800w, /images/kasus/kasir/utama.webp 1600w" imagesizes="(max-width: 768px) 100vw, 600px" fetchpriority="high">';
+  } else if (url.includes('/contoh/')) {
+    const slug = url.replace(/^\/(en\/)?contoh\//, '');
+    lcpImagePreload = `<link rel="preload" as="image" href="/images/kasus/${slug}/utama-800.webp" fetchpriority="high">`;
+  }
+
+  const topHeadPreloads = [lcpImagePreload, jostFontPreload].filter(Boolean).join('\n    ');
+  if (topHeadPreloads) {
+    pageHtml = pageHtml.replace(
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+      `<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    ${topHeadPreloads}`
+    );
+  }
+
   // React 19 hoists <link rel="preload"> to the start of renderToString output.
-  // Pindahkan tag link tersebut ke <head> agar #root bersih dimulai dari elemen komponen anak.
+  // Bersihkan tag link tersebut dari #root agar bersih dimulai dari elemen komponen anak.
   let rootHtml = rendered.html;
   let hoistedLinks = '';
   const matchLinks = rootHtml.match(/^(<link [^>]+>)+/);
   if (matchLinks) {
     const rawLinks = matchLinks[0].match(/<link [^>]+>/g) || [];
-    hoistedLinks = rawLinks.filter((l) => l.includes('fetchPriority="high"') || l.includes('utama-800') || l.includes('rel="canonical"') || l.includes('rel="stylesheet"')).join('\n');
+    hoistedLinks = rawLinks.filter((l) => l.includes('rel="canonical"') || l.includes('rel="stylesheet"')).join('\n');
     rootHtml = rootHtml.slice(matchLinks[0].length);
   }
 
@@ -93,7 +114,7 @@ for (const url of ROUTES) {
       pageHtml = pageHtml.replace(/<meta property="twitter:image"[\s\S]*?>/i, '');
     }
 
-    // Sisipkan link gambar LCP dan metadata sebelum </head>
+    // Sisipkan metadata sebelum </head>
     const headInjection = [hoistedLinks, rendered.head].filter(Boolean).join('\n');
     pageHtml = pageHtml.replace('</head>', `${headInjection}\n</head>`);
   }

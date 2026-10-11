@@ -22,9 +22,52 @@ const ROOT = path.join(__dirname, '..');
 const demosSrc = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'demos.ts'), 'utf8');
 const DEMOS = [...demosSrc.matchAll(/slug:\s*'([^']+)'[\s\S]*?url:\s*'([^']+)'/g)].map((m) => ({ slug: m[1], url: m[2] }));
 
-// Isi langkah per demo setelah membuka demonya sendiri: tiap langkah = { nama, aksi } dengan aksi berupa
-// fungsi yang dijalankan di halaman demo (klik menu, isi keranjang, dsb). Contoh untuk kasir di bawah.
-// Kalau kosong, hanya layar utama yang diambil.
+// Langkah khusus per demo untuk masuk ke antarmuka utama sistem (W1 Putaran 12)
+const LANGKAH_MASUK = {
+  pelanggan: async (page) => {
+    await page.evaluate(() => {
+      const b = [...document.querySelectorAll('button, a, [role="button"]')].find((el) =>
+        /Alex Mercer/i.test(el.innerText || '')
+      );
+      if (b) b.click();
+    });
+    await sleep(2500);
+  },
+  'kelas-online': async (page) => {
+    await page.evaluate(() => {
+      const b = [...document.querySelectorAll('button, a, [role="button"]')].find((el) =>
+        /Buka Dashboard Admin/i.test(el.innerText || '')
+      );
+      if (b) b.click();
+    });
+    await sleep(2500);
+  },
+  'booking-spa': async (page) => {
+    await page.evaluate(() => {
+      const b = [...document.querySelectorAll('button, a, [role="button"]')].find((el) =>
+        /RESERVE YOUR SANCTUARY/i.test(el.innerText || '')
+      );
+      if (b) b.click();
+    });
+    await sleep(2500);
+  },
+  'absensi-gaji': async (page) => {
+    await sleep(2000);
+    await page.addStyleTag({
+      content: '.fixed.top-4, [class*="slide-in-from-top"] { display: none !important; }',
+    }).catch(() => {});
+    await page.evaluate(() => {
+      [...document.querySelectorAll('*')].forEach((el) => {
+        if ((el.innerText || '').includes('Selamat Datang di Demo')) {
+          const p = el.closest('[class*="fixed"]') || el;
+          p.remove();
+        }
+      });
+    });
+    await sleep(500);
+  },
+};
+
 const LANGKAH = {
   // kasir: [
   //   { nama: 'layar-2', aksi: async (page) => { await page.click('[data-nav="stok"]'); } },
@@ -37,7 +80,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Putaran 11: banyak demo membuka layar login dulu. Tangkapan layar login tidak menunjukkan apa-apa ke calon klien,
 // jadi skrip mencoba masuk lewat tombol demo, lalu memastikan layar yang diambil BUKAN layar login.
 const POLA_TOMBOL_DEMO = /masuk sebagai demo|login instan|login demo|coba demo|akun demo|demo login|try demo|enter demo|guest|tamu/i;
-async function masukDemo(page) {
+async function masukDemo(page, slug) {
   const diklik = await page.evaluate((src) => {
     const re = new RegExp(src, 'i');
     const el = [...document.querySelectorAll('button, a, [role="button"]')].find((b) => re.test((b.innerText || '') + ' ' + (b.getAttribute('aria-label') || '')));
@@ -52,6 +95,9 @@ async function masukDemo(page) {
     });
     await page.waitForNetworkIdle({ idleTime: 800, timeout: 15000 }).catch(() => {});
     await sleep(2500);
+  }
+  if (slug && LANGKAH_MASUK[slug]) {
+    await LANGKAH_MASUK[slug](page);
   }
   return diklik;
 }
@@ -72,7 +118,7 @@ const only = process.argv[2];
       const res = await page.goto(d.url, { waitUntil: 'networkidle2', timeout: 60000 });
       if (!res || !res.ok()) throw new Error(`status ${res && res.status()}`);
       await sleep(2500);
-      const tombol = await masukDemo(page);
+      const tombol = await masukDemo(page, d.slug);
       if (await masihLogin(page)) throw new Error(`masih layar login${tombol ? ` setelah klik "${tombol}"` : ', tombol demo tidak ketemu'}. Isi LANGKAH untuk demo ini (cara masuknya) lalu ulangi`);
       const buf = await page.screenshot({ type: 'png' });
       await sharp(buf).resize(1600).webp({ quality: 80 }).toFile(path.join(dir, 'utama.webp'));
@@ -84,7 +130,7 @@ const only = process.argv[2];
       }
       await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       await page.goto(d.url, { waitUntil: 'networkidle2', timeout: 60000 }); await sleep(2000);
-      await masukDemo(page);
+      await masukDemo(page, d.slug);
       if (await masihLogin(page)) throw new Error('versi HP masih layar login');
       const b3 = await page.screenshot({ type: 'png' });
       await sharp(b3).resize(780).webp({ quality: 78 }).toFile(path.join(dir, 'hp.webp'));
