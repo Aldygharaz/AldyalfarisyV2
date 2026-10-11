@@ -215,6 +215,17 @@
   font-size: inherit;
 }
 
+@media (--hp) {
+  .linkDetail {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 6px;
+    box-sizing: border-box;
+  }
+}
+
 @media (max-width: 600px) {
   .sectionWrapper {
     padding-top: 48px;

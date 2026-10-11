@@ -61,7 +61,7 @@ export const DEMOS: readonly DemoMeta[] = [
     video: {
       webm: '/videos/Sokara-pos-preview.webm',
       mp4: '/videos/Sokara-pos-preview.mp4',
-      poster: '/videos/Sokara-pos-preview-poster.webp',
+      poster: '/images/kasus/kasir/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/kasir/utama.webp',
@@ -88,7 +88,7 @@ export const DEMOS: readonly DemoMeta[] = [
     video: {
       webm: '/videos/Sokara-Kavana.webm',
       mp4: '/videos/Sokara-Kavana.mp4',
-      poster: '/videos/Sokara-Kavana-poster.webp',
+      poster: '/images/kasus/toko-online/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/toko-online/utama.webp',
@@ -115,7 +115,7 @@ export const DEMOS: readonly DemoMeta[] = [
     video: {
       webm: '/videos/Sokara-Accounting.webm',
       mp4: '/videos/Sokara-Accounting.mp4',
-      poster: '/videos/Sokara-Accounting-poster.webp',
+      poster: '/images/kasus/pembukuan/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/pembukuan/utama.webp',
@@ -142,7 +142,7 @@ export const DEMOS: readonly DemoMeta[] = [
     video: {
       webm: '/videos/Sokara-HRMS.webm',
       mp4: '/videos/Sokara-HRMS.mp4',
-      poster: '/videos/Sokara-HRMS-poster.webp',
+      poster: '/images/kasus/absensi-gaji/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/absensi-gaji/utama.webp',
@@ -169,7 +169,7 @@ export const DEMOS: readonly DemoMeta[] = [
     video: {
       webm: '/videos/Sokara-CRM.webm',
       mp4: '/videos/Sokara-CRM.mp4',
-      poster: '/videos/Sokara-CRM-poster.webp',
+      poster: '/images/kasus/pelanggan/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/pelanggan/utama.webp',
@@ -196,7 +196,7 @@ export const DEMOS: readonly DemoMeta[] = [
     video: {
       webm: '/videos/Sokara-SPA.webm',
       mp4: '/videos/Sokara-SPA.mp4',
-      poster: '/videos/Sokara-SPA-poster.webp',
+      poster: '/images/kasus/booking-spa/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/booking-spa/utama.webp',
@@ -223,7 +223,7 @@ export const DEMOS: readonly DemoMeta[] = [
     video: {
       webm: '/videos/Sokara-LMS.webm',
       mp4: '/videos/Sokara-LMS.mp4',
-      poster: '/videos/Sokara-LMS-poster.webp',
+      poster: '/images/kasus/kelas-online/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/kelas-online/utama.webp',

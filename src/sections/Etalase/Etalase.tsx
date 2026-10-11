@@ -337,7 +337,7 @@ export default function Etalase() {
 
           <div style={{ textAlign: 'center', fontSize: '13px', color: '#8CA3CF', marginTop: '4px' }}>
             <span>
-              {activeIndex + 1} {isEn ? 'of' : 'dari'} {allProjects.length}
+              {activeIndex + 1} {isEn ? 'of' : 'dari'} {allProjects.length} · {activeProject.title}
             </span>
           </div>
         </div>

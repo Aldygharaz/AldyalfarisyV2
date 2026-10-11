@@ -7,8 +7,6 @@ import {
   GraduationCap,
   ShoppingBag,
   ArrowRight,
-  Clock,
-  Calculator,
 } from 'lucide-react';
 import { Section, Container, SectionHeader, Chip } from '../ui';
 import { useLocale } from '../context/LocaleContext';
@@ -135,11 +133,6 @@ export default function Masalah() {
                 <span className={styles.segmentLabel}>{activeSegmentData.label}</span>
               </div>
 
-              <div className={styles.bigTimeRow}>
-                <Clock size={24} style={{ color: 'var(--biru)' }} />
-                <span className={styles.bigTime}>{times[activeMoment]}</span>
-              </div>
-
               <div className={styles.timeline} role="tablist" aria-label={isEn ? 'Daily hours' : 'Pilihan jam'}>
                 {times.map((time, idx) => (
                   <button
@@ -198,24 +191,6 @@ export default function Masalah() {
                 </button>
               </div>
             </article>
-
-            {/* Tautan ke kalkulator di bagian pesan */}
-            <div className={styles.bottomLinkRow}>
-              <a
-                href="#pesan"
-                className={styles.linkHitung}
-                onClick={(e) => {
-                  e.preventDefault();
-                  const target = document.getElementById('pesan');
-                  if (target) target.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                <Calculator size={14} />
-                <span>
-                  {isEn ? 'Calculate time lost in your business' : 'Hitung waktu yang hilang di usaha Anda'}
-                </span>
-              </a>
-            </div>
 
             <p className={styles.disclaimerNote}>
               {isEn ? 'Typical situations, not client testimonials.' : 'Contoh situasi umum, bukan cerita klien.'}

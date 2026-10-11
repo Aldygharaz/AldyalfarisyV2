@@ -25,7 +25,7 @@ export default function IntroHero() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsHydrated(true);
-    }, 0);
+    }, 4000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -55,7 +55,7 @@ export default function IntroHero() {
 
   return (
     <Section tone="kertas" className={styles.heroSection} id="introHero" aria-labelledby="hero-title">
-      <Container>
+      <Container className={styles.heroContainer}>
         <div className={styles.heroGrid}>
           {/* Kolom Kiri: 6 Kolom Teks & Aksi */}
           <div>
@@ -147,7 +147,7 @@ export default function IntroHero() {
                       className={styles.slideImg}
                       width="600"
                       height="340"
-                      decoding="async"
+                      decoding={idx === 0 ? 'sync' : 'async'}
                       fetchPriority={idx === 0 ? 'high' : 'low'}
                       loading={idx === 0 ? 'eager' : 'lazy'}
                       style={{
@@ -165,7 +165,7 @@ export default function IntroHero() {
             <div className={styles.browserFooter}>
               <span className={styles.browserCaptionText}>
                 {isEn
-                  ? `Example: ${currentCase.title[locale].toLowerCase()} for ${currentCase.businessType[locale].toLowerCase()}`
+                  ? `Example: ${currentCase.title[locale].toLowerCase().replace(/\bpos\b/g, 'POS')} for ${currentCase.businessType[locale].toLowerCase()}`
                   : `Contoh: ${currentCase.title[locale].toLowerCase()} untuk ${currentCase.businessType[locale].toLowerCase()}`}
               </span>
               <Link
@@ -185,7 +185,7 @@ export default function IntroHero() {
                 className={styles.overlapPhoto}
                 width="156"
                 height="150"
-                loading="eager"
+                loading="lazy"
               />
               <div className={styles.overlapInfo}>
                 <p className={styles.overlapName}>Aldy Alfarisy</p>

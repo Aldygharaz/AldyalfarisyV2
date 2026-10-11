@@ -74,7 +74,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
         <Section tone="putih" style={{ paddingTop: 'calc(var(--tinggi-nav, 72px) + 32px)', paddingBottom: '56px', borderBottom: '1px solid var(--garis)' }}>
           <Container>
             {/* Breadcrumb */}
-            <div aria-label="Breadcrumb" role="navigation" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: 'var(--abu)', marginBottom: '24px', minHeight: '44px', overflowX: 'auto', whiteSpace: 'nowrap' }}>
+            <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: 'var(--abu)', marginBottom: '24px', minHeight: '44px', overflowX: 'auto', whiteSpace: 'nowrap' }}>
               <Link href={isEn ? '/en' : '/'} style={{ color: 'var(--abu)', textDecoration: 'none', padding: '10px 8px', minHeight: '44px', minWidth: '44px', display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }}>
                 {isEn ? 'Home' : 'Beranda'}
               </Link>
@@ -86,7 +86,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
               <span style={{ color: 'var(--tinta)', fontWeight: 500, padding: '10px 4px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }} aria-current="page">
                 {caseData.title[locale]}
               </span>
-            </div>
+            </nav>
 
             <div style={{ maxWidth: '860px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', flexWrap: 'wrap' }}>
@@ -185,6 +185,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 liveBadge={isEn ? 'Live System' : 'Bisa dicoba'}
                 title={caseData.title[locale]}
                 isOnline={true}
+                eager={true}
               />
             </div>
           </Container>
@@ -238,6 +239,8 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                             <img
                               src={screen.src}
                               alt={screen.alt[locale]}
+                              loading="lazy"
+                              decoding="async"
                               style={{ width: '100%', height: 'auto', display: 'block' }}
                             />
                             {/* Titik Anotasi Desktop */}

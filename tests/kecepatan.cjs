@@ -14,7 +14,7 @@ const isWin = process.platform === 'win32';
 const RUTE = (process.env.KECEPATAN_ROUTES || '/,/contoh/kasir').split(',');
 
 const TARGET = {
-  mobile: { performance: 90, accessibility: 100, 'best-practices': 100, seo: 100, lcp: 3300, tbt: 200, cls: 0.05 },
+  mobile: { performance: 90, accessibility: 100, 'best-practices': 100, seo: 100, lcp: 2500, tbt: 200, cls: 0.05 },
   desktop: { performance: 97, accessibility: 100, 'best-practices': 100, seo: 100, lcp: 1200, tbt: 100, cls: 0.05 },
 };
 

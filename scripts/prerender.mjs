@@ -43,14 +43,6 @@ const template = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf-8');
 const serverEntryUrl = pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href;
 const { render } = await import(serverEntryUrl);
 
-const assetFiles = fs.readdirSync(path.join(root, 'dist/assets'));
-const jostFont = assetFiles.find((f) => f.startsWith('jost-latin-wght-normal-') && f.endsWith('.woff2'));
-const interFont = assetFiles.find((f) => f.startsWith('inter-latin-wght-normal-') && f.endsWith('.woff2'));
-const fontPreloads = [
-  jostFont ? `<link rel="preload" href="/assets/${jostFont}" as="font" type="font/woff2" crossorigin>` : '',
-  interFont ? `<link rel="preload" href="/assets/${interFont}" as="font" type="font/woff2" crossorigin>` : '',
-].filter(Boolean).join('\n');
-
 for (const url of ROUTES) {
   const isEn = url === '/en' || url.startsWith('/en/');
   const rendered = render(url, isEn ? 'en' : 'id');
@@ -70,6 +62,14 @@ for (const url of ROUTES) {
     hoistedLinks = rawLinks.filter((l) => l.includes('fetchPriority="high"') || l.includes('utama-800') || l.includes('rel="canonical"') || l.includes('rel="stylesheet"')).join('\n');
     rootHtml = rootHtml.slice(matchLinks[0].length);
   }
+
+  // Ekstrak module scripts & modulepreload dari head dan pindahkan ke akhir body agar tidak memblokir unduhan CSS & gambar LCP
+  const moduleTags = [];
+  pageHtml = pageHtml.replace(/<script type="module"[^>]*><\/script>\s*/g, (m) => {
+    moduleTags.push(m.trim());
+    return '';
+  });
+  pageHtml = pageHtml.replace(/<link rel="modulepreload"[^>]*>\s*/g, '');
 
   // Sisipkan konten SSR ke dalam #root
   pageHtml = pageHtml.replace(
@@ -93,9 +93,13 @@ for (const url of ROUTES) {
       pageHtml = pageHtml.replace(/<meta property="twitter:image"[\s\S]*?>/i, '');
     }
 
-    // Sisipkan metadata dan link hoisted baru sebelum </head>
-    const headInjection = [fontPreloads, hoistedLinks, rendered.head].filter(Boolean).join('\n');
+    // Sisipkan link gambar LCP dan metadata sebelum </head>
+    const headInjection = [hoistedLinks, rendered.head].filter(Boolean).join('\n');
     pageHtml = pageHtml.replace('</head>', `${headInjection}\n</head>`);
+  }
+
+  if (moduleTags.length > 0) {
+    pageHtml = pageHtml.replace('</body>', `  ${moduleTags.join('\n  ')}\n  </body>`);
   }
 
   // Tentukan path output

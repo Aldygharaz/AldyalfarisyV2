@@ -6,10 +6,7 @@ import {
   RotateCcw,
   Mail,
   MessageCircle,
-  Calculator,
   ShieldCheck,
-  Plus,
-  Minus,
 } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useSegment, type SegmentId } from '../context/SegmentContext';
@@ -20,13 +17,6 @@ import { track } from '../lib/analytics';
 import { Section, Container, TombolWA } from '../ui';
 import styles from './OrderFlow.module.css';
 
-const TIME_OPTIONS = [
-  { labelId: '15 menit', labelEn: '15 min', val: 0.25 },
-  { labelId: '30 menit', labelEn: '30 min', val: 0.5 },
-  { labelId: '1 jam', labelEn: '1 hour', val: 1.0 },
-  { labelId: '2 jam atau lebih', labelEn: '2 hours or more', val: 2.0 },
-];
-
 export default function OrderFlow() {
   const { locale } = useLocale();
   const isEn = locale === 'en';
@@ -35,30 +25,7 @@ export default function OrderFlow() {
 
   const t = content[locale].orderFlow;
   const seg = content[locale].segments;
-  const calcText = content[locale].calc;
-
-  // State Kalkulator D1
-  const [calcHours, setCalcHours] = useState<number>(0.5); // default 30 menit
-  const [calcPeople, setCalcPeople] = useState<number>(1);  // default 1 orang
-  const [calcAdded, setCalcAdded] = useState(false);
   const [customProblem, setCustomProblem] = useState('');
-
-  // Rumus D1: jamSebulan = jamPerHari * orang * 26
-  const jamSebulan = Math.round(calcHours * calcPeople * 26);
-  const hariKerjaNum = jamSebulan / 8;
-  const hariKerja = locale === 'id'
-    ? hariKerjaNum.toLocaleString('id-ID', { maximumFractionDigits: 1 })
-    : hariKerjaNum.toLocaleString('en-US', { maximumFractionDigits: 1 });
-
-  // Ringkasan kalkulator yang masuk ke pesan
-  const calcSummaryLine = calcText.summaryLine
-    .replace('{x}', String(jamSebulan))
-    .replace('{o}', String(calcPeople));
-
-  const handleAddCalcToMessage = () => {
-    setCalcAdded(true);
-    track('order_step', { step: 4 });
-  };
 
   const chooseBusiness = (id: SegmentId | 'lain') => {
     if (id === 'lain') {
@@ -82,26 +49,19 @@ export default function OrderFlow() {
     .filter(Boolean)
     .join(', ');
 
-  // URL WhatsApp dengan tambahan kalkulator jika dimasukkan
   const waUrl = useMemo(() => {
-    const problemParts = [
-      customProblem.trim(),
-      calcAdded ? calcSummaryLine : '',
-    ].filter(Boolean);
-    const baseWa = buildOrderWaUrl({
+    return buildOrderWaUrl({
       locale,
       segment,
       needs,
       pkg,
-      problem: problemParts.join('\n'),
+      problem: customProblem.trim(),
       timing,
     });
-    return baseWa;
-  }, [locale, segment, needs, pkg, timing, calcAdded, calcSummaryLine, customProblem]);
+  }, [locale, segment, needs, pkg, timing, customProblem]);
 
   return (
     <Section tone="malam" className={styles.orderSection} id="pesan" data-snap="true" aria-labelledby="order-title">
-      <div id="contact" style={{ position: 'absolute', top: 0 }} />
       <Container>
         <div className={styles.orderLayout}>
           {/* Kolom Kiri: Judul, Kalkulator Baru D1, Kontak Langsung */}
@@ -117,97 +77,6 @@ export default function OrderFlow() {
               </p>
             </div>
 
-            {/* Kartu Kalkulator Ringkas D1 */}
-            <div className={styles.calcCard}>
-              <h3 className={styles.calcCardTitle}>
-                <Calculator size={15} style={{ color: '#38BDF8' }} />
-                <span>{calcText.title}</span>
-              </h3>
-
-              <div>
-                <p className={styles.calcQuestionLabel}>{calcText.q1}</p>
-                <div className={styles.calcChipsRow}>
-                  {TIME_OPTIONS.map((opt) => {
-                    const isSelected = calcHours === opt.val;
-                    return (
-                      <button
-                        type="button"
-                        key={opt.val}
-                        aria-pressed={isSelected}
-                        className={`${styles.calcChipBtn} ${isSelected ? styles.calcChipBtnActive : ''}`}
-                        onClick={() => {
-                          setCalcHours(opt.val);
-                          setCalcAdded(false);
-                        }}
-                      >
-                        {isEn ? opt.labelEn : opt.labelId}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <p className={styles.calcQuestionLabel}>{calcText.q2}</p>
-                <div className={styles.calcCounterRow}>
-                  <button
-                    type="button"
-                    className={styles.calcCounterBtn}
-                    onClick={() => {
-                      setCalcPeople((p) => Math.max(1, p - 1));
-                      setCalcAdded(false);
-                    }}
-                    aria-label="Kurang orang"
-                    disabled={calcPeople <= 1}
-                  >
-                    <Minus size={13} />
-                  </button>
-                  <span className={styles.calcCounterValue}>
-                    {calcPeople} {isEn ? 'people' : 'orang'}
-                  </span>
-                  <button
-                    type="button"
-                    className={styles.calcCounterBtn}
-                    onClick={() => {
-                      setCalcPeople((p) => Math.min(10, p + 1));
-                      setCalcAdded(false);
-                    }}
-                    aria-label="Tambah orang"
-                    disabled={calcPeople >= 10}
-                  >
-                    <Plus size={13} />
-                  </button>
-                </div>
-              </div>
-
-              <div className={styles.calcResultBox}>
-                <p className={styles.calcResultBig}>
-                  {calcText.resultPrefix} {jamSebulan} {calcText.resultSuffix}
-                </p>
-                {/* Visual Kotak Hari Kerja */}
-                <div className={styles.calcBoxesGrid} aria-hidden="true">
-                  {Array.from({ length: Math.min(22, Math.round(Number(hariKerja))) }).map((_, i) => (
-                    <div key={i} className={styles.calcBoxFilled} />
-                  ))}
-                  {Array.from({ length: Math.max(0, 22 - Math.round(Number(hariKerja))) }).map((_, i) => (
-                    <div key={i} className={styles.calcBoxEmpty} />
-                  ))}
-                </div>
-                <p className={styles.calcResultDays}>
-                  {calcText.days.replace('{d}', hariKerja)} - {calcText.note}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                className={`${styles.calcBtnAdd} ${calcAdded ? styles.calcBtnAdded : ''}`}
-                onClick={handleAddCalcToMessage}
-              >
-                {calcAdded ? <Check size={14} /> : <Plus size={14} />}
-                <span>{calcAdded ? calcText.added : calcText.add}</span>
-              </button>
-            </div>
-
             {/* Kontak Langsung Aldy */}
             <div className={styles.aldyContactRow}>
               <img
@@ -216,6 +85,7 @@ export default function OrderFlow() {
                 className={styles.aldyAvatar}
                 width="40"
                 height="40"
+                loading="lazy"
               />
               <p className={styles.aldyText}>
                 {isEn
@@ -244,7 +114,7 @@ export default function OrderFlow() {
               </span>
               <span className={styles.trustPill}>
                 <ShieldCheck size={13} style={{ color: '#38BDF8' }} />
-                {isEn ? 'Written price before deposit' : 'Harga tertulis sebelum DP'}
+                {isEn ? 'No hidden costs' : 'Tanpa biaya tersembunyi'}
               </span>
               <span className={styles.trustPill}>
                 <ShieldCheck size={13} style={{ color: '#38BDF8' }} />
@@ -285,7 +155,11 @@ export default function OrderFlow() {
                       cursor: (step === 1 && !segment) ? 'default' : 'pointer',
                       display: 'inline-flex',
                       alignItems: 'center',
+                      justifyContent: 'center',
                       gap: '4px',
+                      minHeight: '44px',
+                      minWidth: '44px',
+                      padding: '12px 8px',
                     }}
                   >
                     <RotateCcw size={12} />
@@ -402,11 +276,6 @@ export default function OrderFlow() {
                         <span className={styles.summaryLabel}>{isEn ? 'Timeline:' : 'Waktu mulai:'}</span>
                         <span>{timing || (isEn ? 'Flexible' : 'Fleksibel')}</span>
                       </div>
-                      {calcAdded && (
-                        <div className={styles.summaryCalcRow}>
-                          <span>{calcSummaryLine}</span>
-                        </div>
-                      )}
                     </div>
 
                     <div style={{ marginTop: '12px', marginBottom: '12px' }}>

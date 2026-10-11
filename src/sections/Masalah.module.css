@@ -93,7 +93,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .segmentIconWrap {
@@ -114,22 +114,6 @@
   color: var(--tinta, #0F172A);
 }
 
-.bigTimeRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.bigTime {
-  font-family: var(--font-display);
-  font-size: clamp(42px, 5.5vw, 54px);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--tinta, #0F172A);
-  letter-spacing: -0.03em;
-}
-
 /* Timeline 3 tombol jam tanpa titik bertumpuk */
 .timeline {
   display: flex;
@@ -146,11 +130,13 @@
   background: #ffffff;
   border: 1px solid var(--garis, #E2E8F0);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 10px 8px;
   cursor: pointer;
   text-align: center;
   transition: all 0.2s ease;
   font-family: var(--font-body);
+  line-height: 1.4;
+  white-space: nowrap;
   min-height: 44px;
   box-sizing: border-box;
 }
@@ -171,6 +157,7 @@
   border-radius: 50%;
   background: var(--abu, #94A3B8);
   transition: background 0.2s ease;
+  flex-shrink: 0;
 }
 
 .timelinePointActive .timelineDot {
@@ -181,6 +168,7 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--tinta, #0F172A);
+  white-space: nowrap;
 }
 
 .timelinePointActive .timelineTime {

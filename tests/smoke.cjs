@@ -35,13 +35,15 @@ async function open(browser, { w, h, mobile }) {
   return { page, problems };
 }
 
-const SECTIONS = ['introHero', 'masalah', 'work', 'keahlian', 'process', 'about', 'paket', 'faq', 'pesan'];
+// Putaran 10: urutan bagian beranda setelah penyederhanaan. Bagian yang sudah dibuang tidak boleh ada, termasuk sebagai elemen tersembunyi.
+const SECTIONS = ['introHero', 'masalah', 'work', 'process', 'about', 'paket', 'faq', 'pesan'];
+const DIBUANG = ['keahlian', 'segments', 'contact', 'prinsip', 'hitung', 'marquee', 'familiar', 'quadrant', 'skills', 'orbit', 'testimonials'];
 
 async function structure(page, tag) {
   const info = await page.evaluate((ids) => {
     const text = document.body.innerText;
     return {
-      missing: ids.filter((id) => !document.getElementById(id)),
+      missing: ids.filter((id) => { const el = document.getElementById(id); return !el || el.getBoundingClientRect().height < 40 || getComputedStyle(el).display === 'none'; }),
       mains: document.querySelectorAll('main').length,
       h1s: document.querySelectorAll('h1').length,
       footers: document.querySelectorAll('footer').length,
@@ -71,52 +73,56 @@ async function structure(page, tag) {
 
 async function faq(page, tag) {
   const r = await page.evaluate(async () => {
-    const qs = [...document.querySelectorAll('#faq .faq-q, #faq button[aria-expanded]')];
+    const qs = [...document.querySelectorAll('#faq .faq-q')];
     const open = () => qs.map((q) => q.getAttribute('aria-expanded') === 'true');
     const first = open();
     if (qs[1]) qs[1].click();
     await new Promise((res) => setTimeout(res, 500));
     const second = open();
-    const a = qs[1] ? document.getElementById(qs[1].getAttribute('aria-controls')) || qs[1].nextElementSibling : null;
-    const inner = a ? a.querySelector('.faq-a-inner, p, div') : null;
-    const fits = inner ? inner.scrollHeight <= inner.clientHeight + 20 : true;
+    const a = qs[1] ? document.getElementById(qs[1].getAttribute('aria-controls')) : null;
+    const inner = a ? a.querySelector('.faq-a-inner') : null;
+    const fits = inner ? inner.scrollHeight <= inner.clientHeight + 1 : true;
     return { n: qs.length, firstOpen: first[0], secondOnly: second[1], fits };
   });
   check(`${tag}: FAQ pertama terbuka, klik membuka satu saja, jawaban tidak terpotong`, r.firstOpen && r.fits, `${r.n} pertanyaan`);
 }
 
 async function segmentFlow(page, tag) {
+  // Putaran 10: pemilih jenis usaha hanya ada di bagian Kejadian. Memilih Kafe harus mengganti kejadian yang tampil.
   const r = await page.evaluate(async () => {
-    const b = [...document.querySelectorAll('#segments button, #masalah button, #work .usaha-chip')].find((x) => /Kafe|Cafe/i.test(x.textContent));
+    const sec = document.getElementById('masalah');
+    if (!sec) return { ok: false };
+    const sebelum = sec.innerText;
+    const b = [...sec.querySelectorAll('button')].find((x) => /Kafe|Cafe/i.test(x.textContent));
     if (!b) return { ok: false };
     b.click();
     await new Promise((res) => setTimeout(res, 900));
-    const pressed = [...document.querySelectorAll('#work button[aria-pressed="true"], #work .usaha-chip.on, #masalah button[aria-selected="true"]')].map((x) => x.textContent.trim());
-    const status = document.querySelector('#work p[aria-live="polite"], #work .etalase-situation, #masalah [aria-live="polite"]')?.innerText || '';
-    return { ok: true, pressed, status };
+    const sesudah = sec.innerText;
+    const aktif = b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-selected') === 'true' || b.getAttribute('aria-checked') === 'true';
+    return { ok: true, berubah: sebelum !== sesudah, aktif };
   });
-  check(`${tag}: pilih jenis usaha menyaring Contoh Sistem dan menampilkan kalimat penjelas`, r.ok && r.pressed.length >= 1, JSON.stringify(r.pressed) + ' | ' + (r.status || '').slice(0, 60));
+  check(`${tag}: pilih Kafe di bagian Kejadian menandai pilihan dan mengganti kejadian yang tampil`, r.ok && r.berubah && r.aktif, JSON.stringify(r));
 }
 
 async function content(page, tag) {
-  const r = await page.evaluate(async () => {
+  const r = await page.evaluate(async (DIBUANG_IDS) => {
     const paket = document.getElementById('paket')?.innerText || '';
-    const cards = document.querySelectorAll('#paket .pkg-card, #paket article').length;
-    const deprecated = ['marquee', 'familiar', 'quadrant', 'skills', 'orbit', 'testimonials'].filter((id) => document.getElementById(id));
-    const projects = document.querySelectorAll('#work article, #work [role="tab"]').length;
-    const opened = true;
-    const closed = true;
+    const cards = document.querySelectorAll('#paket .pkg-card').length;
+    const deprecated = DIBUANG_IDS.filter((id) => document.getElementById(id));
+    // 7 sistem: dihitung dari tautan ke halaman cerita /contoh/<slug> di bagian Contoh sistem (bukan dari jumlah tombol)
+    const projects = new Set([...document.querySelectorAll('#work a[href*="/contoh/"], #work [data-slug]')].map((a) => a.getAttribute('data-slug') || a.getAttribute('href'))).size
+      || document.querySelectorAll('#work [role="tab"], #work article').length;
+    const opened = true; const closed = true; // laci cerita sudah dibuang di putaran 10 (S4/S9), cek ini tidak dipakai lagi
     const about = document.getElementById('about')?.innerText || '';
     const firstClient = [...document.querySelectorAll('#paket .pkg-ribbon a, #paket .pkg-first a')].map((a) => decodeURIComponent(a.href));
     const social = [...document.querySelectorAll('footer .footer-social a, footer .footer-social-btn')].map((a) => a.getAttribute('href'));
     const body = document.body.innerText;
     const noPrice = !/(Rp|IDR)\s?\d|\b\d{2,3}[.,]000\b/.test(body);
     return { noPrice, cards, deprecated, projects, opened, closed, gpa: /IPK|GPA/.test(about), firstClient, social };
-  });
+  }, DIBUANG);
   check(`${tag}: 3 kartu paket dan tidak ada angka harga di seluruh halaman`, r.cards === 3 && r.noPrice);
-  check(`${tag}: section lama (marquee, quadrant, skills, dst.) tidak ada`, r.deprecated.length === 0, r.deprecated.join(','));
+  check(`${tag}: bagian yang sudah dibuang (keahlian, segments, dst.) tidak ada sama sekali, termasuk yang disembunyikan`, r.deprecated.length === 0, r.deprecated.join(','));
   check(`${tag}: 7 contoh sistem tampil di grid/etalase`, r.projects >= 7, `${r.projects} proyek`);
-  check(`${tag}: modal/laci cerita terbuka dan tertutup dengan Escape`, r.opened && r.closed);
   check(`${tag}: IPK tidak tampil di bagian Tentang`, !r.gpa);
   check(`${tag}: program klien pertama punya tautan WhatsApp bertanda`, r.firstClient.length === 1 && /\(web-(klien-pertama|first-client)\)/.test(r.firstClient[0]));
   check(`${tag}: footer hanya memuat tautan sosial yang nyata`, r.social.length >= 1 && r.social.every((h) => /^https:\/\//.test(h || '')), r.social.length + ' tautan');
@@ -212,10 +218,10 @@ async function videoAutoplay(browser) {
     ld: !!document.querySelector('script[type="application/ld+json"]'),
     desc: document.querySelector('meta[name="description"]')?.content || '',
   }));
-  check('meta: og:image absolut ke og-image.jpg atau og/beranda.png, canonical, JSON-LD', /^https:\/\/.+\/(og-image\.jpg|og\/beranda\.png)$/.test(meta.og || '') && !!meta.canonical && meta.ld);
+  check('meta: og:image absolut (og-image.jpg atau og/beranda.png), canonical, JSON-LD', /^https:\/\/.+\/(og-image\.jpg|og\/beranda\.png)$/.test(meta.og || '') && !!meta.canonical && meta.ld);
   check('meta: deskripsi tanpa angka harga', !/Rp\s?\d/.test(meta.desc));
   const og = await page.evaluate(async (u) => (await fetch(new URL(u).pathname)).status, meta.og);
-  check('meta: og-image bisa diunduh', og === 200, String(og));
+  check('meta: gambar og bisa diunduh', og === 200, String(og));
   const sample = await browser.newPage();
   const res = await sample.goto(BASE + '/contoh/kedai-kopi/', { waitUntil: 'domcontentloaded' });
   const robots = await sample.$eval('meta[name="robots"]', (el) => el.content).catch(() => '');

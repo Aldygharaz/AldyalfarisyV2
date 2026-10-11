@@ -340,25 +340,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 0;
+  margin-top: 4px;
 }
 
 .mobileDot {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mobileDot::before {
+  content: '';
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.25);
-  border: none;
-  padding: 12px 6px;
-  background-clip: content-box;
-  box-sizing: content-box;
-  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.mobileDotActive {
+.mobileDotActive::before {
   background: #3B82F6;
   width: 20px;
   border-radius: 999px;
-  background-clip: content-box;
 }

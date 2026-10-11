@@ -80,11 +80,9 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
     },
   ];
 
-  let casePosterPreload = '';
   if (route.name === 'case-study') {
     const caseData = getCaseStudy(route.slug);
     if (caseData) {
-      casePosterPreload = `<link rel="preload" as="image" href="${caseData.poster800 || caseData.poster}" type="image/webp" fetchpriority="high" />`;
       pageTitle = `${caseData.caseTitle[locale]} | Aldy Alfarisy`;
       pageDesc = caseData.summary[locale];
       ogImage = `https://www.aldyalfarisy.my.id/og/${caseData.slug}.png`;
@@ -144,7 +142,6 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
     <meta property="twitter:title" content="${pageTitle}" />
     <meta property="twitter:description" content="${pageDesc}" />
     <meta property="twitter:image" content="${ogImage}" />
-    ${casePosterPreload}
     <script type="application/ld+json">${jsonLdString}</script>
   `.trim();
 

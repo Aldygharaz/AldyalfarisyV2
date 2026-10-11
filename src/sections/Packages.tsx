@@ -42,8 +42,6 @@ export default function Packages() {
                 key={item.id}
                 className={`${styles.pkgCard} pkg-card ${isMiddle ? styles.pkgCardMiddle : ''}`}
               >
-                {isMiddle && <span className={styles.pkgTag}>{t.middleTag}</span>}
-
                 <div className={styles.cardMain}>
                   <h3 className={styles.pkgName}>{item.name}</h3>
                   <p className={styles.pkgDesc}>{item.desc}</p>

@@ -26,7 +26,7 @@ export default function FAQ() {
   const topFiveQuestions = useMemo<FaqItem[]>(() => {
     const list: FaqItem[] = [];
     const q1 = allQuestions.find((item) => /biaya|cost/i.test(item.q));
-    const q2 = allQuestions.find((item) => /tidak ditulis|not listed|transparent/i.test(item.q));
+    const q2 = allQuestions.find((item) => /tidak ditulis|nggak ditulis|not listed|transparent/i.test(item.q));
     const q3 = allQuestions.find((item) => /lama|how long/i.test(item.q));
     const q4 = allQuestions.find((item) => /bermasalah|issues|trouble/i.test(item.q));
     const q5 = allQuestions.find((item) => /data/i.test(item.q));

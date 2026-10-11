@@ -133,8 +133,8 @@ async function audit(page, width) {
       if (!id || !visible(a)) continue;
       if (!document.getElementById(id)) out.push({ level: 'error', rule: 'anchor-mati', el: label(a) + ' -> #' + id, box: rect(a) });
     }
-    // 9c. label menu navigasi atas tidak boleh patah 2 baris
-    for (const a of document.querySelectorAll('header a, nav a, .main-nav-bar a')) {
+    // 9c. label menu navigasi atas tidak boleh patah 2 baris (remah roti halaman cerita tidak dihitung; pakai <nav aria-label="Breadcrumb">)
+    for (const a of document.querySelectorAll('header a, nav:not([aria-label="Breadcrumb"]) a, .main-nav-bar a')) {
       if (!visible(a) || a.getBoundingClientRect().top > 100) continue;
       const lh = parseFloat(getComputedStyle(a).lineHeight) || parseFloat(getComputedStyle(a).fontSize) * 1.3;
       const txt = (a.innerText || '').trim();

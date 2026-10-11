@@ -129,6 +129,16 @@
   box-sizing: border-box;
 }
 
+@media (--hp) {
+  .faqBtn {
+    padding: 12px 12px;
+    gap: 6px;
+    font-size: 13.5px;
+    letter-spacing: -0.01em;
+    min-height: 44px;
+  }
+}
+
 .faqBtn:hover {
   color: var(--biru, #2563EB);
 }

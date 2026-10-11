@@ -10,7 +10,7 @@
 //   public/images/kasus/<slug>/layar-2.webp, layar-3.webp (kalau LANGKAH diisi)
 //   public/images/kasus/<slug>/hp.webp         tangkapan viewport HP 390x844
 //
-// ATURAN: jangan mengedit gambar untuk mengganti angka atau teks. Kalau demo masih dolar/Inggris,
+// ATURAN: tangkapan layar login dianggap GAGAL. Jangan mengedit gambar untuk mengganti angka atau teks. Kalau demo masih dolar/Inggris,
 // tetap ambil, lalu catat di status bahwa gambar diganti setelah demo dilokalkan (fase repo demo).
 
 const fs = require('fs');
@@ -33,6 +33,31 @@ const LANGKAH = {
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Putaran 11: banyak demo membuka layar login dulu. Tangkapan layar login tidak menunjukkan apa-apa ke calon klien,
+// jadi skrip mencoba masuk lewat tombol demo, lalu memastikan layar yang diambil BUKAN layar login.
+const POLA_TOMBOL_DEMO = /masuk sebagai demo|login instan|login demo|coba demo|akun demo|demo login|try demo|enter demo|guest|tamu/i;
+async function masukDemo(page) {
+  const diklik = await page.evaluate((src) => {
+    const re = new RegExp(src, 'i');
+    const el = [...document.querySelectorAll('button, a, [role="button"]')].find((b) => re.test((b.innerText || '') + ' ' + (b.getAttribute('aria-label') || '')));
+    if (el) { el.click(); return (el.innerText || '').trim(); }
+    return null;
+  }, POLA_TOMBOL_DEMO.source);
+  if (diklik) {
+    await sleep(600);
+    await page.evaluate(() => {
+      const sub = [...document.querySelectorAll('button, input[type="submit"]')].find((b) => /^(masuk|login|sign in)$/i.test((b.innerText || b.value || '').trim()));
+      if (sub) sub.click();
+    });
+    await page.waitForNetworkIdle({ idleTime: 800, timeout: 15000 }).catch(() => {});
+    await sleep(2500);
+  }
+  return diklik;
+}
+async function masihLogin(page) {
+  return page.evaluate(() => [...document.querySelectorAll('input[type="password"]')].some((i) => i.getBoundingClientRect().width > 0));
+}
 const only = process.argv[2];
 
 (async () => {
@@ -47,6 +72,8 @@ const only = process.argv[2];
       const res = await page.goto(d.url, { waitUntil: 'networkidle2', timeout: 60000 });
       if (!res || !res.ok()) throw new Error(`status ${res && res.status()}`);
       await sleep(2500);
+      const tombol = await masukDemo(page);
+      if (await masihLogin(page)) throw new Error(`masih layar login${tombol ? ` setelah klik "${tombol}"` : ', tombol demo tidak ketemu'}. Isi LANGKAH untuk demo ini (cara masuknya) lalu ulangi`);
       const buf = await page.screenshot({ type: 'png' });
       await sharp(buf).resize(1600).webp({ quality: 80 }).toFile(path.join(dir, 'utama.webp'));
       await sharp(buf).resize(800).webp({ quality: 78 }).toFile(path.join(dir, 'utama-800.webp'));
@@ -57,6 +84,8 @@ const only = process.argv[2];
       }
       await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       await page.goto(d.url, { waitUntil: 'networkidle2', timeout: 60000 }); await sleep(2000);
+      await masukDemo(page);
+      if (await masihLogin(page)) throw new Error('versi HP masih layar login');
       const b3 = await page.screenshot({ type: 'png' });
       await sharp(b3).resize(780).webp({ quality: 78 }).toFile(path.join(dir, 'hp.webp'));
       console.log(`OK   ${d.slug}  <- ${d.url}`);

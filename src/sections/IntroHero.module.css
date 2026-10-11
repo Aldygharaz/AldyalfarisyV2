@@ -1,14 +1,24 @@
 .heroSection {
-  height: calc(100vh - var(--tinggi-nav));
-  min-height: calc(100vh - var(--tinggi-nav));
-  max-height: calc(100vh - var(--tinggi-nav));
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: calc(var(--tinggi-nav) + 4px);
+  padding-top: var(--tinggi-nav);
   padding-bottom: 0;
   box-sizing: border-box;
   overflow: hidden;
+}
+
+.heroContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  min-height: 0;
 }
 
 @media (--hp) {
@@ -20,6 +30,12 @@
     padding-bottom: 0;
     overflow: visible;
   }
+
+  .heroContainer {
+    flex: none;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
 }
 
 .heroGrid {
@@ -27,15 +43,13 @@
   grid-template-columns: 1fr 1fr;
   gap: clamp(16px, 3vw, 40px);
   align-items: center;
-  flex: 1;
   min-height: 0;
 }
 
 @media (--hp) {
   .heroGrid {
     grid-template-columns: 1fr;
-    gap: 14px;
-    flex: none;
+    gap: 12px;
   }
 }
 
@@ -204,7 +218,7 @@
     gap: 6px;
     margin-top: 12px;
     padding-top: 10px;
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 
@@ -245,8 +259,9 @@
 
 @media (--hp) {
   .browserFrame {
-    aspect-ratio: 16 / 9;
-    max-height: 150px;
+    aspect-ratio: auto;
+    max-width: 400px;
+    max-height: none;
     border-radius: 10px;
   }
 }
@@ -292,12 +307,21 @@
   overflow: hidden;
 }
 
+@media (--hp) {
+  .browserCanvas {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+
 .slideImg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
 }
 
 .browserFooter {
@@ -327,7 +351,7 @@
 
 @media (--hp) {
   .browserCaptionText {
-    font-size: 12.5px;
+    font-size: 13px;
   }
 }
 
@@ -475,8 +499,9 @@
 
 /* Penyesuaian Khusus Desktop Pendek (viewport height <= 720px) */
 @media (max-height: 720px) and (min-width: 900px) {
-  .heroSection {
-    padding-top: calc(var(--tinggi-nav) + 2px);
+  .heroContainer {
+    padding-top: 16px;
+    padding-bottom: 16px;
   }
   .heroTitleMain {
     font-size: clamp(24px, 3.2vw, 36px);
@@ -508,12 +533,16 @@
   .ribbonChip {
     min-height: 30px;
     padding: 4px 10px;
-    font-size: 12.5px;
+    font-size: 13px;
   }
 }
 
 /* Penyesuaian Ekstrem Laptop Pendek (viewport height <= 600px) */
 @media (max-height: 600px) and (min-width: 900px) {
+  .heroContainer {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
   .heroTitleMain {
     font-size: clamp(22px, 2.8vw, 28px);
   }

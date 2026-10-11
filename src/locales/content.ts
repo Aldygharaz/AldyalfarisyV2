@@ -43,7 +43,7 @@ export const content = {
     "hero": {
       "headline1": "Usaha Anda punya cara sendiri.",
       "headline2": "Aplikasinya yang ikut.",
-      "offer": "Saya Aldy dari Bandung. Saya bikinkan kasir, pembukuan, booking, absensi, atau website yang pas dengan cara kerja usaha Anda. Harganya saya tulis dulu, baru Anda putuskan.",
+      "offer": "Saya Aldy dari Bandung. Saya bikinkan kasir, pembukuan, booking, absensi, atau website yang pas dengan cara kerja usaha Anda.",
       "ctaPrimary": "Ngobrol di WhatsApp",
       "ctaSecondary": "Lihat contohnya",
       "replyTime": "Biasanya saya balas dalam satu hari kerja.",
@@ -516,7 +516,7 @@ export const content = {
           "items": [
             {
               "q": "Berapa biayanya? Takut mahal.",
-              "a": "Tergantung yang Anda butuhkan. Ceritakan usaha Anda di WhatsApp, saya tanya beberapa hal, lalu saya kirim gambaran harga tertulis. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan biayanya saya sebut di depan. Harga final selalu tertulis sebelum DP."
+              "a": "Tergantung yang Anda butuhkan. Ceritakan usaha Anda di WhatsApp, saya tanya beberapa hal, lalu saya kirim gambaran biayanya. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan biayanya saya sebut di depan. Harga final selalu tertulis sebelum DP."
             },
             {
               "q": "Kenapa harganya nggak ditulis di sini?",
@@ -1010,7 +1010,7 @@ export const content = {
     "hero": {
       "headline1": "Your business has its own way.",
       "headline2": "The app should follow it.",
-      "offer": "I'm Aldy from Bandung. I build cashiers, bookkeeping, bookings, attendance, or websites tailored to how your business runs. The price is quoted upfront before you decide.",
+      "offer": "I'm Aldy from Bandung. I build POS systems, bookkeeping, bookings, attendance, or websites tailored to how your business runs.",
       "ctaPrimary": "Chat on WhatsApp",
       "ctaSecondary": "See examples",
       "replyTime": "I usually reply within one working day.",
@@ -1050,9 +1050,9 @@ export const content = {
       "withSystem": "With the right system",
       "seeExample": "See the example",
       "times": [
-        "08.00",
-        "13.00",
-        "21.00"
+        "8:00 AM",
+        "1:00 PM",
+        "9:00 PM"
       ],
       "moments": {
         "toko": [
@@ -1484,7 +1484,7 @@ export const content = {
           "items": [
             {
               "q": "How much does it cost? I'm afraid it's expensive.",
-              "a": "It depends on what you need. Tell me about your business on WhatsApp, I will ask a few questions, then send you a written price estimate. You can start with a small version, no big commitment up front. Domain and hosting are billed separately, and I tell you that cost up front. The final price is always in writing before any deposit."
+              "a": "It depends on what you need. Tell me about your business on WhatsApp, I will ask a few questions, then send you an estimate. You can start with a small version, no big commitment up front. Domain and hosting are billed separately, and I tell you that cost up front. The final price is always in writing before any deposit."
             },
             {
               "q": "Why is the price not listed directly on the site?",

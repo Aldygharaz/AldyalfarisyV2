@@ -64,7 +64,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       id: 'Kasir yang tetap jalan walau internet mati',
       en: 'POS that keeps operating even without internet',
     },
-    businessType: { id: 'Toko dan Minimarket', en: 'Retail & Supermarket' },
+    businessType: { id: 'Toko dan Minimarket', en: 'Shops and minimarkets' },
     videoWebm: posDemo.video.webm,
     videoMp4: posDemo.video.mp4,
     poster: posDemo.gambar.utama,

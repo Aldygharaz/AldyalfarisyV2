@@ -2,16 +2,16 @@
  "1920x1080": {
   "nama": "monitor 1080p",
   "jenis": "desktop",
-  "layar": 6,
+  "layar": 5.6,
   "bagian": [
-   "introHero:0.94",
-   "masalah:0.63",
+   "introHero:1.00",
+   "masalah:0.57",
    "work:0.78",
    "process:0.61",
-   "about:0.56",
+   "about:0.51",
    "paket:0.72",
    "faq:0.55",
-   "pesan:0.81",
+   "pesan:0.44",
    "footer:0.39"
   ],
   "masalah": []
@@ -19,16 +19,16 @@
  "1536x864": {
   "nama": "laptop 1920 skala 125%",
   "jenis": "desktop",
-  "layar": 7.2,
+  "layar": 6.7,
   "bagian": [
-   "introHero:0.93",
-   "masalah:0.78",
+   "introHero:1.00",
+   "masalah:0.71",
    "work:0.97",
    "process:0.74",
-   "about:0.70",
+   "about:0.64",
    "paket:0.89",
    "faq:0.69",
-   "pesan:1.02",
+   "pesan:0.54",
    "footer:0.47"
   ],
   "masalah": []
@@ -36,16 +36,16 @@
  "1440x900": {
   "nama": "macbook",
   "jenis": "desktop",
-  "layar": 7,
+  "layar": 6.4,
   "bagian": [
-   "introHero:0.93",
-   "masalah:0.75",
+   "introHero:1.00",
+   "masalah:0.68",
    "work:0.94",
    "process:0.72",
-   "about:0.67",
+   "about:0.62",
    "paket:0.86",
    "faq:0.66",
-   "pesan:0.98",
+   "pesan:0.52",
    "footer:0.45"
   ],
   "masalah": []
@@ -53,16 +53,16 @@
  "1366x768": {
   "nama": "laptop 1366",
   "jenis": "desktop",
-  "layar": 7.9,
+  "layar": 7.3,
   "bagian": [
-   "introHero:0.92",
-   "masalah:0.88",
+   "introHero:1.00",
+   "masalah:0.79",
    "work:1.08",
    "process:0.83",
-   "about:0.78",
+   "about:0.72",
    "paket:1.00",
    "faq:0.77",
-   "pesan:1.13",
+   "pesan:0.61",
    "footer:0.51"
   ],
   "masalah": []
@@ -70,16 +70,16 @@
  "1280x720": {
   "nama": "laptop 1920 skala 150%",
   "jenis": "desktop",
-  "layar": 8.3,
+  "layar": 7.6,
   "bagian": [
-   "introHero:0.91",
-   "masalah:0.93",
+   "introHero:1.00",
+   "masalah:0.84",
    "work:1.12",
    "process:0.88",
-   "about:0.83",
+   "about:0.73",
    "paket:1.06",
    "faq:0.82",
-   "pesan:1.20",
+   "pesan:0.65",
    "footer:0.52"
   ],
   "masalah": []
@@ -87,16 +87,16 @@
  "1093x614": {
   "nama": "laptop 1366 skala 125%",
   "jenis": "desktop",
-  "layar": 8.2,
+  "layar": 7.6,
   "bagian": [
-   "introHero:0.90",
-   "masalah:0.96",
+   "introHero:1.00",
+   "masalah:0.86",
    "work:1.02",
    "process:0.92",
-   "about:0.85",
+   "about:0.79",
    "paket:0.98",
    "faq:0.88",
-   "pesan:1.06",
+   "pesan:0.58",
    "footer:0.60"
   ],
   "masalah": []
@@ -104,16 +104,16 @@
  "1024x576": {
   "nama": "laptop 1280 skala 125%",
   "jenis": "desktop",
-  "layar": 8.8,
+  "layar": 8.2,
   "bagian": [
-   "introHero:0.89",
-   "masalah:1.02",
+   "introHero:1.00",
+   "masalah:0.91",
    "work:1.08",
    "process:1.02",
-   "about:0.90",
+   "about:0.88",
    "paket:1.08",
    "faq:0.93",
-   "pesan:1.27",
+   "pesan:0.63",
    "footer:0.64"
   ],
   "masalah": []
@@ -121,16 +121,16 @@
  "910x512": {
   "nama": "laptop 1366 skala 150% atau zoom",
   "jenis": "desktop",
-  "layar": 9.9,
+  "layar": 9.2,
   "bagian": [
-   "introHero:0.88",
-   "masalah:1.23",
+   "introHero:1.00",
+   "masalah:1.11",
    "work:1.21",
    "process:1.22",
-   "about:1.02",
+   "about:0.98",
    "paket:1.25",
-   "faq:1.14",
-   "pesan:1.20",
+   "faq:1.09",
+   "pesan:0.64",
    "footer:0.72"
   ],
   "masalah": []
@@ -138,33 +138,33 @@
  "390x844": {
   "nama": "hp",
   "jenis": "hp",
-  "layar": 10.4,
+  "layar": 10,
   "bagian": [
-   "introHero:1.01",
-   "masalah:1.22",
-   "work:0.81",
+   "introHero:1.08",
+   "masalah:1.08",
+   "work:0.82",
    "process:1.39",
-   "about:1.12",
-   "paket:1.29",
-   "faq:1.06",
-   "pesan:1.38",
-   "footer:1.09"
+   "about:1.16",
+   "paket:1.35",
+   "faq:0.99",
+   "pesan:1.06",
+   "footer:1.10"
   ],
   "masalah": []
  },
  "360x780": {
   "nama": "hp kecil",
   "jenis": "hp",
-  "layar": 11.8,
+  "layar": 11.4,
   "bagian": [
-   "introHero:1.09",
-   "masalah:1.36",
-   "work:0.97",
+   "introHero:1.14",
+   "masalah:1.21",
+   "work:0.98",
    "process:1.55",
-   "about:1.33",
-   "paket:1.56",
-   "faq:1.21",
-   "pesan:1.52",
+   "about:1.37",
+   "paket:1.62",
+   "faq:1.13",
+   "pesan:1.17",
    "footer:1.18"
   ],
   "masalah": []

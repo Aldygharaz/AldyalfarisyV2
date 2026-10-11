@@ -59,7 +59,6 @@ function App() {
         <IntroHero />
         <Masalah />
         <Etalase />
-        <div id="keahlian" aria-hidden="true" style={{ display: 'none' }} />
         <Process />
         <About />
         <Packages />

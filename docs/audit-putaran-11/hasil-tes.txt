@@ -1,0 +1,33 @@
+Hasil tes Claude pada kode laptop 11 Oktober 2026 (sebelum putaran 11). smoke memakai versi baru.
+Catatan: 'contoh website noindex' gagal hanya karena folder public/contoh tidak ikut di lingkungan Claude.
+
+===== smoke
+GAGAL  desktop ID: bagian yang sudah dibuang (keahlian, segments, dst.) tidak ada sama sekali, termasuk yang disembunyikan  -> keahlian,contact
+GAGAL  hp ID: bagian yang sudah dibuang (keahlian, segments, dst.) tidak ada sama sekali, termasuk yang disembunyikan  -> keahlian,contact
+GAGAL  contoh website: terbuka (200) dan berlabel noindex  -> 200 
+63/66 lulus
+
+===== routes
+GAGAL  Klik remah roti dari /contoh/kasir mendarat di beranda (h1 bukan 404)  -> Kasir yang tetap jalan walau internet mati
+54/55 lulus uji rute
+
+===== orderflow
+Semua lulus
+
+===== a11y
+SEMUA TES AKSESIBILITAS LULUS 100%!
+
+===== layar
+layar: 0 pelanggaran. Laporan: /tmp/claude-0/qa11/layar/laporan.json
+
+===== visual-audit
+Total error: 0. Laporan: /tmp/claude-0/qa11/visual-audit/laporan.json
+
+===== klik-semua
+  GAGAL [pesan] "1 jam"  -> TOMBOL MATI
+  GAGAL [pesan] "2 jam atau lebih"  -> TOMBOL MATI
+  GAGAL [pesan] "Tambah orang"  -> TOMBOL MATI
+  GAGAL [pesan] "1 hour"  -> TOMBOL MATI
+  GAGAL [pesan] "2 hours or more"  -> TOMBOL MATI
+  GAGAL [pesan] "Tambah orang"  -> TOMBOL MATI
+klik-semua: 6 masalah. Laporan: /tmp/claude-0/qa11/klik-semua/laporan.json

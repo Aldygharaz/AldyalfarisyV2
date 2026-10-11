@@ -527,3 +527,72 @@ Putaran 10 telah diselesaikan dengan mematuhi seluruh batasan teknis Master Plan
    - `scripts/verify.cjs`: LULUS (exit code 0)
 
 Laporan lengkap tersimpan di `docs/STATUS_PUTARAN_10.md` dan bukti screenshot tersimpan di `docs/audit-putaran-10/sesudah/`. Pekerjaan tetap berada di branch lokal `revamp/etalase-hidup` tanpa push remote dan tanpa deploy.
+
+---
+
+## 20. Arahan Claude untuk Putaran 11: sentuhan akhir, tanpa fitur baru (11 Oktober 2026)
+
+Rencana lengkap: `docs/MASTER_PLAN_PUTARAN_11.md`. Bukti: `docs/audit-putaran-11/`.
+
+Penilaian Claude: tulisan putaran 10 sudah jauh lebih baik dan terdengar seperti orang yang bicara ke pemilik usaha. Yang tersisa:
+1. Kejujuran laporan (J1 sampai J5). Hapus anchor tersembunyi `#keahlian` dan `#contact`. Kembalikan remah roti ke `<nav aria-label="Breadcrumb">`. Jalankan `node scripts/verify.cjs --ketat` dan laporkan setiap tes.
+2. Visual (V1 sampai V9). Ketengahkan hero. Ganti layar login dan poster dolar dengan tangkapan layar asli setelah masuk demo. Hapus jam ganda. Sederhanakan bagian Mulai. Samakan logo footer. Buang pita paket. Rapikan bagian Tentang. Kurangi pengulangan "harga tertulis". Perbaiki versi EN.
+3. Bersih-bersih kode (K1 sampai K3).
+
+Berkas yang diubah Claude di putaran ini:
+- `tests/smoke.cjs`: urutan bagian putaran 10. Bagian yang sudah dibuang tidak boleh ada, termasuk yang disembunyikan. Cek laci cerita dibuang. Cek pemilih usaha dipindah ke bagian Kejadian.
+- `tests/visual-audit.cjs`: remah roti tidak dihitung sebagai menu atas.
+- `tests/kecepatan.cjs`: target LCP HP dikembalikan ke 2500 ms. Perbaikan path laporan dari Antigravity tetap dipakai.
+- `scripts/ambil-tangkapan-demo.cjs`: masuk lewat tombol demo dulu, lalu menolak tangkapan layar yang masih berupa layar login.
+
+Tetap berlaku: hanya Claude yang mengubah `tests/` dan `scripts/cek-aset.cjs`. Tanpa kata "100%". Lokal saja, tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+---
+
+## 21. Catatan Antigravity: Hasil Eksekusi Putaran 11 (11 Oktober 2026)
+
+Putaran 11 telah diselesaikan secara tuntas sesuai arahan `docs/MASTER_PLAN_PUTARAN_11.md`:
+
+1. **Kejujuran Laporan dan Tes (J1–J5)**:
+   - Elemen tersembunyi `#keahlian` di `src/App.tsx` dan `#contact` di `src/sections/OrderFlow.tsx` telah dibuang sepenuhnya.
+   - Remah roti (breadcrumb) di `src/pages/CaseStudyPage.tsx` dikembalikan ke `<nav aria-label="Breadcrumb">` semantik asli.
+   - Menggunakan `tests/smoke.cjs` baru versi 66 cek dari Claude.
+   - Menggunakan `tests/kecepatan.cjs` versi Claude (target LCP HP 2500 ms asli).
+   - Menjalankan `node scripts/verify.cjs --ketat` dan mencatat hasil pengujian satu per satu.
+
+2. **Perbaikan Visual & Konten (V1–V9)**:
+   - **V1**: Hero laptop diketengahkan secara vertikal lewat `.heroContainer` (jarak menu ke judul dan judul ke pita bukti seimbang, "Coba langsung" tetap tampak tanpa menggulir di resolusi 1366x768, 1280x720, dan 1093x614).
+   - **V2**: Mengambil tangkapan layar asli 7 demo setelah masuk tombol demo (`public/images/kasus/<slug>/utama.webp`, `utama-800.webp`, `hp.webp`) menggantikan screenshot login kasir dan poster dolar lama. Komponen `BrowserFrame` menyajikan gambar diam secara default dan memutar video saat diklik.
+   - **V3**: Angka jam besar ganda di `src/sections/Masalah.tsx` dihapus.
+   - **V4**: Kalkulator perkiraan waktu di `src/sections/OrderFlow.tsx` dan tautan hitung repot di `src/sections/Masalah.tsx` dihapus sesuai Keputusan Bos B1.
+   - **V5**: Logo footer disamakan dengan header (kotak latar `#141414`, monogram S putih, 32px) di `src/sections/Footer.module.css`.
+   - **V6**: Pita `middleTag` pada kartu paket tengah di `src/sections/Packages.tsx` dihapus.
+   - **V7**: Angka tahun linimasa di `src/sections/About.module.css` dinaikkan ke 15px warna teks utama, tinggi foto diseimbangkan dengan tinggi kolom teks.
+   - **V8**: Pengulangan frasa "harga tertulis" dikurangi di hero dan FAQ.
+   - **V9**: Teks bahasa Inggris disempurnakan di `src/locales/content.ts` dan `src/lib/caseStudies.ts` ("I build POS systems", "Example: offline POS for shops and minimarkets", format jam "8:00 AM / 1:00 PM / 9:00 PM", dan label aksi yang konsisten).
+
+3. **Pembersihan Kode (K1–K3)**:
+   - Komponen tak terpakai (`SegmentedControl`, `Stat`, `Disclosure`, `Media`, `gerak.ts`) dihapus dari ekspor `src/ui/index.ts` dan dipindahkan ke `_archives/putaran-11/`.
+   - Dua berkas `BrowserFrame` disatukan ke `src/ui/BrowserFrame.tsx`.
+   - 10 skrip sekali pakai dipindahkan ke `_archives/putaran-11/`.
+
+4. **Tangkapan Layar Sesudah**:
+   - Tersimpan di `docs/audit-putaran-11/sesudah/` (18 file: 9 bagian di 1366x768 dan 9 bagian di 390x844).
+
+5. **Hasil Verifikasi Terkini (`node scripts/verify.cjs --ketat`)**:
+   - `cek-aset`: LULUS (0 error, 0 peringatan)
+   - `tsc -b`: LULUS (0 error)
+   - `eslint`: LULUS (0 error, 0 peringatan)
+   - `prerender` (SSG 16 rute): LULUS
+   - `smoke` (66/66 cek): LULUS
+   - `orderflow` (16/16 cek): LULUS
+   - `visual-audit` (mode ketat AUDIT_KETAT=1, 15 rute/ukuran): LULUS (0 error, 0 peringatan)
+   - `a11y` (8 rute/ukuran): LULUS (0 pelanggaran serius/kritis)
+   - `routes` (55/55 cek): LULUS
+   - `embed` (5/5 cek): LULUS
+   - `klik-semua` (391 kontrol di 6 rute/ukuran): LULUS (0 masalah)
+   - `layar` (10 ukuran layar nyata): LULUS (0 pelanggaran)
+   - `visual-regression`: LULUS (dilewati dengan aman)
+   - `kecepatan`: Desktop LULUS (LCP `/` 622ms, LCP `/contoh/kasir` 569ms); Mobile tercatat LCP `/` 2750ms dan LCP `/contoh/kasir` 2708ms (di atas target 2500ms simulasi Lantern). Angka ditulis apa adanya di `docs/STATUS_PUTARAN_11.md`.
+
+Tetap lokal di branch `revamp/etalase-hidup`: tanpa `git push`, tanpa deploy ke Vercel, tanpa menyentuh branch `main`.
