@@ -10,6 +10,7 @@ export interface ProjectData {
   video: string;
   mp4: string;
   poster: string;
+  gambarPanjang?: string;
   situation: string;
   made: string;
   aftermath: string;
@@ -38,11 +39,14 @@ export interface DemoMeta {
     utama: string;
     utama800: string;
     hp: string;
+    panjang?: string;
     layar: string[];
   };
   stack: string[];
 }
 
+// Video pratinjau: taruh berkas di public/videos/, lalu isi video.webm dan video.mp4 dengan path-nya.
+// Kalau kosong, frame menampilkan gambar dan efek geser.
 export const DEMOS: readonly DemoMeta[] = [
   {
     id: 'sokara-pos-evo',
@@ -59,8 +63,8 @@ export const DEMOS: readonly DemoMeta[] = [
       en: 'A POS that keeps running when the internet drops',
     },
     video: {
-      webm: '/videos/Sokara-pos-preview.webm',
-      mp4: '/videos/Sokara-pos-preview.mp4',
+      webm: '',
+      mp4: '',
       poster: '/images/kasus/kasir/utama.webp',
     },
     gambar: {
@@ -86,14 +90,15 @@ export const DEMOS: readonly DemoMeta[] = [
       en: 'Online storefront with seamless WhatsApp checkout',
     },
     video: {
-      webm: '/videos/Sokara-Kavana.webm',
-      mp4: '/videos/Sokara-Kavana.mp4',
+      webm: '',
+      mp4: '',
       poster: '/images/kasus/toko-online/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/toko-online/utama.webp',
       utama800: '/images/kasus/toko-online/utama-800.webp',
       hp: '/images/kasus/toko-online/hp.webp',
+      panjang: '/images/kasus/toko-online/panjang.webp',
       layar: [],
     },
     stack: ['Next.js 15', 'TypeScript', 'Prisma ORM', 'SQLite'],
@@ -113,14 +118,15 @@ export const DEMOS: readonly DemoMeta[] = [
       en: 'Ledger and financial statements without balancing errors',
     },
     video: {
-      webm: '/videos/Sokara-Accounting.webm',
-      mp4: '/videos/Sokara-Accounting.mp4',
+      webm: '',
+      mp4: '',
       poster: '/images/kasus/pembukuan/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/pembukuan/utama.webp',
       utama800: '/images/kasus/pembukuan/utama-800.webp',
       hp: '/images/kasus/pembukuan/hp.webp',
+      panjang: '/images/kasus/pembukuan/panjang.webp',
       layar: [],
     },
     stack: ['React', 'TypeScript', 'TailwindCSS'],
@@ -140,14 +146,15 @@ export const DEMOS: readonly DemoMeta[] = [
       en: 'Shift attendance and automated payslip calculation',
     },
     video: {
-      webm: '/videos/Sokara-HRMS.webm',
-      mp4: '/videos/Sokara-HRMS.mp4',
+      webm: '',
+      mp4: '',
       poster: '/images/kasus/absensi-gaji/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/absensi-gaji/utama.webp',
       utama800: '/images/kasus/absensi-gaji/utama-800.webp',
       hp: '/images/kasus/absensi-gaji/hp.webp',
+      panjang: '/images/kasus/absensi-gaji/panjang.webp',
       layar: [],
     },
     stack: ['React', 'TypeScript', 'TailwindCSS'],
@@ -167,8 +174,8 @@ export const DEMOS: readonly DemoMeta[] = [
       en: 'Customer purchase history and WhatsApp follow-ups',
     },
     video: {
-      webm: '/videos/Sokara-CRM.webm',
-      mp4: '/videos/Sokara-CRM.mp4',
+      webm: '',
+      mp4: '',
       poster: '/images/kasus/pelanggan/utama.webp',
     },
     gambar: {
@@ -194,14 +201,15 @@ export const DEMOS: readonly DemoMeta[] = [
       en: 'Therapist and treatment room booking without collisions',
     },
     video: {
-      webm: '/videos/Sokara-SPA.webm',
-      mp4: '/videos/Sokara-SPA.mp4',
+      webm: '',
+      mp4: '',
       poster: '/images/kasus/booking-spa/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/booking-spa/utama.webp',
       utama800: '/images/kasus/booking-spa/utama-800.webp',
       hp: '/images/kasus/booking-spa/hp.webp',
+      panjang: '/images/kasus/booking-spa/panjang.webp',
       layar: [],
     },
     stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
@@ -221,14 +229,15 @@ export const DEMOS: readonly DemoMeta[] = [
       en: 'Structured modules, progress tracking, and self-quizzes',
     },
     video: {
-      webm: '/videos/Sokara-LMS.webm',
-      mp4: '/videos/Sokara-LMS.mp4',
+      webm: '',
+      mp4: '',
       poster: '/images/kasus/kelas-online/utama.webp',
     },
     gambar: {
       utama: '/images/kasus/kelas-online/utama.webp',
       utama800: '/images/kasus/kelas-online/utama-800.webp',
       hp: '/images/kasus/kelas-online/hp.webp',
+      panjang: '/images/kasus/kelas-online/panjang.webp',
       layar: [],
     },
     stack: ['Next.js', 'TypeScript', 'TailwindCSS'],

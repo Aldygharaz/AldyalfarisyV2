@@ -146,11 +146,30 @@
 .faqIcon {
   color: var(--abu, #64748B);
   flex-shrink: 0;
-  transition: color 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-toggle) var(--ease-out), color 0.18s ease;
 }
 
-.faqItemOpen .faqIcon {
+.faqIconOpen {
+  transform: rotate(180deg);
   color: var(--biru, #2563EB);
+}
+
+.faqAnswerWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-toggle) var(--ease-out);
+}
+
+.faqAnswerWrap[data-buka="1"] {
+  grid-template-rows: 1fr;
+}
+
+.faqAnswerWrap > .faqAnswer {
+  overflow: hidden;
+  min-height: 0;
 }
 
 .faqAnswer {

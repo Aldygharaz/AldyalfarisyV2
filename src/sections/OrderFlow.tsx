@@ -7,14 +7,17 @@ import {
   Mail,
   MessageCircle,
   ShieldCheck,
+  ChevronDown,
 } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useSegment, type SegmentId } from '../context/SegmentContext';
 import { useOrder } from '../context/OrderContext';
 import { content } from '../locales/content';
-import { buildOrderWaUrl } from '../lib/whatsapp';
+import { buildOrderWaText, buildOrderWaUrl } from '../lib/whatsapp';
 import { track } from '../lib/analytics';
 import { Section, Container, TombolWA } from '../ui';
+import GelembungWA from '../ui/GelembungWA';
+import StatusJamKerja from '../ui/StatusJamKerja';
 import styles from './OrderFlow.module.css';
 
 export default function OrderFlow() {
@@ -26,6 +29,7 @@ export default function OrderFlow() {
   const t = content[locale].orderFlow;
   const seg = content[locale].segments;
   const [customProblem, setCustomProblem] = useState('');
+  const [mobileBubbleOpen, setMobileBubbleOpen] = useState(false);
 
   const chooseBusiness = (id: SegmentId | 'lain') => {
     if (id === 'lain') {
@@ -38,16 +42,16 @@ export default function OrderFlow() {
     setStep(needs.length > 0 && timing ? 4 : 2);
   };
 
-  const businessLabel = segment
-    ? seg.items.find((i) => i.id === segment)?.label || ''
-    : otherBusiness
-      ? (isEn ? 'Other business' : 'Usaha lain')
-      : '';
-
-  const needLabels = needs
-    .map((id) => t.needs.find((n) => n.id === id)?.label)
-    .filter(Boolean)
-    .join(', ');
+  const waText = useMemo(() => {
+    return buildOrderWaText({
+      locale,
+      segment,
+      needs,
+      pkg,
+      problem: customProblem.trim(),
+      timing,
+    });
+  }, [locale, segment, needs, pkg, timing, customProblem]);
 
   const waUrl = useMemo(() => {
     return buildOrderWaUrl({
@@ -87,11 +91,12 @@ export default function OrderFlow() {
                 height="40"
                 loading="lazy"
               />
-              <p className={styles.aldyText}>
-                {isEn
-                  ? 'I reply myself, Aldy. Usually within one working day.'
-                  : 'Yang membalas saya sendiri, Aldy. Biasanya dalam satu hari kerja.'}
-              </p>
+              <div className={styles.aldyContactTextWrap}>
+                <p className={styles.aldyText}>
+                  {isEn ? 'I reply myself, Aldy.' : 'Yang membalas saya sendiri, Aldy.'}
+                </p>
+                <StatusJamKerja />
+              </div>
             </div>
 
             <div className={styles.directLinksRow}>
@@ -121,11 +126,16 @@ export default function OrderFlow() {
                 {isEn ? 'Cancel anytime with partial refund' : 'Boleh berhenti di tengah jalan'}
               </span>
             </div>
+            <p className={styles.reassuranceNote}>
+              {isEn
+                ? 'Chatting first is free. If I cannot help, I will tell you frankly.'
+                : 'Ngobrol dulu gratis. Kalau saya nggak bisa bantu, saya bilang terus terang.'}
+            </p>
           </div>
 
           {/* Kolom Kanan: Formulir 3 Langkah */}
           <div className={styles.rightCol}>
-            <div className={styles.formCard}>
+            <div className={styles.formCard} data-muncul="">
               <div>
                 <div className={styles.stepHeader}>
                   <span className={`${styles.stepIndicator} order-progress-label`}>
@@ -259,37 +269,24 @@ export default function OrderFlow() {
                   </div>
                 )}
 
-                {/* LANGKAH 4: Ringkasan untuk Aldy */}
+                {/* LANGKAH 4: Pesan siap dikirim */}
                 {step === 4 && (
                   <div>
-                    <h3 className={styles.stepTitle}>{isEn ? 'Summary for Aldy' : 'Ringkasan untuk Aldy'}</h3>
-                    <div className={`${styles.summaryBox} order-summary`}>
-                      <div className={styles.summaryRow}>
-                        <span className={styles.summaryLabel}>{isEn ? 'Business type:' : 'Jenis usaha:'}</span>
-                        <b>{businessLabel || (isEn ? 'Not specified' : 'Belum dipilih')}</b>
-                      </div>
-                      <div className={styles.summaryRow}>
-                        <span className={styles.summaryLabel}>{isEn ? 'Needs:' : 'Kebutuhan:'}</span>
-                        <span>{needLabels || (isEn ? 'Consultation' : 'Konsultasi')}</span>
-                      </div>
-                      <div className={styles.summaryRow}>
-                        <span className={styles.summaryLabel}>{isEn ? 'Timeline:' : 'Waktu mulai:'}</span>
-                        <span>{timing || (isEn ? 'Flexible' : 'Fleksibel')}</span>
-                      </div>
-                    </div>
+                    <h3 className={styles.stepTitle}>
+                      {isEn ? 'Your message is ready to send' : 'Pesan Anda siap dikirim'}
+                    </h3>
 
-                    <div style={{ marginTop: '12px', marginBottom: '12px' }}>
-                      <label htmlFor="order-note" style={{ display: 'block', fontSize: '12px', color: 'var(--abu)', marginBottom: '4px' }}>
+                    <div className={styles.noteFieldWrap}>
+                      <label htmlFor="order-note" className={styles.noteLabel}>
                         {t.problemLabel}
                       </label>
                       <textarea
                         id="order-note"
-                        className="order-textarea"
+                        className={`${styles.noteTextarea} order-textarea`}
                         rows={2}
                         placeholder={t.problemPlaceholder}
                         value={customProblem}
                         onChange={(e) => setCustomProblem(e.target.value)}
-                        style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', fontSize: '13px', resize: 'vertical', boxSizing: 'border-box' }}
                       />
                     </div>
 
@@ -301,7 +298,7 @@ export default function OrderFlow() {
                       onClick={() => track('order_submit', { step: 4 })}
                     >
                       <MessageCircle size={16} />
-                      <span>{isEn ? 'Send summary to WhatsApp' : 'Kirim ringkasan ke WhatsApp'}</span>
+                      <span>{isEn ? 'Send to WhatsApp' : 'Kirim ke WhatsApp'}</span>
                     </a>
 
                     <div className={styles.stepNavRow}>
@@ -312,6 +309,35 @@ export default function OrderFlow() {
                   </div>
                 )}
               </div>
+            </div>
+
+            {/* Gelembung WA Desktop: Tampil sejak langkah 1 */}
+            <div className={styles.bubbleDesktopWrap}>
+              <GelembungWA teks={waText} isEn={isEn} />
+            </div>
+
+            {/* Gelembung WA Mobile: Toggle button, terbuka otomatis saat langkah 4 */}
+            <div className={styles.bubbleMobileWrap}>
+              <button
+                type="button"
+                className={styles.btnToggleBubble}
+                aria-expanded={step === 4 || mobileBubbleOpen}
+                onClick={() => setMobileBubbleOpen(!mobileBubbleOpen)}
+              >
+                <span>{isEn ? 'Preview WhatsApp message' : 'Lihat pesan yang akan terkirim'}</span>
+                <ChevronDown
+                  size={16}
+                  style={{
+                    transform: (step === 4 || mobileBubbleOpen) ? 'rotate(180deg)' : 'none',
+                    transition: 'transform 200ms var(--ease-out)',
+                  }}
+                />
+              </button>
+              {(step === 4 || mobileBubbleOpen) && (
+                <div className={styles.bubbleMobileInner}>
+                  <GelembungWA teks={waText} isEn={isEn} />
+                </div>
+              )}
             </div>
           </div>
         </div>

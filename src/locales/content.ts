@@ -966,6 +966,13 @@ export const content = {
         "problem": "Masalah utama saya: {masalah}",
         "businessName": "usaha {usaha}"
       }
+    },
+    "jamKerja": {
+      "buka": "Sedang jam kerja. Biasanya dibalas hari ini.",
+      "nantiPagi": "Di luar jam kerja. Dibalas mulai pukul 09.00 WIB.",
+      "besok": "Di luar jam kerja. Dibalas besok mulai pukul 09.00 WIB.",
+      "senin": "Di luar jam kerja. Dibalas Senin mulai pukul 09.00 WIB.",
+      "jadwal": "Jam kerja: Senin sampai Sabtu, 09.00 sampai 21.00 WIB."
     }
   },
   "en": {
@@ -1934,6 +1941,13 @@ export const content = {
         "problem": "My main problem: {masalah}",
         "businessName": "{usaha}"
       }
+    },
+    "jamKerja": {
+      "buka": "Working hours now. Usually replied today.",
+      "nantiPagi": "Outside working hours. Replies start at 9:00 AM WIB.",
+      "besok": "Outside working hours. Replies tomorrow from 9:00 AM WIB.",
+      "senin": "Outside working hours. Replies Monday from 9:00 AM WIB.",
+      "jadwal": "Working hours: Monday to Saturday, 9:00 AM to 9:00 PM WIB."
     }
   }
 } as const;

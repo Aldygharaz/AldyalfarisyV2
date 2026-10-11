@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { ChevronDown, ChevronUp, MessageCircle, Search } from 'lucide-react';
+import { ChevronDown, MessageCircle, Search } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { track } from '../lib/analytics';
@@ -84,23 +84,36 @@ export default function FAQ() {
             {topFiveQuestions.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={idx} className={`${styles.faqItem} ${isOpen ? styles.faqItemOpen : ''}`}>
+                <div
+                  key={idx}
+                  className={`${styles.faqItem} ${isOpen ? styles.faqItemOpen : ''}`}
+                  data-muncul=""
+                  style={{ '--urut': idx } as React.CSSProperties}
+                >
                   <button
                     type="button"
                     className={`${styles.faqBtn} faq-q`}
                     aria-expanded={isOpen}
+                    aria-controls={`faq-a-${idx}`}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                   >
                     <span>{item.q}</span>
-                    <span className={styles.faqIcon}>
-                      {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                    <span className={`${styles.faqIcon} ${isOpen ? styles.faqIconOpen : ''}`}>
+                      <ChevronDown size={16} />
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className={`${styles.faqAnswer} faq-a-inner`} role="region">
+                  <div
+                    id={`faq-a-${idx}`}
+                    className={styles.faqAnswerWrap}
+                    data-buka={isOpen ? '1' : '0'}
+                    role="region"
+                    aria-hidden={!isOpen}
+                    inert={!isOpen}
+                  >
+                    <div className={`${styles.faqAnswer} faq-a-inner`}>
                       <p style={{ margin: 0 }}>{item.a}</p>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
@@ -148,8 +161,8 @@ export default function FAQ() {
                     onClick={() => setModalOpenKey(isOpen ? null : idx)}
                   >
                     <span>{item.q}</span>
-                    <span className={styles.faqIcon}>
-                      {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                    <span className={`${styles.faqIcon} ${isOpen ? styles.faqIconOpen : ''}`}>
+                      <ChevronDown size={15} />
                     </span>
                   </button>
                   {isOpen && (

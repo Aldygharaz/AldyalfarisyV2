@@ -131,6 +131,16 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
+@keyframes rowBlink {
+  0% { background: rgba(59, 130, 246, 0.4); }
+  50% { background: rgba(59, 130, 246, 0.2); }
+  100% { background: #182B57; }
+}
+
+.systemRowBlink {
+  animation: rowBlink 600ms ease-out;
+}
+
 .systemRowIcon {
   width: 34px;
   height: 34px;
@@ -185,6 +195,17 @@
   position: relative;
 }
 
+@keyframes infoMasuk {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .projectInfoBar {
   display: flex;
   align-items: center;
@@ -196,6 +217,7 @@
   border-radius: 14px;
   padding: 14px 20px;
   box-sizing: border-box;
+  animation: infoMasuk 150ms var(--ease-out, ease-out);
 }
 
 .infoDetails {
@@ -265,14 +287,16 @@
   gap: 4px;
   padding: 10px 14px;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  background: linear-gradient(currentColor, currentColor) left bottom 8px / 0 1px no-repeat;
+  transition: color 200ms var(--ease-out), background-size 200ms var(--ease-out);
   min-height: 44px;
   box-sizing: border-box;
 }
 
-.btnCaseStudy:hover {
+.btnCaseStudy:hover,
+.btnCaseStudy:focus-visible {
   color: #ffffff;
-  text-decoration: underline;
+  background-size: 100% 1px;
 }
 
 /* Versi HP: Carousel Horizontal Sederhana */

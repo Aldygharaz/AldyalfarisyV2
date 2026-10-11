@@ -1,8 +1,8 @@
-// scripts/prerender.mjs - Static Site Generation (SSG) prerender script
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execSync } from 'node:child_process';
+import Beasties from 'beasties';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -45,7 +45,19 @@ const { render } = await import(serverEntryUrl);
 
 const assetFiles = fs.readdirSync(path.join(root, 'dist/assets'));
 const jostFont = assetFiles.find((f) => f.startsWith('jost-latin-wght-normal-') && f.endsWith('.woff2'));
+const interFont = assetFiles.find((f) => f.startsWith('inter-latin-wght-normal-') && f.endsWith('.woff2'));
 const jostFontPreload = jostFont ? `<link rel="preload" href="/assets/${jostFont}" as="font" type="font/woff2" crossorigin>` : '';
+const interFontPreload = interFont ? `<link rel="preload" href="/assets/${interFont}" as="font" type="font/woff2" crossorigin>` : '';
+
+const vendorCssFile = assetFiles.find((f) => f.startsWith('vendor-') && f.endsWith('.css'));
+const vendorCssContent = vendorCssFile ? fs.readFileSync(path.join(root, 'dist/assets', vendorCssFile), 'utf-8') : '';
+
+const beasties = new Beasties({
+  path: path.join(root, 'dist'),
+  preload: 'swap',
+  pruneSource: false,
+  reduceInlineStyles: false,
+});
 
 for (const url of ROUTES) {
   const isEn = url === '/en' || url.startsWith('/en/');
@@ -56,7 +68,7 @@ for (const url of ROUTES) {
   // Atur lang attribute
   pageHtml = pageHtml.replace('<html lang="id">', `<html lang="${rendered.lang}">`);
 
-  // Preload gambar LCP spesifik dan font judul (Jost) di bagian paling atas <head> (W3 Putaran 12)
+  // Preload gambar LCP spesifik dan font judul (Jost) serta body (Inter) di bagian paling atas <head>
   let lcpImagePreload = '';
   if (url === '/' || url === '/en') {
     lcpImagePreload = '<link rel="preload" as="image" href="/images/kasus/kasir/utama-800.webp" imagesrcset="/images/kasus/kasir/utama-800.webp 800w, /images/kasus/kasir/utama.webp 1600w" imagesizes="(max-width: 768px) 100vw, 600px" fetchpriority="high">';
@@ -65,7 +77,14 @@ for (const url of ROUTES) {
     lcpImagePreload = `<link rel="preload" as="image" href="/images/kasus/${slug}/utama-800.webp" fetchpriority="high">`;
   }
 
-  const topHeadPreloads = [lcpImagePreload, jostFontPreload].filter(Boolean).join('\n    ');
+  // Sisipkan inline vendor CSS (@font-face) agar definisi font tersedia seketika tanpa menanti asynchronous stylesheet
+  if (vendorCssContent && vendorCssFile) {
+    const vendorLinkRegex = new RegExp(`<link[^>]+href="[^"]*${vendorCssFile}"[^>]*>`, 'g');
+    pageHtml = pageHtml.replace(vendorLinkRegex, '');
+    pageHtml = pageHtml.replace('</head>', `    <style id="font-definitions">${vendorCssContent}</style>\n  </head>`);
+  }
+
+  const topHeadPreloads = [lcpImagePreload, jostFontPreload, interFontPreload].filter(Boolean).join('\n    ');
   if (topHeadPreloads) {
     pageHtml = pageHtml.replace(
       '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
@@ -123,25 +142,33 @@ for (const url of ROUTES) {
     pageHtml = pageHtml.replace('</body>', `  ${moduleTags.join('\n  ')}\n  </body>`);
   }
 
+  // H0: Inlining critical CSS dengan Beasties
+  let processedHtml = pageHtml;
+  try {
+    processedHtml = await beasties.process(pageHtml);
+  } catch (err) {
+    console.warn(`  ! Beasties gagal pada ${url}:`, err.message);
+  }
+
   // Tentukan path output
   let outDir;
   if (url === '/') {
     outDir = path.join(root, 'dist');
     fs.mkdirSync(outDir, { recursive: true });
     const outFile = path.join(outDir, 'index.html');
-    fs.writeFileSync(outFile, pageHtml, 'utf-8');
+    fs.writeFileSync(outFile, processedHtml, 'utf-8');
     console.log(`  ✓ ${url} -> ${outFile}`);
   } else {
     const cleanRelative = url.replace(/^\//, '');
     outDir = path.join(root, 'dist', cleanRelative);
     fs.mkdirSync(outDir, { recursive: true });
     const outFile = path.join(outDir, 'index.html');
-    fs.writeFileSync(outFile, pageHtml, 'utf-8');
+    fs.writeFileSync(outFile, processedHtml, 'utf-8');
 
     // Buat juga file clean URL tanpa trailing slash agar vite preview & CDN tidak jatuh ke SPA fallback
     const cleanHtmlFile = path.join(root, 'dist', `${cleanRelative}.html`);
     fs.mkdirSync(path.dirname(cleanHtmlFile), { recursive: true });
-    fs.writeFileSync(cleanHtmlFile, pageHtml, 'utf-8');
+    fs.writeFileSync(cleanHtmlFile, processedHtml, 'utf-8');
     console.log(`  ✓ ${url} -> ${outFile} & ${cleanHtmlFile}`);
   }
 }

@@ -311,10 +311,17 @@
   margin-top: 4px;
 }
 
-.trustPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.aldyContactTextWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.reassuranceNote {
+  font-size: 15px;
+  color: #AFC0DF;
+  margin-top: 10px;
+  line-height: 1.5;
 }
 
 /* Kolom Kanan: Kartu Formulir Putih */
@@ -467,7 +474,83 @@
   color: var(--biru, #2563EB);
 }
 
-/* Ringkasan Langkah 4 */
+/* Ringkasan Langkah 4 & Catatan */
+.noteFieldWrap {
+  margin-top: 14px;
+  margin-bottom: 14px;
+}
+
+.noteLabel {
+  display: block;
+  font-size: 14px;
+  color: #AFC0DF;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.noteTextarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 15px;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.noteTextarea:focus {
+  outline: none;
+  border-color: #38BDF8;
+}
+
+.bubbleDesktopWrap {
+  display: block;
+  margin-top: 16px;
+}
+
+.bubbleMobileWrap {
+  display: none;
+}
+
+.btnToggleBubble {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #AFC0DF;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.btnToggleBubble:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.bubbleMobileInner {
+  margin-top: 10px;
+}
+
+@media (max-width: 899px) {
+  .bubbleDesktopWrap {
+    display: none;
+  }
+  .bubbleMobileWrap {
+    display: block;
+    margin-top: 14px;
+  }
+}
+
 .summaryBox {
   background: var(--kertas, #F8FAFC);
   border: 1px solid var(--garis, #E2E8F0);

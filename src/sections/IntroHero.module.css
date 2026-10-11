@@ -497,6 +497,50 @@
   background: var(--biru-muda);
 }
 
+.ribbonChip[data-aktif="1"] {
+  border-color: var(--biru);
+  color: var(--biru);
+  background: var(--biru-muda);
+}
+
+.ribbonChip[data-aktif="1"]::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--biru);
+  margin-right: 4px;
+}
+
+.progressBar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--biru-terang, #3B82F6);
+  transform-origin: left;
+  animation: progressFill 5s linear forwards;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.progressBarPaused {
+  animation-play-state: paused;
+}
+
+@keyframes progressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressBar {
+    display: none;
+  }
+}
+
 /* Penyesuaian Khusus Desktop Pendek (viewport height <= 720px) */
 @media (max-height: 720px) and (min-width: 900px) {
   .heroContainer {

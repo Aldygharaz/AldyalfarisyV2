@@ -13,7 +13,7 @@ export default function About() {
       <Container>
         <div className={styles.aboutGrid}>
           {/* Kolom Kiri: Foto Aldy (5 Kolom) */}
-          <div className={styles.photoPanel}>
+          <div className={styles.photoPanel} data-muncul="">
             <img
               src="/portrait.webp"
               alt={isEn ? 'Aldy Alfarisy, software engineer' : 'Aldy Alfarisy, pembuat aplikasi'}
@@ -25,7 +25,12 @@ export default function About() {
           </div>
 
           {/* Kolom Kanan: Cerita & Garis Waktu (7 Kolom) */}
-          <div className={styles.storyCol} data-layout="split">
+          <div
+            className={styles.storyCol}
+            data-layout="split"
+            data-muncul=""
+            style={{ '--urut': 1 } as React.CSSProperties}
+          >
             <h2 id="about-title" className={styles.aboutTitle}>{t.title}</h2>
 
             <p className={styles.aboutStory}>

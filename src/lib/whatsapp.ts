@@ -144,7 +144,7 @@ export function buildPackageWaUrl(locale: Locale, packageId: PackageId, segment:
 }
 
 // Pesan WhatsApp berisi ringkasan alur pesan, sesuai template di plan.
-export function buildOrderWaUrl({ locale, segment, needs, pkg, problem, timing }: OrderMessageInput): string {
+export function buildOrderWaText({ locale, segment, needs, pkg, problem, timing }: OrderMessageInput): string {
   const c = content[locale];
   const wa = c.orderFlow.wa;
   const lines: string[] = [];
@@ -171,5 +171,9 @@ export function buildOrderWaUrl({ locale, segment, needs, pkg, problem, timing }
   if (trimmed) lines.push(wa.problem.replace('{masalah}', trimmed));
 
   lines.push(`(web-${segment ?? 'lain'}-${pkg ?? 'belum'})`);
-  return `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(lines.join('\n'))}`;
+  return lines.join('\n');
+}
+
+export function buildOrderWaUrl(input: OrderMessageInput): string {
+  return `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(buildOrderWaText(input))}`;
 }

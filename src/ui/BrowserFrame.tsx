@@ -17,6 +17,7 @@ export interface BrowserFrameProps {
   backToVideoLabel?: string;
   className?: string;
   eager?: boolean;
+  gambarPanjang?: string;
 }
 
 export function BrowserFrame({
@@ -34,15 +35,82 @@ export function BrowserFrame({
   backToVideoLabel = 'Kembali ke video',
   className = '',
   eager = false,
+  gambarPanjang,
 }: BrowserFrameProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [prevId, setPrevId] = useState(id);
+  const [prevPoster, setPrevPoster] = useState<string | null>(null);
+  const [currentPoster, setCurrentPoster] = useState<string>(poster || '');
+  const [isCrossfading, setIsCrossfading] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [shouldLoadLong, setShouldLoadLong] = useState(false);
+  const [isLongLoaded, setIsLongLoaded] = useState(false);
+  const [hasSeenHint, setHasSeenHint] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    try {
+      return Boolean(sessionStorage.getItem('sokara_hint_panjang'));
+    } catch (e) {
+      void e;
+      return true;
+    }
+  });
 
   if (id !== prevId) {
     setPrevId(id);
     setIsPlaying(false);
+    setIsHovered(false);
+    setShouldLoadLong(false);
+    setIsLongLoaded(false);
   }
+
+  useEffect(() => {
+    const el = screenRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const h = entry.contentRect.height;
+        el.style.setProperty('--tinggi-frame', `${h}px`);
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const handleMouseEnter = () => {
+    if (!gambarPanjang) return;
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    setShouldLoadLong(true);
+    setIsHovered(true);
+    if (!hasSeenHint) {
+      setHasSeenHint(true);
+      try {
+        sessionStorage.setItem('sokara_hint_panjang', '1');
+      } catch (e) {
+        void e;
+      }
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+  };
+
+  if (poster && poster !== currentPoster) {
+    setPrevPoster(currentPoster);
+    setCurrentPoster(poster);
+    setIsCrossfading(true);
+  }
+
+  useEffect(() => {
+    if (!isCrossfading) return;
+    const timer = setTimeout(() => {
+      setIsCrossfading(false);
+      setPrevPoster(null);
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [isCrossfading]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -189,6 +257,31 @@ export function BrowserFrame({
             padding: 4px 10px;
           }
         }
+
+        @keyframes panelFadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        .browser-hint-scroll {
+          position: absolute;
+          bottom: 12px;
+          left: 14px;
+          background: rgba(15, 23, 42, 0.85);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          color: #AFC0DF;
+          font-size: 12px;
+          padding: 4px 10px;
+          border-radius: 6px;
+          pointer-events: none;
+          z-index: 3;
+        }
       `}</style>
 
       <div className="browser-top-bar">
@@ -224,7 +317,12 @@ export function BrowserFrame({
         )}
       </div>
 
-      <div className="browser-screen">
+      <div
+        ref={screenRef}
+        className="browser-screen"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
         {children ? (
           children
         ) : (
@@ -238,6 +336,37 @@ export function BrowserFrame({
               <i />
               <span>{liveBadge}</span>
             </span>
+
+            {gambarPanjang && !hasSeenHint && !isPlaying && (
+              <div className="browser-hint-scroll">
+                Arahkan kursor untuk melihat lebih banyak
+              </div>
+            )}
+
+            {shouldLoadLong && gambarPanjang && !isPlaying && (
+              <img
+                src={gambarPanjang}
+                alt=""
+                aria-hidden="true"
+                onLoad={() => setIsLongLoaded(true)}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: 'auto',
+                  opacity: isLongLoaded ? 1 : 0,
+                  transition: isHovered
+                    ? 'transform 6s linear, opacity 300ms ease'
+                    : 'transform 600ms var(--ease-out, ease-out), opacity 300ms ease',
+                  transform: isHovered
+                    ? 'translateY(calc(-100% + var(--tinggi-frame, 500px)))'
+                    : 'translateY(0)',
+                  pointerEvents: 'none',
+                  zIndex: 1,
+                }}
+              />
+            )}
 
             {isPlaying && (videoWebm || videoMp4) ? (
               <video
@@ -256,27 +385,48 @@ export function BrowserFrame({
                 {videoMp4 && <source src={videoMp4} type="video/mp4" />}
               </video>
             ) : (
-              poster && (
-                <img
-                  key={id}
-                  src={poster}
-                  alt={title}
-                  loading={eager ? 'eager' : 'lazy'}
-                  fetchPriority={eager ? 'high' : 'auto'}
-                  decoding="async"
-                  onClick={() => {
-                    if (videoWebm || videoMp4) setIsPlaying(true);
-                  }}
-                  style={{
-                    display: 'block',
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'top center',
-                    cursor: videoWebm || videoMp4 ? 'pointer' : 'default',
-                  }}
-                />
-              )
+              <>
+                {prevPoster && (
+                  <img
+                    src={prevPoster}
+                    alt=""
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'top center',
+                      pointerEvents: 'none',
+                    }}
+                  />
+                )}
+                {currentPoster && (
+                  <img
+                    key={id}
+                    src={currentPoster}
+                    alt={title}
+                    loading={eager ? 'eager' : 'lazy'}
+                    fetchPriority={eager ? 'high' : 'auto'}
+                    decoding="async"
+                    onClick={() => {
+                      if (videoWebm || videoMp4) setIsPlaying(true);
+                    }}
+                    style={{
+                      display: 'block',
+                      position: isCrossfading ? 'absolute' : 'relative',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'top center',
+                      cursor: videoWebm || videoMp4 ? 'pointer' : 'default',
+                      animation: isCrossfading ? 'panelFadeIn 200ms ease-out' : 'none',
+                    }}
+                  />
+                )}
+              </>
             )}
           </>
         )}

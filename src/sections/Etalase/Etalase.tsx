@@ -72,6 +72,7 @@ export default function Etalase() {
         video: d.video.webm,
         mp4: d.video.mp4,
         poster: d.video.poster,
+        gambarPanjang: d.gambar.panjang,
         situation: projContent.situation,
         made: projContent.made,
         aftermath: projContent.aftermath,
@@ -98,19 +99,38 @@ export default function Etalase() {
     return () => observer.disconnect();
   }, []);
 
+  const [blinkId, setBlinkId] = useState<string | null>(null);
+  const hoverTimer = useRef<number | null>(null);
+
   // Target Proyek dari Section Masalah (klik "Lihat contohnya")
   useEffect(() => {
     if (targetProjectId) {
       const idx = allProjects.findIndex((p) => p.id === targetProjectId);
+      const targetId = targetProjectId;
       const timer = setTimeout(() => {
         if (idx !== -1) {
           setActiveIndex(idx);
+          setBlinkId(targetId);
+          const blinkTimer = setTimeout(() => setBlinkId(null), 700);
+          return () => clearTimeout(blinkTimer);
         }
         setTargetProjectId(null);
       }, 0);
       return () => clearTimeout(timer);
     }
   }, [targetProjectId, allProjects, setTargetProjectId]);
+
+  const pratinjau = (idx: number) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => {
+      setActiveIndex(idx);
+    }, 180);
+  };
+
+  const lepasPratinjau = () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+  };
 
   // P3: Di HP, hanya pasang <img> untuk kartu aktif dan satu kartu sesudahnya
   const [loadedIndices, setLoadedIndices] = useState<number[]>([0, 1]);
@@ -143,6 +163,7 @@ export default function Etalase() {
 
   const selectProject = useCallback(
     (idx: number) => {
+      if (hoverTimer.current) clearTimeout(hoverTimer.current);
       setActiveIndex(idx);
       markVisible(idx);
       const proj = allProjects[idx];
@@ -234,8 +255,10 @@ export default function Etalase() {
                   role="tab"
                   aria-selected={isActive}
                   tabIndex={isActive ? 0 : -1}
-                  className={`${styles.systemRow} ${isActive ? styles.systemRowActive : ''}`}
+                  className={`${styles.systemRow} ${isActive ? styles.systemRowActive : ''} ${blinkId === p.id ? styles.systemRowBlink : ''}`}
                   onClick={() => selectProject(idx)}
+                  onMouseEnter={() => pratinjau(idx)}
+                  onMouseLeave={lepasPratinjau}
                 >
                   <div className={styles.systemRowIcon}>
                     <IconComp size={16} />
@@ -263,11 +286,12 @@ export default function Etalase() {
                 isSectionVisible={isSectionVisible}
                 liveBadge={t.liveBadge}
                 title={activeProject.title}
+                gambarPanjang={activeProject.gambarPanjang}
               />
             </div>
 
             {/* Info Bar di Bawah Bingkai */}
-            <div className={styles.projectInfoBar}>
+            <div key={activeProject.id} className={styles.projectInfoBar}>
               <div className={styles.infoDetails}>
                 <h3 className={styles.infoTitle}>{activeProject.summary}</h3>
                 <div className={styles.metricsRow}>
@@ -328,8 +352,8 @@ export default function Etalase() {
                         loading={idx === 0 ? 'eager' : 'lazy'}
                         decoding="async"
                         className={styles.mobileCardImg}
-                        width="380"
-                        height="260"
+                        width="780"
+                        height="1688"
                       />
                     ) : null}
                   </div>

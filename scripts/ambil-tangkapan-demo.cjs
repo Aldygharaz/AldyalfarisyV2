@@ -7,6 +7,7 @@
 // Keluaran per demo (slug dari src/lib/demos.ts):
 //   public/images/kasus/<slug>/utama.webp      1600x1000 (dari viewport 1440x900, deviceScaleFactor 1.111)
 //   public/images/kasus/<slug>/utama-800.webp  800 lebar, untuk HP (srcset)
+//   public/images/kasus/<slug>/panjang.webp    1600 lebar, tinggi sampai 3000 (halaman penuh, untuk efek geser H4; dilewati kalau halaman tidak lebih tinggi dari layar)
 //   public/images/kasus/<slug>/layar-2.webp, layar-3.webp (kalau LANGKAH diisi)
 //   public/images/kasus/<slug>/hp.webp         tangkapan viewport HP 390x844
 //
@@ -123,6 +124,22 @@ const only = process.argv[2];
       const buf = await page.screenshot({ type: 'png' });
       await sharp(buf).resize(1600).webp({ quality: 80 }).toFile(path.join(dir, 'utama.webp'));
       await sharp(buf).resize(800).webp({ quality: 78 }).toFile(path.join(dir, 'utama-800.webp'));
+      // Putaran 14 (H4): tangkapan halaman penuh untuk efek geser di etalase. Banyak dasbor menggulir di dalam panelnya
+      // sendiri, jadi halaman penuh bisa sama tinggi dengan layar. Kalau tidak lebih tinggi dari 1,3 kali layar, berkas tidak dibuat.
+      try {
+        const tinggi = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+        if (tinggi > 900 * 1.3) {
+          const penuh = await page.screenshot({ type: 'png', fullPage: true });
+          const meta = await sharp(penuh).metadata();
+          const potong = Math.min(meta.height, Math.round(meta.width * 3000 / 1600));
+          await sharp(penuh).extract({ left: 0, top: 0, width: meta.width, height: potong }).resize(1600).webp({ quality: 76 }).toFile(path.join(dir, 'panjang.webp'));
+          console.log(`     panjang.webp dibuat (${tinggi}px)`);
+        } else {
+          try { fs.unlinkSync(path.join(dir, 'panjang.webp')); } catch (e) {}
+          console.log(`     panjang.webp dilewati: halaman ${d.slug} tidak lebih tinggi dari layar (isi digulir di dalam panel)`);
+        }
+        await page.evaluate(() => scrollTo(0, 0));
+      } catch (e) { console.log(`     panjang.webp gagal: ${e.message}`); }
       for (const l of LANGKAH[d.slug] || []) {
         await l.aksi(page); await sleep(1500);
         const b2 = await page.screenshot({ type: 'png' });

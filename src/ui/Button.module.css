@@ -56,10 +56,20 @@
   padding: 14px 28px;
 }
 
-/* Varian */
 .utama {
   background-color: var(--biru);
   color: #FFFFFF;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+  transition-duration: var(--dur-tekan);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .utama:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
 }
 
 .utama:hover:not(:disabled) {

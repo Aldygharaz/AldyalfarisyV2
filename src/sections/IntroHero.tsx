@@ -9,6 +9,7 @@ import { Container } from '../ui/Container';
 import { Link } from '../lib/router';
 import { getAllCaseStudies } from '../lib/caseStudies';
 import { TombolWA } from '../ui/TombolWA';
+import StatusJamKerja from '../ui/StatusJamKerja';
 import styles from './IntroHero.module.css';
 
 export default function IntroHero() {
@@ -21,6 +22,22 @@ export default function IntroHero() {
   const [isPaused, setIsPaused] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const hoverTimer = useRef<number | null>(null);
+
+  const pratinjau = (idx: number) => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => {
+      setIsHydrated(true);
+      setIsPaused(true);
+      setActiveSlide(idx);
+    }, 120);
+  };
+
+  const lepas = () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    setIsPaused(false);
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -102,7 +119,7 @@ export default function IntroHero() {
               </a>
             </div>
 
-            <p className={styles.heroReassuranceNote}>{hero.reassurance}</p>
+            <StatusJamKerja className={styles.heroReassuranceNote} />
 
             <div className={styles.heroFactsRow}>
               {hero.facts.map((fact, idx) => (
@@ -158,6 +175,10 @@ export default function IntroHero() {
                     />
                   );
                 })}
+                <div
+                  className={`${styles.progressBar} ${isPaused ? styles.progressBarPaused : ''}`}
+                  key={activeSlide}
+                />
               </div>
             </div>
 
@@ -203,11 +224,16 @@ export default function IntroHero() {
             <span className={styles.ribbonTitle}>
               {isEn ? 'Try right now:' : 'Coba langsung:'}
             </span>
-            {caseStudies.map((cs) => (
+            {caseStudies.map((cs, idx) => (
               <Link
                 key={cs.slug}
                 href={isEn ? `/en/contoh/${cs.slug}` : `/contoh/${cs.slug}`}
                 className={styles.ribbonChip}
+                data-aktif={idx === activeSlide ? '1' : undefined}
+                onMouseEnter={() => pratinjau(idx)}
+                onFocus={() => pratinjau(idx)}
+                onMouseLeave={lepas}
+                onBlur={lepas}
               >
                 <span>{cs.title[locale]}</span>
                 <ArrowRight size={12} style={{ opacity: 0.6 }} />

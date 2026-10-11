@@ -17,8 +17,13 @@ export default function Process() {
 
         {/* 4 Langkah dalam satu baris (Desktop) tanpa lencana */}
         <div className={styles.stepsRow}>
-          {t.steps.map((step) => (
-            <div key={step.num} className={styles.stepItem}>
+          {t.steps.map((step, idx) => (
+            <div
+              key={step.num}
+              className={styles.stepItem}
+              data-muncul=""
+              style={{ '--urut': idx } as React.CSSProperties}
+            >
               <div className={styles.stepTopRow}>
                 <span className={styles.stepNum}>{step.num}</span>
               </div>

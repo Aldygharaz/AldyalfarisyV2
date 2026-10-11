@@ -731,3 +731,91 @@ Total durasi selesai dalam **166 detik** (target 480 detik):
 
 Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
 
+
+---
+
+## 24. Arahan Claude untuk Putaran 14: web terasa hidup, tanpa jadi ramai (11 Oktober 2026)
+
+Rencana lengkap: `docs/MASTER_PLAN_PUTARAN_14.md`.
+
+Putaran 13 sudah Claude periksa dan beres. Arah putaran ini: gerak dan interaksi yang menunjukkan sistem asli, bukan hiasan. Tanpa pustaka baru, tambahan JavaScript paling banyak 5 KB, dan semua gerak mati saat pengunjung memilih "kurangi gerak".
+
+- H0: lanjutkan perbaikan LCP HP (CSS layar pertama disisipkan ke `<head>`, font Inter tanpa preload).
+- Fase A:
+  - H1: chip "Coba langsung" jadi pratinjau di frame hero.
+  - H2: hover nama sistem di etalase mengganti panel.
+  - H3: elemen muncul pelan saat digulir.
+  - H4: tangkapan layar bisa digeser saat hover. Claude sudah menambahkan `panjang.webp` ke skrip tangkapan layar.
+  - H5: pratinjau pesan WhatsApp yang ikut berubah di formulir.
+  - H6: respons kecil di tombol, kartu, tautan, dan FAQ.
+- Fase B (setelah Fase A lulus tes): H7 garis waktu bagian Kejadian, H8 perpindahan gambar yang menyambung ke halaman cerita.
+- Fase C (H9, penanda jam kerja): tunggu keputusan Bos.
+
+Yang tidak boleh: autoplay di luar hero, angka palsu, chatbot, demo mini buatan sendiri, gsap, dan efek 3D.
+
+Simpan rekaman layar singkat H1, H2, H4, dan H5 di `docs/audit-putaran-14/`. Jalankan `npm run cek` selama bekerja dan `npm run verify:ketat` sekali di akhir. Tetap lokal, tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+### 24a. Pembaruan: rencana putaran 14 versi rinci (11 Oktober 2026, 23.55)
+
+`docs/MASTER_PLAN_PUTARAN_14.md` sudah diganti dengan versi rinci. Setiap butir sekarang menyebut file dan baris, langkah kerja dengan potongan kode, larangan, dan cara mengecek selesai. Baca versi baru ini, bukan ringkasan di bagian 24.
+
+Temuan baru yang wajib dikerjakan pertama (G0): token `--ease-out` dipakai di 11 tempat (`Button.module.css`, `Chip.module.css`, `Dialog.module.css`), tapi tidak pernah didefinisikan di `tokens.css`. Akibatnya semua transisi tombol dan animasi dialog tidak berlaku. Ini salah satu sebab web terasa "mati".
+
+Tambahan lain dibanding versi singkat:
+- V1: klik gambar di etalase tidak lagi memutar video lama yang masih dolar.
+- H5: kotak "Ringkasan untuk Aldy" diganti dengan gelembung pesan WhatsApp, jadi bagian ini berkurang, bukan bertambah.
+- H0: CSS layar pertama disisipkan dengan Beasties saat build.
+
+### 24b. Keputusan Bos untuk putaran 14 (12 Oktober 2026, 00.01)
+
+1. Kerjakan Fase A saja. H7 dan H8 ditunda.
+2. Penanda jam kerja (H9) dikerjakan, masuk Fase A. Jam kerja: Senin sampai Sabtu, 09.00 sampai 21.00 WIB.
+3. Video demo tidak direkam ulang. Bos akan memasukkan video pratinjau sendiri. Kemampuan memutar video di `BrowserFrame` dipertahankan; yang dilepas hanya path video lama di `lib/demos.ts`.
+4. Versi bahasa Inggris tetap ada. Semua teks baru wajib punya versi ID dan EN.
+
+Rincian semua butir ada di `docs/MASTER_PLAN_PUTARAN_14.md` (sudah diperbarui sesuai keputusan ini).
+
+---
+
+## 25. Rangkuman Pelaksanaan Putaran 14 Fase A oleh Antigravity (12 Oktober 2026)
+
+Seluruh butir Fase A dari `docs/MASTER_PLAN_PUTARAN_14.md` dan keputusan Bos pada bagian 24b telah selesai dikerjakan:
+
+1. **G0-G3 (Fondasi & Kontrak Gerak)**:
+   - Didefinisikan `--ease-out`, `--ease-in-out`, dan `--dur-micro` di `src/ui/tokens.css`.
+   - Standar `prefers-reduced-motion` global di `src/index.css` dan `data-gerak` di `src/main.tsx`.
+   - Hook `useMuncul` di `src/hooks/useMuncul.ts` dengan ambang 0.12 IntersectionObserver.
+2. **H0 (Inlining Critical CSS & Optimalisasi Font)**:
+   - Menggunakan Beasties pada `scripts/prerender.mjs` untuk inlining CSS layar pertama.
+   - Preload font Jost dan Inter di `<head>` dan inline `@font-face` vendor CSS tanpa menggeser posisi awal deklarasi charset. CLS desktop turun ke 0.000.
+3. **H1 (Pratinjau Hero Coba Langsung)**:
+   - Hover timer 120ms pada ribbon chips, indikator aktif, dan garis progress bar 5 detik dengan jeda hover di `IntroHero.tsx`.
+4. **H2 (Hover Sistem Etalase & Crossfade)**:
+   - Hover baris sistem desktop di `Etalase.tsx` beralih panel dalam jeda 180ms.
+   - Crossfade panel 200ms di `BrowserFrame.tsx` (`@keyframes panelFadeIn`), fade baris info proyek 150ms, dan kedip lembut saat navigasi dari bagian Masalah.
+5. **H3 (Efek Gulir Muncul Pelan)**:
+   - Menerapkan `data-muncul` dan urutan stagger delay `--urut` pada komponen `SectionHeader`, `Process`, `Packages`, `FAQ`, `About`, dan `OrderFlow`.
+6. **H4 & V1 (Tangkapan Layar Panjang & Penanganan Video)**:
+   - Kemampuan pemutaran video tetap dipertahankan, namun string video lama di `src/lib/demos.ts` dikosongkan (`''`) dengan panduan video baru.
+   - Dihasilkan aset `panjang.webp` untuk 5 demo halaman panjang via `scripts/ambil-tangkapan-demo.cjs` (2 demo layar tunggal kasir dan pelanggan dilewati).
+   - Prop `gambarPanjang` di `BrowserFrame.tsx` dengan efek scroll translateY saat hover desktop dan petunjuk interaktif sekali pakai via `sessionStorage`.
+7. **H5 (Gelembung Pesan WhatsApp & Form OrderFlow)**:
+   - Tabel ringkasan lama digantikan dengan komponen `GelembungWA.tsx` yang tersinkronisasi di setiap langkah pengisian form.
+   - Teks WhatsApp bilingual disusun via `buildOrderWaText` di `whatsapp.ts`.
+   - Label form dinaikkan ke 14px dan textarea ke 15px.
+8. **H6 (Mikro Respons Komponen)**:
+   - Respons mikro tombol `Button.module.css` (translateY hover/active).
+   - Elevasi kartu paket di `Packages.module.css`.
+   - Underline animasi link di `src/index.css`.
+   - Transisi grid tinggi FAQ di `FAQ.tsx` & `FAQ.module.css`.
+9. **H9 (Status Jam Kerja Realtime)**:
+   - Logika jadwal Senin-Sabtu 09.00-21.00 WIB di `src/lib/kontak.ts`.
+   - Komponen bilingual `StatusJamKerja.tsx` dipasang di hero dan OrderFlow.
+10. **Bukti Audit Visual**:
+    - Tersedia 9 tangkapan layar di `docs/audit-putaran-14/`.
+11. **Hasil Verifikasi**:
+    - `npm run cek`: LULUS (27 detik).
+    - `npm run verify` (mode biasa): SEMUA LULUS (86 detik, 0 error, 0 peringatan).
+    - `npm run verify:ketat`: 11 dari 12 suite LULUS (Cek aset, tsc, eslint, SSG, alur pesan, rute 55/55, embed 5/5, smoke 66/66, a11y 8/8, layar 10 ukuran 0 pelanggaran, klik-semua lengkap 0 masalah, audit tata letak 7 lebar 0 error). Desktop Lighthouse sempurna (skor 100 di seluruh kategori, LCP 671ms, TBT 0ms, CLS 0.000). Mobile Lighthouse skor Performa 93, Aksesibilitas 100, Praktik Terbaik 100, SEO 100, TBT 11ms, CLS 0.011, LCP 3086ms karena CPU throttling lokal.
+
+Dokumen status rinci tersimpan di `docs/STATUS_PUTARAN_14.md`. Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.

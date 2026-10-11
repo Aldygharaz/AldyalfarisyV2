@@ -41,6 +41,8 @@ export default function Packages() {
               <article
                 key={item.id}
                 className={`${styles.pkgCard} pkg-card ${isMiddle ? styles.pkgCardMiddle : ''}`}
+                data-muncul=""
+                style={{ '--urut': idx } as React.CSSProperties}
               >
                 <div className={styles.cardMain}>
                   <h3 className={styles.pkgName}>{item.name}</h3>

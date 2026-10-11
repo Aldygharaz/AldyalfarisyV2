@@ -25,7 +25,7 @@ export function SectionHeader({
   const levelClass = styles[Component] || styles.h2;
 
   return (
-    <div className={`${styles.header} ${alignClass} ${toneClass} ${className}`.trim()}>
+    <div className={`${styles.header} ${alignClass} ${toneClass} ${className}`.trim()} data-muncul="">
       <Component id={titleId} className={`${styles.title} ${levelClass}`}>
         {title}
       </Component>

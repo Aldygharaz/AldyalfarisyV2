@@ -64,6 +64,9 @@ function RootApp() {
   // R6: Pasang penanda siap setelah hidrasi & lazy render selesai
   useEffect(() => {
     document.documentElement.dataset.siap = '1';
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.dataset.gerak = '1';
+    }
   }, []);
 
   const handleToggleLocale = (targetLocale?: 'id' | 'en') => {

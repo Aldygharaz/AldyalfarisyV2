@@ -1,0 +1,53 @@
+.statusWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  font-size: 14px;
+  color: #AFC0DF;
+  line-height: 1.4;
+}
+
+.dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--abu, #64748B);
+}
+
+.dotBuka {
+  background: var(--hijau, #22C55E);
+}
+
+.dotBuka::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--hijau, #22C55E);
+  opacity: 0.6;
+  animation: denyut 2s infinite ease-out;
+  pointer-events: none;
+}
+
+@keyframes denyut {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.text {
+  font-size: 14px;
+  color: inherit;
+}

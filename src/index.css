@@ -105,3 +105,21 @@
     border-radius: 4px;
   }
 }
+
+html[data-gerak="1"] [data-muncul]:not([data-tampil="1"]) {
+  opacity: 0;
+  transform: translateY(var(--jarak-muncul));
+}
+html[data-gerak="1"] [data-muncul] {
+  transition: opacity var(--dur-muncul) var(--ease-out), transform var(--dur-muncul) var(--ease-out);
+  transition-delay: calc(var(--urut, 0) * 60ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

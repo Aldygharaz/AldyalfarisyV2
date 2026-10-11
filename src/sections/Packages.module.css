@@ -58,10 +58,29 @@
   border-radius: 14px;
   border: 1px solid var(--garis, #E2E8F0);
   background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
   height: 100%;
   box-sizing: border-box;
+}
+
+.pkgCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 16px 36px -12px rgba(11, 23, 54, 0.18);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pkgCard:hover {
+    transform: translateY(-2px);
+  }
+  .pkgCard:hover::after {
+    opacity: 1;
+  }
 }
 
 .cardMain {

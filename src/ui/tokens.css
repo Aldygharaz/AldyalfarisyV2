@@ -51,6 +51,11 @@
   --dur-slide: 400ms;
   --dur-hero: 600ms;
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-tekan: 100ms;
+  --dur-muncul: 320ms;
+  --jarak-muncul: 12px;
 
   /* Ukuran & Ritme Layar (Putaran 9) */
   --tinggi-nav: 64px;
