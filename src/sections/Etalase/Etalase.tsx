@@ -112,9 +112,39 @@ export default function Etalase() {
     }
   }, [targetProjectId, allProjects, setTargetProjectId]);
 
+  // P3: Di HP, hanya pasang <img> untuk kartu aktif dan satu kartu sesudahnya
+  const [loadedIndices, setLoadedIndices] = useState<number[]>([0, 1]);
+
+  const markVisible = useCallback(
+    (centerIdx: number) => {
+      setLoadedIndices((prev) => {
+        const needed = [centerIdx - 1, centerIdx, centerIdx + 1].filter(
+          (i) => i >= 0 && i < allProjects.length && !prev.includes(i)
+        );
+        return needed.length ? [...prev, ...needed] : prev;
+      });
+    },
+    [allProjects.length]
+  );
+
+  const handleMobileScroll = useCallback(() => {
+    const track = mobileTrackRef.current;
+    if (!track || !track.children.length) return;
+    const card = track.children[0] as HTMLElement | undefined;
+    const cardWidth = card ? card.offsetWidth + 12 : 320;
+    const centerIdx = Math.round(track.scrollLeft / cardWidth);
+    if (centerIdx >= 0 && centerIdx < allProjects.length) {
+      if (centerIdx !== activeIndex) {
+        setActiveIndex(centerIdx);
+      }
+      markVisible(centerIdx);
+    }
+  }, [activeIndex, allProjects.length, markVisible]);
+
   const selectProject = useCallback(
     (idx: number) => {
       setActiveIndex(idx);
+      markVisible(idx);
       const proj = allProjects[idx];
       if (proj) {
         track('slide_change', { project: proj.id, method: 'tab' });
@@ -124,7 +154,7 @@ export default function Etalase() {
         card?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     },
-    [allProjects]
+    [allProjects, markVisible]
   );
 
   // Keyboard navigation untuk tablist vertikal
@@ -273,7 +303,7 @@ export default function Etalase() {
 
         {/* Mobile View: Carousel Geser Ringkas */}
         <div className={styles.mobileContainer}>
-          <div ref={mobileTrackRef} className={styles.mobileTrack}>
+          <div ref={mobileTrackRef} className={styles.mobileTrack} onScroll={handleMobileScroll}>
             {allProjects.map((p, idx) => {
               const IconComp = PROJECT_ICONS[p.id] || Store;
               const slugMap: Record<string, string> = {
@@ -286,19 +316,22 @@ export default function Etalase() {
                 'sokara-lms': 'kelas-online',
               };
               const slug = slugMap[p.id] || 'kasir';
+              const shouldRenderImg = loadedIndices.includes(idx);
 
               return (
                 <div key={p.id} className={styles.mobileCard}>
                   <div className={styles.mobileCardImgWrap}>
-                    <img
-                      src={`/images/kasus/${slug}/hp.webp`}
-                      alt={p.title}
-                      loading={idx === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      className={styles.mobileCardImg}
-                      width="380"
-                      height="220"
-                    />
+                    {shouldRenderImg ? (
+                      <img
+                        src={`/images/kasus/${slug}/hp.webp`}
+                        alt={p.title}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        className={styles.mobileCardImg}
+                        width="380"
+                        height="260"
+                      />
+                    ) : null}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ color: '#38BDF8', display: 'flex' }}>

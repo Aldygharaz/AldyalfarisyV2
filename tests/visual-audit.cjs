@@ -39,7 +39,8 @@ function findChrome() {
   }
   return undefined; // pakai Chrome bawaan puppeteer
 }
-const WIDTHS = [360, 390, 768, 1024, 1280, 1440, 1920];
+// AUDIT_WIDTHS memilih lebar beranda (bawaan 7 lebar; verify biasa memakai 390,1366,1920)
+const WIDTHS = (process.env.AUDIT_WIDTHS || '360,390,768,1024,1280,1440,1920').split(',').map(Number);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function audit(page, width) {
@@ -265,22 +266,23 @@ async function mediaCheck(page) {
   const report = {};
   let errors = 0;
   const ROUTES = (process.env.AUDIT_ROUTES || '/,/contoh/kasir,/contoh/booking-spa,/en,/en/contoh/kasir').split(',');
-  for (const route of ROUTES) for (const w of (route === '/' ? WIDTHS : [390, 1440])) {
+  for (const route of ROUTES) for (const w of (route === '/' ? WIDTHS : [390, WIDTHS.includes(1440) ? 1440 : 1366])) {
     const page = await browser.newPage();
     await page.setBypassServiceWorker(true);
     await page.evaluateOnNewDocument(() => { try { localStorage.setItem('sokara_lang', 'id'); } catch (e) {} });
     const mobile = w < 768;
     await page.setViewport({ width: w, height: mobile ? 844 : 900, isMobile: mobile, hasTouch: mobile });
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-    await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 30000 }); await sleep(1500);
+    await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 4000 }).catch(() => {});
+    await sleep(300);
     // muat semua section lazy
     const H = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < H; y += 400) { await page.evaluate((y) => window.scrollTo(0, y), y); await sleep(60); }
     await page.evaluate(() => window.scrollTo(0, 0)); await sleep(500);
     let items = await audit(page, w);
     if (w < 1024) items = items.concat(await overlapFloating(page));
-    if (w === 390 || w === 1440) items = items.concat(await mediaCheck(page));
+    if (w === 390 || w === 1440 || (w === 1366 && !WIDTHS.includes(1440))) items = items.concat(await mediaCheck(page));
     // gabungkan duplikat
     const key = (i) => i.rule + '|' + (i.el || i.msg);
     const uniq = [...new Map(items.map((i) => [key(i), i])).values()];

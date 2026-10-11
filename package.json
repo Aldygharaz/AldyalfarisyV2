@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "test:e2e": "node tests/smoke.cjs && node tests/orderflow.cjs",
     "audit:layout": "node tests/visual-audit.cjs",
-    "verify": "node scripts/verify.cjs"
+    "verify": "node scripts/verify.cjs",
+    "cek": "node scripts/verify.cjs --cepat",
+    "verify:ketat": "node scripts/verify.cjs --ketat"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

@@ -31,12 +31,14 @@ const VIEWPORTS = [
   { w: 910, h: 512, nama: 'laptop 1366 skala 150% atau zoom' },
   { w: 390, h: 844, nama: 'hp' },
   { w: 360, h: 780, nama: 'hp kecil' },
-];
+].filter((v) => !process.env.LAYAR_UKURAN || process.env.LAYAR_UKURAN.split(',').includes(`${v.w}x${v.h}`));
+// LAYAR_UKURAN memilih sebagian ukuran, mis. '1366x768,1093x614,390x844,360x780' (dipakai verify biasa)
 
 // Anggaran tinggi tiap bagian, dalam satuan tinggi layar. Desktop = landscape >= 900 lebar.
 const BUDGET = {
   desktop: { default: 1.25, introHero: 1.0, footer: 0.75 },
-  hp: { default: 1.6, introHero: 1.15, work: 1.2, footer: 1.3 },
+  // putaran 13: kartu etalase HP sekarang memuat gambar sistem (permintaan putaran 12), jadi anggaran work HP naik dari 1.2 ke 1.4
+  hp: { default: 1.6, introHero: 1.15, work: 1.4, footer: 1.3 },
 };
 const MAX_LAYAR = { desktop: 11, hp: 15 };
 // Supaya bagian tidak 'dipaksa muat' dengan mengecilkan huruf atau memotong teks:

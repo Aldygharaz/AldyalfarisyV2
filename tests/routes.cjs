@@ -72,7 +72,8 @@ function fetchRawHtml(urlPath) {
   page.on('pageerror', (err) => consoleErrors.push(String(err)));
 
   // Uji rute 404 di browser
-  await page.goto(`${BASE}/contoh/tidak-ada`, { waitUntil: 'networkidle0' });
+  await page.goto(`${BASE}/contoh/tidak-ada`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
   await sleep(600);
   const notFoundHeading = await page.$eval('h1', (el) => el.innerText).catch(() => '');
   const hasBackHomeBtn = await page.evaluate(() => {
@@ -82,7 +83,8 @@ function fetchRawHtml(urlPath) {
   check('Rute /contoh/tidak-ada di browser menampilkan 404 dengan tautan kembali', /404/i.test(notFoundHeading) && hasBackHomeBtn, notFoundHeading);
 
   // Navigasi ke beranda
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
+  await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
   await sleep(1000);
 
   // Klik link baca studi kasus di etalase
@@ -91,12 +93,14 @@ function fetchRawHtml(urlPath) {
 
   if (caseStudyLink) {
     await caseStudyLink.click();
-    await sleep(800);
+    await page.waitForFunction(() => /\/contoh\/[a-z-]+/.test(location.pathname), { timeout: 5000 }).catch(() => {});
 
     const currentUrl = page.url();
     check('Klik tautan studi kasus mengarahkan ke /contoh/{slug}', /\/contoh\/[a-z-]+/.test(currentUrl), currentUrl);
 
     // Pastikan halaman studi kasus memuat detail
+    // tunggu judul halaman cerita muncul (jeda tetap 800 ms tidak cukup saat mesin sibuk)
+    await page.waitForFunction(() => ((document.querySelector('h1') || {}).innerText || '').trim().length > 5, { timeout: 5000 }).catch(() => {});
     const pageHeading = await page.$eval('h1', (el) => el.innerText).catch(() => '');
     check('Halaman studi kasus memuat judul h1 spesifik karya', pageHeading.length > 5, pageHeading);
 
@@ -107,7 +111,8 @@ function fetchRawHtml(urlPath) {
   }
 
   // Uji klik remah roti dari /contoh/kasir (R2)
-  await page.goto(`${BASE}/contoh/kasir`, { waitUntil: 'networkidle0' });
+  await page.goto(`${BASE}/contoh/kasir`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
   await sleep(600);
   const breadcrumbLinks = await page.$$('nav[aria-label="Breadcrumb"] a');
   let clickedBreadcrumb = false;

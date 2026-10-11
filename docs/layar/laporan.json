@@ -138,11 +138,11 @@
  "390x844": {
   "nama": "hp",
   "jenis": "hp",
-  "layar": 10.2,
+  "layar": 10.3,
   "bagian": [
    "introHero:1.08",
    "masalah:1.08",
-   "work:1.00",
+   "work:1.13",
    "process:1.39",
    "about:1.16",
    "paket:1.35",
@@ -155,11 +155,11 @@
  "360x780": {
   "nama": "hp kecil",
   "jenis": "hp",
-  "layar": 11.5,
+  "layar": 11.7,
   "bagian": [
    "introHero:1.14",
    "masalah:1.21",
-   "work:1.17",
+   "work:1.31",
    "process:1.55",
    "about:1.37",
    "paket:1.62",
