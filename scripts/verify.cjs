@@ -5,7 +5,7 @@
 //   node scripts/verify.cjs --ketat   (npm run verify:ketat) target 8 menit dipakai SEKALI di akhir putaran
 //
 // Isi tiap tingkat:
-//   cepat : cek-aset, tsc, eslint, build, smoke, alur pesan
+//   cepat : cek-aset, tsc, eslint, build, smoke, alur pesan, gerak
 //   biasa : cepat + rute, embed, a11y, layar (4 ukuran), audit tata letak (3 lebar), klik-semua (mode cepat)
 //   ketat : biasa + layar 10 ukuran, audit tata letak 7 lebar (mode ketat), klik-semua lengkap, kecepatan (Lighthouse beranda)
 // Opsi: --regresi menambahkan tests/visual-regression.cjs (baru dipakai setelah Bos menyetujui tampilan akhir dan baseline dibuat).
@@ -128,6 +128,8 @@ function buildMasihBaru() {
   const jobs = [
     { label: 'Tes smoke', args: ['tests/smoke.cjs'], env },
     { label: 'Tes alur pesan', args: ['tests/orderflow.cjs'], env },
+    // putaran 15: satu-satunya tes yang memakai gerak normal (tes lain memakai "kurangi gerak"), jadi dijalankan di semua tingkat
+    { label: 'Tes gerak dan interaksi', args: ['tests/gerak.cjs'], env },
   ];
   if (!CEPAT) {
     jobs.push(

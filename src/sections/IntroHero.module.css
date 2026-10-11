@@ -478,7 +478,7 @@
   color: var(--tinta);
   text-decoration: none;
   white-space: nowrap;
-  transition: all 0.18s ease;
+  transition: color var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
   box-sizing: border-box;
 }
 
@@ -501,6 +501,10 @@
   border-color: var(--biru);
   color: var(--biru);
   background: var(--biru-muda);
+}
+
+.ribbonChip[data-aktif="1"] svg {
+  display: none;
 }
 
 .ribbonChip[data-aktif="1"]::before {

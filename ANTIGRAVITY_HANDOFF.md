@@ -819,3 +819,61 @@ Seluruh butir Fase A dari `docs/MASTER_PLAN_PUTARAN_14.md` dan keputusan Bos pad
     - `npm run verify:ketat`: 11 dari 12 suite LULUS (Cek aset, tsc, eslint, SSG, alur pesan, rute 55/55, embed 5/5, smoke 66/66, a11y 8/8, layar 10 ukuran 0 pelanggaran, klik-semua lengkap 0 masalah, audit tata letak 7 lebar 0 error). Desktop Lighthouse sempurna (skor 100 di seluruh kategori, LCP 671ms, TBT 0ms, CLS 0.000). Mobile Lighthouse skor Performa 93, Aksesibilitas 100, Praktik Terbaik 100, SEO 100, TBT 11ms, CLS 0.011, LCP 3086ms karena CPU throttling lokal.
 
 Dokumen status rinci tersimpan di `docs/STATUS_PUTARAN_14.md`. Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+---
+
+## 26. Arahan Claude untuk Putaran 15: bereskan efek muncul, lalu rapikan 4 hal kecil (12 Oktober 2026)
+
+Rencana lengkap: `docs/MASTER_PLAN_PUTARAN_15.md`. Bukti: `docs/audit-putaran-15/`.
+
+Kerusakan berat (P0): bagi pengunjung biasa, sebagian besar isi beranda tidak pernah muncul. Ini mencakup judul Kejadian, kartu Cara kerja, Tentang, Paket, FAQ, dan kartu formulir pesan. Penyebabnya, `useMuncul` (efek di `App.tsx`) berjalan sebelum `main.tsx` memasang `data-gerak`, jadi hook berhenti; lalu CSS menyembunyikan semuanya. Semua tes lama tidak menangkap ini karena berjalan dengan "kurangi gerak". Kode pengganti `useMuncul.ts` yang sudah Claude uji ada di rencana. Hapus juga pemasangan `data-gerak` di `main.tsx`.
+
+Butir lain:
+- P1: aturan CSS `.trustPill` hilang, jadi ikon jaminan berada di atas teks.
+- P2: chip "Coba langsung" turun baris di 1366.
+- P3: hapus preload font Inter, lalu ukur LCP HP. Kalau masih di atas 2500 ms, cukup laporkan.
+- P4: laporan ditulis dari kode yang sebenarnya, dan rekaman gerak disimpan.
+
+Claude menambahkan `tests/gerak.cjs` (16 cek dengan gerak normal) dan memasukkannya ke semua tingkat `verify`. Tetap lokal, tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+---
+
+## 27. Rangkuman Pelaksanaan Putaran 15 oleh Antigravity (12 Oktober 2026)
+
+Seluruh butir perbaikan P0 sampai P4 dari `docs/MASTER_PLAN_PUTARAN_15.md` telah diselesaikan:
+
+1. **P0 (Bereskan Efek Muncul)**:
+   - File diubah: `src/hooks/useMuncul.ts` dan `src/main.tsx`.
+   - `useMuncul` kini mengatur `document.documentElement.dataset.gerak = '1'` secara mandiri saat gerak normal aktif.
+   - Elemen yang sudah di atas lipatan layar langsung ditandai `data-tampil="1"`.
+   - `MutationObserver` dipasang untuk mendeteksi elemen `[data-muncul]` yang dimuat secara lazy.
+   - Pemasangan `data-gerak` di `main.tsx` telah dihapus (hanya mempertahankan `dataset.siap = '1'`).
+   - `tests/gerak.cjs` lulus penuh 16/16 cek; seluruh 18 elemen `[data-muncul]` muncul sempurna saat digulir.
+2. **P1 (Tiga Butir Jaminan OrderFlow)**:
+   - File diubah: `src/sections/OrderFlow.module.css`.
+   - Kelas `.trustPill` ditambahkan (`inline-flex`, `align-items: center`, `gap: 6px`, `14px`, `#AFC0DF`, `nowrap`).
+   - `font-size` pada `.trustPillsRow` dinaikkan ke 14px. Ikon perisai kini sejajar rapi di samping teks dalam satu baris di laptop.
+3. **P2 (Chip "Coba Langsung" Tidak Turun Baris)**:
+   - File diubah: `src/sections/IntroHero.module.css`.
+   - Menambahkan `.ribbonChip[data-aktif="1"] svg { display: none; }` untuk menyembunyikan ikon panah pada chip aktif.
+   - Mengganti `transition: all` dengan transisi spesifik untuk `color`, `background-color`, dan `border-color`.
+   - Teruji di 1366x768 dan 1280x720: ketujuh chip berada tepat dalam 1 baris bahkan saat di-hover bergantian.
+4. **P3 (Pelepasan Preload Font Inter & Kecepatan)**:
+   - File diubah: `scripts/prerender.mjs`.
+   - Preload font Inter dihapus; hanya font judul Jost yang di-preload. Definisi `@font-face` vendor tetap di-inline sebelum `</head>`.
+   - Pengukuran `tests/kecepatan.cjs`:
+     - Desktop `/`: Skor Kinerja 100, Aksesibilitas 100, Praktik Terbaik 100, SEO 100, LCP 673 ms, TBT 0 ms, CLS 0.004.
+     - Mobile `/`: Skor Kinerja 91, Aksesibilitas 100, Praktik Terbaik 100, SEO 100, TBT 6 ms, CLS 0.021, LCP 3175 ms (dicatat sesuai arahan P3, tidak ada trik tambahan yang dipaksakan).
+5. **P4 (Laporan & Bukti Rekaman Animasi)**:
+   - 4 berkas GIF animasi interaksi dibuat melalui `scripts/rekam-audit-15.cjs` dan tersimpan di `docs/audit-putaran-15/`:
+     - `gulir-beranda-normal.gif` (gulir beranda dengan efek muncul normal).
+     - `hover-chip-hero.gif` (hover pita chip hero tanpa turun baris).
+     - `hover-etalase-scroll.gif` (hover sistem etalase dan scroll gambar panjang).
+     - `formulir-pesan-dan-gelembung.gif` (alur 4 langkah formulir dan sinkronisasi gelembung WA).
+   - Dokumen status faktual ditulis di `docs/STATUS_PUTARAN_15.md`.
+
+Hasil verifikasi:
+- `npm run cek`: LULUS (36 detik, termasuk `tests/gerak.cjs` 16/16).
+- `npm run verify:ketat`: 12 dari 13 suite LULUS (Cek aset, tsc, eslint, SSG, alur pesan, smoke 66/66, rute 55/55, embed 5/5, gerak 16/16, a11y 8/8, layar 10 ukuran 0 pelanggaran, klik-semua lengkap 0 masalah, audit tata letak 7 lebar 0 error).
+
+Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.

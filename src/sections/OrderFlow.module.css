@@ -306,9 +306,18 @@
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: 14px;
   color: #8CA3CF;
   margin-top: 4px;
+}
+
+.trustPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #AFC0DF;
+  white-space: nowrap;
 }
 
 .aldyContactTextWrap {
