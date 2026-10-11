@@ -2,7 +2,6 @@ import { ArrowUp, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { Section, Container, TombolWA } from '../ui';
-import LanguageToggle from '../components/LanguageToggle';
 import { Link, pergiKeBagian } from '../lib/router';
 import { DEMOS } from '../lib/demos';
 import { EMAIL } from '../lib/kontak';
@@ -24,7 +23,6 @@ export default function Footer() {
 
   const menuItems = [
     { id: 'work', label: isEn ? 'Live demos' : 'Contoh sistem' },
-    { id: 'keahlian', label: isEn ? 'Capabilities' : 'Keahlian' },
     { id: 'process', label: isEn ? 'How it works' : 'Cara kerja' },
     { id: 'about', label: isEn ? 'About me' : 'Tentang saya' },
     { id: 'paket', label: isEn ? 'Packages' : 'Paket' },
@@ -39,8 +37,13 @@ export default function Footer() {
           <div className={styles.colBrand}>
             <div className={styles.brandHeader}>
               <span className={styles.brandMark}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" fill="#0F172A" />
+                <svg width="20" height="20" viewBox="40 40 100 100" fill="none" aria-hidden="true">
+                  <path
+                    d="M116 60C116 60 71 60 71 77C71 90 100 80 100 91C100 110 63 110 63 110"
+                    stroke="#EAEAEA"
+                    strokeWidth="16"
+                    strokeLinecap="square"
+                  />
                 </svg>
               </span>
               <div>
@@ -50,8 +53,8 @@ export default function Footer() {
 
             <p className={styles.brandDesc}>
               {isEn
-                ? 'Builder of resilient apps & websites for businesses. Bandung, Indonesia.'
-                : 'Pembuat aplikasi dan website untuk usaha yang siap pakai di lapangan. Bandung.'}
+                ? 'Apps and websites for business. Built by Aldy Alfarisy in Bandung.'
+                : 'Aplikasi dan website untuk usaha. Dibuat oleh Aldy Alfarisy di Bandung.'}
             </p>
 
             <TombolWA sumber="footer" className={styles.btnWa}>
@@ -83,10 +86,10 @@ export default function Footer() {
           {/* Kolom 3: Contoh Sistem */}
           <div>
             <details className={styles.demosDetails} open={isDesktop}>
-              <summary className={styles.demosSummary}>{isEn ? 'Sample Systems' : 'Contoh Sistem'}</summary>
-              <h3 className={`${styles.colTitle} footer-desktop-title`}>{isEn ? 'Sample Systems' : 'Contoh Sistem'}</h3>
+              <summary className={styles.demosSummary}>{isEn ? 'Samples' : 'Contoh'}</summary>
+              <h3 className={`${styles.colTitle} footer-desktop-title`}>{isEn ? 'Samples' : 'Contoh'}</h3>
               <div className={styles.linksList} style={{ marginTop: '8px' }}>
-                {DEMOS.slice(0, 5).map((d) => (
+                {DEMOS.map((d) => (
                   <Link
                     key={d.id}
                     href={isEn ? `/en/contoh/${d.slug}` : `/contoh/${d.slug}`}
@@ -129,10 +132,9 @@ export default function Footer() {
         <div className={styles.footerBottom}>
           <span>{footer.copyright}</span>
           <div className={styles.footerBottomLinks}>
-            <LanguageToggle />
             <button
               type="button"
-              className={styles.btnBackToTop}
+              className={styles.linkBackToTop}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
               <span>{isEn ? 'Back to top' : 'Kembali ke atas'}</span>

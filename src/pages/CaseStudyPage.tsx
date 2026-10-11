@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,11 +13,9 @@ import { getCaseStudy, type CaseStudyData } from '../lib/caseStudies';
 import { Link, useRouter } from '../lib/router';
 import { Section, Container, TombolWA } from '../ui';
 import { Button } from '../ui/Button';
-import { DemoEmbed } from '../ui/DemoEmbed';
 import BrowserFrame from '../sections/Etalase/BrowserFrame';
 import Navigation from '../sections/Navigation';
 import Footer from '../sections/Footer';
-import WhatsAppModal from '../ui/WhatsAppModal';
 
 interface CaseStudyPageProps {
   slug: string;
@@ -27,7 +25,6 @@ interface CaseStudyPageProps {
 export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
   const { navigate } = useRouter();
   const caseData: CaseStudyData | undefined = getCaseStudy(slug);
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
   const isEn = locale === 'en';
 
   useEffect(() => {
@@ -77,19 +74,19 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
         <Section tone="putih" style={{ paddingTop: 'calc(var(--tinggi-nav, 72px) + 32px)', paddingBottom: '56px', borderBottom: '1px solid var(--garis)' }}>
           <Container>
             {/* Breadcrumb */}
-            <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: 'var(--abu)', marginBottom: '24px', minHeight: '44px' }}>
-              <Link href={isEn ? '/en' : '/'} style={{ color: 'var(--abu)', textDecoration: 'none', padding: '10px 8px', minHeight: '44px', minWidth: '44px', display: 'inline-flex', alignItems: 'center' }}>
+            <div aria-label="Breadcrumb" role="navigation" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: 'var(--abu)', marginBottom: '24px', minHeight: '44px', overflowX: 'auto', whiteSpace: 'nowrap' }}>
+              <Link href={isEn ? '/en' : '/'} style={{ color: 'var(--abu)', textDecoration: 'none', padding: '10px 8px', minHeight: '44px', minWidth: '44px', display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }}>
                 {isEn ? 'Home' : 'Beranda'}
               </Link>
-              <ChevronRight size={14} style={{ opacity: 0.6 }} />
-              <Link href={isEn ? '/en#work' : '/#work'} style={{ color: 'var(--abu)', textDecoration: 'none', padding: '10px 8px', minHeight: '44px', minWidth: '44px', display: 'inline-flex', alignItems: 'center' }}>
+              <ChevronRight size={14} style={{ opacity: 0.6, flexShrink: 0 }} />
+              <Link href={isEn ? '/en#work' : '/#work'} style={{ color: 'var(--abu)', textDecoration: 'none', padding: '10px 8px', minHeight: '44px', minWidth: '44px', display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }}>
                 {isEn ? 'Live Systems' : 'Contoh sistem'}
               </Link>
-              <ChevronRight size={14} style={{ opacity: 0.6 }} />
-              <span style={{ color: 'var(--tinta)', fontWeight: 500, padding: '10px 4px', minHeight: '44px', display: 'inline-flex', alignItems: 'center' }} aria-current="page">
+              <ChevronRight size={14} style={{ opacity: 0.6, flexShrink: 0 }} />
+              <span style={{ color: 'var(--tinta)', fontWeight: 500, padding: '10px 4px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }} aria-current="page">
                 {caseData.title[locale]}
               </span>
-            </nav>
+            </div>
 
             <div style={{ maxWidth: '860px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', flexWrap: 'wrap' }}>
@@ -173,37 +170,23 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
           </Container>
         </Section>
 
-        {/* DEMO PREVIEW BROWSER / INTERACTIVE MODAL */}
+        {/* DEMO PREVIEW BROWSER */}
         <Section tone="kertas" style={{ padding: '48px 0' }}>
           <Container>
-            {isDemoOpen ? (
-              <div style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.15)' }}>
-                <DemoEmbed
-                  project={{
-                    id: caseData.id,
-                    title: caseData.title[locale],
-                    link: caseData.link,
-                    poster: caseData.poster,
-                  }}
-                  onClose={() => setIsDemoOpen(false)}
-                />
-              </div>
-            ) : (
-              <div style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 16px 40px rgba(0,0,0,0.08)' }}>
-                <BrowserFrame
-                  id={caseData.id}
-                  domain={caseData.domain}
-                  poster={caseData.poster800 || caseData.poster}
-                  videoWebm={caseData.videoWebm}
-                  videoMp4={caseData.videoMp4}
-                  isActive={true}
-                  isSectionVisible={true}
-                  liveBadge={isEn ? 'Live System' : 'Bisa dicoba'}
-                  title={caseData.title[locale]}
-                  isOnline={true}
-                />
-              </div>
-            )}
+            <div style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 16px 40px rgba(0,0,0,0.08)' }}>
+              <BrowserFrame
+                id={caseData.id}
+                domain={caseData.domain}
+                poster={caseData.poster800 || caseData.poster}
+                videoWebm={caseData.videoWebm}
+                videoMp4={caseData.videoMp4}
+                isActive={true}
+                isSectionVisible={true}
+                liveBadge={isEn ? 'Live System' : 'Bisa dicoba'}
+                title={caseData.title[locale]}
+                isOnline={true}
+              />
+            </div>
           </Container>
         </Section>
 
@@ -348,14 +331,14 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
 
               {/* Kolom Kanan: 4 Kolom Detail Teknis & Spesifikasi */}
               <div className="case-study-side-col" style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-                {/* Metrik Keunggulan */}
+                {/* Yang bisa Anda coba */}
                 <div style={{ background: 'var(--kertas)', border: '1px solid var(--garis)', borderRadius: '12px', padding: '20px' }}>
-                  <h3 style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
-                    {isEn ? 'Key Capabilities' : 'Keunggulan utama'}
+                  <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
+                    {isEn ? 'What you can try' : 'Yang bisa Anda coba'}
                   </h3>
                   <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
                     {caseData.metrics[locale].map((metric, idx) => (
-                      <li key={idx} style={{ display: 'flex', gap: '8px', fontSize: '13.5px', color: 'var(--tinta)', lineHeight: 1.4 }}>
+                      <li key={idx} style={{ display: 'flex', gap: '8px', fontSize: '14px', color: 'var(--tinta)', lineHeight: 1.4 }}>
                         <Check size={16} style={{ color: '#059669', flexShrink: 0, marginTop: '2px' }} />
                         <span>{metric}</span>
                       </li>
@@ -365,39 +348,12 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
 
                 {/* Cocok Untuk */}
                 <div style={{ background: 'var(--kertas)', border: '1px solid var(--garis)', borderRadius: '12px', padding: '20px' }}>
-                  <h3 style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 10px' }}>
-                    {isEn ? 'Suitable For' : 'Cocok untuk'}
+                  <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 10px' }}>
+                    {isEn ? 'Suitable for' : 'Cocok untuk'}
                   </h3>
                   <p style={{ fontSize: '14px', color: 'var(--abu)', margin: 0, lineHeight: 1.5 }}>
                     {caseData.suitable[locale]}
                   </p>
-                </div>
-
-                {/* Lapisan Teknis */}
-                <div style={{ background: 'var(--kertas)', border: '1px solid var(--garis)', borderRadius: '12px', padding: '20px' }}>
-                  <h3 style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 10px' }}>
-                    {isEn ? 'Tech Architecture' : 'Arsitektur teknis'}
-                  </h3>
-                  <p style={{ fontSize: '13px', color: 'var(--abu)', margin: '0 0 14px', lineHeight: 1.5 }}>
-                    {caseData.techDecision[locale]}
-                  </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                    {caseData.stack.map((stk) => (
-                      <span
-                        key={stk}
-                        style={{
-                          fontSize: '13px',
-                          background: '#ffffff',
-                          border: '1px solid var(--garis)',
-                          padding: '3px 8px',
-                          borderRadius: '6px',
-                          color: 'var(--tinta)',
-                        }}
-                      >
-                        {stk}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
                 {/* CTA WhatsApp Box */}
@@ -412,24 +368,61 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                     gap: '12px',
                   }}
                 >
-                  <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--biru)', margin: 0 }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--biru)', margin: 0 }}>
                     {isEn ? 'Want a similar system?' : 'Usaha Anda butuh yang mirip?'}
                   </h3>
-                  <p style={{ fontSize: '13.5px', color: 'var(--tinta)', margin: 0, lineHeight: 1.5 }}>
+                  <p style={{ fontSize: '14px', color: 'var(--tinta)', margin: 0, lineHeight: 1.5 }}>
                     {isEn
-                      ? 'Discuss your workflow requirements directly with Aldy on WhatsApp.'
-                      : 'Ceritakan alur kerja usaha Anda langsung ke Aldy di WhatsApp.'}
+                      ? 'Tell me how your business works on WhatsApp.'
+                      : 'Ceritakan cara kerja usaha Anda lewat WhatsApp.'}
                   </p>
                   <TombolWA
                     sumber={`kasus_bawah_${caseData.slug}`}
                     demo={caseData.title[locale]}
-                    size="kecil"
+                    size="normal"
                     icon={<MessageCircle size={15} />}
                     iconPosition="left"
+                    style={{ minHeight: '44px' }}
                   >
-                    {isEn ? 'Chat on WhatsApp' : 'Tanya di WhatsApp'}
+                    {isEn ? 'Chat on WhatsApp' : 'Ngobrol di WhatsApp'}
                   </TombolWA>
                 </div>
+
+                {/* Untuk orang teknis (tertutup bawaan) */}
+                <details
+                  style={{
+                    background: 'var(--kertas)',
+                    border: '1px solid var(--garis)',
+                    borderRadius: '12px',
+                    padding: '16px 20px',
+                  }}
+                >
+                  <summary style={{ cursor: 'pointer', fontSize: '14px', fontWeight: 600, color: 'var(--abu)', minHeight: '44px', display: 'flex', alignItems: 'center' }}>
+                    {isEn ? 'For technical people' : 'Untuk orang teknis'}
+                  </summary>
+                  <div style={{ marginTop: '12px' }}>
+                    <p style={{ fontSize: '13px', color: 'var(--abu)', margin: '0 0 12px', lineHeight: 1.5 }}>
+                      {caseData.techDecision[locale]}
+                    </p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {caseData.stack.map((stk) => (
+                        <span
+                          key={stk}
+                          style={{
+                            fontSize: '13px',
+                            background: '#ffffff',
+                            border: '1px solid var(--garis)',
+                            padding: '3px 8px',
+                            borderRadius: '6px',
+                            color: 'var(--tinta)',
+                          }}
+                        >
+                          {stk}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
           </Container>
@@ -484,7 +477,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                         padding: '10px 0',
                       }}
                     >
-                      <span>{isEn ? 'View case study' : 'Baca studi kasus'}</span>
+                      <span>{isEn ? 'See the story' : 'Lihat ceritanya'}</span>
                       <ArrowRight size={14} />
                     </Link>
                   </div>
@@ -496,7 +489,6 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
       </main>
 
       <Footer />
-      <WhatsAppModal />
 
       <style>{`
         .case-study-grid {

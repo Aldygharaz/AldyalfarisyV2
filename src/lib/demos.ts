@@ -1,3 +1,23 @@
+export interface ProjectData {
+  id: string;
+  title: string;
+  domain: string;
+  summary: string;
+  role: string;
+  stack: readonly string[];
+  metrics: readonly string[];
+  link: string;
+  video: string;
+  mp4: string;
+  poster: string;
+  situation: string;
+  made: string;
+  aftermath: string;
+  suitable: string;
+  note: string;
+  techDetails: string;
+}
+
 export interface DemoMeta {
   id: string;              // 'sokara-pos-evo'
   slug: string;            // 'kasir'
@@ -7,6 +27,7 @@ export interface DemoMeta {
   hasBridge: boolean;      // true hanya setelah demo mengirim pesan 'ready'
   hasTour: boolean;        // true hanya setelah tur ?tur=1 benar-benar ada
   name: { id: string; en: string };
+  forWho: { id: string; en: string };
   title: { id: string; en: string };
   video: {
     webm: string;
@@ -32,6 +53,7 @@ export const DEMOS: readonly DemoMeta[] = [
     hasBridge: false,
     hasTour: false,
     name: { id: 'Kasir offline', en: 'Offline POS' },
+    forWho: { id: 'Toko, minimarket, kafe', en: 'Shops, marts, cafes' },
     title: {
       id: 'Kasir yang tetap jalan walau internet mati',
       en: 'A POS that keeps running when the internet drops',
@@ -58,6 +80,7 @@ export const DEMOS: readonly DemoMeta[] = [
     hasBridge: false,
     hasTour: false,
     name: { id: 'Toko online', en: 'Online store' },
+    forWho: { id: 'Brand yang jualan online', en: 'Brands selling online' },
     title: {
       id: 'Toko online dengan checkout WhatsApp rapi',
       en: 'Online storefront with seamless WhatsApp checkout',
@@ -84,6 +107,7 @@ export const DEMOS: readonly DemoMeta[] = [
     hasBridge: false,
     hasTour: false,
     name: { id: 'Pembukuan', en: 'Accounting' },
+    forWho: { id: 'Distributor dan grosir', en: 'Distributors and wholesalers' },
     title: {
       id: 'Buku besar dan laporan keuangan tanpa selisih',
       en: 'Ledger and financial statements without balancing errors',
@@ -110,6 +134,7 @@ export const DEMOS: readonly DemoMeta[] = [
     hasBridge: false,
     hasTour: false,
     name: { id: 'Absensi dan gaji', en: 'HR & Payroll' },
+    forWho: { id: 'Usaha dengan banyak karyawan dan shift', en: 'Businesses with shifts and staff' },
     title: {
       id: 'Absensi shift dan slip gaji otomatis',
       en: 'Shift attendance and automated payslip calculation',
@@ -135,7 +160,8 @@ export const DEMOS: readonly DemoMeta[] = [
     embeddable: false,
     hasBridge: false,
     hasTour: false,
-    name: { id: 'Pelanggan (CRM)', en: 'Customer CRM' },
+    name: { id: 'Catatan pelanggan', en: 'Customer records' },
+    forWho: { id: 'Tim penjualan', en: 'Sales teams' },
     title: {
       id: 'Riwayat pelanggan dan follow-up WhatsApp',
       en: 'Customer purchase history and WhatsApp follow-ups',
@@ -161,7 +187,8 @@ export const DEMOS: readonly DemoMeta[] = [
     embeddable: false,
     hasBridge: false,
     hasTour: false,
-    name: { id: 'Booking spa', en: 'Spa booking' },
+    name: { id: 'Booking spa dan salon', en: 'Spa and salon booking' },
+    forWho: { id: 'Spa, salon, klinik', en: 'Spas, salons, clinics' },
     title: {
       id: 'Jadwal terapis dan ruangan tanpa bentrok',
       en: 'Therapist and treatment room booking without collisions',
@@ -188,6 +215,7 @@ export const DEMOS: readonly DemoMeta[] = [
     hasBridge: false,
     hasTour: false,
     name: { id: 'Kelas online', en: 'Online academy' },
+    forWho: { id: 'Sekolah dan tempat kursus', en: 'Schools and course centers' },
     title: {
       id: 'Materi terstruktur dan kuis mandiri',
       en: 'Structured modules, progress tracking, and self-quizzes',

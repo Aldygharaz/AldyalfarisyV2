@@ -30,14 +30,14 @@ export default function About() {
 
             <p className={styles.aboutStory}>
               {isEn
-                ? 'I build apps and websites designed around how businesses truly operate. After hands-on experience running F&B operations, I focus on software that handles spotty networks, prevents double bookings, and balances accounts cleanly.'
-                : 'Saya merancang dan membuat aplikasi serta website yang mengikuti cara kerja usaha Anda. Berangkat dari pengalaman mengelola operasional usaha kuliner, saya terbiasa membangun sistem yang tetap jalan saat internet putus, teliti menghitung uang, dan mencegah salah catat.'}
+                ? 'In 2019 I opened my own F&B business. I know the feeling of reconciling daily cash at night and missing the difference, or the headache of juggling employee shift schedules. After that, I studied economics and worked processing data for several businesses. The pattern was always the same: people were hardworking, but their tools made things difficult. Now I build the tools.'
+                : 'Tahun 2019 saya buka usaha F&B sendiri. Saya tahu rasanya menghitung kas tiap malam dan selisihnya nggak ketemu, atau pusing mengatur jadwal karyawan. Setelah itu saya kuliah ekonomi dan bekerja mengolah data untuk beberapa usaha. Polanya selalu sama: orangnya sudah rajin, alatnya yang bikin repot. Sekarang saya yang bikin alatnya.'}
             </p>
 
             <div className={styles.signatureBox}>
               <span className={styles.signatureName}>Aldy Alfarisy</span>
               <span className={styles.signatureRole}>
-                {isEn ? 'Software developer based in Bandung, Indonesia' : 'Pembuat aplikasi dan website untuk usaha, Bandung'}
+                {isEn ? 'Maker of apps and websites for businesses, Bandung' : 'Pembuat aplikasi dan website untuk usaha, Bandung'}
               </span>
             </div>
 

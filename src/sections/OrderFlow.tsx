@@ -45,7 +45,10 @@ export default function OrderFlow() {
 
   // Rumus D1: jamSebulan = jamPerHari * orang * 26
   const jamSebulan = Math.round(calcHours * calcPeople * 26);
-  const hariKerja = (jamSebulan / 8).toFixed(1);
+  const hariKerjaNum = jamSebulan / 8;
+  const hariKerja = locale === 'id'
+    ? hariKerjaNum.toLocaleString('id-ID', { maximumFractionDigits: 1 })
+    : hariKerjaNum.toLocaleString('en-US', { maximumFractionDigits: 1 });
 
   // Ringkasan kalkulator yang masuk ke pesan
   const calcSummaryLine = calcText.summaryLine
@@ -105,12 +108,12 @@ export default function OrderFlow() {
           <div className={styles.leftCol}>
             <div>
               <h2 id="order-title" className={styles.title}>
-                {isEn ? 'What is the one thing wearing you out most?' : 'Apa satu hal yang paling bikin capek di bisnis Anda?'}
+                {isEn ? 'What wears you out most in your business?' : 'Apa yang paling bikin capek di usaha Anda?'}
               </h2>
               <p className={styles.lead}>
                 {isEn
-                  ? 'Tell me how your business works. I will give you a clear, honest picture of the solution.'
-                  : 'Ceritakan cara kerja usaha Anda. Saya beri gambaran solusi dan perkiraan harga tertulis.'}
+                  ? 'Keep it brief. I will reply with a few questions and a sketch of the solution.'
+                  : 'Ceritakan singkat saja. Saya balas dengan beberapa pertanyaan dan gambaran solusinya.'}
               </p>
             </div>
 
@@ -216,8 +219,8 @@ export default function OrderFlow() {
               />
               <p className={styles.aldyText}>
                 {isEn
-                  ? 'I am Aldy. I design and build every app myself, replying within 1 working day.'
-                  : 'Saya Aldy. Saya rancang dan bangun sendiri setiap sistem. Membalas dalam 1 hari kerja.'}
+                  ? 'I reply myself, Aldy. Usually within one working day.'
+                  : 'Yang membalas saya sendiri, Aldy. Biasanya dalam satu hari kerja.'}
               </p>
             </div>
 
@@ -258,7 +261,11 @@ export default function OrderFlow() {
                   <span className={`${styles.stepIndicator} order-progress-label`}>
                     {step === 4
                       ? (isEn ? 'Ready to send' : 'Ringkasan siap')
-                      : (isEn ? `Step ${step} of 3` : (step === 2 ? 'Langkah 1 dari 3 selesai' : (step === 3 ? 'Langkah 2 dari 3 selesai' : 'Langkah 1 dari 3')))}
+                      : step === 3
+                      ? (isEn ? 'Step 3 of 3 (Step 2 of 3 done)' : 'Langkah 3 dari 3 (Langkah 2 dari 3 selesai)')
+                      : step === 2
+                      ? (isEn ? 'Step 2 of 3 (Step 1 of 3 done)' : 'Langkah 2 dari 3 (Langkah 1 dari 3 selesai)')
+                      : (isEn ? 'Step 1 of 3' : 'Langkah 1 dari 3')}
                   </span>
                   <button
                     type="button"
@@ -274,7 +281,7 @@ export default function OrderFlow() {
                       border: 'none',
                       color: (step === 1 && !segment) ? 'transparent' : 'var(--abu)',
                       pointerEvents: (step === 1 && !segment) ? 'none' : 'auto',
-                      fontSize: '12px',
+                      fontSize: '13px',
                       cursor: (step === 1 && !segment) ? 'default' : 'pointer',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -306,7 +313,7 @@ export default function OrderFlow() {
                         className={`${styles.segmentBtn} ${styles.segmentBtnFull} order-opt ${otherBusiness ? styles.segmentBtnActive : ''}`}
                         onClick={() => chooseBusiness('lain')}
                       >
-                        <span>{isEn ? 'Other business / custom workflow' : 'Usaha lain / cara kerja khusus'}</span>
+                        <span>{isEn ? 'Other business' : 'Usaha lain'}</span>
                       </button>
                     </div>
                   </div>

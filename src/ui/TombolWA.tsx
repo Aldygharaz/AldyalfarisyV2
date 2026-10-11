@@ -2,7 +2,7 @@ import React from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { useSegment } from '../context/SegmentContext';
 import { content } from '../locales/content';
-import { bukaWhatsApp, susunPesanWa, WA_PHONE } from '../lib/whatsapp';
+import { susunPesanWa, WA_PHONE } from '../lib/whatsapp';
 import { Button, type ButtonProps } from './Button';
 
 export interface TombolWAProps {
@@ -69,27 +69,6 @@ export function TombolWA({
 
   const handleClick = (e: React.MouseEvent<HTMLElement>) => {
     onClick?.(e);
-    if (e.defaultPrevented) return;
-
-    const isDesktop =
-      typeof window !== 'undefined' &&
-      window.innerWidth >= 1024 &&
-      window.matchMedia('(pointer: fine)').matches;
-
-    // Di desktop (1024px+ fine pointer), buka dialog QR dengan preventDefault (B8)
-    if (isDesktop) {
-      e.preventDefault();
-    }
-
-    bukaWhatsApp({
-      sumber,
-      demo,
-      usaha: finalUsaha,
-      kebutuhan,
-      paket,
-      customText: pesan,
-      locale,
-    });
   };
 
   if (asLink) {
@@ -121,6 +100,7 @@ export function TombolWA({
       iconPosition={iconPosition}
       full={full}
       className={className}
+      style={style}
       ariaLabel={ariaLabel}
       onClick={handleClick}
     >

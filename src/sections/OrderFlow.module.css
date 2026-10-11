@@ -4,41 +4,39 @@
   background: var(--malam, #0B1528);
   color: #ffffff;
   box-sizing: border-box;
-  padding-top: max(72px, var(--ruang-bagian));
-  padding-bottom: var(--ruang-bagian);
+  padding-top: 72px;
+  padding-bottom: 24px;
   overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .orderSection {
+    padding-top: 48px;
+    padding-bottom: 32px;
+  }
 }
 
 @media (--desktop) {
   .orderSection {
-    min-height: calc(100svh - var(--tinggi-nav));
-    max-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: max(72px, clamp(40px, 5svh, 80px));
-    padding-bottom: clamp(20px, 3.5svh, 40px);
-  }
-}
-
-@media (--desktop-pendek) {
-  .orderSection {
-    padding-top: 14px;
-    padding-bottom: 14px;
+    padding-top: 72px;
+    padding-bottom: 20px;
   }
 }
 
 .orderLayout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 20px;
   align-items: start;
 }
 
 @media (--desktop) {
   .orderLayout {
     grid-template-columns: 5fr 7fr;
-    gap: clamp(28px, 4vw, 56px);
+    gap: clamp(20px, 3vw, 40px);
   }
 }
 
@@ -46,7 +44,7 @@
 .leftCol {
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.8svh, 16px);
+  gap: 16px;
 }
 
 .title {
@@ -60,10 +58,10 @@
 }
 
 .lead {
-  font-size: clamp(13.5px, 1.6svh, 15px);
+  font-size: 16px;
   color: #AFC0DF;
-  line-height: 1.45;
-  margin: 0;
+  line-height: 1.55;
+  margin: 10px 0 0;
 }
 
 /* Kartu Kalkulator D1 */
@@ -71,33 +69,39 @@
   background: #112044;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
-  padding: clamp(12px, 2svh, 18px);
+  padding: 18px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .calcCardTitle {
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 700;
   color: #ffffff;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
 }
 
 .calcQuestionLabel {
-  font-size: 12px;
+  font-size: 15px;
   color: #AFC0DF;
-  margin: 0;
+  margin: 0 0 6px;
+}
+
+@media (--hp) {
+  .calcQuestionLabel {
+    font-size: 14px;
+  }
 }
 
 .calcChipsRow {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -105,11 +109,13 @@
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 11.5px;
+  padding: 8px 14px;
+  font-size: 13px;
   color: #D7E1F5;
   cursor: pointer;
   transition: all 0.2s ease;
+  min-height: 38px;
+  box-sizing: border-box;
 }
 
 .calcChipBtn:hover {
@@ -131,98 +137,111 @@
 }
 
 .calcCounterBtn {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;
   font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
   transition: all 0.15s ease;
 }
 
-.calcCounterBtn:hover {
-  background: #2563EB;
+.calcCounterBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.calcCounterBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .calcCounterValue {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   color: #ffffff;
-  min-width: 56px;
-  text-align: center;
+  min-width: 72px;
 }
 
 .calcResultBox {
-  background: #0B1736;
+  background: rgba(15, 27, 45, 0.6);
+  border: 1px solid rgba(56, 189, 248, 0.25);
   border-radius: 10px;
-  padding: 10px 14px;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 14px;
 }
 
 .calcResultBig {
   font-family: var(--font-display);
-  font-size: clamp(15px, 2svh, 18px);
+  font-size: 18px;
   font-weight: 700;
   color: #38BDF8;
-  margin: 0;
+  margin: 0 0 6px;
+  line-height: 1.3;
 }
 
 .calcBoxesGrid {
   display: flex;
-  gap: 3px;
   flex-wrap: wrap;
-  margin: 6px 0;
+  gap: 4px;
+  margin: 8px 0;
 }
 
 .calcBoxFilled {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
+  width: 10px;
+  height: 10px;
   background: #38BDF8;
+  border-radius: 2px;
 }
 
 .calcBoxEmpty {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.15);
 }
 
 .calcResultDays {
-  font-size: 11.5px;
-  color: #AFC0DF;
+  font-size: 15px;
+  color: #D7E1F5;
   margin: 0;
+  line-height: 1.45;
+}
+
+@media (--hp) {
+  .calcResultDays {
+    font-size: 14px;
+  }
 }
 
 .calcBtnAdd {
-  background: #1B2F5E;
-  border: 1px solid rgba(59, 130, 246, 0.4);
-  color: #ffffff;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38BDF8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
   transition: all 0.2s ease;
+  min-height: 42px;
 }
 
 .calcBtnAdd:hover {
-  background: #2563EB;
+  background: rgba(56, 189, 248, 0.25);
 }
 
 .calcBtnAdded {
   background: #059669;
   border-color: #10B981;
+  color: #ffffff;
 }
 
 /* Kontak Langsung Aldy */
@@ -230,37 +249,29 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 14px;
 }
 
 .aldyAvatar {
-  width: 40px;
-  height: 40px;
   border-radius: 50%;
-  border: 2px solid #38BDF8;
   object-fit: cover;
-  flex-shrink: 0;
 }
 
 .aldyText {
-  font-size: 13px;
-  color: #AFC0DF;
-  line-height: 1.35;
+  font-size: 14.5px;
+  color: #D7E1F5;
   margin: 0;
+  line-height: 1.45;
 }
 
 .directLinksRow {
   display: flex;
   align-items: center;
-  gap: 10px 14px;
+  gap: 12px;
   flex-wrap: wrap;
-}
-
-@media (--hp) {
-  .directLinksRow {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
 }
 
 .btnDirectWa {
@@ -270,28 +281,29 @@
   background: #2563EB;
   color: #ffffff;
   border-radius: 999px;
-  padding: 8px 16px;
-  font-size: 13px;
+  padding: 10px 18px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  min-height: 44px;
+  box-sizing: border-box;
 }
 
 .linkDirectEmail {
-  font-size: 13px;
+  font-size: 14px;
   color: #AFC0DF;
   text-decoration: underline;
   word-break: break-all;
   max-width: 100%;
 }
 
-
 /* 3 Butir Kepercayaan */
 .trustPillsRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: 13px;
   color: #8CA3CF;
   margin-top: 4px;
 }
@@ -299,7 +311,7 @@
 .trustPill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 /* Kolom Kanan: Kartu Formulir Putih */
@@ -312,7 +324,7 @@
   color: var(--tinta, #0F172A);
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: clamp(20px, 3svh, 32px);
+  padding: clamp(20px, 3.5vw, 32px);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
   box-sizing: border-box;
   display: flex;
@@ -324,46 +336,47 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .stepIndicator {
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--biru, #2563EB);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
 }
 
 .stepTitle {
   font-family: var(--font-display);
-  font-size: clamp(17px, 2.2svh, 20px);
+  font-size: 19px;
   font-weight: 700;
   color: var(--tinta, #0F172A);
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 }
 
 /* Pilihan Segmen 6 + 1 Full Width */
 .segmentsGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 10px;
 }
 
 .segmentBtn {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
+  padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid var(--garis, #E2E8F0);
   background: #ffffff;
   color: var(--tinta, #0F172A);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
   text-align: left;
   transition: all 0.15s ease;
+  min-height: 48px;
+  box-sizing: border-box;
 }
 
 .segmentBtn:hover {
@@ -384,23 +397,25 @@
 .needsGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 10px;
 }
 
 .needBtn {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid var(--garis, #E2E8F0);
   background: #ffffff;
   color: var(--tinta, #0F172A);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   text-align: left;
   transition: all 0.15s ease;
+  min-height: 48px;
+  box-sizing: border-box;
 }
 
 .needBtn:hover {
@@ -418,7 +433,7 @@
 .timingGrid {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .timingBtn {
@@ -430,10 +445,12 @@
   border: 1px solid var(--garis, #E2E8F0);
   background: #ffffff;
   color: var(--tinta, #0F172A);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
+  min-height: 48px;
+  box-sizing: border-box;
 }
 
 .timingBtn:hover {
@@ -449,38 +466,96 @@
 /* Ringkasan Langkah 4 */
 .summaryBox {
   background: var(--kertas, #F8FAFC);
-  border-radius: 14px;
   border: 1px solid var(--garis, #E2E8F0);
+  border-radius: 14px;
   padding: 16px;
+  margin-bottom: 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 12px;
 }
 
 .summaryRow {
   display: flex;
-  font-size: 13.5px;
-  color: var(--tinta, #0F172A);
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .summaryLabel {
+  font-size: 13.5px;
   color: var(--abu, #64748B);
-  width: 120px;
-  flex-shrink: 0;
+  font-weight: 500;
 }
 
-.summaryCalcRow {
-  background: #FEF3C7;
-  border: 1px solid #FCD34D;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 13px;
-  color: #92400E;
+.summaryVal {
+  font-size: 14.5px;
+  color: var(--tinta, #0F172A);
   font-weight: 600;
+  text-align: right;
 }
 
-.btnSubmitSummary {
+.stepNavRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.btnNavBack {
+  background: none;
+  border: none;
+  color: var(--abu, #64748B);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  min-height: 44px;
+}
+
+.btnNavBack:hover {
+  color: var(--tinta, #0F172A);
+}
+
+.btnNavNext {
+  background: var(--biru, #2563EB);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  transition: all 0.15s ease;
+}
+
+.btnNavNext:hover:not(:disabled) {
+  background: #1D4ED8;
+}
+
+.customProblemInput {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--garis, #E2E8F0);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--tinta, #0F172A);
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 70px;
+  margin-bottom: 14px;
+}
+
+.btnSendSummaryWa {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -488,52 +563,130 @@
   background: var(--biru, #2563EB);
   color: #ffffff;
   border-radius: 999px;
-  padding: 12px 24px;
-  font-size: 14.5px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  border: none;
-  width: 100%;
-  transition: all 0.2s ease;
-  min-height: 46px;
-}
-
-.btnSubmitSummary:hover {
-  background: #1D4ED8;
-  transform: translateY(-1px);
-}
-
-.stepNavRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--garis, #E2E8F0);
-}
-
-.btnNavBack {
-  background: none;
-  border: none;
-  color: var(--abu, #64748B);
-  font-size: 13px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.btnNavNext {
-  background: var(--biru, #2563EB);
-  color: #ffffff;
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 13px;
+  padding: 12px 20px;
+  font-size: 15px;
   font-weight: 600;
+  text-decoration: none;
   border: none;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  transition: all 0.2s ease;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.btnSendSummaryWa:hover {
+  background: #1D4ED8;
+}
+
+@media (max-width: 600px) {
+  .orderSection {
+    padding-top: 48px;
+    padding-bottom: 16px;
+  }
+  .orderLayout {
+    gap: 12px;
+  }
+  .leftCol {
+    gap: 8px;
+  }
+  .title {
+    font-size: clamp(20px, 5vw, 24px);
+  }
+  .lead {
+    font-size: 14.5px;
+    margin-top: 4px;
+  }
+  .calcCard {
+    padding: 10px;
+    gap: 6px;
+  }
+  .formCard {
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .segmentsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .segmentBtn {
+    padding: 10px 10px;
+    font-size: 13.5px;
+  }
+  .segmentBtnFull {
+    grid-column: span 2;
+  }
+  .needsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .selectionGrid {
+    gap: 6px;
+  }
+  .selectionItem {
+    padding: 8px 12px;
+    min-height: 44px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 900px) {
+  .orderSection {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .orderLayout {
+    gap: 12px;
+  }
+  .leftCol {
+    gap: 6px;
+  }
+  .title {
+    font-size: 22px;
+  }
+  .lead {
+    font-size: 15px;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .calcCard {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+  .formCard {
+    padding: 12px 16px;
+  }
+  .selectionItem {
+    padding: 4px 10px;
+  }
+}
+
+@media (max-height: 550px) and (min-width: 900px) {
+  .orderSection {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .orderLayout {
+    gap: 8px;
+  }
+  .calcBoxesGrid {
+    display: none;
+  }
+  .aldyContactRow {
+    display: none;
+  }
+  .calcCard {
+    padding: 6px 10px;
+    gap: 3px;
+  }
+  .calcResultBox {
+    padding: 8px 10px;
+  }
+  .formCard {
+    padding: 8px 12px;
+  }
+  .stepHeader {
+    margin-bottom: 6px;
+  }
+  .selectionGrid {
+    gap: 4px;
+  }
 }

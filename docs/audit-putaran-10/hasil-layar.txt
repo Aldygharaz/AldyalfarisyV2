@@ -1,0 +1,65 @@
+
+== 1920x1080 (monitor 1080p, tata letak desktop): halaman 8.8 layar
+   introHero:0.94  masalah:0.94  work:0.94  keahlian:0.94  process:0.94  about:0.94  paket:0.94  faq:0.94  pesan:0.94  footer:0.37
+   GAGAL 31 paragraf/butir lebih kecil dari 15px, contoh: 14px "Gratis ngobrol dulu. Kalau saya nggak bi" ; 13px "Kasir dan operasional tetap bisa melayan" ; 13px "Catatan keuangan otomatis seimbang denga"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Catatan keuangan otomatis seimbang denga"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Jadwal terapis, ruangan, dan slot pelang"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Katalog responsif, kalkulasi keranjang i"
+
+== 1536x864 (laptop 1920 skala 125%, tata letak desktop): halaman 8.8 layar
+   introHero:0.93  masalah:0.93  work:0.93  keahlian:0.93  process:0.93  about:0.93  paket:0.93  faq:0.93  pesan:0.93  footer:0.44
+   GAGAL 33 paragraf/butir lebih kecil dari 15px, contoh: 14px "Gratis ngobrol dulu. Kalau saya nggak bi" ; 14px "Tujuh sistem yang benar-benar jalan. Pil" ; 13px "Kasir dan operasional tetap bisa melayan"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Catatan keuangan otomatis seimbang denga"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Jadwal terapis, ruangan, dan slot pelang"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Katalog responsif, kalkulasi keranjang i"
+
+== 1440x900 (macbook, tata letak desktop): halaman 8.8 layar
+   introHero:0.93  masalah:0.93  work:0.93  keahlian:0.93  process:0.93  about:0.93  paket:0.93  faq:0.93  pesan:0.93  footer:0.42
+   GAGAL 33 paragraf/butir lebih kecil dari 15px, contoh: 14px "Gratis ngobrol dulu. Kalau saya nggak bi" ; 14px "Tujuh sistem yang benar-benar jalan. Pil" ; 13px "Kasir dan operasional tetap bisa melayan"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Catatan keuangan otomatis seimbang denga"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Jadwal terapis, ruangan, dan slot pelang"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Katalog responsif, kalkulasi keranjang i"
+
+== 1366x768 (laptop 1366, tata letak desktop): halaman 8.8 layar
+   introHero:0.92  masalah:0.92  work:0.92  keahlian:0.92  process:0.92  about:0.92  paket:0.92  faq:0.92  pesan:0.99  footer:0.48
+   GAGAL 36 paragraf/butir lebih kecil dari 15px, contoh: 14px "Gratis ngobrol dulu. Kalau saya nggak bi" ; 14px "Kasir tetap mencatat penjualan walau int" ; 14px "Tujuh sistem yang benar-benar jalan. Pil"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Catatan keuangan otomatis seimbang denga"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Jadwal terapis, ruangan, dan slot pelang"
+
+== 1280x720 (laptop 1920 skala 150%, tata letak desktop): halaman 8.7 layar
+   introHero:0.91  masalah:0.91  work:0.91  keahlian:0.91  process:0.91  about:0.91  paket:0.91  faq:0.91  pesan:0.94  footer:0.48
+   GAGAL 35 paragraf/butir lebih kecil dari 15px, contoh: 14px "Kasir tetap mencatat penjualan walau int" ; 14px "Tujuh sistem yang benar-benar jalan. Pil" ; 12px "Kasir dan operasional tetap bisa melayan"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Catatan keuangan otomatis seimbang denga"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Jadwal terapis, ruangan, dan slot pelang"
+
+== 1093x614 (laptop 1366 skala 125%, tata letak desktop): halaman 8.9 layar
+   introHero:0.90  masalah:0.90  work:0.99  keahlian:0.90  process:0.90  about:0.90  paket:1.00  faq:0.90  pesan:1.00  footer:0.56
+   GAGAL 35 paragraf/butir lebih kecil dari 15px, contoh: 14px "Kasir tetap mencatat penjualan walau int" ; 14px "Tujuh sistem yang benar-benar jalan. Pil" ; 12px "Kasir dan operasional tetap bisa melayan"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Catatan keuangan otomatis seimbang denga"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Jadwal terapis, ruangan, dan slot pelang"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Katalog responsif, kalkulasi keranjang i"
+
+== 1024x576 (laptop 1280 skala 125%, tata letak desktop): halaman 9 layar
+   introHero:0.89  masalah:0.95  work:1.00  keahlian:0.92  process:0.89  about:0.89  paket:1.00  faq:0.89  pesan:1.00  footer:0.59
+   GAGAL 35 paragraf/butir lebih kecil dari 15px, contoh: 14px "Kasir tetap mencatat penjualan walau int" ; 14px "Tujuh sistem yang benar-benar jalan. Pil" ; 12px "Kasir dan operasional tetap bisa melayan"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Catatan keuangan otomatis seimbang denga"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Jadwal terapis, ruangan, dan slot pelang"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Katalog responsif, kalkulasi keranjang i"
+
+== 910x512 (laptop 1366 skala 150% atau zoom, tata letak desktop): halaman 9.4 layar
+   introHero:0.88  masalah:1.00  work:1.00  keahlian:1.00  process:0.95  about:0.99  paket:1.00  faq:0.88  pesan:1.00  footer:0.67
+   GAGAL 35 paragraf/butir lebih kecil dari 15px, contoh: 14px "Kasir tetap mencatat penjualan walau int" ; 14px "Tujuh sistem yang benar-benar jalan. Pil" ; 12px "Kasir dan operasional tetap bisa melayan"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Catatan keuangan otomatis seimbang denga"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Jadwal terapis, ruangan, dan slot pelang"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Katalog responsif, kalkulasi keranjang i"
+
+== 390x844 (hp, tata letak hp): halaman 11 layar
+   introHero:0.91  masalah:1.16  work:0.74  keahlian:0.66  process:1.45  about:1.09  paket:1.47  faq:1.00  pesan:1.40  footer:1.16
+   GAGAL 43 paragraf/butir lebih kecil dari 14px, contoh: 13px "Kode promo dihitung akurat" ; 13px "Bayar dan kirim disimulasikan" ; 13px "Catatan tidak seimbang langsung ditolak"
+
+== 360x780 (hp kecil, tata letak hp): halaman 12.1 layar
+   introHero:0.99  masalah:1.26  work:0.87  keahlian:0.71  process:1.52  about:1.23  paket:1.61  faq:1.03  pesan:1.59  footer:1.24
+   GAGAL 44 paragraf/butir lebih kecil dari 14px, contoh: 13px "Kode promo dihitung akurat" ; 13px "Bayar dan kirim disimulasikan" ; 13px "Catatan tidak seimbang langsung ditolak"
+   GAGAL teks dipotong (ellipsis/line-clamp): "Kasir dan operasional tetap bisa melayan"
+
+layar: 33 pelanggaran. Laporan: /tmp/claude-0/qa10/layar/laporan.json

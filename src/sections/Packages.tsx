@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ChevronDown, ChevronUp, MessageSquare, ShieldCheck, Sparkles } from 'lucide-react';
+import { Check, ShieldCheck, Sparkles } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useOrder, type PackageId } from '../context/OrderContext';
 import { useSegment } from '../context/SegmentContext';
@@ -15,28 +15,27 @@ export default function Packages() {
   const { segment } = useSegment();
   const t = content[locale].packages;
 
-  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
   const [showPayDetail, setShowPayDetail] = useState(false);
-
-  const toggleCardFeatures = (id: string) => {
-    setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   return (
     <Section tone="putih" id="paket" data-snap="true" aria-labelledby="packages-title" className={styles.sectionWrapper}>
       <Container>
         <div className={styles.headerWrap}>
-          <SectionHeader title={t.title} lead={t.subtitle} />
+          <SectionHeader
+            title={isEn ? 'Choose your starting point' : 'Pilih titik mulainya'}
+            lead={
+              isEn
+                ? 'I will send a price quote on WhatsApp once I understand your needs. Written upfront, so there are no surprise costs.'
+                : 'Harga saya kirim lewat WhatsApp setelah tahu kebutuhan Anda. Harganya tertulis, jadi nggak ada biaya kejutan.'
+            }
+          />
         </div>
 
-        {/* 3 Kartu Ringkas */}
+        {/* 3 Kartu Sama Tinggi, 3 Fitur Utama */}
         <div className={styles.pkgGrid}>
           {t.items.map((item, idx) => {
             const isMiddle = idx === 1;
-            const isExpanded = !!expandedCards[item.id];
-            // Tampilkan 3 fitur utama saat belum di-expand
-            const visibleFeatures = isExpanded ? item.features : item.features.slice(0, 3);
-            const hasMore = item.features.length > 3;
+            const visibleFeatures = item.features.slice(0, 3);
 
             return (
               <article
@@ -45,38 +44,18 @@ export default function Packages() {
               >
                 {isMiddle && <span className={styles.pkgTag}>{t.middleTag}</span>}
 
-                <div>
+                <div className={styles.cardMain}>
                   <h3 className={styles.pkgName}>{item.name}</h3>
                   <p className={styles.pkgDesc}>{item.desc}</p>
-
-                  <div className={styles.priceBox}>
-                    <MessageSquare size={16} style={{ color: 'var(--biru)', flexShrink: 0 }} />
-                    <div>
-                      <p className={styles.priceNote}>{t.priceNote || 'Harga lewat WhatsApp'}</p>
-                      <p className={styles.priceSub}>{t.priceSub || 'Dibalas dengan gambaran tertulis'}</p>
-                    </div>
-                  </div>
 
                   <ul className={styles.featuresList}>
                     {visibleFeatures.map((f) => (
                       <li key={f} className={styles.featureItem}>
-                        <Check className={styles.checkIcon} size={14} />
+                        <Check className={styles.checkIcon} size={16} />
                         <span>{f}</span>
                       </li>
                     ))}
                   </ul>
-
-                  {hasMore && (
-                    <button
-                      type="button"
-                      className={styles.toggleDetailBtn}
-                      onClick={() => toggleCardFeatures(item.id)}
-                      aria-expanded={isExpanded}
-                    >
-                      <span>{isExpanded ? (isEn ? 'Show fewer' : 'Lebih sedikit') : t.seeAll}</span>
-                      {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-                    </button>
-                  )}
                 </div>
 
                 <div className={styles.actionBtnWrap}>
@@ -89,7 +68,7 @@ export default function Packages() {
                       track('package_select', { package: item.id, location: 'packages' });
                     }}
                   >
-                    <span>{t.askPrice}</span>
+                    <span>{isEn ? 'Ask for price' : 'Tanya harga'}</span>
                   </TombolWA>
                 </div>
               </article>
@@ -97,35 +76,35 @@ export default function Packages() {
           })}
         </div>
 
-        {/* Baris Bawah: Cara Bayar & Klien Pertama */}
+        {/* Baris Bawah: Cara Bayar & Klien Pertama (G5: spasi sebelum Detail dan Tanya programnya) */}
         <div className={styles.bottomBannerRow}>
           <div className={styles.bottomBannerItem}>
-            <ShieldCheck size={16} style={{ color: 'var(--biru)' }} />
+            <ShieldCheck size={18} style={{ color: 'var(--biru)', flexShrink: 0 }} />
             <span>
               {isEn
-                ? 'Down payment after scope & final price agreed. If stopped midway, remaining deposit returned.'
-                : 'DP setelah harga final disepakati. Berhenti di tengah jalan, sisa dikembalikan.'}
+                ? 'Down payment paid after price is agreed. If stopped midway, deposit for uncompleted work is refunded. '
+                : 'DP dibayar setelah harga disepakati. Kalau berhenti di tengah jalan, uang untuk bagian yang belum dikerjakan saya kembalikan. '}
               <button
                 type="button"
                 className={styles.linkDetail}
                 onClick={() => setShowPayDetail(!showPayDetail)}
               >
-                {showPayDetail ? (isEn ? 'Close' : 'Tutup') : (isEn ? 'Details' : 'Detail')}
+                {showPayDetail ? (isEn ? 'Close' : 'Tutup') : (isEn ? 'Detail' : 'Detail')}
               </button>
             </span>
           </div>
 
           <div className={`${styles.bottomBannerItem} pkg-first`}>
-            <Sparkles size={15} style={{ color: '#F59E0B' }} />
+            <Sparkles size={16} style={{ color: '#F59E0B', flexShrink: 0 }} />
             <span>
-              {isEn ? 'First client program available.' : 'Program klien pertama: potongan khusus.'}
+              {isEn ? 'First client program: special discount. ' : 'Program klien pertama: potongan khusus. '}
               <TombolWA
                 asLink
                 sumber="klien-pertama"
                 pesan={t.firstClient.waText}
                 className={styles.linkDetail}
               >
-                <span>{t.firstClient.button || (isEn ? 'Ask' : 'Tanya')}</span>
+                <span>{isEn ? 'Ask about this program' : 'Tanya programnya'}</span>
               </TombolWA>
             </span>
           </div>
@@ -133,7 +112,7 @@ export default function Packages() {
 
         {/* Detail Accordion Popover/Drawer */}
         {showPayDetail && (
-          <div style={{ marginTop: '8px', padding: '12px 16px', background: 'var(--kertas)', borderRadius: '10px', fontSize: '13px', color: 'var(--tinta)' }}>
+          <div style={{ marginTop: '12px', padding: '16px 20px', background: 'var(--kertas)', borderRadius: '12px', fontSize: '14px', color: 'var(--tinta)', lineHeight: 1.6 }}>
             {t.payText}
           </div>
         )}

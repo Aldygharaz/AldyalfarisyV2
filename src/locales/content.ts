@@ -4,17 +4,12 @@ export const content = {
   "id": {
     "nav": {
       "brandName": "Aldy Alfarisy",
-      "brandSub": "Sokara, aplikasi untuk usaha",
+      "brandSub": "Aplikasi dan website untuk usaha",
       "links": [
         {
           "id": "work",
           "label": "Contoh sistem",
           "hint": "7 bisa dicoba"
-        },
-        {
-          "id": "keahlian",
-          "label": "Keahlian",
-          "hint": ""
         },
         {
           "id": "process",
@@ -42,15 +37,15 @@ export const content = {
       "language": "Bahasa",
       "email": "Kirim email",
       "emailUrl": "mailto:aldyalfarisy24@gmail.com",
-      "cta": "Tanya di WhatsApp",
+      "cta": "Ngobrol di WhatsApp",
       "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20aplikasi%20atau%20website%20untuk%20usaha%20saya.%20(web-umum)"
     },
     "hero": {
       "headline1": "Usaha Anda punya cara sendiri.",
       "headline2": "Aplikasinya yang ikut.",
-      "offer": "Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda. Harga final jelas sebelum Anda bayar apa pun.",
-      "ctaPrimary": "Tanya di WhatsApp",
-      "ctaSecondary": "Coba sistemnya",
+      "offer": "Saya Aldy dari Bandung. Saya bikinkan kasir, pembukuan, booking, absensi, atau website yang pas dengan cara kerja usaha Anda. Harganya saya tulis dulu, baru Anda putuskan.",
+      "ctaPrimary": "Ngobrol di WhatsApp",
+      "ctaSecondary": "Lihat contohnya",
       "replyTime": "Biasanya saya balas dalam satu hari kerja.",
       "chips": [
         {
@@ -66,11 +61,11 @@ export const content = {
       ],
       "liveAll": "{n} contoh sistem sedang online",
       "liveFallback": "Contoh sistem bisa dicoba sekarang",
-      "reassurance": "Gratis ngobrol dulu. Kalau saya nggak bisa bantu, saya bilang.",
+      "reassurance": "Ngobrol dulu gratis. Kalau saya nggak bisa bantu, saya bilang terus terang.",
       "facts": [
-        { "title": "7 sistem", "desc": "bisa Anda coba sendiri" },
-        { "title": "Usaha F&B", "desc": "pernah saya jalankan" },
-        { "title": "Harga final", "desc": "tertulis sebelum DP" }
+        { "title": "7 contoh sistem", "desc": "bisa Anda coba sendiri" },
+        { "title": "Pernah buka usaha F&B", "desc": "jadi saya paham repotnya" },
+        { "title": "Harga tertulis", "desc": "sebelum Anda bayar DP" }
       ],
       "hello": {
         "title": "Halo, saya Aldy.",
@@ -83,9 +78,9 @@ export const content = {
       "portraitAlt": "Aldy Alfarisy, pembuat aplikasi dan website untuk usaha"
     },
     "masalah": {
-      "title": "Satu hari di usaha Anda",
-      "lead": "Pilih jenis usaha Anda. Ini gambaran umum yang sering terjadi, bukan cerita klien.",
-      "withSystem": "Dengan sistem yang pas",
+      "title": "Kejadian yang sering bikin repot",
+      "lead": "Pilih jenis usaha Anda, lalu lihat apa yang biasanya terjadi dari pagi sampai tutup.",
+      "withSystem": "Kalau pakai sistem yang pas",
       "seeExample": "Lihat contohnya",
       "times": [
         "08.00",
@@ -103,7 +98,7 @@ export const content = {
             "target": "sokara-pos-evo"
           },
           {
-            "fix": "Setiap penjualan langsung masuk pembukuan, dan catatan yang tidak seimbang langsung ditolak.",
+            "fix": "Setiap penjualan langsung masuk pembukuan, dan catatan yang nggak seimbang langsung ditolak.",
             "target": "sokara-accounting"
           }
         ],
@@ -127,11 +122,11 @@ export const content = {
             "target": "sokara-sanctuary"
           },
           {
-            "fix": "Kalau ada yang batal, tamu di daftar tunggu otomatis dapat slotnya.",
+            "fix": "Kalau ada yang batal, tamu di daftar tunggu otomatis dapat jadwalnyanya.",
             "target": "sokara-sanctuary"
           },
           {
-            "fix": "Jadwal staf tersusun di satu tempat dan tidak hilang walau internet putus.",
+            "fix": "Jadwal staf tersusun di satu tempat dan nggak hilang walau internet putus.",
             "target": "sokara-hrms"
           }
         ],
@@ -141,7 +136,7 @@ export const content = {
             "target": "sokara-accounting"
           },
           {
-            "fix": "Catatan yang tidak seimbang ditolak saat diisi, jadi tidak menumpuk sampai tutup buku.",
+            "fix": "Catatan yang nggak seimbang ditolak saat diisi, jadi nggak menumpuk sampai tutup buku.",
             "target": "sokara-accounting"
           },
           {
@@ -181,8 +176,8 @@ export const content = {
     },
     "work": {
       "eyebrow": "Contoh Sistem",
-      "title": "Sistem yang sudah saya buat",
-      "subtitle": "Semuanya contoh sistem. Tonton rekamannya, lalu coba demonya langsung di sini.",
+      "title": "Contoh sistem yang sudah jalan",
+      "subtitle": "Ini sistem asli yang bisa Anda buka dan coba sendiri. Isinya data contoh, jadi aman diklik.",
       "viewAs": "Lihat sebagai",
       "viewOwner": "Pemilik usaha",
       "viewTech": "Orang teknis",
@@ -191,11 +186,11 @@ export const content = {
       "online": "Online",
       "btnOpen": "Buka di tab baru",
       "techDecision": {
-        "pos": "Data kasir disimpan dulu di perangkat (IndexedDB), jadi transaksi tidak bergantung pada server.",
-        "kavana": "Harga barang disalin ke setiap pesanan saat checkout, jadi perubahan harga nanti tidak mengubah pesanan lama.",
+        "pos": "Data kasir disimpan dulu di perangkat (IndexedDB), jadi transaksi nggak bergantung pada server.",
+        "kavana": "Harga barang disalin ke setiap pesanan saat pembayaran dibuat, jadi perubahan harga nanti nggak mengubah pesanan lama.",
         "accounting": "Hitungan uang memakai Decimal.js dan setiap catatan buku besar dirantai dengan SHA-256, jadi perubahan diam diam terdeteksi.",
         "hrms": "Aturan kelelahan dicek setiap jadwal berubah, lalu sistem mengusulkan pertukaran shift dari staf berisiko tinggi.",
-        "crm": "Perubahan kartu tampil seketika (optimistic update) lalu disinkronkan, jadi papan terasa cepat.",
+        "crm": "Perubahan kartu tampil seketika (optimistic update) lalu diperbarui otomatis, jadi papan terasa cepat.",
         "sanctuary": "Setiap booking dievaluasi terhadap tiga variabel sekaligus: terapis, ruangan atau alat, dan antrean.",
         "lms": "Jawaban ujian disimpan lewat PWA di perangkat siswa, dan akses dibagi empat peran (admin, guru, siswa, orang tua)."
       },
@@ -254,15 +249,15 @@ export const content = {
           "made": "Toko online yang bisa dicoba dari awal sampai akhir: daftar akun, pakai kode promo, bayar (simulasi), baca email konfirmasi, sampai pesanan dikirim lengkap dengan nomor resi. Pemilik toko juga bisa lihat grafik penjualan mingguan.",
           "aftermath": "Anda bisa ngerasain sendiri gimana toko online berjalan, sebelum memutuskan bikin. Nggak perlu bayangin.",
           "suitable": "Brand lokal, toko fashion, produk gaya hidup.",
-          "liveNote": "Coba kode promo KAVANA10 atau GRATISONGKIR.",
+          "liveNote": "Coba kode promo DISKON10 atau GRATISONGKIR.",
           "techDetails": "Next.js 16, TypeScript, Tailwind CSS, Prisma ORM, SQLite, Recharts; mock payment state-machine deterministik (BCA VA, Mandiri VA, QRIS, kartu kredit); snapshot harga OrderItem; mesin voucher isomorfik evaluatePromo; email transaksional di tabel EmailLog; replikasi SQLite ke /tmp/custom.db saat cold start Vercel; useHydrated pada keranjang."
         },
         "accounting": {
           "summary": "Pembukuan yang hitung sendiri",
           "role": "Cocok untuk distributor dan grosir",
           "metrics": [
-            "Catatan tidak seimbang langsung ditolak",
-            "Catatan tidak bisa diubah diam-diam",
+            "Catatan nggak seimbang langsung ditolak",
+            "Catatan nggak bisa diubah diam-diam",
             "Tetap lancar dengan ribuan baris"
           ],
           "situation": "Tutup buku. Angka kasir, gudang, dan catatan akuntan nggak ada yang sama. Semalaman nyari selisihnya, dan Anda mulai khawatir sama jawabannya.",
@@ -270,26 +265,26 @@ export const content = {
           "aftermath": "Untung bersih bulan ini bisa dilihat tanpa nunggu tanggal 10, jadi Anda lebih jarang menebak-nebak.",
           "suitable": "Distributor, toko grosir, retail yang punya gudang.",
           "liveNote": "",
-          "techDetails": "React 19, Zustand 5, Decimal.js (standar PSAK), SHA-256 chain pada buku besar; double-entry di browser; validasi keseimbangan debit dan kredit; virtualisasi DOM."
+          "techDetails": "React 19, Zustand 5, Decimal.js (standar PSAK), SHA-256 chain pada buku besar; double-entry di browser; pengecekan keseimbangan debit dan kredit; virtualisasi DOM."
         },
         "hrms": {
           "summary": "Jadwal karyawan yang menjaga mereka tetap sehat",
-          "role": "Cocok untuk usaha dengan banyak shift",
+          "role": "Usaha dengan banyak karyawan dan shift",
           "metrics": [
             "Beresin jadwal sekali klik",
             "Ada peringatan sebelum karyawan kelelahan",
-            "Jadwal tidak hilang saat internet putus"
+            "Jadwal nggak hilang saat internet putus"
           ],
           "situation": "Nyusun shift itu kayak main puzzle, sering ada yang kecewa. Terus suatu hari karyawan andalan Anda resign, gara-gara tiga minggu berturut-turut kebagian shift malam. Anda baru tahu setelah dia pamit.",
           "made": "Sistem yang nyusun jadwal dan kasih peringatan sebelum ada karyawan yang kelelahan, sekalian ada usulan tukar shift sekali klik. Jadwal tersimpan di perangkat, jadi nggak hilang kalau internet putus di tengah nyusun.",
-          "aftermath": "Karyawan lebih merasa diperhatikan, dan keluhan soal jadwal tidak semuanya jatuh ke Anda.",
+          "aftermath": "Karyawan lebih merasa diperhatikan, dan keluhan soal jadwal nggak semuanya jatuh ke Anda.",
           "suitable": "Restoran, klinik, pabrik, toko dengan banyak shift.",
           "liveNote": "",
           "techDetails": "React, TypeScript, TailwindCSS, Zustand; atomic selectors; persistensi memori lokal; Poka-Yoke Smart Suggestion untuk memindahkan shift dari staf berisiko tinggi."
         },
         "crm": {
           "summary": "Pantau calon pelanggan tanpa ribet ngetik",
-          "role": "Cocok untuk tim penjualan",
+          "role": "Tim penjualan",
           "metrics": [
             "Nominal terisi pakai tombol cepat",
             "Geser kartu tanpa nunggu",
@@ -304,14 +299,14 @@ export const content = {
         },
         "sanctuary": {
           "summary": "Booking yang mencegah bentrok terapis dan ruangan",
-          "role": "Cocok untuk spa, salon, klinik",
+          "role": "Spa, salon, klinik",
           "metrics": [
             "Cek terapis, ruangan, antrean sekaligus",
             "Daftar tunggu otomatis",
             "Jadwal bentrok dicegah"
           ],
           "situation": "Tamu datang dengan harapan bisa tenang, tapi terapisnya bentrok atau ruangannya masih dipakai. Anda minta maaf lagi. Dan tamu itu belum tentu balik.",
-          "made": "Booking yang ngecek terapis, ruangan atau alat, dan antrean sekaligus. Kalau ada yang batal, tamu berikutnya di daftar tunggu otomatis dapat slot. Tampilan untuk tamunya dibuat tenang dan mewah, pas dengan suasana spa.",
+          "made": "Booking yang ngecek terapis, ruangan atau alat, dan antrean sekaligus. Kalau ada yang batal, tamu berikutnya di daftar tunggu otomatis dapat jadwalnya. Tampilan untuk tamunya dibuat tenang dan mewah, pas dengan suasana spa.",
           "aftermath": "Tamu datang dan semuanya sudah siap, jadi Anda lebih jarang minta maaf soal jadwal.",
           "suitable": "Spa, salon, klinik kecantikan, tempat pijat.",
           "liveNote": "",
@@ -350,7 +345,7 @@ export const content = {
       "items": [
         {
           "title": "Tetap jalan saat internet putus",
-          "desc": "Kasir tetap bisa transaksi, jadwal karyawan dan jawaban ujian tidak hilang saat koneksi putus di tengah jalan.",
+          "desc": "Kasir tetap bisa transaksi, jadwal karyawan dan jawaban ujian nggak hilang saat koneksi putus di tengah jalan.",
           "targets": [
             "sokara-pos-evo",
             "sokara-hrms",
@@ -367,7 +362,7 @@ export const content = {
         },
         {
           "title": "Salah input dicegah sebelum terjadi",
-          "desc": "Catatan yang tidak seimbang ditolak, jadwal yang bentrok dicegah, nominal besar diisi lewat tombol cepat.",
+          "desc": "Catatan yang nggak seimbang ditolak, jadwal yang bentrok dicegah, nominal besar diisi lewat tombol cepat.",
           "targets": [
             "sokara-accounting",
             "sokara-sanctuary",
@@ -378,28 +373,28 @@ export const content = {
     },
     "process": {
       "eyebrow": "Langkah Kerja",
-      "title": "Dari cerita Anda sampai sistem jalan",
-      "subtitle": "Empat langkah. Di tiap langkah Anda tahu lagi sampai mana.",
+      "title": "Cara kerjanya",
+      "subtitle": "Empat langkah. Anda selalu tahu sudah sampai mana.",
       "steps": [
         {
           "num": "01",
           "title": "Ngobrol dulu",
-          "desc": "Saya tanya cara kerja Anda sehari-hari. Bagian mana yang paling capek? Di mana uang atau waktu sering bocor? Nggak perlu siapin apa-apa."
+          "desc": "Ceritakan cara kerja usaha Anda dan bagian yang paling bikin capek. Nggak perlu siapkan apa-apa."
         },
         {
           "num": "02",
           "title": "Lihat rancangannya",
-          "desc": "Sebelum dibangun, Anda lihat dulu gambaran tampilan dan alurnya. Kalau cocok, kita sepakati harga final, baru DP. Kalau nggak cocok, bilang saja."
+          "desc": "Saya tunjukkan dulu tampilan dan alurnya. Kalau cocok, harganya kita tulis dan sepakati. Setelah itu baru DP."
         },
         {
           "num": "03",
           "title": "Sistem dibangun",
-          "desc": "Saya bangun dengan bantuan AI supaya lebih cepat. Versi awal yang bisa dicoba biasanya siap dalam 1 sampai 2 minggu."
+          "desc": "Versi pertama biasanya bisa dicoba dalam 1 sampai 2 minggu. Anda coba, saya perbaiki."
         },
         {
           "num": "04",
           "title": "Dipasang dan diajarkan",
-          "desc": "Sistem dipasang dan tim Anda dilatih. Setelah berjalan, saya mendampingi 30 hari tanpa biaya tambahan."
+          "desc": "Saya pasang dan ajari tim Anda sampai bisa. Sebulan pertama saya dampingi tanpa biaya tambahan."
         }
       ],
       "promisesTitle": "Tiga hal yang saya pegang",
@@ -425,12 +420,11 @@ export const content = {
       "compareHandle": "Geser untuk membandingkan rancangan dan hasil jadi",
       "deliverablesTitle": "Yang Anda terima",
       "deliverables": [
-        "Sistem yang sudah dipasang dan dicoba bersama tim Anda",
-        "Pelatihan untuk tim Anda",
-        "Pendampingan 30 hari setelah berjalan, tanpa biaya tambahan",
-        "Kode, akun hosting, dan domain diserahkan ke Anda setelah pelunasan",
-        "Catatan tertulis cara pakai dan cara sistemnya bekerja",
-        "Balasan biasanya dalam satu hari kerja"
+        "Sistem yang sudah terpasang dan dicoba bersama tim Anda",
+        "Pelatihan untuk tim",
+        "Pendampingan 30 hari setelah berjalan",
+        "Panduan cara pakai tertulis",
+        "Kode, hosting, dan domain jadi milik Anda setelah lunas"
       ]
     },
     "aiFlow": {
@@ -485,9 +479,9 @@ export const content = {
     "about": {
       "eyebrow": "Tentang Saya",
       "title": "Saya pernah di posisi Anda.",
-      "p1": "Tahun 2019, saya buka usaha F&B sendiri. Dari nol.",
-      "p2": "Saya tahu rasanya ngitung kas tutup yang sering nggak pas. Nyusun jadwal karyawan sambil takut ada yang keluar. Pulang malam tanpa tahu hari itu untung atau nggak.",
-      "p3": "Setelahnya saya belajar ekonomi, lalu jadi analis data untuk berbagai bisnis. Dari situ kelihatan polanya sama: masalahnya sering bukan di orangnya, tapi di alat yang dipakai. Sekarang saya yang bikin alatnya.",
+      "p1": "Tahun 2019 saya buka usaha F&B sendiri. Saya tahu rasanya menghitung kas tiap malam dan selisihnya nggak ketemu, atau pusing mengatur jadwal karyawan.",
+      "p2": "Setelah itu saya kuliah ekonomi dan bekerja mengolah data untuk beberapa usaha. Polanya selalu sama: orangnya sudah rajin, alatnya yang bikin repot.",
+      "p3": "Sekarang saya yang bikin alatnya.",
       "signature": "Aldy Alfarisy",
       "signatureRole": "Pembuat Sokara",
       "timelineHeading": "PERJALANAN",
@@ -502,7 +496,7 @@ export const content = {
         },
         {
           "year": "2023",
-          "desc": "Mulai mengerjakan analisis data dan dashboard untuk klien freelance"
+          "desc": "Mulai mengerjakan analisis data dan laporan usaha untuk klien freelance"
         },
         {
           "year": "2026",
@@ -513,7 +507,7 @@ export const content = {
     },
     "faq": {
       "eyebrow": "Pertanyaan Umum",
-      "title": "Pertanyaan yang sering muncul",
+      "title": "Pertanyaan yang sering ditanya",
       "ask": "Pertanyaan Anda nggak ada? Tanya langsung.",
       "showAll": "Lihat semua pertanyaan ({n})",
       "groups": [
@@ -525,7 +519,7 @@ export const content = {
               "a": "Tergantung yang Anda butuhkan. Ceritakan usaha Anda di WhatsApp, saya tanya beberapa hal, lalu saya kirim gambaran harga tertulis. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan biayanya saya sebut di depan. Harga final selalu tertulis sebelum DP."
             },
             {
-              "q": "Kenapa harganya tidak ditulis langsung di situs?",
+              "q": "Kenapa harganya nggak ditulis di sini?",
               "a": "Karena setiap usaha beda kebutuhannya. Saya lebih suka dengar dulu cara kerja Anda, lalu kirim gambaran harga tertulis yang jujur, daripada memasang angka yang ujungnya berubah."
             },
             {
@@ -533,7 +527,7 @@ export const content = {
               "a": "Nggak. Mulainya dengan DP, dan DP baru diminta setelah gambaran solusi, ruang lingkup, dan harga final disepakati. Besaran DP dan jadwal pelunasan saya jelaskan di chat."
             },
             {
-              "q": "Kalau sudah DP lalu merasa tidak cocok?",
+              "q": "Kalau sudah DP lalu merasa nggak cocok?",
               "a": "Bilang saja. Bagian yang belum dikerjakan dikembalikan, dan bagian yang sudah dikerjakan dihitung apa adanya. Aturannya ditulis di kesepakatan sebelum Anda bayar DP."
             }
           ]
@@ -637,10 +631,6 @@ export const content = {
           "label": "Contoh Sistem"
         },
         {
-          "id": "keahlian",
-          "label": "Keahlian"
-        },
-        {
           "id": "process",
           "label": "Cara Kerja"
         },
@@ -657,7 +647,7 @@ export const content = {
           "label": "Tanya Jawab"
         }
       ],
-      "identity": "Aldy Alfarisy, pembuat aplikasi dan website untuk usaha. Bandung, Indonesia.",
+      "identity": "Aplikasi dan website untuk usaha. Dibuat oleh Aldy Alfarisy di Bandung.",
       "copyright": "© 2026 Aldy Alfarisy. Sokara.",
       "navLabel": "Menu",
       "socialSoon": "Akun sosial lain menyusul."
@@ -749,7 +739,7 @@ export const content = {
           ],
           "situations": [
             "Terapis atau ruangan bentrok, tamu terpaksa nunggu.",
-            "Ada yang batal mendadak, slotnya kosong begitu saja.",
+            "Ada yang batal mendadak, waktunya terbuang begitu saja.",
             "Jadwal staf masih diatur lewat grup chat."
           ]
         },
@@ -800,18 +790,18 @@ export const content = {
     },
     "packages": {
       "eyebrow": "Paket",
-      "title": "Mulai dari yang paling Anda butuhkan",
-      "subtitle": "Harga dibahas di WhatsApp setelah saya dengar cara kerja usaha Anda. Harga final tertulis sebelum DP.",
-      "contactPrice": "Hubungi saya untuk harga",
+      "title": "Pilih titik mulainya",
+      "subtitle": "Harga saya kirim lewat WhatsApp setelah tahu kebutuhan Anda. Harganya tertulis, jadi nggak ada biaya kejutan.",
+      "contactPrice": "Tanya harga",
       "contactPriceShort": "harga dibahas di chat",
-      "askPrice": "Tanya harga paket ini",
+      "askPrice": "Tanya harga",
       "priceNote": "Harga lewat WhatsApp",
       "priceSub": "Dibalas dengan gambaran tertulis",
-      "choose": "Pilih paket ini",
+      "choose": "Tanya harga",
       "example": "Lihat contoh website",
       "seeAll": "Lihat semua yang termasuk",
       "middleTag": "Untuk satu masalah utama",
-      "payLine": "Cara bayar: DP baru diminta setelah gambaran solusi dan harga final disepakati. Kalau berhenti di tengah jalan, bagian yang belum dikerjakan dikembalikan.",
+      "payLine": "DP dibayar setelah harga disepakati. Kalau berhenti di tengah jalan, uang untuk bagian yang belum dikerjakan saya kembalikan. Detail",
       "payDetail": "Detail cara bayar",
       "payTitle": "Cara bayar",
       "payText": "DP dulu. DP baru diminta setelah gambaran solusi, ruang lingkup, dan harga final disepakati. Besaran DP dan pelunasannya saya jelaskan di chat. Kalau di tengah jalan Anda memutuskan berhenti, bagian yang belum dikerjakan dikembalikan dan yang sudah dikerjakan dihitung apa adanya. Aturannya ditulis di kesepakatan.",
@@ -844,7 +834,7 @@ export const content = {
           "name": "Sistem Lengkap",
           "desc": "Beberapa sistem yang saling nyambung, untuk usaha dengan cabang atau tim yang lebih besar.",
           "features": [
-            "Beberapa modul yang saling terhubung",
+            "Beberapa bagian yang saling terhubung",
             "Bisa untuk lebih dari satu cabang",
             "Nyambung ke pembayaran dan aplikasi lain",
             "Dikerjakan bertahap, hasilnya terlihat di tengah jalan",
@@ -862,14 +852,14 @@ export const content = {
       "firstClient": {
         "title": "Program klien pertama",
         "text": "Saya sedang membuka kesempatan untuk klien pertama. Anda mendapat potongan harga khusus, dan sebagai gantinya saya minta testimoni jujur serta izin menampilkan hasilnya di sini. Testimoni hanya tampil kalau Anda setuju. Besaran potongan dan syaratnya saya jelaskan di chat.",
-        "button": "Tanya program ini",
+        "button": "Tanya programnya",
         "waText": "Halo Aldy, saya tertarik dengan program klien pertama untuk usaha saya. (web-klien-pertama)"
       }
     },
     "orderFlow": {
       "eyebrow": "Pesan dalam 3 Langkah",
-      "title": "Ceritakan kebutuhan Anda, tanpa ribet",
-      "subtitle": "Pilih saja, nggak perlu ngetik panjang. Di akhir, ringkasannya langsung terkirim ke WhatsApp saya.",
+      "title": "Apa yang paling bikin capek di usaha Anda?",
+      "subtitle": "Ceritakan singkat saja. Saya balas dengan beberapa pertanyaan dan gambaran solusinya.",
       "stepOf": "Langkah {n} dari 3",
       "stepDone": "Langkah {n} dari 3 selesai",
       "usahaPicked": "Usaha: {label}",
@@ -981,17 +971,12 @@ export const content = {
   "en": {
     "nav": {
       "brandName": "Aldy Alfarisy",
-      "brandSub": "Sokara, apps for businesses",
+      "brandSub": "Apps and websites for businesses",
       "links": [
         {
           "id": "work",
           "label": "Sample systems",
           "hint": "7 to try"
-        },
-        {
-          "id": "keahlian",
-          "label": "Skills",
-          "hint": ""
         },
         {
           "id": "process",
@@ -1019,15 +1004,15 @@ export const content = {
       "language": "Language",
       "email": "Send an email",
       "emailUrl": "mailto:aldyalfarisy24@gmail.com",
-      "cta": "Ask on WhatsApp",
+      "cta": "Chat on WhatsApp",
       "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I%20run%20a%20business.%20I'd%20like%20to%20ask%20about%20an%20app%20or%20website%20for%20it.%20(web-general)"
     },
     "hero": {
       "headline1": "Your business has its own way.",
       "headline2": "The app should follow it.",
-      "offer": "I build apps and websites that follow how your business already works. The final price is clear before you pay anything.",
-      "ctaPrimary": "Ask on WhatsApp",
-      "ctaSecondary": "Try the systems",
+      "offer": "I'm Aldy from Bandung. I build cashiers, bookkeeping, bookings, attendance, or websites tailored to how your business runs. The price is quoted upfront before you decide.",
+      "ctaPrimary": "Chat on WhatsApp",
+      "ctaSecondary": "See examples",
       "replyTime": "I usually reply within one working day.",
       "chips": [
         {
@@ -1043,11 +1028,11 @@ export const content = {
       ],
       "liveAll": "{n} sample systems online now",
       "liveFallback": "Sample systems you can try now",
-      "reassurance": "Talking first is free. If I can't help, I'll say so.",
+      "reassurance": "Free to chat first. If I can't help, I'll be upfront about it.",
       "facts": [
-        { "title": "7 systems", "desc": "you can try yourself" },
-        { "title": "An F&B business", "desc": "I used to run" },
-        { "title": "Final price", "desc": "in writing before the deposit" }
+        { "title": "7 sample systems", "desc": "ready to try yourself" },
+        { "title": "Ran an F&B business", "desc": "so I know the hustle" },
+        { "title": "Upfront pricing", "desc": "before any deposit" }
       ],
       "hello": {
         "title": "Hi, I'm Aldy.",
@@ -1060,7 +1045,7 @@ export const content = {
       "portraitAlt": "Aldy Alfarisy, builder of apps and websites for businesses"
     },
     "masalah": {
-      "title": "A day in your business",
+      "title": "Things that often cause hassle",
       "lead": "Pick your type of business. This is a common picture, not a client story.",
       "withSystem": "With the right system",
       "seeExample": "See the example",
@@ -1104,7 +1089,7 @@ export const content = {
             "target": "sokara-sanctuary"
           },
           {
-            "fix": "When someone cancels, the next guest on the waitlist gets the slot automatically.",
+            "fix": "When someone cancels, the next guest on the waitlist gets the open time automatically.",
             "target": "sokara-sanctuary"
           },
           {
@@ -1158,7 +1143,7 @@ export const content = {
     },
     "work": {
       "eyebrow": "Sample Systems",
-      "title": "Systems I've built",
+      "title": "Working sample systems",
       "subtitle": "All of these are sample systems. Watch the recording, then try the demo right here.",
       "viewAs": "View as",
       "viewOwner": "Business owner",
@@ -1169,7 +1154,7 @@ export const content = {
       "btnOpen": "Open in a new tab",
       "techDecision": {
         "pos": "Register data is stored on the device first (IndexedDB), so sales never depend on the server.",
-        "kavana": "Item prices are copied into each order at checkout, so later price changes never alter past orders.",
+        "kavana": "Item prices are copied into each order on order, so later price changes never alter past orders.",
         "accounting": "Money math uses Decimal.js and every ledger entry is chained with SHA-256, so silent edits are detectable.",
         "hrms": "Fatigue rules are checked on every schedule change, and the system suggests swaps away from high-risk staff.",
         "crm": "Card changes appear instantly (optimistic updates) and sync after, so the board feels fast.",
@@ -1231,7 +1216,7 @@ export const content = {
           "made": "An online store you can try from start to finish: create an account, claim a promo code, pay (simulated), read the confirmation email, and see the order ship with a tracking number. The owner can also read a weekly sales chart.",
           "aftermath": "You can feel how an online store runs before deciding to build one. No imagining required.",
           "suitable": "Local brands, fashion shops, lifestyle products.",
-          "liveNote": "Try promo code KAVANA10 or GRATISONGKIR.",
+          "liveNote": "Try promo code DISKON10 or GRATISONGKIR.",
           "techDetails": "Next.js 16, TypeScript, Tailwind CSS, Prisma ORM, SQLite, Recharts; deterministic mock payment state-machine (BCA VA, Mandiri VA, QRIS, credit card); OrderItem price snapshot; isomorphic voucher engine evaluatePromo; transactional email in the EmailLog table; SQLite replication to /tmp/custom.db on Vercel cold start; useHydrated on the cart."
         },
         "accounting": {
@@ -1288,7 +1273,7 @@ export const content = {
             "Booking clashes prevented"
           ],
           "situation": "A guest arrives hoping for calm, but the therapist has a clash or the room is still in use. You apologize again, and that guest may not come back.",
-          "made": "A booking system that checks therapist, room or equipment, and the queue all at once. If someone cancels, the next guest on the waitlist automatically gets the slot. The guest-facing side is designed to feel calm and luxurious, matching the spa atmosphere.",
+          "made": "A booking system that checks therapist, room or equipment, and the queue all at once. If someone cancels, the next guest on the waitlist automatically gets the open time. The guest-facing side is designed to feel calm and luxurious, matching the spa atmosphere.",
           "aftermath": "The guest arrives and everything is ready, so there are fewer apologies about scheduling.",
           "suitable": "Spas, salons, beauty clinics, massage places.",
           "liveNote": "",
@@ -1479,7 +1464,7 @@ export const content = {
         },
         {
           "year": "2023",
-          "desc": "Started doing data analysis and dashboards for freelance clients"
+          "desc": "Started doing data analysis and business reports for freelance clients"
         },
         {
           "year": "2026",
@@ -1614,10 +1599,6 @@ export const content = {
           "label": "Sample Systems"
         },
         {
-          "id": "keahlian",
-          "label": "Skills"
-        },
-        {
           "id": "process",
           "label": "How It Works"
         },
@@ -1651,10 +1632,6 @@ export const content = {
       {
         "id": "work",
         "label": "Sample Systems"
-      },
-      {
-        "id": "keahlian",
-        "label": "Skills"
       },
       {
         "id": "process",
@@ -1730,7 +1707,7 @@ export const content = {
           ],
           "situations": [
             "Therapists or rooms clash, and guests end up waiting.",
-            "Someone cancels last minute and the slot just sits empty.",
+            "Someone cancels last minute and the time just sits empty.",
             "Staff schedules still live in a group chat."
           ]
         },
@@ -1825,7 +1802,7 @@ export const content = {
           "name": "Complete System",
           "desc": "Several connected systems, for businesses with branches or bigger teams.",
           "features": [
-            "Several connected modules",
+            "Several connected parts",
             "Works across more than one branch",
             "Connects to payments and other apps",
             "Built in stages, with progress you can see along the way",
@@ -1892,7 +1869,7 @@ export const content = {
       "summaryNeeds": "Needs",
       "summaryPackage": "Package",
       "problemLabel": "Your main problem (optional)",
-      "problemPlaceholder": "Example: stock often does not match and checkout is slow during rush hour",
+      "problemPlaceholder": "Example: stock often does not match and ordering is slow during rush hour",
       "send": "Send the summary on WhatsApp",
       "sendNote": "No cost yet. I'll reply with a few questions and an early sketch of the solution.",
       "restart": "Start over",

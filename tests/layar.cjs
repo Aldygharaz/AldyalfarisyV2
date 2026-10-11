@@ -35,10 +35,12 @@ const VIEWPORTS = [
 
 // Anggaran tinggi tiap bagian, dalam satuan tinggi layar. Desktop = landscape >= 900 lebar.
 const BUDGET = {
-  desktop: { default: 1.0, footer: 0.75 },
+  desktop: { default: 1.25, introHero: 1.0, footer: 0.75 },
   hp: { default: 1.6, introHero: 1.15, work: 1.2, footer: 1.3 },
 };
-const MAX_LAYAR = { desktop: 10, hp: 15 };
+const MAX_LAYAR = { desktop: 11, hp: 15 };
+// Supaya bagian tidak 'dipaksa muat' dengan mengecilkan huruf atau memotong teks:
+const MIN_TEKS = { desktop: 15, hp: 14 }; // ukuran minimal paragraf dan butir daftar (px)
 
 (async () => {
   const browser = await puppeteer.launch({ headless: 'new', executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] });
@@ -100,7 +102,17 @@ const MAX_LAYAR = { desktop: 10, hp: 15 };
           break;
         }
       }
-      return { burger, waBar, secs, H: document.documentElement.scrollHeight, stuck };
+      // teks yang dikecilkan atau dipotong supaya bagian muat satu layar (dilarang)
+      const desk = !matchMedia('(pointer: coarse)').matches && innerWidth > innerHeight && innerWidth >= 900;
+      const minF = desk ? 15 : 14;
+      const kecil = []; const potong = [];
+      for (const el of document.querySelectorAll('main p, main li, main dd, main blockquote')) {
+        if (!vis(el) || !(el.innerText || '').trim() || (el.innerText || '').trim().length < 25) continue;
+        const s = getComputedStyle(el);
+        if (parseFloat(s.fontSize) < minF - 0.5) kecil.push(`${Math.round(parseFloat(s.fontSize))}px "${el.innerText.trim().slice(0, 40)}"`);
+        if ((s.textOverflow === 'ellipsis' || (s.webkitLineClamp && s.webkitLineClamp !== 'none')) && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2)) potong.push(`"${el.innerText.trim().slice(0, 40)}"`);
+      }
+      return { burger, waBar, secs, H: document.documentElement.scrollHeight, stuck, kecil, potong };
     });
     const probs = [];
     const layar = +(m.H / v.h).toFixed(1);
@@ -118,6 +130,8 @@ const MAX_LAYAR = { desktop: 10, hp: 15 };
     if (hero.ctaBottom === null || hero.ctaBottom > v.h) probs.push(`tombol utama hero tidak terlihat tanpa menggulir (bawah ${hero.ctaBottom}px, layar ${v.h}px)`);
     if (desktop && (hero.stripBottom === null || hero.stripBottom > v.h)) probs.push(`pita bukti hero tidak muat di layar pertama (bawah ${hero.stripBottom}px, layar ${v.h}px, atau penanda data-pita-bukti belum dipasang)`);
     for (const st of [...new Set(m.stuck)].slice(0, 6)) probs.push(`kontrol terpotong: ${st}`);
+    if (m.kecil.length) probs.push(`${m.kecil.length} paragraf/butir lebih kecil dari ${MIN_TEKS[kind]}px, contoh: ${m.kecil.slice(0, 3).join(' ; ')}`);
+    for (const t of m.potong.slice(0, 4)) probs.push(`teks dipotong (ellipsis/line-clamp): ${t}`);
     await page.screenshot({ path: path.join(OUT, `${v.w}x${v.h}.png`) });
     await page.close();
     report[`${v.w}x${v.h}`] = { nama: v.nama, jenis: kind, layar, bagian: m.secs.map((s) => `${s.id}:${(s.h / v.h).toFixed(2)}`), masalah: probs };

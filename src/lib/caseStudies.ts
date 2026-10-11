@@ -92,8 +92,8 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'Offline-First PWA; React 19, Zustand, IndexedDB, TailwindCSS; global barcode scanner listener; Poka-Yoke Auto-Fix Restock.',
     },
     techDecision: {
-      id: 'Semua data disimpan di IndexedDB lokal perangkat kasir dan disinkronkan ke server saat internet kembali terhubung.',
-      en: 'All transaction data is committed to local IndexedDB first and synced to the cloud whenever connectivity returns.',
+      id: 'Semua data disimpan di IndexedDB lokal perangkat kasir dan dikirim ke server saat internet kembali terhubung.',
+      en: 'All transaction data is committed to local IndexedDB first and sent to the cloud whenever connectivity returns.',
     },
     stack: ['React 19', 'Zustand', 'IndexedDB', 'PWA', 'Tailwind CSS'],
     metrics: {
@@ -110,7 +110,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: [
         'Search or scan an item directly into the register cart.',
         'Turn off your internet connection; transactions still complete smoothly.',
-        'Complete the checkout to see receipt generation.',
+        'Complete the payment to see receipt generation.',
       ],
     },
     related: ['toko-online', 'pembukuan'],
@@ -124,10 +124,10 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       id: 'Toko online dengan harga pesanan yang terkunci',
       en: 'Online store with immutable price order snapshots',
     },
-    role: { id: 'Dari daftar akun sampai nomor resi', en: 'From customer signup to courier tracking' },
+    role: { id: 'Brand yang jualan online', en: 'Brands selling online' },
     summary: {
       id: 'Toko online yang lengkap sampai pengiriman',
-      en: 'End-to-end commerce with realistic checkout & shipping',
+      en: 'End-to-end commerce with realistic ordering & shipping',
     },
     businessType: { id: 'Brand dan Toko Online', en: 'E-Commerce Brands' },
     videoWebm: kavanaDemo.video.webm,
@@ -137,7 +137,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     link: kavanaDemo.url,
     domain: kavanaDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
-      id: 'Banyak toko online contoh cuma berhenti di etalase. Barang bisa dipilih, tapi bayar dan kirimnya tidak lengkap. Jadi susah membayangkan rasanya menjalankan toko online yang sungguhan.',
+      id: 'Banyak toko online contoh cuma berhenti di etalase. Barang bisa dipilih, tapi bayar dan kirimnya nggak lengkap. Jadi susah membayangkan rasanya menjalankan toko online yang sungguhan.',
       en: 'Most demo stores stop at catalog browsing. Missing payments, discounts, and dispatch workflows make it hard to evaluate real operations.',
     },
     made: {
@@ -157,8 +157,8 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'Next.js 16, TypeScript, Tailwind CSS, Prisma ORM, SQLite; deterministic payment state machine; order price snapshots; isomorphic evaluatePromo.',
     },
     techDecision: {
-      id: 'Harga barang disalin ke baris pesanan saat checkout, sehingga perubahan harga di masa depan tidak merusak laporan lama.',
-      en: 'Item prices are cloned immutably into order line items during checkout to preserve historic reporting integrity.',
+      id: 'Harga barang disalin ke baris pesanan saat pembayaran dibuat, sehingga perubahan harga di masa depan nggak merusak laporan lama.',
+      en: 'Item prices are cloned immutably into order line items during order completion to preserve historic reporting integrity.',
     },
     stack: ['Next.js 16', 'TypeScript', 'Prisma', 'SQLite', 'Tailwind CSS'],
     metrics: {
@@ -169,12 +169,12 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     tryIt: {
       id: [
         'Pilih salah satu produk dan masukkan ke keranjang belanja.',
-        'Gunakan kode promo KAVANA10 atau GRATISONGKIR pada halaman checkout.',
+        'Gunakan kode promo DISKON10 atau GRATISONGKIR pada halaman pembayaran.',
         'Pilih metode pembayaran simulasi (QRIS atau Virtual Account) untuk menyelesaikan pembelian.',
       ],
       en: [
         'Add any lifestyle item to your cart.',
-        'Apply promo coupon code KAVANA10 or GRATISONGKIR at checkout.',
+        'Apply promo coupon code DISKON10 or GRATISONGKIR at payment.',
         'Choose a simulated payment method (QRIS or Virtual Account) to complete order.',
       ],
     },
@@ -184,12 +184,12 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     id: accountingDemo.id,
     slug: 'pembukuan',
     demoKey: 'accounting',
-    title: { id: 'Pembukuan', en: 'Accounting' },
+    title: { id: 'Pembukuan', en: 'Bookkeeping' },
     caseTitle: {
-      id: 'Pembukuan yang menolak catatan tidak seimbang',
-      en: 'Double-entry accounting that rejects unbalanced ledgers',
+      id: 'Pembukuan yang menolak catatan nggak seimbang',
+      en: 'Double-entry bookkeeping that rejects unbalanced ledgers',
     },
-    role: { id: 'Cocok untuk distributor dan grosir', en: 'Tailored for distributors and wholesalers' },
+    role: { id: 'Distributor dan grosir', en: 'Distributors and wholesalers' },
     summary: {
       id: 'Pembukuan yang hitung sendiri dan tolak selisih',
       en: 'Rigorous balance tracking with automatic anomaly defense',
@@ -202,11 +202,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     link: accountingDemo.url,
     domain: accountingDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
-      id: 'Tutup buku. Angka kasir, gudang, dan catatan akuntan tidak ada yang sama. Semalaman mencari selisihnya, dan Anda mulai khawatir dengan hasilnya.',
+      id: 'Tutup buku. Angka kasir, gudang, dan catatan akuntan nggak ada yang sama. Semalaman mencari selisihnya, dan Anda mulai khawatir dengan hasilnya.',
       en: 'Month-end closing. Warehouse numbers, cashier totals, and accountant sheets disagree. Hunting discrepancies overnight causes endless anxiety.',
     },
     made: {
-      id: 'Tiap penjualan dan pembelian langsung masuk pembukuan. Kalau ada catatan yang tidak seimbang, langsung ditolak dan ditunjukkan salahnya di mana sebelum sempat jadi masalah. Catatan tersimpan tidak bisa diubah diam-diam.',
+      id: 'Tiap penjualan dan pembelian langsung masuk pembukuan. Kalau ada catatan yang nggak seimbang, langsung ditolak dan ditunjukkan salahnya di mana sebelum sempat jadi masalah. Catatan tersimpan nggak bisa diubah diam-diam.',
       en: 'Sales and purchases route straight to ledger entries. Any unbalanced debit-credit is blocked at entry with clear diagnostics.',
     },
     aftermath: {
@@ -218,11 +218,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'Wholesale distributors, trading companies, retail businesses with warehouse inventories.',
     },
     techDetails: {
-      id: 'React 19, Zustand 5, Decimal.js (standar PSAK), SHA-256 chain buku besar; double-entry di browser; validasi keseimbangan debit dan kredit.',
+      id: 'React 19, Zustand 5, Decimal.js (standar PSAK), SHA-256 chain buku besar; double-entry di browser; pengecekan keseimbangan debit dan kredit.',
       en: 'React 19, Zustand 5, Decimal.js (PSAK standards), SHA-256 ledger chaining; client-side double entry balance validation.',
     },
     techDecision: {
-      id: 'Setiap entri buku besar divalidasi presisi desimal tanpa pembulatan mengambang javascript (IEEE 754) supaya angka tidak bergeser karena pembulatan.',
+      id: 'Setiap entri buku besar dicek presisi desimal tanpa pembulatan mengambang javascript (IEEE 754) supaya angka nggak bergeser karena pembulatan.',
       en: 'Every journal entry uses fixed-point decimal arithmetic to avoid JavaScript floating point errors.',
     },
     stack: ['React 19', 'Zustand 5', 'Decimal.js', 'SHA-256 Ledger', 'Tailwind CSS'],
@@ -234,12 +234,12 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     tryIt: {
       id: [
         'Buka menu Jurnal Umum dan buat transaksi baru.',
-        'Coba masukkan angka debit dan kredit yang tidak seimbang untuk melihat pencegahannya.',
+        'Coba masukkan angka debit dan kredit yang nggak seimbang untuk melihat pencegahannya.',
         'Buka laporan Laba Rugi untuk melihat pembaruan angka secara langsung.',
       ],
       en: [
         'Open General Journal and start a new transaction.',
-        'Try typing unequal debit and credit numbers to see the validation defense in action.',
+        'Try typing unequal debit and credit numbers to see the balance defense in action.',
         'Review the Profit & Loss statement to see live automated financial reports.',
       ],
     },
@@ -254,7 +254,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       id: 'Absensi dan gaji dalam satu sistem terpadu',
       en: 'Attendance, shift schedules, and payroll in one clean hub',
     },
-    role: { id: 'Cocok untuk usaha dengan banyak shift', en: 'Designed for shift-intensive businesses' },
+    role: { id: 'Usaha dengan banyak karyawan dan shift', en: 'Businesses with many staff and shifts' },
     summary: {
       id: 'Jadwal karyawan yang menjaga mereka tetap sehat',
       en: 'Shift scheduling that prevents burnout and speeds up payroll',
@@ -267,15 +267,15 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     link: hrmsDemo.url,
     domain: hrmsDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
-      id: 'Menyusun shift itu rumit dan sering ada yang kecewa. Suatu hari karyawan andalan resign karena tiga minggu berturut-turut kebagian shift malam tanpa Anda sadari.',
+      id: 'Menyusun shift itu rumit dan sering ada yang kecewa. Suatu hari karyawan andalan resign karena tiga minggu berturut-turut kebagian shift malam tanpa disadari.',
       en: 'Scheduling shifts is tedious. Key team members quit after weeks of grueling night shifts that slipped under management radar.',
     },
     made: {
-      id: 'Sistem yang menyusun jadwal dan memberi peringatan sebelum ada karyawan kelelahan, sekaligus usulan tukar shift satu klik. Jadwal tersimpan di perangkat sehingga tidak hilang saat koneksi terputus.',
-      en: 'Smart roster system that alerts before staff burnout and suggests optimal 1-click swaps. Offline fallback keeps schedules safe during network drops.',
+      id: 'Sistem yang menyusun jadwal dan memberi peringatan sebelum ada karyawan kelelahan, sekaligus usulan tukar shift satu klik. Jadwal tersimpan di perangkat sehingga nggak hilang saat koneksi terputus.',
+      en: 'Smart roster system that alerts before staff burnout and suggests 1-click swaps. Offline fallback keeps schedules safe during network drops.',
     },
     aftermath: {
-      id: 'Karyawan lebih merasa diperhatikan dan keluhan jadwal berkurang drastis.',
+      id: 'Karyawan lebih merasa diperhatikan dan keluhan jadwal berkurang banyak.',
       en: 'Employees feel valued, roster conflicts vanish, and payroll runs in minutes.',
     },
     suitable: {
@@ -305,7 +305,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: [
         'Explore the Shift Roster matrix and drag an employee assignment.',
         'Observe the automated workload warning if a staff member exceeds fair hours.',
-        'Check the Payroll module to review auto-calculated salary slips.',
+        'Check the Payroll section to review auto-calculated salary slips.',
       ],
     },
     related: ['kasir', 'booking-spa'],
@@ -314,12 +314,12 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     id: crmDemo.id,
     slug: 'pelanggan',
     demoKey: 'crm',
-    title: { id: 'Pelanggan (CRM)', en: 'Customer CRM' },
+    title: { id: 'Catatan pelanggan', en: 'Customer records' },
     caseTitle: {
       id: 'Data pelanggan dan tindak lanjut penjualan yang rapi',
       en: 'Pipeline sales tracking without tedious manual typing',
     },
-    role: { id: 'Cocok untuk tim penjualan dan B2B', en: 'Built for sales agents and B2B client deals' },
+    role: { id: 'Tim penjualan', en: 'Sales teams' },
     summary: {
       id: 'Pantau calon pelanggan tanpa ribet mengetik',
       en: 'Visual sales pipeline cards with rapid milestone buttons',
@@ -332,11 +332,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     link: crmDemo.url,
     domain: crmDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
-      id: 'Tim penjualan enggan memperbarui data karena harus mengetik nominal besar satu demi satu. Lama-lama data basi, dan Anda tidak tahu kesepakatan mana yang sebenarnya hampir selesai.',
+      id: 'Tim penjualan enggan memperbarui data karena harus mengetik nominal besar satu demi satu. Lama-lama data basi, dan Anda nggak tahu kesepakatan mana yang sebenarnya hampir selesai.',
       en: 'Sales reps dislike updating software when entering numbers requires countless form fields. Deadlines stall and deal stages go unmonitored.',
     },
     made: {
-      id: 'Papan kartu kanban yang tinggal digeser dari tahap ke tahap. Nominal terisi rapi dengan tombol cepat (+10 Juta, +50 Juta) dan aksi follow-up langsung.',
+      id: 'Papan kartu yang tinggal digeser dari tahap ke tahap. Nominal terisi rapi dengan tombol cepat (+10 Juta, +50 Juta) dan aksi follow-up langsung.',
       en: 'Fluid Kanban pipeline board. Fast preset incremental buttons (+10M, +50M) let reps update deal values in seconds on mobile.',
     },
     aftermath: {
@@ -352,7 +352,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'React, TypeScript, TailwindCSS, Drag & Drop Kanban; optimistic UI updates; preset incremental value handlers.',
     },
     techDecision: {
-      id: 'Update stage dilakukan optimistik seketika di browser agar perpindahan kartu secepat aplikasi desktop lokal.',
+      id: 'Update stage dilakukan seketika di browser agar perpindahan kartu secepat aplikasi desktop lokal.',
       en: 'Optimistic pipeline updates deliver instantaneous drag-and-drop feedback without waiting on network roundtrips.',
     },
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Optimistic UI', 'Kanban'],
@@ -379,12 +379,12 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     id: sanctuaryDemo.id,
     slug: 'booking-spa',
     demoKey: 'sanctuary',
-    title: { id: 'Booking spa', en: 'Spa booking' },
+    title: { id: 'Booking spa dan salon', en: 'Spa and salon booking' },
     caseTitle: {
       id: 'Booking yang memeriksa terapis, ruangan, dan antrean',
       en: 'Appointment booking verifying therapists, treatment rooms & waitlists',
     },
-    role: { id: 'Untuk klinik kecantikan, spa, dan studio', en: 'Engineered for clinics, wellness spas, aesthetic studios' },
+    role: { id: 'Spa, salon, klinik', en: 'Spas, salons, clinics' },
     summary: {
       id: 'Booking yang memeriksa terapis, ruangan, dan antrean',
       en: 'Conflict-free appointment scheduling for multi-resource services',
@@ -397,16 +397,16 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     link: sanctuaryDemo.url,
     domain: sanctuaryDemo.origin.replace(/^https?:\/\//, ''),
     situation: {
-      id: 'Terapis atau ruangan bentrok, tamu terpaksa menunggu lama. Saat ada tamu membatalkan janji mendadak, slot kosong terbuang begitu saja padahal ada orang lain yang mau.',
-      en: 'Room overlaps force VIP guests to wait in lobbies. Late client cancellations leave treatment suites idle while waitlisted patrons miss out.',
+      id: 'Terapis atau ruangan bentrok, tamu terpaksa menunggu lama. Saat ada tamu membatalkan janji mendadak, waktu kosong terbuang begitu saja padahal ada orang lain yang mau.',
+      en: 'Room overlaps force guests to wait. Late client cancellations leave treatment suites empty while waitlisted patrons miss out.',
     },
     made: {
-      id: 'Sistem booking yang mengecek ketersediaan terapis, ruangan, dan peralatan sekaligus sehingga bentrok dicegah di awal. Jika ada pembatalan, tamu dalam daftar tunggu otomatis mendapat tawaran.',
-      en: 'Multi-resource calendar engine that checks therapist, room, and equipment simultaneously. Cancelled bookings instantly offer open slots to waitlisted guests.',
+      id: 'Sistem booking yang mengecek ketersediaan terapis, ruangan, dan peralatan sekaligus sehingga bentrok dicegah di awal. Jika ada pembatalan, tamu dalam daftar tunggu otomatis mendapat jadwalnya.',
+      en: 'Multi-resource calendar engine that checks therapist, room, and equipment simultaneously. Cancelled bookings instantly offer open times to waitlisted guests.',
     },
     aftermath: {
-      id: 'Ruang perawatan beroperasi optimal tanpa ada tamu yang saling menunggu di kasir.',
-      en: 'Treatment suites run at peak occupancy and rooms and therapists are checked before a booking is saved.',
+      id: 'Ruang perawatan berjalan lancar tanpa bentrok dan tanpa tamu yang saling menunggu di kasir.',
+      en: 'Treatment suites run smoothly and rooms and therapists are checked before a booking is saved.',
     },
     suitable: {
       id: 'Klinik kecantikan, spa, salon premium, studio yoga/fitness, pusat fisioterapi.',
@@ -417,7 +417,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'React 19, TypeScript, TailwindCSS; multi-resource constraint solver; automated waitlist re-allocation.',
     },
     techDecision: {
-      id: 'Algoritma booking memeriksa irisan slot waktu terapis DAN ruangan sebelum mengonfirmasi jadwal.',
+      id: 'Algoritma booking memeriksa irisan waktu terapis DAN ruangan sebelum mengonfirmasi jadwal.',
       en: 'Booking algorithms run mathematical intersection sets across both staff and room availability to prevent double-booking.',
     },
     stack: ['React 19', 'TypeScript', 'Constraint Engine', 'Tailwind CSS'],
@@ -433,7 +433,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
         'Lihat konfirmasi booking yang rapi.',
       ],
       en: [
-        'Select an available time slot on the therapist calendar.',
+        'Select an available time on the therapist calendar.',
         'Attempt to double-book an already occupied room to observe conflict prevention.',
         'View the confirmed booking summary.',
       ],
@@ -449,7 +449,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       id: 'Kelas online untuk sekolah, pelatihan, dan kursus',
       en: 'Online learning platform with offline-resilient exam submissions',
     },
-    role: { id: 'Untuk sekolah, kursus, dan lembaga pelatihan', en: 'For academies, training centers, private tutors' },
+    role: { id: 'Sekolah dan tempat kursus', en: 'Schools and learning centers' },
     summary: {
       id: 'Kelas online dengan ujian yang aman saat koneksi putus',
       en: 'E-learning system with client-side exam caching and multi-role portals',
@@ -466,7 +466,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'During online quizzes, student connections drop and half-completed tests vanish. Students panic and teachers waste hours rescheduling.',
     },
     made: {
-      id: 'Platform kelas yang menyimpan progres jawaban ujian di perangkat siswa lewat PWA offline-first. Jika internet putus, siswa tetap bisa melanjutkan sampai selesai dan jawaban disinkronkan saat terhubung kembali.',
+      id: 'Platform kelas yang menyimpan progres jawaban ujian di perangkat siswa lewat PWA offline-first. Jika internet putus, siswa tetap bisa melanjutkan sampai selesai dan jawaban dikirim otomatis saat terhubung kembali.',
       en: 'PWA learning hub that auto-saves student quiz answers in local storage. Students finish exams without panic, syncing scores upon reconnection.',
     },
     aftermath: {
@@ -487,18 +487,18 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     },
     stack: ['React', 'TypeScript', 'PWA', 'IndexedDB', 'Tailwind CSS'],
     metrics: {
-      id: ['Jawaban ujian tidak hilang', 'Empat peran terpisah', 'Materi video lancar'],
+      id: ['Jawaban ujian nggak hilang', 'Empat peran terpisah', 'Materi video lancar'],
       en: ['Answers saved on device', 'Four clean role tiers', 'Smooth lesson playback'],
     },
     screens: [],
     tryIt: {
       id: [
-        'Buka salah satu modul kursus yang tersedia.',
+        'Buka salah satu materi kursus yang tersedia.',
         'Mulai kuis interaktif dan pilih jawaban pilihan ganda.',
         'Lihat indikator penyimpanan otomatis yang mengamankan jawaban Anda.',
       ],
       en: [
-        'Open any available study course module.',
+        'Open any available study course lesson.',
         'Launch the interactive quiz and submit multiple choice answers.',
         'Notice the local auto-save status keeping your progress safe.',
       ],

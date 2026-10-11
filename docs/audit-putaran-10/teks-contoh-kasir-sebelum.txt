@@ -1,0 +1,117 @@
+
+===== nav =====
+Aldy Alfarisy
+Sokara, aplikasi untuk usaha
+Contoh sistem
+Keahlian
+Cara kerja
+Tentang saya
+Paket
+Tanya jawab
+ID
+/
+EN
+Tanya di WhatsApp
+
+===== SECTION =====
+Beranda
+Contoh sistem
+Kasir offline
+Toko dan Minimarket
+Untuk toko, minimarket, kafe
+Kasir yang tetap jalan walau internet mati
+
+Kasir yang jalan penuh di perangkatnya sendiri.
+
+Buka demonya
+Terbuka di tab baru. Data contoh, aman dicoba.
+Tanya soal sistem seperti ini
+
+===== SECTION =====
+pos.aldyalfarisy.my.id
+Bisa dicoba
+
+===== SECTION =====
+1. Situasinya
+
+Jam makan siang, antrean mengular. Terus internet putus. Kasir cuma bisa mandangin layar, pelanggan mulai gelisah, dan Anda berdiri di belakang sambil berharap sinyalnya balik.
+
+2. Yang saya buat
+
+Kasir yang jalan penuh di perangkatnya sendiri. Ada internet atau tidak, transaksi jalan terus. Barcode di-scan langsung tercatat, tidak perlu klik kolom pencarian dulu. Kalau stok kurang, ada tombol satu klik untuk membetulkan.
+
+3. Setelahnya
+
+Jam ramai jadi lebih tenang. Kasir baru juga lebih cepat paham, karena sistemnya menuntun, bukan menyalahkan.
+
+Cara mencobanya di demo
+Ketik atau scan nama barang di keranjang belanja.
+Coba matikan koneksi internet laptop/HP Anda, transaksi tetap bisa dibayar.
+Klik tombol selesaikan transaksi untuk mencetak struk.
+Buka demonya
+Keunggulan utama
+Scan langsung tercatat
+Jalan tanpa internet
+Tanpa nunggu server
+Cocok untuk
+
+Toko, minimarket, kafe, warung makan.
+
+Arsitektur teknis
+
+Semua data disimpan di IndexedDB lokal perangkat kasir dan disinkronkan ke server saat internet kembali terhubung.
+
+React 19
+Zustand
+IndexedDB
+PWA
+Tailwind CSS
+Usaha Anda butuh yang mirip?
+
+Ceritakan alur kerja usaha Anda langsung ke Aldy di WhatsApp.
+
+Tanya di WhatsApp
+
+===== SECTION =====
+Contoh sistem lain yang mirip
+Brand dan Toko Online
+Toko online
+
+Toko online yang lengkap sampai pengiriman
+
+Baca studi kasus
+Distributor dan Grosir
+Pembukuan
+
+Pembukuan yang hitung sendiri dan tolak selisih
+
+Baca studi kasus
+
+===== footer =====
+Aldy Alfarisy
+
+Pembuat aplikasi dan website untuk usaha yang siap pakai di lapangan. Bandung.
+
+Tanya di WhatsApp
+Menu
+Contoh sistem
+Keahlian
+Cara kerja
+Tentang saya
+Paket
+Tanya jawab
+Contoh Sistem
+Kasir offline
+Toko online
+Pembukuan
+Absensi dan gaji
+Pelanggan (CRM)
+Kontak
+aldyalfarisy24@gmail.com
+GitHub
+LinkedIn
+YouTube
+© 2026 Aldy Alfarisy. Sokara.
+ID
+EN
+Kembali ke atas

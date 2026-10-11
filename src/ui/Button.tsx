@@ -15,6 +15,7 @@ export interface ButtonProps {
   onClick?: (e: React.MouseEvent<HTMLElement>) => void;
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
   ariaLabel?: string;
   id?: string;
 }
@@ -22,6 +23,7 @@ export interface ButtonProps {
 export function Button({
   variant = 'utama',
   size = 'normal',
+  style,
   href,
   target,
   rel,
@@ -58,6 +60,7 @@ export function Button({
         target={target}
         rel={target === '_blank' ? (rel || 'noopener noreferrer') : rel}
         className={combinedClassName}
+        style={style}
         onClick={onClick as React.MouseEventHandler<HTMLAnchorElement>}
         aria-label={ariaLabel}
         {...rest}
@@ -73,6 +76,7 @@ export function Button({
       type={type}
       disabled={disabled}
       className={combinedClassName}
+      style={style}
       onClick={onClick as React.MouseEventHandler<HTMLButtonElement>}
       aria-label={ariaLabel}
       {...rest}

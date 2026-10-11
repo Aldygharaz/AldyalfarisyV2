@@ -2,42 +2,53 @@
   position: relative;
   width: 100%;
   box-sizing: border-box;
-  padding-top: var(--ruang-bagian);
-  padding-bottom: var(--ruang-bagian);
+  padding-top: 72px;
+  padding-bottom: 48px;
   background: var(--putih, #ffffff);
+}
+
+@media (max-width: 767px) {
+  .sectionWrapper {
+    padding-top: 48px;
+    padding-bottom: 36px;
+  }
 }
 
 @media (--desktop) {
   .sectionWrapper {
-    min-height: calc(100svh - var(--tinggi-nav));
-    max-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: clamp(20px, 3.5svh, 44px);
-    padding-bottom: clamp(20px, 3.5svh, 44px);
-    overflow: hidden;
+    padding-top: 72px;
+    padding-bottom: 48px;
   }
 }
 
-@media (--desktop-pendek) {
+@media (max-height: 650px) and (min-width: 900px) {
   .sectionWrapper {
-    padding-top: 14px;
-    padding-bottom: 14px;
+    padding-top: 20px;
+    padding-bottom: 20px;
   }
 }
 
 .headerWrap {
-  margin-bottom: var(--ruang-judul-isi);
+  margin-bottom: clamp(16px, 2.5vh, 28px);
 }
 
 /* 4 Langkah Horizontal di Desktop */
 .stepsRow {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(14px, 2vw, 24px);
+  grid-template-columns: 1fr;
+  gap: 12px;
   position: relative;
-  margin-bottom: clamp(18px, 2.8svh, 32px);
+  margin-bottom: clamp(20px, 3vh, 32px);
+}
+
+@media (--desktop) {
+  .stepsRow {
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(12px, 1.8vw, 20px);
+  }
 }
 
 .stepItem {
@@ -46,7 +57,7 @@
   background: var(--kertas, #F8FAFC);
   border: 1px solid var(--garis, #E2E8F0);
   border-radius: 14px;
-  padding: clamp(14px, 2svh, 20px);
+  padding: clamp(14px, 2vw, 18px);
   box-sizing: border-box;
   position: relative;
   transition: transform 0.2s ease, border-color 0.2s ease;
@@ -61,100 +72,84 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .stepNum {
   font-family: var(--font-display);
-  font-size: clamp(22px, 3svh, 28px);
+  font-size: 26px;
   font-weight: 700;
   color: var(--biru, #2563EB);
   line-height: 1;
 }
 
-.roleBadge {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.roleAnda {
-  background: var(--biru-muda, #EBF3FF);
-  color: var(--biru, #2563EB);
-}
-
-.roleSaya {
-  background: #EDE9FE;
-  color: #6D28D9;
-}
-
-.roleAI {
-  background: #FEF3C7;
-  color: #B45309;
-}
-
 .stepTitle {
   font-family: var(--font-display);
-  font-size: clamp(14px, 1.8svh, 16px);
+  font-size: 17px;
   font-weight: 700;
   color: var(--tinta, #0F172A);
-  margin: 0 0 4px;
-  line-height: 1.25;
+  margin: 0 0 8px;
+  line-height: 1.3;
 }
 
 .stepDesc {
-  font-size: clamp(12px, 1.5svh, 13px);
-  color: var(--abu, #64748B);
-  line-height: 1.45;
+  font-size: 15px;
+  color: var(--abu, #475569);
+  line-height: 1.55;
   margin: 0;
 }
 
-/* Yang Anda Terima: 6 Butir dalam 2 Kolom Ringkas */
+@media (--hp) {
+  .stepDesc {
+    font-size: 14px;
+  }
+}
+
+/* Yang Anda Terima: 5 Butir dalam 2 Kolom Ringkas */
 .deliverablesBox {
   background: #ffffff;
   border: 1px solid var(--garis, #E2E8F0);
   border-radius: 14px;
-  padding: clamp(14px, 2svh, 20px);
+  padding: 24px;
   box-sizing: border-box;
 }
 
 .deliverablesTitle {
   font-family: var(--font-display);
-  font-size: clamp(14px, 1.8svh, 16px);
+  font-size: 17px;
   font-weight: 700;
   color: var(--tinta, #0F172A);
-  margin: 0 0 12px;
+  margin: 0 0 16px;
 }
 
 .deliverablesGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px 24px;
+  grid-template-columns: 1fr;
+  gap: 12px 24px;
+}
+
+@media (min-width: 768px) {
+  .deliverablesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .deliverableItem {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: clamp(12.5px, 1.6svh, 13.5px);
+  gap: 10px;
+  font-size: 15px;
   color: var(--tinta, #0F172A);
-}
-
-.checkIcon {
-  color: var(--biru, #2563EB);
-  flex-shrink: 0;
+  line-height: 1.45;
 }
 
 @media (--hp) {
-  .stepsRow {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .deliverableItem {
+    font-size: 14px;
   }
-  .deliverablesGrid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
+}
+
+.checkIcon {
+  color: #059669;
+  flex-shrink: 0;
 }

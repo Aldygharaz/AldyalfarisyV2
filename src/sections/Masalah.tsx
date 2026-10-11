@@ -87,7 +87,14 @@ export default function Masalah() {
     <Section id="masalah" tone="putih" className={styles.sectionWrapper} data-snap="true">
       <Container>
         <div className={styles.headerWrap}>
-          <SectionHeader title={t.title} lead={t.lead} />
+          <SectionHeader
+            title={isEn ? 'Common headaches in daily business' : 'Kejadian yang sering bikin repot'}
+            lead={
+              isEn
+                ? 'Pick your business type, then see what usually happens from opening to closing.'
+                : 'Pilih jenis usaha Anda, lalu lihat apa yang biasanya terjadi dari pagi sampai tutup.'
+            }
+          />
         </div>
 
         <div className={styles.grid}>
@@ -119,7 +126,7 @@ export default function Masalah() {
               })}
             </div>
 
-            {/* Papan Jam & Timeline 3 Titik */}
+            {/* Papan Jam & 3 Tombol Jam (Jam hanya tampil sekali di kiri besar, G7) */}
             <div className={styles.timeCard}>
               <div className={styles.panelHeader}>
                 <div className={styles.segmentIconWrap}>
@@ -131,12 +138,9 @@ export default function Masalah() {
               <div className={styles.bigTimeRow}>
                 <Clock size={24} style={{ color: 'var(--biru)' }} />
                 <span className={styles.bigTime}>{times[activeMoment]}</span>
-                <span className={styles.bigTimeLabel}>
-                  {isEn ? `Moment ${activeMoment + 1} of 3` : `Momen ${activeMoment + 1} dari 3`}
-                </span>
               </div>
 
-              <div className={styles.timeline} role="tablist" aria-label={isEn ? 'Daily moments' : 'Momen harian'}>
+              <div className={styles.timeline} role="tablist" aria-label={isEn ? 'Daily hours' : 'Pilihan jam'}>
                 {times.map((time, idx) => (
                   <button
                     type="button"
@@ -158,16 +162,16 @@ export default function Masalah() {
           {/* Kolom Kanan: 1 Kartu Momen Aktif */}
           <div className={styles.rightCol}>
             <article className={styles.momentCard} aria-live="polite">
-              <div className={styles.momentEyebrow}>
-                <span className={styles.momentStepBadge}>
-                  {times[activeMoment]} - {isEn ? 'Situation' : 'Situasi'}
-                </span>
-              </div>
+              <p className={styles.situationLead}>
+                {isEn ? 'Common situation' : 'Yang sering terjadi'}
+              </p>
 
               <h3 className={styles.cardSituation}>{activeSituation}</h3>
 
               <div className={styles.solutionBox}>
-                <p className={styles.solutionLead}>{t.withSystem}</p>
+                <p className={styles.solutionLead}>
+                  {isEn ? 'With the right system' : 'Kalau pakai sistem yang pas'}
+                </p>
                 <p className={styles.solutionText}>{currentMomentData.fix}</p>
               </div>
 
@@ -180,7 +184,7 @@ export default function Masalah() {
                     handleSeeExample(currentMomentData.target);
                   }}
                 >
-                  <span>{t.seeExample}</span>
+                  <span>{isEn ? 'See sample system' : 'Lihat contohnya'}</span>
                   <ArrowRight size={15} />
                 </a>
 
@@ -189,7 +193,7 @@ export default function Masalah() {
                   className={styles.btnNextMoment}
                   onClick={handleNextMoment}
                 >
-                  <span>{isEn ? 'Next moment' : 'Momen berikutnya'}</span>
+                  <span>{isEn ? 'Next event' : 'Kejadian berikutnya'}</span>
                   <ArrowRight size={14} />
                 </button>
               </div>
@@ -212,6 +216,10 @@ export default function Masalah() {
                 </span>
               </a>
             </div>
+
+            <p className={styles.disclaimerNote}>
+              {isEn ? 'Typical situations, not client testimonials.' : 'Contoh situasi umum, bukan cerita klien.'}
+            </p>
           </div>
         </div>
       </Container>

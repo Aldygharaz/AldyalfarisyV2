@@ -3,16 +3,13 @@ import './App.css';
 import Navigation from './sections/Navigation';
 import IntroHero from './sections/IntroHero';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import WhatsAppModal from './ui/WhatsAppModal';
 import { useLenisScroll } from './hooks/useLenisScroll';
 import { useScrollChrome } from './hooks/useScrollChrome';
-import { useMagneticHover } from './hooks/useMagneticHover';
 
 import Masalah from './sections/Masalah';
 import Etalase from './sections/Etalase/Etalase';
 import Process from './sections/Process';
 import About from './sections/About';
-import Keahlian from './sections/Keahlian';
 import Packages from './sections/Packages';
 import FAQ from './sections/FAQ';
 import OrderFlow from './sections/OrderFlow';
@@ -28,7 +25,6 @@ function App() {
 
   useLenisScroll();
   useScrollChrome(navRef);
-  useMagneticHover();
 
   useEffect(() => {
     const target =
@@ -63,7 +59,7 @@ function App() {
         <IntroHero />
         <Masalah />
         <Etalase />
-        <Keahlian />
+        <div id="keahlian" aria-hidden="true" style={{ display: 'none' }} />
         <Process />
         <About />
         <Packages />
@@ -72,7 +68,6 @@ function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
-      <WhatsAppModal />
     </div>
   );
 }

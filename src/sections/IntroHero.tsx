@@ -163,14 +163,16 @@ export default function IntroHero() {
 
             {/* Label Kecil di bawah bingkai */}
             <div className={styles.browserFooter}>
-              <span style={{ fontSize: '13px', color: 'var(--abu)', fontWeight: 500 }}>
-                {currentCase.title[locale]} ({currentCase.businessType[locale]})
+              <span className={styles.browserCaptionText}>
+                {isEn
+                  ? `Example: ${currentCase.title[locale].toLowerCase()} for ${currentCase.businessType[locale].toLowerCase()}`
+                  : `Contoh: ${currentCase.title[locale].toLowerCase()} untuk ${currentCase.businessType[locale].toLowerCase()}`}
               </span>
               <Link
                 href={isEn ? `/en/contoh/${currentCase.slug}` : `/contoh/${currentCase.slug}`}
                 className={styles.captionLink}
               >
-                <span>{isEn ? 'Explore case study' : 'Lihat contoh ini'}</span>
+                <span>{isEn ? 'View' : 'Lihat'}</span>
                 <ArrowRight size={13} />
               </Link>
             </div>
@@ -199,7 +201,7 @@ export default function IntroHero() {
         <Container>
           <div className={styles.ribbonInner} role="region" aria-label="Contoh sistem yang bisa dicoba">
             <span className={styles.ribbonTitle}>
-              {isEn ? 'Available to test right now:' : 'Bisa Anda coba sekarang:'}
+              {isEn ? 'Try right now:' : 'Coba langsung:'}
             </span>
             {caseStudies.map((cs) => (
               <Link

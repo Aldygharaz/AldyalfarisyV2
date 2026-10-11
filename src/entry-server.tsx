@@ -1,7 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import { ThemeProvider } from './context/ThemeContext';
 import { LocaleProvider } from './context/LocaleContext';
-import { ViewModeProvider } from './context/ViewModeContext';
 import { SegmentProvider } from './context/SegmentContext';
 import { OrderProvider } from './context/OrderContext';
 import { RouterProvider, parsePath } from './lib/router';
@@ -155,19 +154,17 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
       <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false}>
         <RouterProvider initialPath={url}>
           <LocaleProvider initialLocale={locale} routeLocale={locale}>
-            <ViewModeProvider>
-              <SegmentProvider>
-                <OrderProvider>
-                  {route.name === 'case-study' ? (
-                    <CaseStudyPage slug={route.slug} locale={locale} />
-                  ) : route.name === 'not-found' ? (
-                    <NotFoundPage locale={locale} />
-                  ) : (
-                    <App />
-                  )}
-                </OrderProvider>
-              </SegmentProvider>
-            </ViewModeProvider>
+            <SegmentProvider>
+              <OrderProvider>
+                {route.name === 'case-study' ? (
+                  <CaseStudyPage slug={route.slug} locale={locale} />
+                ) : route.name === 'not-found' ? (
+                  <NotFoundPage locale={locale} />
+                ) : (
+                  <App />
+                )}
+              </OrderProvider>
+            </SegmentProvider>
           </LocaleProvider>
         </RouterProvider>
       </ThemeProvider>

@@ -10,12 +10,18 @@ import './index.css';
 import App from './App.tsx';
 import ErrorBoundary from './ErrorBoundary.tsx';
 import { LocaleProvider } from './context/LocaleContext.tsx';
-import { ViewModeProvider } from './context/ViewModeContext.tsx';
 import { SegmentProvider } from './context/SegmentContext.tsx';
 import { OrderProvider } from './context/OrderContext.tsx';
 import { initAnalytics } from './lib/analytics';
 import { RouterProvider, useRouter, getRutePasangan } from './lib/router';
 import NotFoundPage from './pages/NotFoundPage.tsx';
+
+// S6: Batalkan service worker lama di browser pengunjung jika sempat terpasang
+if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then((rs) => {
+    rs.forEach((r) => r.unregister());
+  });
+}
 
 // R6: Lazy load CaseStudyPage agar tidak membengkakkan bundel utama
 const isCaseStudyRoute =
@@ -75,13 +81,11 @@ function RootApp() {
 
   return (
     <LocaleProvider routeLocale={route.locale} onToggleLocale={handleToggleLocale}>
-      <ViewModeProvider>
-        <SegmentProvider>
-          <OrderProvider>
-            <RootRouter />
-          </OrderProvider>
-        </SegmentProvider>
-      </ViewModeProvider>
+      <SegmentProvider>
+        <OrderProvider>
+          <RootRouter />
+        </OrderProvider>
+      </SegmentProvider>
     </LocaleProvider>
   );
 }

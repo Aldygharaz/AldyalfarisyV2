@@ -13,7 +13,7 @@ import styles from './Navigation.module.css';
 
 import { useTataLetak } from '../hooks/useTataLetak';
 
-const SECTION_IDS = ['work', 'keahlian', 'process', 'about', 'paket', 'faq'];
+const SECTION_IDS = ['work', 'process', 'about', 'paket', 'faq'];
 
 const Navigation = forwardRef<HTMLElement, unknown>((_, ref) => {
   const { locale, toggleLocale } = useLocale();

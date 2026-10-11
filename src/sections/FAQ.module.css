@@ -2,28 +2,32 @@
   position: relative;
   width: 100%;
   box-sizing: border-box;
-  padding-top: var(--ruang-bagian);
-  padding-bottom: var(--ruang-bagian);
+  padding-top: 72px;
+  padding-bottom: 48px;
   background: var(--kertas, #F8FAFC);
+}
+
+@media (max-width: 767px) {
+  .sectionWrapper {
+    padding-top: 48px;
+    padding-bottom: 36px;
+  }
 }
 
 @media (--desktop) {
   .sectionWrapper {
-    min-height: calc(100svh - var(--tinggi-nav));
-    max-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: clamp(20px, 3.5svh, 44px);
-    padding-bottom: clamp(20px, 3.5svh, 44px);
-    overflow: hidden;
+    padding-top: 72px;
+    padding-bottom: 48px;
   }
 }
 
-@media (--desktop-pendek) {
+@media (max-height: 650px) and (min-width: 900px) {
   .sectionWrapper {
-    padding-top: 14px;
-    padding-bottom: 14px;
+    padding-top: 20px;
+    padding-bottom: 20px;
   }
 }
 
@@ -45,7 +49,7 @@
 .leftCol {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .title {
@@ -59,9 +63,9 @@
 }
 
 .lead {
-  font-size: clamp(14px, 1.8svh, 15.5px);
+  font-size: 16px;
   color: var(--abu, #64748B);
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0 0 8px;
 }
 
@@ -73,11 +77,13 @@
   color: #ffffff;
   border-radius: 999px;
   padding: 10px 20px;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   width: fit-content;
   transition: all 0.2s ease;
+  min-height: 44px;
+  box-sizing: border-box;
 }
 
 .btnWa:hover {
@@ -88,7 +94,7 @@
 .rightCol {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .faqItem {
@@ -110,15 +116,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: clamp(10px, 1.6svh, 14px) 16px;
+  padding: 14px 18px;
   background: none;
   border: none;
   text-align: left;
-  font-size: clamp(13.5px, 1.8svh, 15px);
+  font-size: 16px;
   font-weight: 600;
   color: var(--tinta, #0F172A);
   cursor: pointer;
-  line-height: 1.35;
+  line-height: 1.4;
+  min-height: 48px;
+  box-sizing: border-box;
 }
 
 .faqBtn:hover {
@@ -136,10 +144,16 @@
 }
 
 .faqAnswer {
-  padding: 0 16px clamp(10px, 1.6svh, 14px);
+  padding: 0 18px 16px;
   color: var(--abu, #475569);
-  font-size: clamp(12.5px, 1.6svh, 13.5px);
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (--hp) {
+  .faqAnswer {
+    font-size: 14px;
+  }
 }
 
 .showAllBtn {
@@ -147,17 +161,19 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 8px 16px;
+  padding: 10px 18px;
   border-radius: 999px;
   border: 1px solid var(--garis, #E2E8F0);
   background: #ffffff;
   color: var(--biru, #2563EB);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   margin-top: 6px;
   transition: all 0.18s ease;
   width: fit-content;
+  min-height: 44px;
+  box-sizing: border-box;
 }
 
 .showAllBtn:hover {
@@ -171,7 +187,7 @@
   padding: 10px 14px;
   border-radius: 8px;
   border: 1px solid var(--garis, #E2E8F0);
-  font-size: 14px;
+  font-size: 15px;
   margin-bottom: 16px;
   box-sizing: border-box;
 }

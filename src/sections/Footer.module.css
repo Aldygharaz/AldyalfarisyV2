@@ -170,7 +170,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 12px;
+  font-size: 13px;
   color: #94A3B8;
 }
 
@@ -180,20 +180,23 @@
   gap: 16px;
 }
 
-.btnBackToTop {
+.linkBackToTop {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   background: none;
   border: none;
   color: #8A9BBF;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   min-height: 44px;
   min-width: 44px;
+  padding: 12px 6px;
+  box-sizing: border-box;
+  white-space: nowrap;
 }
 
-.btnBackToTop:hover {
+.linkBackToTop:hover {
   color: #ffffff;
 }
 

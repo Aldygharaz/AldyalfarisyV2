@@ -125,22 +125,8 @@ export function bukaWhatsApp(opts: SmartWaOptions) {
     // abaikan analitik error
   }
 
-  const isDesktop = typeof window !== 'undefined' &&
-    window.innerWidth >= 1024 &&
-    window.matchMedia('(pointer: fine)').matches;
-
-  if (isDesktop) {
-    window.dispatchEvent(
-      new CustomEvent('open-wa-modal', {
-        detail: {
-          text,
-          phone: WA_PHONE,
-          source: opts.sumber,
-        },
-      })
-    );
-  } else {
-    const url = `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(text)}`;
+  const url = `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(text)}`;
+  if (typeof window !== 'undefined') {
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 }

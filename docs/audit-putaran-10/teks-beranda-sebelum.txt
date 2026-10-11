@@ -1,0 +1,331 @@
+
+===== nav =====
+Aldy Alfarisy
+Sokara, aplikasi untuk usaha
+Contoh sistem
+Keahlian
+Cara kerja
+Tentang saya
+Paket
+Tanya jawab
+ID
+/
+EN
+Tanya di WhatsApp
+
+===== introHero =====
+Usaha Anda punya cara sendiri. Aplikasinya yang ikut.
+
+Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda. Harga final jelas sebelum Anda bayar apa pun.
+
+Tanya di WhatsApp
+Coba sistemnya
+
+Gratis ngobrol dulu. Kalau saya nggak bisa bantu, saya bilang.
+
+7 sistem
+bisa Anda coba sendiri
+Usaha F&B
+pernah saya jalankan
+Harga final
+tertulis sebelum DP
+pos.aldyalfarisy.my.id
+Kasir offline (Toko dan Minimarket)
+Lihat contoh ini
+
+Aldy Alfarisy
+
+Bandung, Indonesia
+
+Bisa Anda coba sekarang:
+Kasir offline
+Toko online
+Pembukuan
+Absensi dan gaji
+Pelanggan (CRM)
+Booking spa
+Kelas online
+
+===== masalah =====
+Satu hari di usaha Anda
+
+Pilih jenis usaha Anda. Ini gambaran umum yang sering terjadi, bukan cerita klien.
+
+Toko dan minimarket
+Kafe dan resto
+Klinik dan salon
+Distributor dan grosir
+Sekolah dan kursus
+Brand dan toko online
+Toko dan minimarket
+08.00
+Momen 1 dari 3
+08.00
+13.00
+21.00
+08.00 - Situasi
+Internet mati pas toko ramai, kasir ikut berhenti.
+
+DENGAN SISTEM YANG PAS
+
+Kasir tetap mencatat penjualan walau internet mati.
+
+Lihat contohnya
+Momen berikutnya
+Hitung waktu yang hilang di usaha Anda
+
+===== work =====
+Sistem yang sudah saya buat
+
+Tujuh sistem yang benar-benar jalan. Pilih satu, lihat, lalu coba sendiri.
+
+Untuk usaha: Semua usaha
+Toko dan minimarket
+Kafe dan resto
+Klinik dan salon
+Distributor dan grosir
+Sekolah dan kursus
+Brand dan toko online
+Sokara POS EVO
+Cocok untuk toko, minimarket, kafe
+KAVANA
+Dari daftar akun sampai nomor resi
+Sokara Accounting
+Cocok untuk distributor dan grosir
+Sokara HRMS
+Cocok untuk usaha dengan banyak shift
+Sokara CRM
+Cocok untuk tim penjualan
+Sokara Sanctuary
+Cocok untuk spa, salon, klinik
+Sokara LMS
+Cocok untuk sekolah dan lembaga kursus
+pos.aldyalfarisy.my.id
+Bisa dicoba sekarang
+Kasir yang tetap jalan walau internet mati
+Scan langsung tercatat
+Jalan tanpa internet
+Tanpa nunggu server
+Buka demonya
+Baca studi kasusnya
+
+===== keahlian =====
+Yang bisa saya bangun
+
+Pondasi aplikasi usaha yang dirancang tahan putus koneksi, teliti hitungan, dan mudah digunakan.
+
+Tetap jalan walau internet mati
+
+Kasir dan operasional tetap bisa melayani transaksi saat koneksi terputus, dan otomatis sinkron saat internet kembali.
+
+Pembukuan rapi dan cocok
+
+Catatan keuangan otomatis seimbang dengan audit trail transparan dan validasi jurnal ketat.
+
+Booking tidak bentrok
+
+Jadwal terapis, ruangan, dan slot pelanggan terkunci otomatis tanpa risiko bentrok ganda.
+
+Toko online & checkout
+
+Katalog responsif, kalkulasi keranjang instan, kode promo, dan checkout WhatsApp.
+
+Absensi, gaji, dan shift
+
+Kelola shift kerja, kalkulasi upah transparan, dan kelola arsip staf di satu sistem.
+
+Kelas online & kuis
+
+Materi terstruktur dengan pelacakan progres siswa, modul bertahap, dan kuis mandiri.
+
+Tetap jalan saat internet putus
+Angka uang dihitung teliti
+Salah input dicegah sebelum terjadi
+
+===== process =====
+Dari cerita Anda sampai sistem jalan
+
+Empat langkah. Di tiap langkah Anda tahu lagi sampai mana.
+
+01
+PERAN ANDA
+Ngobrol dulu
+
+Saya tanya cara kerja Anda sehari-hari. Bagian mana yang paling capek? Di mana uang atau waktu sering bocor? Nggak perlu siapin apa-apa.
+
+02
+PERAN SAYA
+Lihat rancangannya
+
+Sebelum dibangun, Anda lihat dulu gambaran tampilan dan alurnya. Kalau cocok, kita sepakati harga final, baru DP. Kalau nggak cocok, bilang saja.
+
+03
+BANTUAN AI
+Sistem dibangun
+
+Saya bangun dengan bantuan AI supaya lebih cepat. Versi awal yang bisa dicoba biasanya siap dalam 1 sampai 2 minggu.
+
+04
+PERAN SAYA
+Dipasang dan diajarkan
+
+Sistem dipasang dan tim Anda dilatih. Setelah berjalan, saya mendampingi 30 hari tanpa biaya tambahan.
+
+Yang Anda terima
+Sistem yang sudah dipasang dan dicoba bersama tim Anda
+Pelatihan untuk tim Anda
+Pendampingan 30 hari setelah berjalan, tanpa biaya tambahan
+Kode, akun hosting, dan domain diserahkan ke Anda setelah pelunasan
+Catatan tertulis cara pakai dan cara sistemnya bekerja
+Balasan biasanya dalam satu hari kerja
+
+===== about =====
+Saya pernah di posisi Anda.
+
+Saya merancang dan membuat aplikasi serta website yang mengikuti cara kerja usaha Anda. Berangkat dari pengalaman mengelola operasional usaha kuliner, saya terbiasa membangun sistem yang tetap jalan saat internet putus, teliti menghitung uang, dan mencegah salah catat.
+
+Aldy Alfarisy
+Pembuat aplikasi dan website untuk usaha, Bandung
+2019
+Buka dan jalankan usaha F&B sendiri
+2022
+Lulus Sarjana Ekonomi, Universitas Diponegoro
+2023
+Mulai mengerjakan analisis data dan dashboard untuk klien freelance
+2026
+Mendirikan Sokara
+
+===== paket =====
+Mulai dari yang paling Anda butuhkan
+
+Harga dibahas di WhatsApp setelah saya dengar cara kerja usaha Anda. Harga final tertulis sebelum DP.
+
+Website Usaha
+
+Profil usaha atau landing page satu halaman, supaya pembeli percaya dan gampang menghubungi Anda.
+
+Harga lewat WhatsApp
+
+Dibalas dengan gambaran tertulis
+
+Rapi di layar HP, ada tombol WhatsApp dan lokasi usaha
+Satu putaran revisi besar sebelum diserahkan
+Biasanya selesai dalam beberapa hari kerja
+Lihat semua yang termasuk
+Tanya harga paket ini
+Untuk satu masalah utama
+Aplikasi Usaha
+
+Satu sistem untuk operasional harian, misalnya kasir, pembukuan, booking, atau jadwal karyawan.
+
+Harga lewat WhatsApp
+
+Dibalas dengan gambaran tertulis
+
+Satu sistem inti sesuai cara kerja Anda
+Lihat rancangannya dulu sebelum dibangun
+Versi awal yang bisa dicoba biasanya 1 sampai 2 minggu
+Lihat semua yang termasuk
+Tanya harga paket ini
+Sistem Lengkap
+
+Beberapa sistem yang saling nyambung, untuk usaha dengan cabang atau tim yang lebih besar.
+
+Harga lewat WhatsApp
+
+Dibalas dengan gambaran tertulis
+
+Beberapa modul yang saling terhubung
+Bisa untuk lebih dari satu cabang
+Nyambung ke pembayaran dan aplikasi lain
+Lihat semua yang termasuk
+Tanya harga paket ini
+DP setelah harga final disepakati. Berhenti di tengah jalan, sisa dikembalikan.Detail
+Program klien pertama: potongan khusus.Tanya program ini
+
+===== faq =====
+Pertanyaan yang sering muncul
+
+Pertanyaan Anda nggak ada? Tanya langsung.
+
+Tanya di WhatsApp
+Berapa biayanya? Takut mahal.
+
+Tergantung yang Anda butuhkan. Ceritakan usaha Anda di WhatsApp, saya tanya beberapa hal, lalu saya kirim gambaran harga tertulis. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan biayanya saya sebut di depan. Harga final selalu tertulis sebelum DP.
+
+Kenapa harganya tidak ditulis langsung di situs?
+Berapa lama jadinya?
+Kalau sistemnya bermasalah dan saya nggak bisa apa-apa?
+Data usaha dan transaksi saya nanti punya siapa?
+Lihat semua pertanyaan (14)
+
+===== pesan =====
+Apa satu hal yang paling bikin capek di bisnis Anda?
+
+Ceritakan cara kerja usaha Anda. Saya beri gambaran solusi dan perkiraan harga tertulis.
+
+Hitung dulu, gratis
+
+Berapa lama rekap manual setiap hari?
+
+15 menit
+30 menit
+1 jam
+2 jam atau lebih
+
+Berapa orang yang ikut merekap?
+
+1 orang
+
+Sekitar 13 jam sebulan
+
+setara 1.6 hari kerja - Hitungan kasar dari angka Anda sendiri.
+
+Masukkan hitungan ini ke pesan
+
+Saya Aldy. Saya rancang dan bangun sendiri setiap sistem. Membalas dalam 1 hari kerja.
+
+WhatsApp langsung
+aldyalfarisy24@gmail.com
+Gratis ngobrol
+Harga tertulis sebelum DP
+Boleh berhenti di tengah jalan
+LANGKAH 1 DARI 3
+Ulang
+Usaha Anda yang mana?
+Toko dan minimarket
+Kafe dan resto
+Klinik dan salon
+Distributor dan grosir
+Sekolah dan kursus
+Brand dan toko online
+Usaha lain / cara kerja khusus
+
+===== footer =====
+Aldy Alfarisy
+
+Pembuat aplikasi dan website untuk usaha yang siap pakai di lapangan. Bandung.
+
+Tanya di WhatsApp
+Menu
+Contoh sistem
+Keahlian
+Cara kerja
+Tentang saya
+Paket
+Tanya jawab
+Contoh Sistem
+Kasir offline
+Toko online
+Pembukuan
+Absensi dan gaji
+Pelanggan (CRM)
+Kontak
+aldyalfarisy24@gmail.com
+GitHub
+LinkedIn
+YouTube
+© 2026 Aldy Alfarisy. Sokara.
+ID
+EN
+Kembali ke atas

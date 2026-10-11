@@ -30,3 +30,7 @@ dist-ssr
 # Visual audit screenshots
 docs/visual-audit/
 
+# Temporary test and archive files
+test-lh*.json
+*.zip
+
