@@ -877,3 +877,30 @@ Hasil verifikasi:
 - `npm run verify:ketat`: 12 dari 13 suite LULUS (Cek aset, tsc, eslint, SSG, alur pesan, smoke 66/66, rute 55/55, embed 5/5, gerak 16/16, a11y 8/8, layar 10 ukuran 0 pelanggaran, klik-semua lengkap 0 masalah, audit tata letak 7 lebar 0 error).
 
 Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+---
+
+## 28. Pembersihan Kebocoran Memori & Pengamanan Runtime (FixBUGSOKARA, 12 Oktober 2026)
+
+Audit mendalam dilakukan menggunakan keahlian `FixBUGSOKARA` pada komponen inti dan siklus hidup perenderan React:
+
+1. **Pencegahan Kebocoran Timer**:
+   - `src/sections/Etalase/Etalase.tsx`: Variabel timer `blinkTimer` yang sebelumnya terisolasi di dalam penundaan 1200ms kini diangkat ke ref dan dibersihkan saat unmount. Penanganan pembatalan `hoverTimer.current` juga dipasang pada fungsi pembersih `useEffect`.
+   - `src/sections/IntroHero.tsx`: Penanganan pembatalan `hoverTimer.current` ditambahkan saat unmount.
+   - `src/App.tsx`: Timer rekursif navigasi hash `tryScroll` sekarang dipantau dengan ref dan dibatalkan secara bersih saat komponen unmount atau rute berpindah.
+
+2. **Pengamanan Penyimpanan Browser (Storage Guard)**:
+   - `src/App.tsx`: Akses ke `sessionStorage` (`posisi-scroll-terakhir`) dibungkus dalam blok `try-catch` pertahanan diri untuk mencegah kegagalan `SecurityError` atau `QuotaExceededError` di peramban mode penyamaran/private.
+
+3. **Stabilisasi Konteks & State**:
+   - `src/context/OrderContext.tsx`: Fungsi-fungsi pembaruan state (`setSegment`, `setNeeds`, `setTimeline`, `setProblemText`, `prevStep`, `resetOrder`, `initOrder`) distabilkan menggunakan `useCallback`, dan nilai konteks dibungkus `useMemo` untuk mencegah cascading re-render pada seluruh turunan formulir.
+   - `src/context/SegmentContext.tsx`: Nilai konteks dibungkus dalam `useMemo` guna menjamin stabilitas referensi konsumen.
+
+4. **Koreksi Kunci Render List**:
+   - `src/ui/GelembungWA.tsx`: Kunci rendering baris diganti dari indeks murni menjadi `${idx}-${line}` guna mencegah peringatan benturan kunci React saat pesan diedit.
+
+Hasil verifikasi pasca-perbaikan:
+- `npm run verify`: SEMUA LULUS (93 detik, 0 error, 0 peringatan pada 13 suite pengujian).
+- Seluruh perbaikan diamankan di commit `b4c8224`.
+- Branch kerja: `revamp/etalase-hidup` (bersih, tanpa push, tanpa deploy).
+
