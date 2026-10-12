@@ -41,9 +41,9 @@ export const content = {
       "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20aplikasi%20atau%20website%20untuk%20usaha%20saya.%20(web-umum)"
     },
     "hero": {
-      "headline1": "Usaha Anda punya cara sendiri.",
-      "headline2": "Aplikasinya yang ikut.",
-      "offer": "Saya Aldy dari Bandung. Saya bikinkan kasir, pembukuan, booking, absensi, atau website yang pas dengan cara kerja usaha Anda.",
+      "headline1": "Masih nyatet di buku dan ngitung kas tiap malam?",
+      "headline2": "Biar sistem yang kerjain.",
+      "offer": "Saya buatkan kasir, pembukuan, jadwal karyawan, sampai toko online. Dibuat sesuai cara kerja usaha Anda, bukan template. Anda ngobrol langsung dengan saya, tanpa perantara.",
       "ctaPrimary": "Ngobrol di WhatsApp",
       "ctaSecondary": "Lihat contohnya",
       "replyTime": "Biasanya saya balas dalam satu hari kerja.",
@@ -63,9 +63,9 @@ export const content = {
       "liveFallback": "Contoh sistem bisa dicoba sekarang",
       "reassurance": "Ngobrol dulu gratis. Kalau saya nggak bisa bantu, saya bilang terus terang.",
       "facts": [
-        { "title": "7 contoh sistem", "desc": "bisa Anda coba sendiri" },
-        { "title": "Pernah buka usaha F&B", "desc": "jadi saya paham repotnya" },
-        { "title": "Harga tertulis", "desc": "sebelum Anda bayar DP" }
+        { "title": "Pernah buka usaha F&B", "desc": "jadi tahu repotnya tutup kas" },
+        { "title": "Klien luar negeri sejak 2023", "desc": "laporan dan dashboard lewat Upwork dan Fiverr" },
+        { "title": "7 sistem bisa dicoba", "desc": "klik dan coba sendiri, tanpa daftar" }
       ],
       "hello": {
         "title": "Halo, saya Aldy.",
@@ -496,7 +496,7 @@ export const content = {
         },
         {
           "year": "2023",
-          "desc": "Mulai mengerjakan analisis data dan laporan usaha untuk klien freelance"
+          "desc": "Mulai bikin laporan dan dashboard untuk klien luar negeri lewat Upwork dan Fiverr"
         },
         {
           "year": "2026",
@@ -1015,9 +1015,9 @@ export const content = {
       "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I%20run%20a%20business.%20I'd%20like%20to%20ask%20about%20an%20app%20or%20website%20for%20it.%20(web-general)"
     },
     "hero": {
-      "headline1": "Your business has its own way.",
-      "headline2": "The app should follow it.",
-      "offer": "I'm Aldy from Bandung. I build POS systems, bookkeeping, bookings, attendance, or websites tailored to how your business runs.",
+      "headline1": "Still counting cash by hand every night?",
+      "headline2": "Let a system handle it.",
+      "offer": "I build POS systems, bookkeeping, staff schedules, and online stores. Made to fit how your business runs, not a template. You talk to me directly, no middleman.",
       "ctaPrimary": "Chat on WhatsApp",
       "ctaSecondary": "See examples",
       "replyTime": "I usually reply within one working day.",
@@ -1037,9 +1037,9 @@ export const content = {
       "liveFallback": "Sample systems you can try now",
       "reassurance": "Free to chat first. If I can't help, I'll be upfront about it.",
       "facts": [
-        { "title": "7 sample systems", "desc": "ready to try yourself" },
-        { "title": "Ran an F&B business", "desc": "so I know the hustle" },
-        { "title": "Upfront pricing", "desc": "before any deposit" }
+        { "title": "Ran my own F&B business", "desc": "I know the end-of-day cash count" },
+        { "title": "Overseas clients since 2023", "desc": "reports and dashboards via Upwork and Fiverr" },
+        { "title": "7 systems to try", "desc": "click and try them yourself, no sign-up" }
       ],
       "hello": {
         "title": "Hi, I'm Aldy.",
@@ -1471,7 +1471,7 @@ export const content = {
         },
         {
           "year": "2023",
-          "desc": "Started doing data analysis and business reports for freelance clients"
+          "desc": "Started building reports and dashboards for overseas clients via Upwork and Fiverr"
         },
         {
           "year": "2026",

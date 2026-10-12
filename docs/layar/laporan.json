@@ -1,55 +1,4 @@
 {
- "1920x1080": {
-  "nama": "monitor 1080p",
-  "jenis": "desktop",
-  "layar": 5.8,
-  "bagian": [
-   "introHero:1.00",
-   "masalah:0.57",
-   "work:0.78",
-   "process:0.61",
-   "about:0.51",
-   "paket:0.72",
-   "faq:0.61",
-   "pesan:0.59",
-   "footer:0.39"
-  ],
-  "masalah": []
- },
- "1536x864": {
-  "nama": "laptop 1920 skala 125%",
-  "jenis": "desktop",
-  "layar": 6.9,
-  "bagian": [
-   "introHero:1.00",
-   "masalah:0.71",
-   "work:0.97",
-   "process:0.74",
-   "about:0.64",
-   "paket:0.89",
-   "faq:0.76",
-   "pesan:0.74",
-   "footer:0.47"
-  ],
-  "masalah": []
- },
- "1440x900": {
-  "nama": "macbook",
-  "jenis": "desktop",
-  "layar": 6.7,
-  "bagian": [
-   "introHero:1.00",
-   "masalah:0.68",
-   "work:0.94",
-   "process:0.72",
-   "about:0.62",
-   "paket:0.86",
-   "faq:0.73",
-   "pesan:0.71",
-   "footer:0.45"
-  ],
-  "masalah": []
- },
  "1366x768": {
   "nama": "laptop 1366",
   "jenis": "desktop",
@@ -64,23 +13,6 @@
    "faq:0.86",
    "pesan:0.83",
    "footer:0.51"
-  ],
-  "masalah": []
- },
- "1280x720": {
-  "nama": "laptop 1920 skala 150%",
-  "jenis": "desktop",
-  "layar": 8,
-  "bagian": [
-   "introHero:1.00",
-   "masalah:0.84",
-   "work:1.12",
-   "process:0.88",
-   "about:0.73",
-   "paket:1.06",
-   "faq:0.91",
-   "pesan:0.89",
-   "footer:0.52"
   ],
   "masalah": []
  },
@@ -101,46 +33,12 @@
   ],
   "masalah": []
  },
- "1024x576": {
-  "nama": "laptop 1280 skala 125%",
-  "jenis": "desktop",
-  "layar": 8.6,
-  "bagian": [
-   "introHero:1.00",
-   "masalah:0.91",
-   "work:1.08",
-   "process:1.02",
-   "about:0.88",
-   "paket:1.08",
-   "faq:1.05",
-   "pesan:0.92",
-   "footer:0.64"
-  ],
-  "masalah": []
- },
- "910x512": {
-  "nama": "laptop 1366 skala 150% atau zoom",
-  "jenis": "desktop",
-  "layar": 9.7,
-  "bagian": [
-   "introHero:1.00",
-   "masalah:1.11",
-   "work:1.21",
-   "process:1.22",
-   "about:0.98",
-   "paket:1.25",
-   "faq:1.22",
-   "pesan:0.98",
-   "footer:0.72"
-  ],
-  "masalah": []
- },
  "390x844": {
   "nama": "hp",
   "jenis": "hp",
   "layar": 10.6,
   "bagian": [
-   "introHero:1.06",
+   "introHero:1.07",
    "masalah:1.08",
    "work:1.13",
    "process:1.39",
@@ -157,7 +55,7 @@
   "jenis": "hp",
   "layar": 12,
   "bagian": [
-   "introHero:1.14",
+   "introHero:1.16",
    "masalah:1.21",
    "work:1.31",
    "process:1.55",

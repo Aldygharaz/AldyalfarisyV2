@@ -81,7 +81,7 @@ p{font:500 26px/1.4 'InterV';color:#CBD5E1;text-wrap:balance}
 <div class="brand"><span></span>Sokara</div>
 <div class="copy">
  <div class="eyebrow">APLIKASI DAN WEBSITE UNTUK USAHA</div>
- <h1>Usaha Anda punya cara sendiri. Aplikasinya yang ikut.</h1>
+ <h1>Masih nyatet di buku dan ngitung kas tiap malam? Biar sistem yang kerjain.</h1>
  <p>Rancangan alur dan sistem dibuat pas untuk cara kerja Anda.</p>
 </div>
 <div class="name">Aldy Alfarisy, pembuat Sokara</div>

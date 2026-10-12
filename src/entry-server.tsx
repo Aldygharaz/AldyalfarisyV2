@@ -22,14 +22,14 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
 
   let pageTitle = 'Aldy Alfarisy | Aplikasi dan Website untuk Usaha';
   let pageDesc =
-    'Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda: kasir, pembukuan, booking, jadwal karyawan, sampai toko online. Ngobrol dulu, harga jelas sebelum bayar.';
+    'Saya buatkan kasir, pembukuan, jadwal karyawan, sampai toko online sesuai cara kerja usaha Anda. Ngobrol langsung dengan saya, tanpa perantara. Harga jelas sebelum bayar.';
   let ogImage = 'https://www.aldyalfarisy.my.id/og/beranda.png';
   const canonicalUrl = `https://www.aldyalfarisy.my.id${url.replace(/\/+$/, '') || '/'}`;
 
   if (locale === 'en') {
     pageTitle = 'Aldy Alfarisy | Apps and Websites for Business';
     pageDesc =
-      'I build apps and websites tailored to how your business actually runs: offline POS, accounting, bookings, staff scheduling, and e-commerce. Bandung, Indonesia.';
+      'I build POS systems, bookkeeping, staff schedules, and online stores that fit how your business runs. Talk to me directly, no middleman. Clear pricing before you pay.';
   }
 
   let hrefId = 'https://www.aldyalfarisy.my.id/';

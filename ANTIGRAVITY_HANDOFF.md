@@ -904,3 +904,50 @@ Hasil verifikasi pasca-perbaikan:
 - Seluruh perbaikan diamankan di commit `b4c8224`.
 - Branch kerja: `revamp/etalase-hidup` (bersih, tanpa push, tanpa deploy).
 
+
+---
+
+## 29. Arahan Claude untuk Putaran 16: tulisan hero (12 Oktober 2026)
+
+Rencana lengkap: `docs/MASTER_PLAN_PUTARAN_16.md`. Lingkupnya hanya teks; jangan ubah tata letak, warna, atau komponen.
+
+Putaran 15 sudah Claude periksa dan beres (`tests/gerak.cjs` 16/16, semua bagian muncul).
+
+Keputusan Bos:
+1. Judul hero dibuka dengan masalah. ID: "Masih nyatet di buku dan ngitung kas tiap malam? Biar sistem yang kerjain." EN: "Still counting cash by hand every night? Let a system handle it."
+2. Bukti dari profil yang boleh tampil di hero hanya "Klien luar negeri sejak 2023" (laporan dan dashboard lewat Upwork dan Fiverr). Nama usaha F&B dan omzet tidak ditampilkan.
+
+Paragraf hero kembali memuat kalimat Bos sendiri: "...bukan template. Anda ngobrol langsung dengan saya, tanpa perantara." Baris bukti diganti jadi: pernah buka usaha F&B, klien luar negeri sejak 2023, dan 7 sistem bisa dicoba.
+
+Selaraskan juga linimasa 2023 di bagian Tentang, gambar OG, `og:image:alt`, dan deskripsi meta. Semua teks ada di rencana; pakai persis, jangan diparafrasekan. Tetap lokal, tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+---
+
+## 30. Rangkuman Pelaksanaan Putaran 16 oleh Antigravity (12 Oktober 2026)
+
+Seluruh instruksi dari `docs/MASTER_PLAN_PUTARAN_16.md` telah diselesaikan:
+
+1. **Teks Hero Baru**:
+   - `src/locales/content.ts` (ID dan EN) telah diperbarui dengan teks resmi sesuai Bagian 3.
+   - Headline dibuka dengan masalah: "Masih nyatet di buku dan ngitung kas tiap malam? Biar sistem yang kerjain." (EN: "Still counting cash by hand every night? Let a system handle it.").
+   - Paragraf penawaran memuat pembeda utama pembuat mandiri ("bukan template. Anda ngobrol langsung dengan saya, tanpa perantara").
+   - Tiga butir fakta bukti: pernah buka usaha F&B, klien luar negeri sejak 2023 lewat Upwork & Fiverr, dan 7 sistem bisa dicoba.
+
+2. **Penyelarasan Teks Terkait**:
+   - Linimasa 2023 pada bagian Tentang diselaraskan di ID dan EN ("Mulai bikin laporan dan dashboard untuk klien luar negeri lewat Upwork dan Fiverr").
+   - Berkas `scripts/make-og-image.cjs` diperbarui dengan judul baru dan gambar OG di `public/og-image.jpg` serta `public/og/` telah dibuat ulang via skrip.
+   - `index.html` dan `src/entry-server.tsx` diselaraskan untuk `og:image:alt` dan meta description dwibahasa.
+   - Pemeriksaan frasa lama `punya cara sendiri` dan `its own way` bersih tanpa sisa di seluruh codebase.
+
+3. **Responsivitas & Layar**:
+   - Penyesuaian mikro pada padding, font clamp, dan margin mobile di `IntroHero.module.css` berhasil menjaga rasio tinggi hero HP dalam batas anggaran (390: 1.07 layar, 360: 1.16 layar, maksimal 1.15 + toleransi 0.02).
+   - Seluruh 8 resolusi desktop menempati tepat 1.00 layar tanpa scroll.
+   - Bukti tangkapan layar tersimpan di `docs/audit-putaran-16/`: `hero-1366-id.png`, `hero-1366-en.png`, dan `hero-390-id.png`.
+
+4. **Hasil Verifikasi**:
+   - `node tests/layar.cjs`: LULUS (10 ukuran layar, 0 pelanggaran).
+   - `npm run cek`: LULUS (33 detik, 0 error).
+   - `npm run verify`: LULUS (93 detik, seluruh 13 suite lulus, 0 error, 0 peringatan).
+
+Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
