@@ -29,11 +29,11 @@ export function GelembungWA({ teks, className = '', isEn = false }: GelembungWAP
       </div>
 
       <div className={styles.bubble}>
-        {lines.map((line) => {
+        {lines.map((line, idx) => {
           const isMarker = line.startsWith('(web-');
           return (
             <span
-              key={line}
+              key={`${idx}-${line}`}
               className={`${styles.baris} ${isMarker ? styles.barisPenanda : ''}`}
             >
               {line}

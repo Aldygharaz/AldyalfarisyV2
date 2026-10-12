@@ -43,7 +43,10 @@ export default function IntroHero() {
     const timer = setTimeout(() => {
       setIsHydrated(true);
     }, 4000);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    };
   }, []);
 
   // Auto crossfade demo slides every 5s unless hovered/focused or reduced-motion

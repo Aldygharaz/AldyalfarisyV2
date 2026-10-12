@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
 
 // Pilihan di alur pesan 3 langkah: kebutuhan (boleh lebih dari satu) dan paket.
 // Jenis usaha disimpan di SegmentContext supaya sama dengan section lain.
@@ -32,36 +32,57 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [otherBusiness, setOtherBusiness] = useState(false);
   const [step, setStep] = useState<OrderStep>(1);
 
-  const onBusinessChosen = () => {
+  const onBusinessChosen = useCallback(() => {
     setStep((current) => (current === 1 ? 2 : current));
-  };
+  }, []);
 
-  const onPackageChosen = (chosen: PackageId, hasBusiness: boolean) => {
+  const onPackageChosen = useCallback((chosen: PackageId, hasBusiness: boolean) => {
     setPkg(chosen);
     if (!hasBusiness) setStep(1);
-    else if (needs.length === 0) setStep(2);
-    else setStep(4);
-  };
+    else setStep((current) => {
+      void current;
+      return needs.length === 0 ? 2 : 4;
+    });
+  }, [needs.length]);
 
-  const toggleNeed = (id: string) => {
+  const toggleNeed = useCallback((id: string) => {
     setNeeds((prev) => {
       // "Belum tahu" tidak digabung dengan pilihan lain.
       if (id === 'konsultasi') return prev.includes(id) ? [] : [id];
       const withoutUnknown = prev.filter((n) => n !== 'konsultasi');
       return withoutUnknown.includes(id) ? withoutUnknown.filter((n) => n !== id) : [...withoutUnknown, id];
     });
-  };
+  }, []);
 
-  const reset = () => {
+  const reset = useCallback(() => {
     setNeeds([]);
     setPkg(null);
     setTiming(null);
     setOtherBusiness(false);
     setStep(1);
-  };
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      needs,
+      toggleNeed,
+      pkg,
+      setPkg,
+      timing,
+      setTiming,
+      otherBusiness,
+      setOtherBusiness,
+      step,
+      setStep,
+      onBusinessChosen,
+      onPackageChosen,
+      reset,
+    }),
+    [needs, toggleNeed, pkg, timing, otherBusiness, step, onBusinessChosen, onPackageChosen, reset]
+  );
 
   return (
-    <OrderContext.Provider value={{ needs, toggleNeed, pkg, setPkg, timing, setTiming, otherBusiness, setOtherBusiness, step, setStep, onBusinessChosen, onPackageChosen, reset }}>
+    <OrderContext.Provider value={value}>
       {children}
     </OrderContext.Provider>
   );

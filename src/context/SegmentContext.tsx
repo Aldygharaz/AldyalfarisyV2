@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useMemo } from 'react';
 
 export type SegmentId = 'toko' | 'fnb' | 'klinik' | 'distributor' | 'sekolah' | 'online';
 
@@ -15,8 +15,13 @@ export function SegmentProvider({ children }: { children: React.ReactNode }) {
   const [segment, setSegment] = useState<SegmentId | null>(null);
   const [targetProjectId, setTargetProjectId] = useState<string | null>(null);
 
+  const value = useMemo(
+    () => ({ segment, setSegment, targetProjectId, setTargetProjectId }),
+    [segment, targetProjectId]
+  );
+
   return (
-    <SegmentContext.Provider value={{ segment, setSegment, targetProjectId, setTargetProjectId }}>
+    <SegmentContext.Provider value={value}>
       {children}
     </SegmentContext.Provider>
   );

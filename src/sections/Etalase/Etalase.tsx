@@ -107,18 +107,27 @@ export default function Etalase() {
     if (targetProjectId) {
       const idx = allProjects.findIndex((p) => p.id === targetProjectId);
       const targetId = targetProjectId;
+      let blinkTimer: ReturnType<typeof setTimeout> | undefined;
       const timer = setTimeout(() => {
         if (idx !== -1) {
           setActiveIndex(idx);
           setBlinkId(targetId);
-          const blinkTimer = setTimeout(() => setBlinkId(null), 700);
-          return () => clearTimeout(blinkTimer);
+          blinkTimer = setTimeout(() => setBlinkId(null), 700);
         }
         setTargetProjectId(null);
       }, 0);
-      return () => clearTimeout(timer);
+      return () => {
+        clearTimeout(timer);
+        if (blinkTimer) clearTimeout(blinkTimer);
+      };
     }
   }, [targetProjectId, allProjects, setTargetProjectId]);
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    };
+  }, []);
 
   const pratinjau = (idx: number) => {
     if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;

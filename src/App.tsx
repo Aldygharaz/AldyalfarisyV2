@@ -29,21 +29,33 @@ function App() {
   useMuncul(mainRef);
 
   useEffect(() => {
-    const target =
-      sessionStorage.getItem('sokara_gulir_ke') ||
-      (typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '');
+    let target = '';
+    try {
+      target =
+        sessionStorage.getItem('sokara_gulir_ke') ||
+        (typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '');
+
+      if (target) {
+        sessionStorage.removeItem('sokara_gulir_ke');
+      }
+    } catch {
+      target = typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '';
+    }
 
     if (target) {
-      sessionStorage.removeItem('sokara_gulir_ke');
+      const timers: ReturnType<typeof setTimeout>[] = [];
       const tryScroll = (attempts = 0) => {
         const el = document.getElementById(target);
         if (el) {
           scrollToSection(target);
         } else if (attempts < 10) {
-          setTimeout(() => tryScroll(attempts + 1), 150);
+          timers.push(setTimeout(() => tryScroll(attempts + 1), 150));
         }
       };
-      setTimeout(() => tryScroll(0), 100);
+      timers.push(setTimeout(() => tryScroll(0), 100));
+      return () => {
+        timers.forEach(clearTimeout);
+      };
     }
   }, []);
 
