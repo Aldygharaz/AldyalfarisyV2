@@ -951,3 +951,31 @@ Seluruh instruksi dari `docs/MASTER_PLAN_PUTARAN_16.md` telah diselesaikan:
 
 Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
 
+---
+
+## 31. Perapihan Struktur Folder Kerja oleh Antigravity (14 Oktober 2026)
+
+Struktur folder kerja telah dirapikan sesuai konfirmasi pengguna tanpa menghapus berkas apapun:
+
+1. **Pengarsipan Dokumen & Audit Historis di `app/docs/`**:
+   - Seluruh Master Plan dan Status putaran lama (`PUTARAN_5_KELAS_DUNIA.md`, `MASTER_PLAN_PUTARAN_6.md` s/d `15`, `STATUS_PUTARAN_6_ARSIP.md` s/d `15`) dipindahkan ke folder `app/docs/arsip/`.
+   - Folder audit historis (`audit-fase-1`, `audit-putaran-4`, `audit-putaran-6` s/d `audit-putaran-15`, `hasil-putaran-6`, `rombak-ui`) dipindahkan ke `app/docs/arsip/`.
+   - Folder kerja aktif di `app/docs/` kini hanya memuat:
+     - `MASTER_PLAN_PUTARAN_16.md`
+     - `STATUS_PUTARAN_16.md`
+     - `COBA_2_MENIT_SPEC.md`
+     - `PLAN_ROMBAK_UI.md`
+     - `audit-putaran-16/`
+     - Folder laporan uji aktif: `layar/`, `klik-semua/`, `kecepatan/`, `visual-audit/`
+     - Folder `arsip/`
+
+2. **Pengarsipan Skrip Khusus di `app/scripts/`**:
+   - Skrip rekaman lama `ambil-audit-14.cjs` dan `rekam-audit-15.cjs` dipindahkan ke `app/_archives/scripts/`.
+   - Skrip aktif tetap bersih: `ambil-tangkapan-demo.cjs`, `cek-aset.cjs`, `make-og-image.cjs`, `prerender.mjs`, `verify.cjs`.
+
+3. **Verifikasi Uji Otomatis Pasca-Perapihan**:
+   - `npm run cek`: LULUS (45 detik, 0 error, 0 peringatan).
+   - Seluruh suite smoke, alur pesan, interaksi, typecheck, lint, dan aset berfungsi normal tanpa regresi.
+
+Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
