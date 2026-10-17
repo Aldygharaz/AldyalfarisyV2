@@ -12,14 +12,14 @@ export const content = {
           "hint": "7 bisa dicoba"
         },
         {
-          "id": "process",
-          "label": "Cara kerja",
-          "hint": "4 langkah"
-        },
-        {
           "id": "about",
           "label": "Tentang saya",
           "hint": ""
+        },
+        {
+          "id": "process",
+          "label": "Cara kerja",
+          "hint": "4 langkah"
         },
         {
           "id": "paket",
@@ -47,25 +47,21 @@ export const content = {
       "ctaPrimary": "Ngobrol di WhatsApp",
       "ctaSecondary": "Lihat contohnya",
       "replyTime": "Biasanya saya balas dalam satu hari kerja.",
-      "chips": [
-        {
-          "title": "Transaksi tersimpan",
-          "desc": "walau internet putus",
-          "target": "sokara-pos-evo"
-        },
-        {
-          "title": "Jadwal bentrok dicegah",
-          "desc": "Ruang Melati, 13.00",
-          "target": "sokara-sanctuary"
-        }
-      ],
-      "liveAll": "{n} contoh sistem sedang online",
       "liveFallback": "Contoh sistem bisa dicoba sekarang",
       "reassurance": "Ngobrol dulu gratis. Kalau saya nggak bisa bantu, saya bilang terus terang.",
       "facts": [
-        { "title": "Pernah buka usaha F&B", "desc": "jadi tahu repotnya tutup kas" },
-        { "title": "Klien luar negeri sejak 2023", "desc": "laporan dan dashboard lewat Upwork dan Fiverr" },
-        { "title": "7 sistem bisa dicoba", "desc": "klik dan coba sendiri, tanpa daftar" }
+        {
+          "title": "Pernah buka usaha F&B",
+          "desc": "jadi tahu repotnya tutup kas"
+        },
+        {
+          "title": "Klien luar negeri sejak 2023",
+          "desc": "laporan dan dashboard lewat Upwork dan Fiverr"
+        },
+        {
+          "title": "7 sistem bisa dicoba",
+          "desc": "klik dan coba sendiri, tanpa daftar"
+        }
       ],
       "hello": {
         "title": "Halo, saya Aldy.",
@@ -122,7 +118,7 @@ export const content = {
             "target": "sokara-sanctuary"
           },
           {
-            "fix": "Kalau ada yang batal, tamu di daftar tunggu otomatis dapat jadwalnyanya.",
+            "fix": "Kalau ada yang batal, tamu di daftar tunggu otomatis dapat jadwalnya.",
             "target": "sokara-sanctuary"
           },
           {
@@ -178,9 +174,6 @@ export const content = {
       "eyebrow": "Contoh Sistem",
       "title": "Contoh sistem yang sudah jalan",
       "subtitle": "Ini sistem asli yang bisa Anda buka dan coba sendiri. Isinya data contoh, jadi aman diklik.",
-      "viewAs": "Lihat sebagai",
-      "viewOwner": "Pemilik usaha",
-      "viewTech": "Orang teknis",
       "techLabel": "Teknologi",
       "techDecisionLabel": "Keputusan teknis",
       "online": "Online",
@@ -249,7 +242,7 @@ export const content = {
           "made": "Toko online yang bisa dicoba dari awal sampai akhir: daftar akun, pakai kode promo, bayar (simulasi), baca email konfirmasi, sampai pesanan dikirim lengkap dengan nomor resi. Pemilik toko juga bisa lihat grafik penjualan mingguan.",
           "aftermath": "Anda bisa ngerasain sendiri gimana toko online berjalan, sebelum memutuskan bikin. Nggak perlu bayangin.",
           "suitable": "Brand lokal, toko fashion, produk gaya hidup.",
-          "liveNote": "Coba kode promo DISKON10 atau GRATISONGKIR.",
+          "liveNote": "Coba kode promo KAVANA10 atau GRATISONGKIR.",
           "techDetails": "Next.js 16, TypeScript, Tailwind CSS, Prisma ORM, SQLite, Recharts; mock payment state-machine deterministik (BCA VA, Mandiri VA, QRIS, kartu kredit); snapshot harga OrderItem; mesin voucher isomorfik evaluatePromo; email transaksional di tabel EmailLog; replikasi SQLite ke /tmp/custom.db saat cold start Vercel; useHydrated pada keranjang."
         },
         "accounting": {
@@ -339,38 +332,6 @@ export const content = {
       "filterShowing": "Menampilkan contoh untuk",
       "filterChange": "Ganti"
     },
-    "prinsip": {
-      "title": "Yang saya perhatikan saat membangun sistem",
-      "seeIn": "Lihat di:",
-      "items": [
-        {
-          "title": "Tetap jalan saat internet putus",
-          "desc": "Kasir tetap bisa transaksi, jadwal karyawan dan jawaban ujian nggak hilang saat koneksi putus di tengah jalan.",
-          "targets": [
-            "sokara-pos-evo",
-            "sokara-hrms",
-            "sokara-lms"
-          ]
-        },
-        {
-          "title": "Angka uang dihitung teliti",
-          "desc": "Hitungan rupiah, diskon, dan kode promo dihitung tanpa membulatkan sembarangan.",
-          "targets": [
-            "sokara-accounting",
-            "kavana-lifestyle"
-          ]
-        },
-        {
-          "title": "Salah input dicegah sebelum terjadi",
-          "desc": "Catatan yang nggak seimbang ditolak, jadwal yang bentrok dicegah, nominal besar diisi lewat tombol cepat.",
-          "targets": [
-            "sokara-accounting",
-            "sokara-sanctuary",
-            "sokara-crm"
-          ]
-        }
-      ]
-    },
     "process": {
       "eyebrow": "Langkah Kerja",
       "title": "Cara kerjanya",
@@ -384,7 +345,7 @@ export const content = {
         {
           "num": "02",
           "title": "Lihat rancangannya",
-          "desc": "Saya tunjukkan dulu tampilan dan alurnya. Kalau cocok, harganya kita tulis dan sepakati. Setelah itu baru DP."
+          "desc": "Saya tunjukkan dulu tampilan dan alurnya. Kalau cocok, harganya saya tulis dan Anda setujui. Setelah itu baru DP."
         },
         {
           "num": "03",
@@ -397,27 +358,6 @@ export const content = {
           "desc": "Saya pasang dan ajari tim Anda sampai bisa. Sebulan pertama saya dampingi tanpa biaya tambahan."
         }
       ],
-      "promisesTitle": "Tiga hal yang saya pegang",
-      "promises": [
-        {
-          "title": "Belum bayar sebelum setuju",
-          "desc": "DP baru diminta setelah rancangan, ruang lingkup, dan harga final Anda setujui."
-        },
-        {
-          "title": "Bahasa sehari-hari",
-          "desc": "Tulisan di layar pakai bahasa tim Anda, bukan istilah teknis."
-        },
-        {
-          "title": "Boleh berhenti di tengah jalan",
-          "desc": "Bagian yang belum dikerjakan dikembalikan, yang sudah dikerjakan dihitung apa adanya. Aturannya tertulis di kesepakatan."
-        }
-      ],
-      "compareTitle": "Contoh rancangan dan hasil jadi",
-      "compareDraft": "Contoh rancangan",
-      "compareFinal": "Hasil jadi",
-      "compareNote": "Contoh untuk website kedai kopi. Rancangan seperti ini yang Anda lihat dan setujui sebelum DP.",
-      "compareOpen": "Lihat hasil jadinya",
-      "compareHandle": "Geser untuk membandingkan rancangan dan hasil jadi",
       "deliverablesTitle": "Yang Anda terima",
       "deliverables": [
         "Sistem yang sudah terpasang dan dicoba bersama tim Anda",
@@ -427,61 +367,12 @@ export const content = {
         "Kode, hosting, dan domain jadi milik Anda setelah lunas"
       ]
     },
-    "aiFlow": {
-      "title": "Cara saya bekerja dengan AI",
-      "steps": [
-        {
-          "who": "Anda",
-          "title": "Cerita cara kerja usaha Anda"
-        },
-        {
-          "who": "Saya",
-          "title": "Merancang alur dan aturan bisnisnya"
-        },
-        {
-          "who": "AI",
-          "title": "Membantu menulis kode, jadi lebih cepat"
-        },
-        {
-          "who": "Saya",
-          "title": "Menguji: internet putus, input salah, angka uang"
-        },
-        {
-          "who": "Anda",
-          "title": "Mencoba versi awal sebelum lanjut"
-        }
-      ],
-      "note": "AI mempercepat penulisan kode. Rancangan, aturan bisnis, dan pengujian tetap saya pegang."
-    },
-    "teknis": {
-      "title": "Di balik layar",
-      "subtitle": "Untuk rekruter dan tim teknis.",
-      "howTitle": "Cara saya membangun",
-      "how": [
-        "Spesifikasi tertulis dulu (alur, data, aturan bisnis), baru kode.",
-        "Alur kerja beberapa agent AI dengan peran berbeda: merancang, membangun, menguji, meninjau.",
-        "Tes otomatis untuk alur penting sebelum dipasang.",
-        "Pemeriksaan keamanan untuk kode yang ditulis dengan bantuan AI sebelum dipasang."
-      ],
-      "stackTitle": "Teknologi di 7 contoh sistem",
-      "siteTitle": "Web ini sendiri",
-      "site": [
-        "Diuji otomatis di 7 ukuran layar",
-        "Tanpa pelanggaran aksesibilitas otomatis (axe)",
-        "Dua bahasa, Indonesia dan Inggris"
-      ],
-      "links": {
-        "cv": "Lihat CV",
-        "linkedin": "LinkedIn",
-        "github": "GitHub"
-      }
-    },
     "about": {
       "eyebrow": "Tentang Saya",
       "title": "Saya pernah di posisi Anda.",
-      "p1": "Tahun 2019 saya buka usaha F&B sendiri. Saya tahu rasanya menghitung kas tiap malam dan selisihnya nggak ketemu, atau pusing mengatur jadwal karyawan.",
-      "p2": "Setelah itu saya kuliah ekonomi dan bekerja mengolah data untuk beberapa usaha. Polanya selalu sama: orangnya sudah rajin, alatnya yang bikin repot.",
-      "p3": "Sekarang saya yang bikin alatnya.",
+      "p1": "Tahun 2019 saya buka usaha F&B sendiri. Tiap malam ngitung kas, dan selisihnya sering nggak ketemu. Nyusun jadwal karyawan juga bikin pusing.",
+      "p2": "Setelah lulus Ekonomi, sejak 2023 saya bikin laporan dan dashboard untuk klien luar negeri. Usahanya beda-beda, polanya sama: orangnya sudah rajin, alatnya yang bikin repot.",
+      "p3": "Sekarang saya yang bikin alatnya. Kodenya saya tulis dengan bantuan AI supaya lebih cepat dan lebih terjangkau. Rancangan, aturan bisnis, dan pengujiannya tetap saya pegang sendiri.",
       "signature": "Aldy Alfarisy",
       "signatureRole": "Pembuat Sokara",
       "timelineHeading": "PERJALANAN",
@@ -516,19 +407,23 @@ export const content = {
           "items": [
             {
               "q": "Berapa biayanya? Takut mahal.",
-              "a": "Tergantung yang Anda butuhkan. Ceritakan usaha Anda di WhatsApp, saya tanya beberapa hal, lalu saya kirim gambaran biayanya. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan biayanya saya sebut di depan. Harga final selalu tertulis sebelum DP."
+              "a": "Tergantung yang Anda butuhkan. Ceritakan usaha Anda di WhatsApp, saya tanya beberapa hal, lalu saya kirim gambaran biayanya. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan biayanya saya sebut di depan. Harga final selalu tertulis sebelum DP.",
+              "id": "biaya"
             },
             {
               "q": "Kenapa harganya nggak ditulis di sini?",
-              "a": "Karena setiap usaha beda kebutuhannya. Saya lebih suka dengar dulu cara kerja Anda, lalu kirim gambaran harga tertulis yang jujur, daripada memasang angka yang ujungnya berubah."
+              "a": "Karena setiap usaha beda kebutuhannya. Saya lebih suka dengar dulu cara kerja Anda, lalu kirim gambaran harga tertulis yang jujur, daripada memasang angka yang ujungnya berubah.",
+              "id": "harga-tidak-ditulis"
             },
             {
               "q": "Bayarnya gimana? Harus lunas di depan?",
-              "a": "Nggak. Mulainya dengan DP, dan DP baru diminta setelah gambaran solusi, ruang lingkup, dan harga final disepakati. Besaran DP dan jadwal pelunasan saya jelaskan di chat."
+              "a": "Nggak. Mulainya dengan DP, dan DP baru diminta setelah gambaran solusi, ruang lingkup, dan harga final disepakati. Besaran DP dan jadwal pelunasan saya jelaskan di chat.",
+              "id": "cara-bayar"
             },
             {
               "q": "Kalau sudah DP lalu merasa nggak cocok?",
-              "a": "Bilang saja. Bagian yang belum dikerjakan dikembalikan, dan bagian yang sudah dikerjakan dihitung apa adanya. Aturannya ditulis di kesepakatan sebelum Anda bayar DP."
+              "a": "Bilang saja. Bagian yang belum dikerjakan dikembalikan, dan bagian yang sudah dikerjakan dihitung apa adanya. Aturannya ditulis di kesepakatan sebelum Anda bayar DP.",
+              "id": "kalau-tidak-cocok"
             }
           ]
         },
@@ -537,19 +432,23 @@ export const content = {
           "items": [
             {
               "q": "Berapa lama jadinya?",
-              "a": "Versi awal yang bisa dicoba biasanya selesai 1 sampai 2 minggu. Sistem yang lebih besar dikerjakan bertahap, jadi hasilnya sudah bisa dilihat di tengah jalan."
+              "a": "Versi awal yang bisa dicoba biasanya selesai 1 sampai 2 minggu. Sistem yang lebih besar dikerjakan bertahap, jadi hasilnya sudah bisa dilihat di tengah jalan.",
+              "id": "lama"
             },
             {
               "q": "Kalau sistemnya bermasalah dan saya nggak bisa apa-apa?",
-              "a": "Setelah sistem berjalan, saya mendampingi 30 hari tanpa biaya tambahan. Kirim pesan ke saya, biasanya saya balas dalam satu hari kerja. Setelah itu, perawatan dibahas terpisah dan harganya jelas di depan. Sistem juga diserahkan dengan catatan tertulis cara pakai dan cara kerjanya."
+              "a": "Setelah sistem berjalan, saya mendampingi 30 hari tanpa biaya tambahan. Kirim pesan ke saya, biasanya saya balas dalam satu hari kerja. Setelah itu, perawatan dibahas terpisah dan harganya jelas di depan. Sistem juga diserahkan dengan catatan tertulis cara pakai dan cara kerjanya.",
+              "id": "bermasalah"
             },
             {
               "q": "Karyawan nanti bingung, atau malah nolak?",
-              "a": "Sistemnya dibuat gampang dipelajari, dan saya bantu melatih tim Anda. Sistem yang bagus terasa membantu, bukan mengawasi."
+              "a": "Sistemnya dibuat gampang dipelajari, dan saya bantu melatih tim Anda. Sistem yang bagus terasa membantu, bukan mengawasi.",
+              "id": "karyawan"
             },
             {
               "q": "Saya gaptek. Nanti dianggap bodoh?",
-              "a": "Nggak. Yang perlu paham bisnisnya itu Anda, dan itu bagian paling susah. Urusan teknis saya yang pegang. Pertanyaan apa pun boleh."
+              "a": "Nggak. Yang perlu paham bisnisnya itu Anda, dan itu bagian paling susah. Urusan teknis saya yang pegang. Pertanyaan apa pun boleh.",
+              "id": "gaptek"
             }
           ]
         },
@@ -558,71 +457,37 @@ export const content = {
           "items": [
             {
               "q": "Sudah pernah coba aplikasi, hasilnya bikin kecewa. Ini bakal beda?",
-              "a": "Banyak aplikasi dibuat untuk semua orang, jadi sering nggak pas buat usaha tertentu. Di sini saya mulai dari cerita cara kerja Anda, terus Anda lihat rancangannya dulu. Lanjut atau nggak, terserah Anda."
+              "a": "Banyak aplikasi dibuat untuk semua orang, jadi sering nggak pas buat usaha tertentu. Di sini saya mulai dari cerita cara kerja Anda, terus Anda lihat rancangannya dulu. Lanjut atau nggak, terserah Anda.",
+              "id": "pernah-kecewa"
             },
             {
               "q": "Kerja sendirian dan pakai AI, gimana caranya percaya hasilnya bisa diandalkan?",
-              "a": "Saya pakai AI supaya nulis kodenya lebih cepat, jadi kerjanya lebih singkat dan lebih murah. Rancangan sistem, aturan bisnis, dan keputusan penting saya yang pegang. Contoh sistemnya juga bisa Anda coba dulu sebelum memutuskan apa pun."
+              "a": "Saya pakai AI supaya nulis kodenya lebih cepat, jadi kerjanya lebih singkat dan lebih murah. Rancangan sistem, aturan bisnis, dan keputusan penting saya yang pegang. Contoh sistemnya juga bisa Anda coba dulu sebelum memutuskan apa pun.",
+              "id": "pakai-ai"
             },
             {
               "q": "Kenapa nggak pakai aplikasi yang sudah ada saja?",
-              "a": "Aplikasi siap pakai membuat Anda yang menyesuaikan diri dengan aplikasinya. Sistem yang dibuat khusus kebalikannya: sistemnya yang mengikuti cara kerja Anda. Kalau aplikasi yang sudah ada memang cocok, saya bilang apa adanya."
+              "a": "Aplikasi siap pakai membuat Anda yang menyesuaikan diri dengan aplikasinya. Sistem yang dibuat khusus kebalikannya: sistemnya yang mengikuti cara kerja Anda. Kalau aplikasi yang sudah ada memang cocok, saya bilang apa adanya.",
+              "id": "aplikasi-jadi"
             },
             {
               "q": "Data usaha dan transaksi saya nanti punya siapa?",
-              "a": "Data usaha tetap milik Anda. Kode, akun hosting, dan domain diserahkan setelah pelunasan, dan ini ditulis di kesepakatan sebelum mulai kerja."
+              "a": "Data usaha tetap milik Anda. Kode, akun hosting, dan domain diserahkan setelah pelunasan, dan ini ditulis di kesepakatan sebelum mulai kerja.",
+              "id": "data"
             },
             {
               "q": "Kalau nanti mau pindah ke vendor lain, bisa?",
-              "a": "Bisa. Karena kode dan akun diserahkan setelah pelunasan, dan sistemnya punya catatan tertulis, orang lain bisa melanjutkannya. Hal ini saya bicarakan sejak awal."
+              "a": "Bisa. Karena kode dan akun diserahkan setelah pelunasan, dan sistemnya punya catatan tertulis, orang lain bisa melanjutkannya. Hal ini saya bicarakan sejak awal.",
+              "id": "pindah-vendor"
             },
             {
               "q": "Contoh sistem di halaman ini sungguhan?",
-              "a": "Ya. Itu sistem yang benar-benar jalan dan bisa Anda coba langsung, diisi data contoh. Pembayaran di contoh toko online hanya simulasi. Sistem untuk usaha Anda dibuat mengikuti cara kerja dan data Anda sendiri."
+              "a": "Ya. Itu sistem yang benar-benar jalan dan bisa Anda coba langsung, diisi data contoh. Pembayaran di contoh toko online hanya simulasi. Sistem untuk usaha Anda dibuat mengikuti cara kerja dan data Anda sendiri.",
+              "id": "contoh-sungguhan"
             }
           ]
         }
       ]
-    },
-    "calc": {
-      "title": "Hitung dulu, gratis",
-      "q1": "Berapa lama rekap manual setiap hari?",
-      "q1Options": [
-        "15 menit",
-        "30 menit",
-        "1 jam",
-        "2 jam atau lebih"
-      ],
-      "q2": "Berapa orang yang ikut merekap?",
-      "resultPrefix": "Sekitar",
-      "resultSuffix": "jam sebulan",
-      "days": "setara {d} hari kerja",
-      "note": "Hitungan kasar dari angka Anda sendiri.",
-      "add": "Masukkan hitungan ini ke pesan",
-      "added": "Sudah masuk ke ringkasan",
-      "summaryLine": "Rekap manual sekitar {x} jam sebulan, {o} orang"
-    },
-    "contact": {
-      "eyebrow": "Kontak",
-      "headline": "Apa satu hal yang paling bikin capek di bisnis Anda?",
-      "supporting": "Kirim pesan singkat saja. Nggak perlu siapin apa-apa, nggak perlu ngerti istilah teknis. Saya balas dengan beberapa pertanyaan dan gambaran awal solusinya. Kalau saya nggak bisa bantu, saya bilang terus terang.",
-      "replyTime": "Biasanya saya balas dalam satu hari kerja.",
-      "btnWa": "Tanya di WhatsApp",
-      "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Halo%20Aldy%2C%20saya%20pemilik%20usaha.%20Saya%20mau%20tanya%20soal%20aplikasi%20atau%20website%20untuk%20usaha%20saya.%20(web-kontak)",
-      "emailLabel": "Lebih nyaman lewat email?",
-      "email": "aldyalfarisy24@gmail.com"
-    },
-    "embed": {
-      "loading": "Membuka demo...",
-      "fallback": "Demo ini lebih nyaman dibuka di tab sendiri.",
-      "fallbackBtn": "Buka demo",
-      "step": "Langkah {n} dari {total}",
-      "doneTitle": "Sudah dicoba. Mau sistem seperti ini untuk usaha Anda?",
-      "doneBtn": "Tanya di WhatsApp",
-      "note": "Ini demo asli dengan data contoh. Jangan isi data pribadi atau data usaha sungguhan.",
-      "waText": "Halo Aldy, saya baru mencoba demo {nama} di web Anda. Saya mau tanya untuk usaha saya. (web-coba-{id})",
-      "waTextDone": "Halo Aldy, saya sudah mencoba demo {nama} sampai selesai. Saya mau sistem seperti ini untuk usaha saya. (web-coba-{id}-selesai)",
-      "close": "Tutup"
     },
     "footer": {
       "links": [
@@ -652,48 +517,7 @@ export const content = {
       "navLabel": "Menu",
       "socialSoon": "Akun sosial lain menyusul."
     },
-    "sidenav": [
-      {
-        "id": "introHero",
-        "label": "Awal"
-      },
-      {
-        "id": "segments",
-        "label": "Jenis Usaha"
-      },
-      {
-        "id": "work",
-        "label": "Contoh Sistem"
-      },
-      {
-        "id": "process",
-        "label": "Langkah Kerja"
-      },
-      {
-        "id": "paket",
-        "label": "Paket dan Harga"
-      },
-      {
-        "id": "pesan",
-        "label": "Pesan"
-      },
-      {
-        "id": "about",
-        "label": "Tentang Saya"
-      },
-      {
-        "id": "faq",
-        "label": "Pertanyaan"
-      },
-      {
-        "id": "contact",
-        "label": "Kontak"
-      }
-    ],
     "segments": {
-      "eyebrow": "Jenis Usaha",
-      "title": "Usaha Anda yang mana?",
-      "subtitle": "Pilih satu. Saya tunjukkan situasi yang sering terjadi dan contoh sistem yang cocok.",
       "situationsLabel": "Situasi yang sering terjadi",
       "demosLabel": "Contoh yang cocok",
       "note": "Ini gambaran umum, bukan cerita klien.",
@@ -983,17 +807,17 @@ export const content = {
         {
           "id": "work",
           "label": "Sample systems",
-          "hint": "7 to try"
-        },
-        {
-          "id": "process",
-          "label": "How it works",
-          "hint": "4 steps"
+          "hint": "7 ready to try"
         },
         {
           "id": "about",
           "label": "About me",
           "hint": ""
+        },
+        {
+          "id": "process",
+          "label": "How it works",
+          "hint": "4 steps"
         },
         {
           "id": "paket",
@@ -1021,25 +845,21 @@ export const content = {
       "ctaPrimary": "Chat on WhatsApp",
       "ctaSecondary": "See examples",
       "replyTime": "I usually reply within one working day.",
-      "chips": [
-        {
-          "title": "Sale saved",
-          "desc": "even with the internet down",
-          "target": "sokara-pos-evo"
-        },
-        {
-          "title": "Double booking blocked",
-          "desc": "Melati Room, 13.00",
-          "target": "sokara-sanctuary"
-        }
-      ],
-      "liveAll": "{n} sample systems online now",
       "liveFallback": "Sample systems you can try now",
       "reassurance": "Free to chat first. If I can't help, I'll be upfront about it.",
       "facts": [
-        { "title": "Ran my own F&B business", "desc": "I know the end-of-day cash count" },
-        { "title": "Overseas clients since 2023", "desc": "reports and dashboards via Upwork and Fiverr" },
-        { "title": "7 systems to try", "desc": "click and try them yourself, no sign-up" }
+        {
+          "title": "Ran my own F&B business",
+          "desc": "I know the end-of-day cash count"
+        },
+        {
+          "title": "Overseas clients since 2023",
+          "desc": "reports and dashboards via Upwork and Fiverr"
+        },
+        {
+          "title": "7 systems to try",
+          "desc": "click and try them yourself, no sign-up"
+        }
       ],
       "hello": {
         "title": "Hi, I'm Aldy.",
@@ -1152,9 +972,6 @@ export const content = {
       "eyebrow": "Sample Systems",
       "title": "Working sample systems",
       "subtitle": "All of these are sample systems. Watch the recording, then try the demo right here.",
-      "viewAs": "View as",
-      "viewOwner": "Business owner",
-      "viewTech": "Technical",
       "techLabel": "Technology",
       "techDecisionLabel": "Technical decision",
       "online": "Online",
@@ -1223,7 +1040,7 @@ export const content = {
           "made": "An online store you can try from start to finish: create an account, claim a promo code, pay (simulated), read the confirmation email, and see the order ship with a tracking number. The owner can also read a weekly sales chart.",
           "aftermath": "You can feel how an online store runs before deciding to build one. No imagining required.",
           "suitable": "Local brands, fashion shops, lifestyle products.",
-          "liveNote": "Try promo code DISKON10 or GRATISONGKIR.",
+          "liveNote": "Try promo code KAVANA10 or GRATISONGKIR.",
           "techDetails": "Next.js 16, TypeScript, Tailwind CSS, Prisma ORM, SQLite, Recharts; deterministic mock payment state-machine (BCA VA, Mandiri VA, QRIS, credit card); OrderItem price snapshot; isomorphic voucher engine evaluatePromo; transactional email in the EmailLog table; SQLite replication to /tmp/custom.db on Vercel cold start; useHydrated on the cart."
         },
         "accounting": {
@@ -1313,150 +1130,47 @@ export const content = {
       "filterShowing": "Showing samples for",
       "filterChange": "Change"
     },
-    "prinsip": {
-      "title": "What I pay attention to when building a system",
-      "seeIn": "See it in:",
-      "items": [
-        {
-          "title": "Keeps working when the internet drops",
-          "desc": "The register keeps taking sales, and staff schedules and exam answers are not lost when the connection drops midway.",
-          "targets": [
-            "sokara-pos-evo",
-            "sokara-hrms",
-            "sokara-lms"
-          ]
-        },
-        {
-          "title": "Money is calculated carefully",
-          "desc": "Rupiah amounts, discounts, and promo codes are calculated without careless rounding.",
-          "targets": [
-            "sokara-accounting",
-            "kavana-lifestyle"
-          ]
-        },
-        {
-          "title": "Input mistakes are stopped early",
-          "desc": "Unbalanced entries are rejected, clashing bookings are blocked, and large amounts are filled with quick buttons.",
-          "targets": [
-            "sokara-accounting",
-            "sokara-sanctuary",
-            "sokara-crm"
-          ]
-        }
-      ]
-    },
     "process": {
-      "eyebrow": "The Process",
-      "title": "From your story to a working system",
-      "subtitle": "Four steps. At each one, you know where you are.",
+      "eyebrow": "Process",
+      "title": "How it works",
+      "subtitle": "Four steps. You always know where things stand.",
       "steps": [
         {
           "num": "01",
-          "title": "Talk, and understand your business",
-          "desc": "I ask about how you work day to day. Which part is the most exhausting? Where does money or time tend to leak? You don't need to prepare anything."
+          "title": "Talk first",
+          "desc": "Tell me how your business runs and which part wears you out most. No need to prepare anything."
         },
         {
           "num": "02",
-          "title": "See the design first",
-          "desc": "Before the system is built, you see a picture of the screens and the flow. If it fits, we agree the final price, and only then comes the deposit. If it does not fit, just say so."
+          "title": "See the design",
+          "desc": "I show you the screens and the flow first. If it fits, I put the price in writing and you approve it. Only then comes the deposit."
         },
         {
           "num": "03",
           "title": "The system gets built",
-          "desc": "I build the system with AI help so it's faster. A first version you can try is usually ready in 1 to 2 weeks."
+          "desc": "A first version you can try is usually ready in 1 to 2 weeks. You try it, I fix it."
         },
         {
           "num": "04",
           "title": "Installed and taught",
-          "desc": "The system is installed and your team is trained. Once it is running, I support you for 30 days at no extra cost."
+          "desc": "I install it and train your team until they are comfortable. For the first month I support you at no extra cost."
         }
       ],
-      "promisesTitle": "Three things I stick to",
-      "promises": [
-        {
-          "title": "No payment before you agree",
-          "desc": "The deposit is only requested after you approve the design, the scope, and the final price."
-        },
-        {
-          "title": "Everyday language",
-          "desc": "Screens use the words your team already uses, not tech jargon."
-        },
-        {
-          "title": "You can stop midway",
-          "desc": "Work not yet done is refunded, and finished work is counted as it is. The rules are written in the agreement."
-        }
-      ],
-      "compareTitle": "A sample draft and the finished result",
-      "compareDraft": "Sample draft",
-      "compareFinal": "Finished result",
-      "compareNote": "A sample for a coffee shop website. This is the kind of draft you see and approve before the deposit.",
-      "compareOpen": "See the finished site",
-      "compareHandle": "Drag to compare the draft and the finished result",
       "deliverablesTitle": "What you get",
       "deliverables": [
-        "A system that is installed and tested together with your team",
+        "A system installed and tested with your team",
         "Training for your team",
-        "30 days of support after launch, at no extra cost",
-        "Code, hosting account, and domain handed over to you after full payment",
-        "Written notes on how to use the system and how it works",
-        "Replies usually within one working day"
+        "30 days of support after launch",
+        "A written guide on how to use it",
+        "Code, hosting, and domain are yours after full payment"
       ]
-    },
-    "aiFlow": {
-      "title": "How I work with AI",
-      "steps": [
-        {
-          "who": "You",
-          "title": "Tell me how your business runs"
-        },
-        {
-          "who": "Me",
-          "title": "I design the flow and the business rules"
-        },
-        {
-          "who": "AI",
-          "title": "Helps write the code, so it goes faster"
-        },
-        {
-          "who": "Me",
-          "title": "I test it: internet down, wrong input, money math"
-        },
-        {
-          "who": "You",
-          "title": "You try the first version before we continue"
-        }
-      ],
-      "note": "AI speeds up writing the code. The design, business rules, and testing stay with me."
-    },
-    "teknis": {
-      "title": "Behind the scenes",
-      "subtitle": "For recruiters and technical teams.",
-      "howTitle": "How I build",
-      "how": [
-        "A written spec first (flows, data, business rules), then code.",
-        "A multi-agent AI workflow with separate roles: planning, building, testing, reviewing.",
-        "Automated tests for key flows before anything ships.",
-        "A security review of AI-assisted code before it ships."
-      ],
-      "stackTitle": "Technology across the 7 sample systems",
-      "siteTitle": "This website itself",
-      "site": [
-        "Automatically tested at 7 screen sizes",
-        "No automated accessibility violations (axe)",
-        "Two languages, Indonesian and English"
-      ],
-      "links": {
-        "cv": "View CV",
-        "linkedin": "LinkedIn",
-        "github": "GitHub"
-      }
     },
     "about": {
       "eyebrow": "About Me",
       "title": "I've been where you are.",
-      "p1": "In 2019, I opened my own food and beverage business, from scratch.",
-      "p2": "I know what it's like to count closing cash that so often doesn't add up. To build staff schedules while worrying someone will quit. To go home late without knowing whether the day made money.",
-      "p3": "After that I studied economics and worked as a data analyst for various businesses. From there I saw the same pattern: the problem is often not the people, but the tools they use. Now I build those tools.",
+      "p1": "In 2019 I opened my own F&B business. Every night I counted the cash, and the numbers often didn't add up. Building staff schedules was a headache too.",
+      "p2": "After my economics degree, I started building reports and dashboards for overseas clients in 2023. Different businesses, same pattern: the people work hard, the tools get in the way.",
+      "p3": "Now I build the tools. I write the code with help from AI, so it's faster and more affordable. The design, the business rules, and the testing stay with me.",
       "signature": "Aldy Alfarisy",
       "signatureRole": "Founder of Sokara",
       "timelineHeading": "CAREER TIMELINE",
@@ -1491,19 +1205,23 @@ export const content = {
           "items": [
             {
               "q": "How much does it cost? I'm afraid it's expensive.",
-              "a": "It depends on what you need. Tell me about your business on WhatsApp, I will ask a few questions, then send you an estimate. You can start with a small version, no big commitment up front. Domain and hosting are billed separately, and I tell you that cost up front. The final price is always in writing before any deposit."
+              "a": "It depends on what you need. Tell me about your business on WhatsApp, I will ask a few questions, then send you an estimate. You can start with a small version, no big commitment up front. Domain and hosting are billed separately, and I tell you that cost up front. The final price is always in writing before any deposit.",
+              "id": "biaya"
             },
             {
               "q": "Why is the price not listed directly on the site?",
-              "a": "Because every business needs something different. I prefer to hear how you work first, then send an honest written estimate, rather than posting a number that ends up changing."
+              "a": "Because every business needs something different. I prefer to hear how you work first, then send an honest written estimate, rather than posting a number that ends up changing.",
+              "id": "harga-tidak-ditulis"
             },
             {
               "q": "How do I pay? Do I pay everything up front?",
-              "a": "No. It starts with a deposit, and I only ask for it after the solution sketch, the scope, and the final price are agreed. I explain the deposit amount and the payment schedule in chat."
+              "a": "No. It starts with a deposit, and I only ask for it after the solution sketch, the scope, and the final price are agreed. I explain the deposit amount and the payment schedule in chat.",
+              "id": "cara-bayar"
             },
             {
               "q": "What if I paid the deposit and it doesn't feel right?",
-              "a": "Just say so. The part not yet done is refunded, and the part already done is counted as it is. The rules are written into the agreement before you pay the deposit."
+              "a": "Just say so. The part not yet done is refunded, and the part already done is counted as it is. The rules are written into the agreement before you pay the deposit.",
+              "id": "kalau-tidak-cocok"
             }
           ]
         },
@@ -1512,19 +1230,23 @@ export const content = {
           "items": [
             {
               "q": "How long will it take?",
-              "a": "A first version you can try is usually done in 1 to 2 weeks. For larger systems, the work is split into stages so you can see results along the way."
+              "a": "A first version you can try is usually done in 1 to 2 weeks. For larger systems, the work is split into stages so you can see results along the way.",
+              "id": "lama"
             },
             {
               "q": "What if the system has a problem and I can't do anything?",
-              "a": "Once the system is running, I support you for 30 days at no extra cost. Send me a message, and I usually reply within one working day. After that, maintenance is discussed separately with a clear price up front. The system is also handed over with written notes on how to use it and how it works."
+              "a": "Once the system is running, I support you for 30 days at no extra cost. Send me a message, and I usually reply within one working day. After that, maintenance is discussed separately with a clear price up front. The system is also handed over with written notes on how to use it and how it works.",
+              "id": "bermasalah"
             },
             {
               "q": "What if my staff get confused, or refuse to use it?",
-              "a": "The system is designed to be easy to learn, and I help train your team. A good system feels like help, not like surveillance."
+              "a": "The system is designed to be easy to learn, and I help train your team. A good system feels like help, not like surveillance.",
+              "id": "karyawan"
             },
             {
               "q": "I don't understand technology. Will you think I'm stupid?",
-              "a": "No. You don't need to understand technology. You only need to understand your business, and that's the hardest part. The rest is my job. No question is too small."
+              "a": "No. You don't need to understand technology. You only need to understand your business, and that's the hardest part. The rest is my job. No question is too small.",
+              "id": "gaptek"
             }
           ]
         },
@@ -1533,71 +1255,37 @@ export const content = {
           "items": [
             {
               "q": "I tried an app before and it was disappointing. Why would this be different?",
-              "a": "It's fair to be doubtful. Many apps are built for everyone, so they often fit one particular business poorly. Here, I start from the story of how you work, and you see the design first. You only continue if it feels right."
+              "a": "It's fair to be doubtful. Many apps are built for everyone, so they often fit one particular business poorly. Here, I start from the story of how you work, and you see the design first. You only continue if it feels right.",
+              "id": "pernah-kecewa"
             },
             {
               "q": "You work alone and use AI. How do I know the result is reliable?",
-              "a": "A good question, and you have every right to ask it. I use AI to write code faster, which makes the work quicker and more affordable. The system design, business rules, and important decisions are mine. You can also try the sample systems that already exist before deciding anything."
+              "a": "A good question, and you have every right to ask it. I use AI to write code faster, which makes the work quicker and more affordable. The system design, business rules, and important decisions are mine. You can also try the sample systems that already exist before deciding anything.",
+              "id": "pakai-ai"
             },
             {
               "q": "Why not just use an app that already exists?",
-              "a": "Off-the-shelf apps make you adjust how your business works to fit the app. A system built for you goes the other way: the app adapts to how you work. If an off-the-shelf app already suits you, I'll tell you so."
+              "a": "Off-the-shelf apps make you adjust how your business works to fit the app. A system built for you goes the other way: the app adapts to how you work. If an off-the-shelf app already suits you, I'll tell you so.",
+              "id": "aplikasi-jadi"
             },
             {
               "q": "Who owns my business data and customer records?",
-              "a": "Your business data stays yours. Code, hosting accounts, and domain are handed over after final payment, and this is written into the agreement before any work begins."
+              "a": "Your business data stays yours. Code, hosting accounts, and domain are handed over after final payment, and this is written into the agreement before any work begins.",
+              "id": "data"
             },
             {
               "q": "Can I move to another vendor later?",
-              "a": "Yes. Because the code and accounts are handed over after final payment, and the system comes with written notes, someone else can pick it up. I discuss this from the start."
+              "a": "Yes. Because the code and accounts are handed over after final payment, and the system comes with written notes, someone else can pick it up. I discuss this from the start.",
+              "id": "pindah-vendor"
             },
             {
               "q": "Are the sample systems on this page real?",
-              "a": "Yes. They are working systems you can try right away, filled with sample data. Payments in the sample online store are simulated. A system for your business is built around how you work and your own data."
+              "a": "Yes. They are working systems you can try right away, filled with sample data. Payments in the sample online store are simulated. A system for your business is built around how you work and your own data.",
+              "id": "contoh-sungguhan"
             }
           ]
         }
       ]
-    },
-    "calc": {
-      "title": "Quick count, free",
-      "q1": "How long does manual record keeping take each day?",
-      "q1Options": [
-        "15 min",
-        "30 min",
-        "1 hour",
-        "2 hours or more"
-      ],
-      "q2": "How many people do it?",
-      "resultPrefix": "About",
-      "resultSuffix": "hours a month",
-      "days": "about {d} working days",
-      "note": "A rough count from your own numbers.",
-      "add": "Add this to my message",
-      "added": "Added to the summary",
-      "summaryLine": "Manual record keeping takes about {x} hours a month, {o} people"
-    },
-    "contact": {
-      "eyebrow": "Contact",
-      "headline": "Tell me the one thing that wears you out most in your business.",
-      "supporting": "Just send a short message. You don't need to prepare anything or understand technical terms. I'll reply with questions and a first picture of a possible solution. If I can't help, I'll tell you straight.",
-      "replyTime": "I usually reply within one working day.",
-      "btnWa": "Ask on WhatsApp",
-      "waUrl": "https://api.whatsapp.com/send?phone=6281410538887&text=Hi%20Aldy%2C%20I%20run%20a%20business.%20I'd%20like%20to%20ask%20about%20an%20app%20or%20website%20for%20it.%20(web-contact)",
-      "emailLabel": "Prefer email?",
-      "email": "aldyalfarisy24@gmail.com"
-    },
-    "embed": {
-      "loading": "Opening the demo...",
-      "fallback": "This demo works better in its own tab.",
-      "fallbackBtn": "Open the demo",
-      "step": "Step {n} of {total}",
-      "doneTitle": "You have tried it. Want a system like this for your business?",
-      "doneBtn": "Ask on WhatsApp",
-      "note": "This is the real demo with sample data. Please do not enter personal or real business data.",
-      "waText": "Hi Aldy, I just tried the {nama} demo on your website. I'd like to ask about it for my business. (web-try-{id})",
-      "waTextDone": "Hi Aldy, I tried the {nama} demo all the way through. I'd like a system like this for my business. (web-try-{id}-done)",
-      "close": "Close"
     },
     "footer": {
       "links": [
@@ -1627,48 +1315,7 @@ export const content = {
       "navLabel": "Menu",
       "socialSoon": "More social accounts coming soon."
     },
-    "sidenav": [
-      {
-        "id": "introHero",
-        "label": "Start"
-      },
-      {
-        "id": "segments",
-        "label": "Your Business"
-      },
-      {
-        "id": "work",
-        "label": "Sample Systems"
-      },
-      {
-        "id": "process",
-        "label": "The Process"
-      },
-      {
-        "id": "paket",
-        "label": "Packages"
-      },
-      {
-        "id": "pesan",
-        "label": "Order"
-      },
-      {
-        "id": "about",
-        "label": "About Me"
-      },
-      {
-        "id": "faq",
-        "label": "Questions"
-      },
-      {
-        "id": "contact",
-        "label": "Contact"
-      }
-    ],
     "segments": {
-      "eyebrow": "Your Business",
-      "title": "Which one is your business?",
-      "subtitle": "Pick one. I will show you what usually goes wrong and the sample systems that fit.",
       "situationsLabel": "What often happens",
       "demosLabel": "Samples that fit",
       "note": "These are common situations, not client stories.",
@@ -1823,7 +1470,7 @@ export const content = {
         "How many people use it",
         "Connections to payments or other apps"
       ],
-      "driversNote": "We work it out together in chat. The final price is written down before the deposit.",
+      "driversNote": "I work it out with you in chat. The final price is written down before the deposit.",
       "firstClient": {
         "title": "First client program",
         "text": "I'm opening this program for my first clients. You get a special discount, and in return I ask for an honest testimonial and permission to show the result here. A testimonial is only shown if you agree. I explain the discount and the terms in chat.",

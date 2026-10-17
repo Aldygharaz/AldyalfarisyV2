@@ -9,7 +9,7 @@ export default function About() {
   const t = content[locale].about;
 
   return (
-    <Section tone="kertas" id="about" data-snap="true" aria-labelledby="about-title" className={styles.sectionWrapper}>
+    <Section tone="putih" id="about" data-snap="true" aria-labelledby="about-title" className={styles.sectionWrapper}>
       <Container>
         <div className={styles.aboutGrid}>
           {/* Kolom Kiri: Foto Aldy (5 Kolom) */}
@@ -34,9 +34,7 @@ export default function About() {
             <h2 id="about-title" className={styles.aboutTitle}>{t.title}</h2>
 
             <p className={styles.aboutStory}>
-              {isEn
-                ? 'In 2019 I opened my own F&B business. I know the feeling of reconciling daily cash at night and missing the difference, or the headache of juggling employee shift schedules. After that, I studied economics and worked processing data for several businesses. The pattern was always the same: people were hardworking, but their tools made things difficult. Now I build the tools.'
-                : 'Tahun 2019 saya buka usaha F&B sendiri. Saya tahu rasanya menghitung kas tiap malam dan selisihnya nggak ketemu, atau pusing mengatur jadwal karyawan. Setelah itu saya kuliah ekonomi dan bekerja mengolah data untuk beberapa usaha. Polanya selalu sama: orangnya sudah rajin, alatnya yang bikin repot. Sekarang saya yang bikin alatnya.'}
+              {t.p1} {t.p2} {t.p3}
             </p>
 
             <div className={styles.signatureBox}>

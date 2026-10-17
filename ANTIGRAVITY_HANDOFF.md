@@ -979,3 +979,57 @@ Struktur folder kerja telah dirapikan sesuai konfirmasi pengguna tanpa menghapus
 
 Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
 
+
+---
+
+## 32. Arahan Claude untuk Putaran 17: isi, tulisan, dan susunan bagian (17 Oktober 2026)
+
+Rencana lengkap: `docs/MASTER_PLAN_PUTARAN_17.md`. Lingkupnya isi dan tulisan; pratinjau demo diurus Bos sendiri.
+
+Ringkasan:
+1. Perbaiki tulisan ID: salah ketik "jadwalnyanya", kata "kita" di langkah 2 Cara kerja, sisa "tidak" di cerita halaman contoh, dan cek kode promo demo toko online (DISKON10 atau KAVANA10).
+2. Samakan versi EN dengan ID:
+   - Bagian Cara kerja EN masih teks lama dan memakai "we".
+   - Bagian Tentang EN menyebut "data analyst".
+   - Lima FAQ teratas EN berbeda karena dipilih dengan regex; ganti dengan pemilihan berdasarkan id.
+   - Nama sistem dan menu EN belum seragam.
+3. Ganti teks bagian Tentang (ID dan EN) dengan versi baru yang memuat klien luar negeri sejak 2023 dan peran AI yang jujur.
+4. Pindahkan bagian Tentang sebelum Cara kerja, lalu bersihkan kunci teks mati di `content.ts`.
+5. Ulasan klien Upwork/Fiverr (3.1) dan FAQ klien luar Bandung (3.3) hanya dikerjakan kalau Bos sudah memberi bahan atau keputusan.
+
+Semua teks pengganti ada di rencana; pakai persis. Tetap lokal, tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+---
+
+## 33. Rangkuman Pelaksanaan Putaran 17 oleh Antigravity (17 Oktober 2026)
+
+Laporan lengkap: `docs/STATUS_PUTARAN_17.md`.  
+Branch: `revamp/etalase-hidup` (lokal).
+
+### 1. Pekerjaan yang Diselesaikan
+- **Perbaikan Tulisan ID (T1–T5)**:
+  - T1: Salah ketik `"jadwalnyanya"` di `masalah.moments.klinik[1].fix` diperbaiki menjadi `"jadwalnya"`.
+  - T2: Kata "kita" di langkah 2 Cara kerja diubah menjadi `"Kalau cocok, harganya saya tulis dan Anda setujui. Setelah itu baru DP."`.
+  - T3 & T4: Kata "tidak" di cerita kasus kasir diubah menjadi `"nggak"` (`"Ada internet atau nggak, transaksi jalan terus. Barcode di-scan langsung tercatat, nggak perlu klik kolom pencarian dulu."`).
+  - T5: Verifikasi langsung pada mesin voucher bundle live Kavana (`https://kavana.aldyalfarisy.my.id/`) membuktikan hanya kode `KAVANA10` dan `GRATISONGKIR` yang terdaftar. Petunjuk di `content.ts` dan `caseStudies.ts` diperbarui menjadi `KAVANA10`.
+  - Pengecekan regex `nyanya|\bkita\b|\bkami\b` di ID: bersih (0 temuan).
+- **Penyetaraan Versi EN (Bagian 2 & 3.2)**:
+  - Bagian Cara kerja EN diselaraskan penuh dengan struktur 4 langkah dan 5 butir deliverables resmi.
+  - Sisa kata "we/our/us" dibersihkan dari seluruh teks EN (`driversNote` kini `"I work it out with you in chat..."`).
+  - Bagian Tentang ID dan EN memuat cerita bisnis F&B 2019, bukti dashboard luar negeri sejak 2023, dan penyampaian peran AI secara jujur.
+  - 14 item FAQ diberi `id` unik dan komponen `FAQ.tsx` memilih 5 FAQ teratas berdasarkan daftar ID (`['biaya', 'harga-tidak-ditulis', 'lama', 'bermasalah', 'data']`), sehingga 5 pertanyaan teratas EN identik dengan ID.
+  - Nama sistem dan label EN diseragamkan: `"Bookkeeping"`, `"Shops, minimarkets, cafes"`, `"Sample systems"`, `"Free to chat"`, dan `"You can stop midway"`.
+- **Susunan Bagian & Pembersihan Teks Mati (S1 & S2)**:
+  - Urutan di `App.tsx` diubah: Hero -> Masalah -> Etalase -> Tentang -> Cara Kerja -> Paket -> FAQ -> Pesan.
+  - Urutan menu navigasi di `content.ts` dan `Footer.tsx` diselaraskan.
+  - Pola warna selang-seling dijaga: Tentang (`tone="putih"`), Cara Kerja (`tone="kertas"`).
+  - Teks mati dibersihkan dari ID dan EN: kunci root `calc`, `contact`, `prinsip`, `aiFlow`, `teknis`, `embed`, `sidenav`, serta kunci anak mati pada `hero`, `work`, `process`, dan `segments`.
+
+### 2. Hasil Verifikasi
+- `npx tsc -b`: LULUS (0 error).
+- `node tests/layar.cjs` (10 ukuran layar): LULUS (0 pelanggaran).
+- `npm run verify` (13 suite pengujian): SEMUA LULUS dalam 93 detik (target 180 detik).
+- Dump teks lengkap beranda tersimpan di `docs/audit-putaran-17/teks-beranda-id.txt` dan `teks-beranda-en.txt`.
+
+Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
+

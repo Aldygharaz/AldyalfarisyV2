@@ -4,7 +4,7 @@
   box-sizing: border-box;
   padding-top: 72px;
   padding-bottom: 48px;
-  background: var(--putih, #ffffff);
+  background: var(--kertas, #F8FAFC);
 }
 
 @media (max-width: 767px) {
@@ -54,7 +54,7 @@
 .stepItem {
   display: flex;
   flex-direction: column;
-  background: var(--kertas, #F8FAFC);
+  background: #ffffff;
   border: 1px solid var(--garis, #E2E8F0);
   border-radius: 14px;
   padding: clamp(14px, 2vw, 18px);

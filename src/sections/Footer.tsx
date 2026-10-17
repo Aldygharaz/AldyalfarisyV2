@@ -22,9 +22,9 @@ export default function Footer() {
   const isDesktop = tataLetak === 'desktop';
 
   const menuItems = [
-    { id: 'work', label: isEn ? 'Live demos' : 'Contoh sistem' },
-    { id: 'process', label: isEn ? 'How it works' : 'Cara kerja' },
+    { id: 'work', label: isEn ? 'Sample systems' : 'Contoh sistem' },
     { id: 'about', label: isEn ? 'About me' : 'Tentang saya' },
+    { id: 'process', label: isEn ? 'How it works' : 'Cara kerja' },
     { id: 'paket', label: isEn ? 'Packages' : 'Paket' },
     { id: 'faq', label: isEn ? 'FAQ' : 'Tanya jawab' },
   ];
@@ -53,7 +53,7 @@ export default function Footer() {
 
             <p className={styles.brandDesc}>
               {isEn
-                ? 'Apps and websites for business. Built by Aldy Alfarisy in Bandung.'
+                ? 'Apps and websites for businesses. Built by Aldy Alfarisy in Bandung.'
                 : 'Aplikasi dan website untuk usaha. Dibuat oleh Aldy Alfarisy di Bandung.'}
             </p>
 
@@ -86,8 +86,8 @@ export default function Footer() {
           {/* Kolom 3: Contoh Sistem */}
           <div>
             <details className={styles.demosDetails} open={isDesktop}>
-              <summary className={styles.demosSummary}>{isEn ? 'Samples' : 'Contoh'}</summary>
-              <h3 className={`${styles.colTitle} footer-desktop-title`}>{isEn ? 'Samples' : 'Contoh'}</h3>
+              <summary className={styles.demosSummary}>{isEn ? 'Sample systems' : 'Contoh'}</summary>
+              <h3 className={`${styles.colTitle} footer-desktop-title`}>{isEn ? 'Sample systems' : 'Contoh'}</h3>
               <div className={styles.linksList} style={{ marginTop: '8px' }}>
                 {DEMOS.map((d) => (
                   <Link

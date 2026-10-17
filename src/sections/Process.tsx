@@ -9,7 +9,7 @@ export default function Process() {
   const t = content[locale].process;
 
   return (
-    <Section tone="putih" id="process" data-snap="true" aria-labelledby="process-title" className={styles.sectionWrapper}>
+    <Section tone="kertas" id="process" data-snap="true" aria-labelledby="process-title" className={styles.sectionWrapper}>
       <Container>
         <div className={styles.headerWrap}>
           <SectionHeader title={t.title} lead={t.subtitle} />

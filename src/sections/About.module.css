@@ -4,7 +4,7 @@
   box-sizing: border-box;
   padding-top: 72px;
   padding-bottom: 48px;
-  background: var(--kertas, #F8FAFC);
+  background: var(--putih, #ffffff);
 }
 
 @media (max-width: 767px) {

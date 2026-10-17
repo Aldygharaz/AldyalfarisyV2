@@ -7,6 +7,7 @@ import { Section, Container, Dialog, TombolWA } from '../ui';
 import styles from './FAQ.module.css';
 
 interface FaqItem {
+  readonly id?: string;
   readonly q: string;
   readonly a: string;
 }
@@ -18,24 +19,18 @@ export default function FAQ() {
 
   // Flatten all items
   const allQuestions = useMemo<FaqItem[]>(() => {
-    return faq.groups.flatMap((g) => g.items.map((it) => ({ q: it.q, a: it.a })));
+    return faq.groups.flatMap((g) => g.items.map((it) => ({ id: it.id, q: it.q, a: it.a })));
   }, [faq.groups]);
 
-  // 5 Top Questions sesuai Master Plan B8:
-  // 1: biaya, 2: kenapa harga tidak ditulis, 3: berapa lama jadinya, 4: kalau sistem bermasalah, 5: data milik siapa
+  // 5 Top Questions:
+  // 1: biaya, 2: harga-tidak-ditulis, 3: lama, 4: bermasalah, 5: data
   const topFiveQuestions = useMemo<FaqItem[]>(() => {
+    const targetIds = ['biaya', 'harga-tidak-ditulis', 'lama', 'bermasalah', 'data'];
     const list: FaqItem[] = [];
-    const q1 = allQuestions.find((item) => /biaya|cost/i.test(item.q));
-    const q2 = allQuestions.find((item) => /tidak ditulis|nggak ditulis|not listed|transparent/i.test(item.q));
-    const q3 = allQuestions.find((item) => /lama|how long/i.test(item.q));
-    const q4 = allQuestions.find((item) => /bermasalah|issues|trouble/i.test(item.q));
-    const q5 = allQuestions.find((item) => /data/i.test(item.q));
-
-    if (q1) list.push(q1);
-    if (q2) list.push(q2);
-    if (q3) list.push(q3);
-    if (q4) list.push(q4);
-    if (q5) list.push(q5);
+    for (const tid of targetIds) {
+      const found = allQuestions.find((item) => item.id === tid);
+      if (found) list.push(found);
+    }
 
     // Fallback jika ada yang belum mencukupi 5 pertanyaan
     for (const item of allQuestions) {

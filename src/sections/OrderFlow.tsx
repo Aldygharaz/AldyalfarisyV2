@@ -115,7 +115,7 @@ export default function OrderFlow() {
             <div className={styles.trustPillsRow}>
               <span className={styles.trustPill}>
                 <ShieldCheck size={13} style={{ color: '#38BDF8' }} />
-                {isEn ? 'Free consultation' : 'Gratis ngobrol'}
+                {isEn ? 'Free to chat' : 'Gratis ngobrol'}
               </span>
               <span className={styles.trustPill}>
                 <ShieldCheck size={13} style={{ color: '#38BDF8' }} />
@@ -123,7 +123,7 @@ export default function OrderFlow() {
               </span>
               <span className={styles.trustPill}>
                 <ShieldCheck size={13} style={{ color: '#38BDF8' }} />
-                {isEn ? 'Cancel anytime with partial refund' : 'Boleh berhenti di tengah jalan'}
+                {isEn ? 'You can stop midway' : 'Boleh berhenti di tengah jalan'}
               </span>
             </div>
             <p className={styles.reassuranceNote}>

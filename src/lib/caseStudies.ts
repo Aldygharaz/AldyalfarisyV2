@@ -76,7 +76,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       en: 'Lunch rush, line out the door, then internet dies. The cashier stares at a frozen screen while customers get impatient and you hope the connection returns.',
     },
     made: {
-      id: 'Kasir yang jalan penuh di perangkatnya sendiri. Ada internet atau tidak, transaksi jalan terus. Barcode di-scan langsung tercatat, tidak perlu klik kolom pencarian dulu. Kalau stok kurang, ada tombol satu klik untuk membetulkan.',
+      id: 'Kasir yang jalan penuh di perangkatnya sendiri. Ada internet atau nggak, transaksi jalan terus. Barcode di-scan langsung tercatat, nggak perlu klik kolom pencarian dulu. Kalau stok kurang, ada tombol satu klik untuk membetulkan.',
       en: 'A cashier running entirely on local device. Offline or online, transactions never halt. Barcodes scan straight into the cart without focusing search inputs.',
     },
     aftermath: {
@@ -169,12 +169,12 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     tryIt: {
       id: [
         'Pilih salah satu produk dan masukkan ke keranjang belanja.',
-        'Gunakan kode promo DISKON10 atau GRATISONGKIR pada halaman pembayaran.',
+        'Gunakan kode promo KAVANA10 atau GRATISONGKIR pada halaman pembayaran.',
         'Pilih metode pembayaran simulasi (QRIS atau Virtual Account) untuk menyelesaikan pembelian.',
       ],
       en: [
         'Add any lifestyle item to your cart.',
-        'Apply promo coupon code DISKON10 or GRATISONGKIR at payment.',
+        'Apply promo coupon code KAVANA10 or GRATISONGKIR at payment.',
         'Choose a simulated payment method (QRIS or Virtual Account) to complete order.',
       ],
     },

@@ -57,7 +57,7 @@ export const DEMOS: readonly DemoMeta[] = [
     hasBridge: false,
     hasTour: false,
     name: { id: 'Kasir offline', en: 'Offline POS' },
-    forWho: { id: 'Toko, minimarket, kafe', en: 'Shops, marts, cafes' },
+    forWho: { id: 'Toko, minimarket, kafe', en: 'Shops, minimarkets, cafes' },
     title: {
       id: 'Kasir yang tetap jalan walau internet mati',
       en: 'A POS that keeps running when the internet drops',
@@ -111,7 +111,7 @@ export const DEMOS: readonly DemoMeta[] = [
     embeddable: false,
     hasBridge: false,
     hasTour: false,
-    name: { id: 'Pembukuan', en: 'Accounting' },
+    name: { id: 'Pembukuan', en: 'Bookkeeping' },
     forWho: { id: 'Distributor dan grosir', en: 'Distributors and wholesalers' },
     title: {
       id: 'Buku besar dan laporan keuangan tanpa selisih',

@@ -73,8 +73,8 @@ function App() {
         <IntroHero />
         <Masalah />
         <Etalase />
-        <Process />
         <About />
+        <Process />
         <Packages />
         <FAQ />
         <OrderFlow />
