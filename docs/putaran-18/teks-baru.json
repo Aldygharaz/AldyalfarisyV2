@@ -713,7 +713,8 @@
       "kolom": "businessType",
       "bahasa": "id",
       "lama": "Distributor, B2B, dan Jasa",
-      "baru": "Distributor, Agensi, dan Jasa"
+      "baru": "Distributor, agensi, dan jasa",
+      "catatan": "putaran 19: huruf kecil (sentence case)"
     },
     {
       "file": "src/lib/caseStudies.ts",

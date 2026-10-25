@@ -49,42 +49,21 @@ export default function IntroHero() {
     };
   }, []);
 
-  // Putaran 18: interval baru dimulai setelah event 'load' ditambah requestIdleCallback
+  // Putaran 19: slide baru mulai berganti setelah interaksi pertama pengunjung (gulir, sentuh, klik, atau tombol).
+  // Alasannya: browser berhenti mengukur LCP pada interaksi pertama. Kalau slide berganti sebelum itu,
+  // slide kedua bisa tercatat sebagai "konten terbesar" di detik ke-9 dan LCP HP melonjak (terukur 9,5 detik).
+  // Arahkan kursor ke chip "Coba langsung" tetap mengganti slide seperti biasa.
   const [isCalm, setIsCalm] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    let cancelIdle: (() => void) | null = null;
-    let timerFallback: ReturnType<typeof setTimeout> | null = null;
-
-    const onCalm = () => {
+    const PEMICU = ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart'] as const;
+    const mulai = () => {
       setIsCalm(true);
+      PEMICU.forEach((ev) => window.removeEventListener(ev, mulai));
     };
-
-    const jalankanSaatIdle = () => {
-      if ('requestIdleCallback' in window) {
-        const id = (window as Window & {
-          requestIdleCallback: (fn: () => void) => number;
-          cancelIdleCallback: (id: number) => void;
-        }).requestIdleCallback(onCalm);
-        cancelIdle = () =>
-          (window as Window & { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(id);
-      } else {
-        timerFallback = setTimeout(onCalm, 3000);
-      }
-    };
-
-    if (document.readyState === 'complete') {
-      jalankanSaatIdle();
-    } else {
-      window.addEventListener('load', jalankanSaatIdle, { once: true });
-    }
-
-    return () => {
-      window.removeEventListener('load', jalankanSaatIdle);
-      if (cancelIdle) cancelIdle();
-      if (timerFallback) clearTimeout(timerFallback);
-    };
+    PEMICU.forEach((ev) => window.addEventListener(ev, mulai, { passive: true, once: true }));
+    return () => PEMICU.forEach((ev) => window.removeEventListener(ev, mulai));
   }, []);
 
   // Auto crossfade demo slides every 5s unless hovered/focused or reduced-motion
@@ -239,14 +218,14 @@ export default function IntroHero() {
               </Link>
             </div>
 
-            {/* Kartu Foto Aldy Menumpuk di Sudut Kanan Bawah Bingkai */}
+            {/* Putaran 19: kartu nama kecil di tepi bawah bingkai, tidak menutupi isi demo */}
             <div className={styles.overlapCard} aria-hidden="true">
               <img
-                src="/portrait.webp"
-                alt="Aldy Alfarisy"
+                src="/portrait-avatar.webp"
+                alt=""
                 className={styles.overlapPhoto}
-                width="156"
-                height="150"
+                width="44"
+                height="44"
                 loading="lazy"
               />
               <div className={styles.overlapInfo}>

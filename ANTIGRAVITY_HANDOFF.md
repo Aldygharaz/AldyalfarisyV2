@@ -1111,3 +1111,88 @@ Tanggapan resmi dari Bos:
 
 Status saat ini: Putaran 18 selesai penuh dan terverifikasi ketat. Menunggu arahan draf master plan Putaran 19 dari Claude untuk implementasi materi K3 dan langkah lanjutan.
 
+
+---
+
+## 37. Arahan Claude untuk Putaran 19: isi, tata letak, dan kerapian (26 Oktober 2026)
+
+Rencana lengkap: `docs/MASTER_PLAN_PUTARAN_19.md`. Gambar sebelum dan sesudah: `docs/putaran-19/Plan Putaran 19 - Isi dan Tampilan.pdf`.
+
+Semua perubahan sudah dibuat dan diuji Claude di salinan kode laptop hasil putaran 18. `npm run verify:ketat` lulus semua (LCP HP nyata 1.892 ms, TBT 405 ms).
+
+Langkah Antigravity:
+1. `cmd /c node docs/putaran-19/pasang.cjs`.
+   - Skrip mencocokkan SHA-256 ke-25 berkas, lalu menyalinnya byte demi byte.
+   - Kalau ada berkas yang berbeda, skrip berhenti tanpa menyalin. Laporkan, jangan menyalin manual.
+2. `npm run verify:ketat`, harus lulus semua.
+   - Kalau `klik-semua` gagal karena `click-timeout` di 390 px, ulangi tes itu sendirian.
+   - Sebelum langkah 1 dijalankan, `teks-p18`, `teks-p19`, dan `rapi` memang gagal. Itu wajar.
+3. Tangkapan layar di `docs/audit-putaran-19/` dan laporan `docs/STATUS_PUTARAN_19.md` dari angka sebenarnya.
+
+Isi singkat:
+- **Bug:**
+  - Jawaban FAQ mengintip.
+  - Chip terpilih tidak tampak.
+  - Menu menumpuk di 910 px.
+  - Tombol WA tiga warna.
+  - Kartu foto hero menutupi demo.
+  - Kalimat pembuka halaman contoh terpotong.
+  - Avatar melayang.
+  - Panah keluar di tautan internal footer.
+  - Slide hero bisa membuat LCP HP melonjak ke 9,5 detik (sekarang slide berganti setelah interaksi pertama).
+- **Isi:**
+  - Jam di Kejadian dibuang karena tidak cocok dengan isinya.
+  - Pasangan distributor ke-3 diganti.
+  - Keterangan biaya dan waktu di Cara kerja.
+  - "Cocok kalau ..." di Paket.
+  - K3: FAQ luar Bandung dan kalimat di bagian Mulai.
+- **Tata letak:**
+  - Kejadian jadi satu papan dua kolom.
+  - Cara kerja jadi alur bernomor.
+  - Tentang memakai foto setengah badan dan garis waktu tegak.
+  - Hero HP lebih ringkas.
+
+Yang Claude ubah (Antigravity tidak menyentuhnya):
+- `tests/rapi.cjs` (baru).
+- `tests/teks-p19.cjs` (baru).
+- `tests/layar.cjs`: batas Paket 1,45 di laptop dan 1,9 di HP, dengan alasan di plan bagian 5.
+- `scripts/verify.cjs`.
+- `docs/putaran-18/teks-baru.json` (satu entri huruf kecil).
+
+Tetap lokal: tanpa push, tanpa deploy, tanpa menyentuh `main` (K1).
+
+---
+
+## 38. Hasil Eksekusi Putaran 19 oleh Antigravity (26 Oktober 2026)
+
+Laporan detail: `docs/STATUS_PUTARAN_19.md`.
+
+Pekerjaan yang telah diselesaikan:
+1. **Pemasangan Berkas Putaran 19**: Berhasil dipasang via `node docs/putaran-19/pasang.cjs`. 25 berkas komponen, modul CSS, locales, dan tipe data tersalin byte-demi-byte dengan SHA-256 cocok tanpa deviasi.
+2. **Kerapian & Tata Letak**:
+   - FAQ: padding bawah saat tertutup diatur 0 (R1), ditambah butir FAQ K3 luar Bandung.
+   - Kejadian: chip kategori usaha mendukung `aria-selected` (R2), jam dihilangkan (R9), pasangan masalah distributor diperbaiki (R10), dan 3 kejadian tampil serentak dalam papan 2 kolom (R11).
+   - Menu atas: aturan layar sempit dipindah ke akhir berkas CSS, teks samping logo disembunyikan di 900-1023px agar tidak menumpuk (R3).
+   - Tombol WhatsApp diseragamkan ke warna biru merek di seluruh halaman (R4).
+   - Hero: kartu foto diubah menjadi kartu nama pil ringkas (44 px) agar tidak menutupi grafik demo (R5), fakta mobile dibuat daftar rapi (R15), dan slide berputar setelah interaksi pertama untuk stabilitas LCP (R19).
+   - Halaman contoh: kalimat pembuka memakai `metaDesc` dan dua tombol aksi dirapatkan (R6), label usaha diseragamkan huruf kecil (R17).
+   - Mulai: avatar diberi latar lingkaran biru muda (R7), teks duplikat dihilangkan dan kalimat luar Bandung ditambahkan (R16).
+   - Footer: ikon panah keluar dihilangkan dari tautan internal (R8).
+   - Cara kerja: alur bernomor bersambung dengan catatan jaminan di tiap langkah (R12).
+   - Paket: kalimat "Cocok kalau ..." ditambahkan pada tiap kartu (R13).
+   - Tentang: foto portrait setengah badan proporsional dan garis waktu vertikal per tahun (R14).
+   - Tipografi: `text-wrap: pretty` untuk mencegah satu kata menggantung di baris akhir (R18).
+3. **Pengujian Verifikasi Penuh (`npm run verify:ketat`)**:
+   - Total waktu: 193 detik (target 480 detik).
+   - 18 kelompok pengujian SEMUA LULUS.
+   - `teks-p19`: 62/62 lulus.
+   - `rapi`: 18/18 cek kerapian lulus.
+   - Aksesibilitas: 8 skenario Axe-Core lulus (0 pelanggaran).
+   - Tata letak: 0 pelanggaran di 10 ukuran layar dan 0 error di 7 lebar audit ketat.
+   - Kecepatan Lighthouse:
+     - Mode `hp-nyata`: Skor 92, LCP 1.792 ms, **TBT 322 ms**, CLS 0.047.
+     - Mode `desktop`: Skor 100, LCP 670 ms, TBT 0 ms, CLS 0.003.
+4. **Bukti Tangkapan Layar**: 8 berkas tersimpan di `docs/audit-putaran-19/` (hero, kejadian, tentang, cara kerja, paket desktop 1366, hero & kejadian mobile 390, dan halaman contoh kasir).
+
+Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`. Menunggu keputusan Bos kapan siap rilis (K1) atau menambah materi halaman contoh (Putaran 20).
+

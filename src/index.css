@@ -37,7 +37,7 @@
     --malam-2: #14244D;
     --malam-garis: #24365F;
     --hijau: #22C55E;
-    --wa: #15803D;
+    --wa: var(--biru);
 
     /* Compatibility Mappings */
     --bg: var(--kertas);
@@ -92,6 +92,11 @@
 
   h1, h2 {
     line-height: 1.1;
+  }
+
+  /* putaran 19: cegah satu kata menggantung sendirian di baris terakhir paragraf */
+  p, li {
+    text-wrap: pretty;
   }
 
   ::selection {

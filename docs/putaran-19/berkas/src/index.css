@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 48% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 48% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 48% 12%;
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 97%;
+    --secondary-foreground: 215 48% 12%;
+    --muted: 217 33% 97%;
+    --muted-foreground: 218 16% 40%;
+    --accent: 224 76% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 32% 90%;
+    --input: 215 32% 90%;
+    --ring: 224 76% 48%;
+    --radius: 0.75rem;
+
+    /* Design Tokens: "Etalase" */
+    --kertas: #F5F7FB;
+    --putih: #FFFFFF;
+    --tinta: #0F1B2D;
+    --abu: #566275;
+    --garis: #DDE4EE;
+    --biru: #1D4ED8;
+    --biru-muda: #DCE6FA;
+    --malam: #0B1736;
+    --malam-2: #14244D;
+    --malam-garis: #24365F;
+    --hijau: #22C55E;
+    --wa: var(--biru);
+
+    /* Compatibility Mappings */
+    --bg: var(--kertas);
+    --surface: var(--putih);
+    --surface-2: var(--biru-muda);
+    --border-color: var(--garis);
+    --accent-blue: var(--biru);
+    --accent-strong: #1E3A8A;
+    --accent-soft: #2563EB;
+    --accent-wash: #EFF6FF;
+    --text: var(--tinta);
+    --text-muted: var(--abu);
+    --success-text: var(--hijau);
+    --maxw: 1240px;
+
+    /* Intro hero */
+    --intro-bg: var(--kertas);
+    --intro-bg-2: var(--biru-muda);
+    --intro-text: var(--tinta);
+    --intro-muted: var(--abu);
+    --intro-line: var(--garis);
+
+    --font-display: 'Jost Variable', 'Jost', system-ui, sans-serif;
+    --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h1, h2 {
+    line-height: 1.1;
+  }
+
+  /* putaran 19: cegah satu kata menggantung sendirian di baris terakhir paragraf */
+  p, li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent-blue);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+html[data-gerak="1"] [data-muncul]:not([data-tampil="1"]) {
+  opacity: 0;
+  transform: translateY(var(--jarak-muncul));
+}
+html[data-gerak="1"] [data-muncul] {
+  transition: opacity var(--dur-muncul) var(--ease-out), transform var(--dur-muncul) var(--ease-out);
+  transition-delay: calc(var(--urut, 0) * 60ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

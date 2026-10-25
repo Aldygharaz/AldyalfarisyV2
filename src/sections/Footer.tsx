@@ -96,7 +96,6 @@ export default function Footer() {
                     className={styles.linkItem}
                   >
                     <span>{d.name[locale]}</span>
-                    <ArrowUpRight size={11} style={{ opacity: 0.6 }} />
                   </Link>
                 ))}
               </div>

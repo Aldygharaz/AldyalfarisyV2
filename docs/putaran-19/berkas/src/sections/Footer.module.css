@@ -1,0 +1,213 @@
+.footerSection {
+  background: #070F24;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #AFC0DF;
+  box-sizing: border-box;
+  padding-top: clamp(24px, 4svh, 48px);
+  padding-bottom: clamp(20px, 3svh, 36px);
+}
+
+@media (--desktop) {
+  .footerSection {
+    max-height: 75svh;
+  }
+}
+
+@media (--desktop-pendek) {
+  .footerSection {
+    padding-top: 18px;
+    padding-bottom: 14px;
+  }
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (--desktop) {
+  .footerGrid {
+    grid-template-columns: 4.5fr 2.5fr 3fr 2fr;
+    gap: clamp(20px, 3vw, 40px);
+    align-items: start;
+  }
+}
+
+/* Kolom Merek (Kiri) */
+.colBrand {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.brandHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.brandMark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brandTitle {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.brandDesc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #8A9BBF;
+  margin: 0;
+  max-width: 34ch;
+}
+
+.btnWa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--biru);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  min-height: 44px;
+}
+
+.btnWa:hover {
+  background: #1a44c2;
+}
+
+/* Kolom Menu, Demos, Kontak */
+.colTitle {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.linksList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.linkItem {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.15s ease;
+  min-height: 28px;
+}
+
+@media (--hp) {
+  .linkItem {
+    min-height: 44px;
+  }
+}
+
+.linkItem:hover {
+  color: #38BDF8;
+}
+
+/* Demos Details di Mobile */
+.demosDetails {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.demosSummary {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+@media (--desktop) {
+  .demosDetails {
+    border: none;
+    padding: 0;
+    background: transparent;
+  }
+  .demosSummary {
+    display: none;
+  }
+}
+
+/* Baris Bawah Tipis */
+.footerBottom {
+  margin-top: clamp(20px, 3svh, 36px);
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: #94A3B8;
+}
+
+.footerBottomLinks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.linkBackToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #8A9BBF;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 6px;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.linkBackToTop:hover {
+  color: #ffffff;
+}
+
+@media (--hp) {
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

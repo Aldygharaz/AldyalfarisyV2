@@ -47,6 +47,7 @@ export default function Packages() {
                 <div className={styles.cardMain}>
                   <h3 className={styles.pkgName}>{item.name}</h3>
                   <p className={styles.pkgDesc}>{item.desc}</p>
+                  <p className={styles.pkgFit}>{item.fit}</p>
 
                   <ul className={styles.featuresList}>
                     {visibleFeatures.map((f) => (
@@ -62,7 +63,7 @@ export default function Packages() {
                   <TombolWA
                     sumber={`paket-${item.id}`}
                     paket={item.name}
-                    className={styles.btnWaPaket}
+                    className={`${styles.btnWaPaket} ${isMiddle ? '' : styles.btnWaPaketGaris}`}
                     onClick={() => {
                       onPackageChosen(item.id as PackageId, segment !== null || otherBusiness);
                       track('package_select', { package: item.id, location: 'packages' });

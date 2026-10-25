@@ -1,0 +1,236 @@
+.sectionWrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 72px;
+  padding-bottom: 48px;
+  background: var(--kertas, #F8FAFC);
+}
+
+@media (max-width: 767px) {
+  .sectionWrapper {
+    padding-top: 48px;
+    padding-bottom: 36px;
+  }
+}
+
+@media (--desktop) {
+  .sectionWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 900px) {
+  .sectionWrapper {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+}
+
+.faqLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (--desktop) {
+  .faqLayout {
+    grid-template-columns: 4.5fr 7.5fr;
+    gap: clamp(28px, 4vw, 56px);
+  }
+}
+
+/* Kolom Kiri: Judul, teks, Tombol WA */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--judul-h2);
+  font-weight: 700;
+  color: var(--tinta, #0F172A);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.lead {
+  font-size: 16px;
+  color: var(--abu, #64748B);
+  line-height: 1.55;
+  margin: 0 0 8px;
+}
+
+.btnWa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--biru, #2563EB);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  width: fit-content;
+  transition: all 0.2s ease;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.btnWa:hover {
+  background: #1D4ED8;
+}
+
+/* Kolom Kanan: 5 Pertanyaan Utama */
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faqItem {
+  border-radius: 12px;
+  border: 1px solid var(--garis, #E2E8F0);
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.faqItemOpen {
+  border-color: var(--biru, #2563EB);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+}
+
+.faqBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--tinta, #0F172A);
+  cursor: pointer;
+  line-height: 1.4;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+@media (--hp) {
+  .faqBtn {
+    padding: 12px 12px;
+    gap: 6px;
+    font-size: 13.5px;
+    letter-spacing: -0.01em;
+    min-height: 44px;
+  }
+}
+
+.faqBtn:hover {
+  color: var(--biru, #2563EB);
+}
+
+.faqIcon {
+  color: var(--abu, #64748B);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-toggle) var(--ease-out), color 0.18s ease;
+}
+
+.faqIconOpen {
+  transform: rotate(180deg);
+  color: var(--biru, #2563EB);
+}
+
+.faqAnswerWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-toggle) var(--ease-out);
+}
+
+.faqAnswerWrap[data-buka="1"] {
+  grid-template-rows: 1fr;
+}
+
+.faqAnswerWrap > .faqAnswer {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* putaran 19: jarak bawah ada di dalam paragraf, jadi saat tertutup tingginya benar-benar 0 */
+.faqAnswer > p {
+  padding-bottom: 16px;
+}
+
+.faqAnswer {
+  padding: 0 18px;
+  color: var(--abu, #475569);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (--hp) {
+  .faqAnswer {
+    font-size: 14px;
+  }
+}
+
+.showAllBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--garis, #E2E8F0);
+  background: #ffffff;
+  color: var(--biru, #2563EB);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: all 0.18s ease;
+  width: fit-content;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.showAllBtn:hover {
+  border-color: var(--biru, #2563EB);
+  background: var(--biru-muda, #EBF3FF);
+}
+
+/* Dialog Modal Semua Pertanyaan */
+.dialogSearch {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--garis, #E2E8F0);
+  font-size: 15px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.dialogList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}

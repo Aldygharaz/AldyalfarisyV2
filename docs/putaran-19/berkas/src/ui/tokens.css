@@ -1,0 +1,87 @@
+:root {
+  /* Warna */
+  --kertas: #F5F7FB;
+  --putih: #FFFFFF;
+  --tinta: #0F1B2D;
+  --abu: #566275;
+  --abu-2: #5B687A;
+  --garis: #DDE4EE;
+  --biru: #1D4ED8;
+  --biru-terang: #3B82F6;
+  --biru-muda: #DCE6FA;
+  --malam: #0B1736;
+  --malam-2: #14244D;
+  --malam-garis: #24365F;
+  --hijau: #22C55E;
+  --kuning: #F59E0B;
+  --wa: var(--biru); /* putaran 19: tombol WhatsApp memakai biru merek, sama di semua halaman */
+
+  /* Huruf */
+  --font-display: 'Jost Variable', 'Jost', sans-serif;
+  --font-body: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* Jarak */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-24: 96px;
+  --sp-32: 128px;
+
+  /* Radius */
+  --radius-btn: 999px;
+  --radius-chip: 999px;
+  --radius-input: 12px;
+  --radius-card: 16px;
+  --radius-frame: 16px;
+  --radius-panel: 28px;
+
+  /* Bayangan */
+  --bayang-1: 0 1px 2px rgba(15, 27, 45, 0.06), 0 4px 12px rgba(15, 27, 45, 0.06);
+  --bayang-2: 0 24px 64px -24px rgba(11, 23, 54, 0.45);
+
+  /* Gerak */
+  --dur-hover: 150ms;
+  --dur-toggle: 250ms;
+  --dur-slide: 400ms;
+  --dur-hero: 600ms;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-tekan: 100ms;
+  --dur-muncul: 320ms;
+  --jarak-muncul: 12px;
+
+  /* Ukuran & Ritme Layar (Putaran 9) */
+  --tinggi-nav: 64px;
+  --ruang-bagian: clamp(40px, 7svh, 112px);          /* jarak atas dan bawah bagian */
+  --ruang-judul-isi: clamp(20px, 3.5svh, 48px);       /* judul ke isi */
+  --ruang-kartu: 20px;
+  --judul-h1: clamp(34px, min(4.6vw, 7.2svh), 64px);
+  --judul-h2: clamp(26px, min(3vw, 5svh), 44px);
+  --teks-lead: clamp(16px, min(1.25vw, 2.4svh), 19px);
+  --tinggi-bingkai: min(58svh, 560px);                /* bingkai demo di hero dan etalase */
+}
+
+@media (--hp) {
+  :root {
+    --tinggi-nav: 56px;
+    --ruang-bagian: 56px;
+    --ruang-judul-isi: 20px;
+    --ruang-kartu: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-hover: 0ms;
+    --dur-toggle: 0ms;
+    --dur-slide: 0ms;
+    --dur-hero: 0ms;
+  }
+}

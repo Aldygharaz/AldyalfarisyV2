@@ -1,0 +1,132 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-hover) var(--ease-out),
+              border-color var(--dur-hover) var(--ease-out),
+              color var(--dur-hover) var(--ease-out),
+              transform var(--dur-hover) var(--ease-out),
+              box-shadow var(--dur-hover) var(--ease-out);
+  min-height: 44px;
+}
+
+.button > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--biru);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Ukuran */
+.normal {
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 10px 20px;
+}
+
+.kecil {
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 11px 16px;
+  min-height: 44px;
+}
+
+.besar {
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 14px 28px;
+}
+
+.utama {
+  background-color: var(--biru);
+  color: #FFFFFF;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+  transition-duration: var(--dur-tekan);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .utama:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+.utama:hover:not(:disabled) {
+  background-color: #1a44c2;
+}
+
+.kedua {
+  background-color: var(--biru-muda);
+  color: var(--biru);
+}
+
+.kedua:hover:not(:disabled) {
+  background-color: #cddcf7;
+}
+
+.garis {
+  background-color: transparent;
+  border-color: var(--garis);
+  color: var(--tinta);
+}
+
+.garis:hover:not(:disabled) {
+  background-color: rgba(15, 27, 45, 0.04);
+  border-color: var(--abu);
+}
+
+.garisDark {
+  background-color: transparent;
+  border-color: var(--malam-garis);
+  color: #FFFFFF;
+}
+
+.garisDark:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: #FFFFFF;
+}
+
+.wa {
+  background-color: var(--wa);
+  color: #FFFFFF;
+}
+
+.wa:hover:not(:disabled) {
+  background-color: #1a44c2;
+}
+
+.teks {
+  background-color: transparent;
+  color: var(--biru);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.teks:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.full {
+  width: 100%;
+}

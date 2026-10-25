@@ -14,7 +14,7 @@
   --malam-garis: #24365F;
   --hijau: #22C55E;
   --kuning: #F59E0B;
-  --wa: #15803D;
+  --wa: var(--biru); /* putaran 19: tombol WhatsApp memakai biru merek, sama di semua halaman */
 
   /* Huruf */
   --font-display: 'Jost Variable', 'Jost', sans-serif;

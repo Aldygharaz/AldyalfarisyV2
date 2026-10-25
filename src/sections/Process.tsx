@@ -15,35 +15,37 @@ export default function Process() {
           <SectionHeader title={t.title} lead={t.subtitle} />
         </div>
 
-        {/* 4 Langkah dalam satu baris (Desktop) tanpa lencana */}
-        <div className={styles.stepsRow}>
+        {/* Putaran 19: empat langkah sebagai satu alur bersambung (garis dan nomor), bukan empat kartu terpisah.
+            Tiap langkah punya keterangan singkat soal biaya atau waktu. */}
+        <ol className={styles.alur}>
           {t.steps.map((step, idx) => (
-            <div
+            <li
               key={step.num}
-              className={styles.stepItem}
+              className={styles.langkah}
               data-muncul=""
               style={{ '--urut': idx } as React.CSSProperties}
             >
-              <div className={styles.stepTopRow}>
-                <span className={styles.stepNum}>{step.num}</span>
+              <span className={styles.nomor} aria-hidden="true">{idx + 1}</span>
+              <div className={styles.isi}>
+                <h3 className={styles.stepTitle}>{step.title}</h3>
+                <p className={styles.stepDesc}>{step.desc}</p>
+                <span className={styles.catatan}>{step.note}</span>
               </div>
-              <h3 className={styles.stepTitle}>{step.title}</h3>
-              <p className={styles.stepDesc}>{step.desc}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        {/* Yang Anda terima (5 butir dua kolom) */}
+        {/* Yang Anda terima: satu baris rapi, membungkus sendiri */}
         <div className={styles.deliverablesBox}>
           <h3 className={styles.deliverablesTitle}>{t.deliverablesTitle}</h3>
-          <div className={styles.deliverablesGrid}>
+          <ul className={styles.deliverablesGrid}>
             {t.deliverables.map((item, idx) => (
-              <div key={idx} className={styles.deliverableItem}>
-                <Check className={styles.checkIcon} size={16} />
+              <li key={idx} className={styles.deliverableItem}>
+                <Check className={styles.checkIcon} size={16} aria-hidden="true" />
                 <span>{item}</span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </Container>
     </Section>

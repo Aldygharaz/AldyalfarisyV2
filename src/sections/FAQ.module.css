@@ -172,8 +172,13 @@
   min-height: 0;
 }
 
+/* putaran 19: jarak bawah ada di dalam paragraf, jadi saat tertutup tingginya benar-benar 0 */
+.faqAnswer > p {
+  padding-bottom: 16px;
+}
+
 .faqAnswer {
-  padding: 0 18px 16px;
+  padding: 0 18px;
   color: var(--abu, #475569);
   font-size: 15px;
   line-height: 1.6;

@@ -127,6 +127,23 @@
   }
 }
 
+/* putaran 19: kapan paket ini cocok, supaya pengunjung bisa memilih sendiri */
+.pkgFit {
+  margin: -6px 0 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--kertas);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--tinta);
+}
+
+@media (--hp) {
+  .pkgFit {
+    font-size: 14px;
+  }
+}
+
 .featuresList {
   list-style: none;
   padding: 0;
@@ -189,7 +206,19 @@
 }
 
 .btnWaPaket:hover {
-  background: #1D4ED8;
+  background: #1a44c2;
+}
+
+/* putaran 19: hanya kartu tengah yang tombolnya biru penuh, dua lainnya bergaris */
+.btnWaPaketGaris {
+  background: #ffffff;
+  color: var(--biru);
+  box-shadow: inset 0 0 0 1.5px var(--biru);
+}
+
+.btnWaPaketGaris:hover {
+  background: var(--biru-muda);
+  color: var(--biru);
 }
 
 /* Satu Baris Bawah: Cara Bayar & Klien Pertama */
@@ -219,8 +248,12 @@
 
 .bottomBannerItem {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
+}
+
+.bottomBannerItem > svg {
+  margin-top: 2px;
 }
 
 .linkDetail {
@@ -301,4 +334,19 @@
     gap: 3px;
     margin-bottom: 8px;
   }
+}
+
+/* Putaran 19: di laptop pendek dan HP, jarak dalam kartu paket dirapatkan supaya bagian tetap muat */
+@media (--desktop-pendek) {
+  .pkgDesc { margin-bottom: 12px; }
+  .pkgFit { margin: -4px 0 12px; padding: 6px 10px; }
+  .featuresList { gap: 6px; margin-bottom: 12px; }
+  .actionBtnWrap { padding-top: 6px; }
+}
+
+@media (--hp) {
+  .pkgDesc { margin-bottom: 10px; }
+  .pkgFit { margin: -2px 0 10px; padding: 6px 10px; }
+  .featuresList { gap: 6px; margin-bottom: 12px; }
+  .actionBtnWrap { padding-top: 4px; }
 }

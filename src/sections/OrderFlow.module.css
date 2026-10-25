@@ -256,8 +256,14 @@
 }
 
 .aldyAvatar {
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: 50% 20%;
+  /* putaran 19: foto berlatar transparan diberi lingkaran terang supaya tidak tampak melayang di latar gelap */
+  background: var(--biru-muda);
+  flex-shrink: 0;
 }
 
 .aldyText {

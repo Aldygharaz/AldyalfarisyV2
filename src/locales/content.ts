@@ -75,14 +75,9 @@ export const content = {
     },
     "masalah": {
       "title": "Kejadian yang sering bikin repot",
-      "lead": "Pilih jenis usaha Anda, lalu lihat apa yang biasanya terjadi dari pagi sampai tutup.",
+      "lead": "Pilih jenis usaha Anda, lalu lihat kejadian yang sering bikin repot dan apa yang berubah kalau sistemnya pas.",
       "withSystem": "Kalau pakai sistem yang pas",
       "seeExample": "Lihat contohnya",
-      "times": [
-        "08.00",
-        "13.00",
-        "21.00"
-      ],
       "moments": {
         "toko": [
           {
@@ -340,22 +335,26 @@ export const content = {
         {
           "num": "01",
           "title": "Ngobrol dulu",
-          "desc": "Ceritakan cara kerja usaha Anda dan bagian yang paling bikin capek. Nggak perlu siapkan apa-apa."
+          "desc": "Ceritakan cara kerja usaha Anda dan bagian yang paling bikin capek. Nggak perlu siapkan apa-apa.",
+          "note": "Gratis"
         },
         {
           "num": "02",
           "title": "Lihat rancangannya",
-          "desc": "Saya tunjukkan dulu tampilan dan alurnya. Kalau cocok, harganya saya tulis dan Anda setujui. Setelah itu baru DP."
+          "desc": "Saya tunjukkan dulu tampilan dan alurnya. Kalau cocok, harganya saya tulis dan Anda setujui. Setelah itu baru DP.",
+          "note": "Harga tertulis sebelum DP"
         },
         {
           "num": "03",
           "title": "Sistem dibangun",
-          "desc": "Versi pertama biasanya bisa dicoba dalam 1 sampai 2 minggu. Anda coba, saya perbaiki."
+          "desc": "Versi pertama biasanya bisa dicoba dalam 1 sampai 2 minggu. Anda coba, saya perbaiki.",
+          "note": "Versi pertama 1 sampai 2 minggu"
         },
         {
           "num": "04",
           "title": "Dipasang dan diajarkan",
-          "desc": "Saya pasang dan ajari tim Anda sampai bisa. Sebulan pertama saya dampingi tanpa biaya tambahan."
+          "desc": "Saya pasang dan ajari tim Anda sampai bisa. Sebulan pertama saya dampingi tanpa biaya tambahan.",
+          "note": "Didampingi 30 hari"
         }
       ],
       "deliverablesTitle": "Yang Anda terima",
@@ -434,6 +433,11 @@ export const content = {
               "q": "Berapa lama jadinya?",
               "a": "Versi awal yang bisa dicoba biasanya selesai 1 sampai 2 minggu. Sistem yang lebih besar dikerjakan bertahap, jadi hasilnya sudah bisa dilihat di tengah jalan.",
               "id": "lama"
+            },
+            {
+              "q": "Usaha saya di luar Bandung, bisa?",
+              "a": "Bisa. Semua tahap bisa lewat video call: ngobrol awal, melihat rancangan, sampai pelatihan tim. Sistemnya dipasang dari jarak jauh, jadi lokasi usaha bukan halangan.",
+              "id": "luar-bandung"
             },
             {
               "q": "Kalau sistemnya bermasalah dan saya nggak bisa apa-apa?",
@@ -578,7 +582,7 @@ export const content = {
           "situations": [
             "Angka kasir, gudang, dan pembukuan jarang cocok.",
             "Tutup buku makan waktu berhari-hari.",
-            "Untung bersih baru ketahuan tanggal 10."
+            "Penawaran ke pelanggan besar nggak jelas sudah sampai mana."
           ]
         },
         {
@@ -633,7 +637,8 @@ export const content = {
         {
           "id": "website",
           "name": "Website Usaha",
-          "desc": "Profil usaha atau landing page satu halaman, supaya pembeli percaya dan gampang menghubungi Anda.",
+          "desc": "Profil usaha atau landing page satu halaman.",
+          "fit": "Cocok kalau pembeli sering tanya alamat, menu, atau jam buka lewat chat.",
           "features": [
             "Rapi di layar HP, ada tombol WhatsApp dan lokasi usaha",
             "Satu putaran revisi besar sebelum diserahkan",
@@ -644,7 +649,8 @@ export const content = {
         {
           "id": "aplikasi",
           "name": "Aplikasi Usaha",
-          "desc": "Satu sistem untuk operasional harian, misalnya kasir, pembukuan, booking, atau jadwal karyawan.",
+          "desc": "Satu sistem untuk pekerjaan harian: kasir, pembukuan, booking, atau jadwal karyawan.",
+          "fit": "Cocok kalau ada satu urusan yang paling makan waktu, misalnya ngitung kas tiap malam.",
           "features": [
             "Satu sistem inti sesuai cara kerja Anda",
             "Lihat rancangannya dulu sebelum dibangun",
@@ -656,7 +662,8 @@ export const content = {
         {
           "id": "lengkap",
           "name": "Sistem Lengkap",
-          "desc": "Beberapa sistem yang saling nyambung, untuk usaha dengan cabang atau tim yang lebih besar.",
+          "desc": "Beberapa sistem yang saling nyambung.",
+          "fit": "Cocok kalau usaha punya cabang, atau catatan kasir, gudang, dan keuangan masih terpisah-pisah.",
           "features": [
             "Beberapa bagian yang saling terhubung",
             "Bisa untuk lebih dari satu cabang",
@@ -873,14 +880,9 @@ export const content = {
     },
     "masalah": {
       "title": "Things that often cause hassle",
-      "lead": "Pick your type of business. This is a common picture, not a client story.",
+      "lead": "Pick your type of business to see the hassles that come up often, and what changes with the right system.",
       "withSystem": "With the right system",
       "seeExample": "See the example",
-      "times": [
-        "8:00 AM",
-        "1:00 PM",
-        "9:00 PM"
-      ],
       "moments": {
         "toko": [
           {
@@ -1138,22 +1140,26 @@ export const content = {
         {
           "num": "01",
           "title": "Talk first",
-          "desc": "Tell me how your business runs and which part wears you out most. No need to prepare anything."
+          "desc": "Tell me how your business runs and which part wears you out most. No need to prepare anything.",
+          "note": "Free"
         },
         {
           "num": "02",
           "title": "See the design",
-          "desc": "I show you the screens and the flow first. If it fits, I put the price in writing and you approve it. Only then comes the deposit."
+          "desc": "I show you the screens and the flow first. If it fits, I put the price in writing and you approve it. Only then comes the deposit.",
+          "note": "Written price before any deposit"
         },
         {
           "num": "03",
           "title": "The system gets built",
-          "desc": "A first version you can try is usually ready in 1 to 2 weeks. You try it, I fix it."
+          "desc": "A first version you can try is usually ready in 1 to 2 weeks. You try it, I fix it.",
+          "note": "First version in 1 to 2 weeks"
         },
         {
           "num": "04",
           "title": "Installed and taught",
-          "desc": "I install it and train your team until they are comfortable. For the first month I support you at no extra cost."
+          "desc": "I install it and train your team until they are comfortable. For the first month I support you at no extra cost.",
+          "note": "30 days of support"
         }
       ],
       "deliverablesTitle": "What you get",
@@ -1232,6 +1238,11 @@ export const content = {
               "q": "How long will it take?",
               "a": "A first version you can try is usually done in 1 to 2 weeks. For larger systems, the work is split into stages so you can see results along the way.",
               "id": "lama"
+            },
+            {
+              "q": "My business isn't in Bandung. Can you still help?",
+              "a": "Yes. Every step can happen over video call: the first chat, the design review, and training your team. The system is set up remotely, so your location is not a barrier.",
+              "id": "luar-bandung"
             },
             {
               "q": "What if the system has a problem and I can't do anything?",
@@ -1376,7 +1387,7 @@ export const content = {
           "situations": [
             "Register, warehouse, and books rarely show the same numbers.",
             "Closing the books takes days.",
-            "You only know your real profit around the 10th of next month."
+            "You lose track of where your quotes to big customers stand."
           ]
         },
         {
@@ -1431,7 +1442,8 @@ export const content = {
         {
           "id": "website",
           "name": "Business Website",
-          "desc": "A one-page business profile or landing page, so buyers trust you and can reach you easily.",
+          "desc": "A one-page business profile or landing page.",
+          "fit": "Good if customers keep asking for your address, menu, or opening hours in chat.",
           "features": [
             "Looks clean on phones, with a WhatsApp button and business location",
             "One round of major revisions before handover",
@@ -1442,7 +1454,8 @@ export const content = {
         {
           "id": "aplikasi",
           "name": "Business App",
-          "desc": "One system for daily operations, such as point of sale, bookkeeping, bookings, or staff schedules.",
+          "desc": "One system for daily work: point of sale, bookkeeping, bookings, or staff schedules.",
+          "fit": "Good if one task eats most of your time, like counting the cash every night.",
           "features": [
             "One core system built around how you work",
             "See the design before anything is built",
@@ -1454,7 +1467,8 @@ export const content = {
         {
           "id": "lengkap",
           "name": "Complete System",
-          "desc": "Several connected systems, for businesses with branches or bigger teams.",
+          "desc": "Several connected systems.",
+          "fit": "Good if you have branches, or your sales, stock, and finance records still live in separate places.",
           "features": [
             "Several connected parts",
             "Works across more than one branch",

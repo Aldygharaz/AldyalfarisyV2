@@ -45,18 +45,21 @@
   }
 }
 
-/* Kolom Kiri: Foto Aldy */
+/* Kolom Kiri: Foto Aldy.
+   Putaran 19: foto yang sama, dipotong setengah badan (portrait-about.webp, latar transparan),
+   supaya wajah terlihat jelas. Dulu foto seluruh badan kecil di tengah kotak putih yang luas. */
 .photoPanel {
   width: 100%;
-  max-width: 240px;
-  max-height: 360px;
-  aspect-ratio: 681 / 1024;
+  max-width: 340px;
+  aspect-ratio: 480 / 560;
+  max-height: min(440px, 60svh);
   margin: 0 auto;
-  border-radius: 20px;
-  background: linear-gradient(180deg, var(--biru-muda, #EBF3FF) 0%, #D8E6FC 100%);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #E8EEFB 0%, var(--biru-muda, #DCE6FA) 100%);
   overflow: hidden;
-  box-shadow: 0 16px 40px -16px rgba(15, 27, 45, 0.12);
-  border: 1px solid var(--garis, #E2E8F0);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 
 .photoImg {
@@ -119,35 +122,30 @@
   color: var(--abu, #64748B);
 }
 
-/* Garis Waktu 4 Tahun Horizontal */
+/* Garis waktu. Putaran 19: daftar tegak tahun dan keterangan, satu baris per tahun.
+   Dulu 4 kolom sempit dengan teks terpotong jadi 5 baris di kolom 2023. */
 .timelineRow {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 12px;
-  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
   border-top: 1px solid var(--garis, #E2E8F0);
 }
 
-@media (min-width: 768px) {
-  .timelineRow {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-}
-
 .timelineItem {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--garis, #E2E8F0);
 }
 
 .timelineYear {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--biru, #2563EB);
-  line-height: 1;
+  line-height: 1.3;
 }
 
 .timelineDesc {
@@ -158,7 +156,8 @@
 
 @media (--hp) {
   .photoPanel {
-    max-width: 220px;
+    max-width: 260px;
+    aspect-ratio: 480 / 520;
   }
   .timelineDesc {
     font-size: 14px;

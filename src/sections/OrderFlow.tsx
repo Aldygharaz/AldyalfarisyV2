@@ -123,10 +123,6 @@ export default function OrderFlow() {
             <div className={styles.trustPillsRow}>
               <span className={styles.trustPill}>
                 <ShieldCheck size={13} style={{ color: '#38BDF8' }} />
-                {isEn ? 'Free to chat' : 'Gratis ngobrol'}
-              </span>
-              <span className={styles.trustPill}>
-                <ShieldCheck size={13} style={{ color: '#38BDF8' }} />
                 {isEn ? 'No hidden costs' : 'Tanpa biaya tersembunyi'}
               </span>
               <span className={styles.trustPill}>
@@ -136,8 +132,8 @@ export default function OrderFlow() {
             </div>
             <p className={styles.reassuranceNote}>
               {isEn
-                ? 'Chatting first is free. If I cannot help, I will tell you frankly.'
-                : 'Ngobrol dulu gratis. Kalau saya nggak bisa bantu, saya bilang terus terang.'}
+                ? 'Chatting first is free, wherever you are. Businesses outside Bandung work with me over video call. If I cannot help, I will tell you frankly.'
+                : 'Ngobrol dulu gratis, dari mana saja. Usaha di luar Bandung bisa lewat video call. Kalau saya nggak bisa bantu, saya bilang terus terang.'}
             </p>
           </div>
 

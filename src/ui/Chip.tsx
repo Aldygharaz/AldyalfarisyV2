@@ -12,6 +12,7 @@ export interface ChipProps {
   disabled?: boolean;
   role?: string;
   'aria-selected'?: boolean;
+  'aria-controls'?: string;
 }
 
 export function Chip({
@@ -25,6 +26,7 @@ export function Chip({
   disabled = false,
   role,
   'aria-selected': ariaSelected,
+  'aria-controls': ariaControls,
 }: ChipProps) {
   const isPressed = selected !== undefined ? selected : pressed;
   const toneClass = tone === 'dark' ? styles.dark : '';
@@ -36,6 +38,7 @@ export function Chip({
       role={role}
       aria-pressed={role === 'tab' ? undefined : isPressed}
       aria-selected={role === 'tab' ? (ariaSelected !== undefined ? ariaSelected : isPressed) : ariaSelected}
+      aria-controls={ariaControls}
       disabled={disabled}
       onClick={onClick}
       className={`${styles.chip} ${isPressed ? styles.pressed : ''} ${toneClass} ${className}`.trim()}

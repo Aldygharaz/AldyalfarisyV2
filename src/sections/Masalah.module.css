@@ -32,14 +32,15 @@
 }
 
 .headerWrap {
-  margin-bottom: clamp(16px, 2.5vh, 28px);
+  margin-bottom: clamp(16px, 2.5vh, 24px);
 }
 
+/* Pilihan jenis usaha: satu baris di laptop, geser di HP */
 .chipRow {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   min-width: 0;
   max-width: 100%;
 }
@@ -48,278 +49,168 @@
   .chipRow {
     flex-wrap: nowrap;
     overflow-x: auto;
-    scrollbar-width: thin;
-    padding-bottom: 6px;
+    scrollbar-width: none;
+    padding-bottom: 4px;
     -webkit-overflow-scrolling: touch;
     mask-image: linear-gradient(to right, #000 85%, transparent);
     -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
   }
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
-  min-width: 0;
-  max-width: 100%;
+/* Putaran 19: papan kejadian. Kiri yang sering terjadi, kanan yang berubah kalau sistemnya pas.
+   Garis putus-putus antarbaris meniru buku catatan atau nota, sesuai cerita "masih nyatet di buku". */
+.papan {
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-card);
+  background: var(--putih);
+  overflow: hidden;
+}
+
+.papanKepala {
+  display: none;
 }
 
 @media (--desktop) {
-  .grid {
-    grid-template-columns: 5fr 7fr;
-    gap: clamp(28px, 4vw, 56px);
+  .papanKepala {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    padding: 12px 24px;
+    background: var(--kertas);
+    border-bottom: 1px solid var(--garis);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--abu);
+  }
+  .papanKepala span:last-child {
+    color: var(--biru);
   }
 }
 
-/* Kolom Kiri: Segmen & Jam */
-.leftCol {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.timeCard {
-  background: var(--kertas, #F8FAFC);
-  border: 1px solid var(--garis, #E2E8F0);
-  border-radius: var(--radius-lg, 16px);
-  padding: 24px;
-  box-sizing: border-box;
-}
-
-.panelHeader {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.segmentIconWrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--biru-muda, #EBF3FF);
-  color: var(--biru, #2563EB);
-}
-
-.segmentLabel {
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--tinta, #0F172A);
-}
-
-/* Timeline 3 tombol jam tanpa titik bertumpuk */
-.timeline {
-  display: flex;
-  gap: 8px;
-  position: relative;
-}
-
-.timelinePoint {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: #ffffff;
-  border: 1px solid var(--garis, #E2E8F0);
-  border-radius: 10px;
-  padding: 10px 8px;
-  cursor: pointer;
-  text-align: center;
-  transition: all 0.2s ease;
-  font-family: var(--font-body);
-  line-height: 1.4;
-  white-space: nowrap;
-  min-height: 44px;
-  box-sizing: border-box;
-}
-
-.timelinePoint:hover {
-  border-color: var(--biru, #2563EB);
-}
-
-.timelinePointActive {
-  background: var(--biru-muda, #EBF3FF);
-  border-color: var(--biru, #2563EB);
-}
-
-.timelineDot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--abu, #94A3B8);
-  transition: background 0.2s ease;
-  flex-shrink: 0;
-}
-
-.timelinePointActive .timelineDot {
-  background: var(--biru, #2563EB);
-}
-
-.timelineTime {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--tinta, #0F172A);
-  white-space: nowrap;
-}
-
-.timelinePointActive .timelineTime {
-  color: var(--biru, #2563EB);
-}
-
-/* Kolom Kanan: 1 Kartu Momen Aktif */
-.rightCol {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.momentCard {
-  background: #ffffff;
-  border: 1px solid var(--garis, #E2E8F0);
-  border-radius: var(--radius-lg, 16px);
-  padding: clamp(22px, 3.5vw, 32px);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  position: relative;
-}
-
-.situationLead {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--abu, #64748B);
+.daftar {
+  list-style: none;
   margin: 0;
-}
-
-.cardSituation {
-  font-family: var(--font-display);
-  font-size: clamp(17px, 2.2vw, 21px);
-  font-weight: 600;
-  color: var(--tinta, #0F172A);
-  line-height: 1.4;
-  margin: 0;
-}
-
-.solutionBox {
-  background: var(--kertas, #F8FAFC);
-  border-left: 3px solid var(--biru, #2563EB);
-  border-radius: 0 12px 12px 0;
-  padding: 14px 18px;
-}
-
-.solutionLead {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--biru, #2563EB);
-  margin: 0 0 6px;
-  letter-spacing: normal;
-}
-
-.solutionText {
-  font-size: 15.5px;
-  color: var(--tinta, #0F172A);
-  line-height: 1.55;
-  margin: 0;
-}
-
-.cardFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 6px;
-  padding-top: 14px;
-  border-top: 1px solid var(--garis, #E2E8F0);
-}
-
-.linkExample {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--biru, #2563EB);
-  background: none;
-  border: none;
   padding: 0;
-  cursor: pointer;
-  min-height: 44px;
 }
 
-.linkExample:hover {
-  text-decoration: underline;
+.baris {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 16px 18px;
 }
 
-.btnNextMoment {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.baris + .baris {
+  border-top: 1px dashed var(--garis);
+}
+
+@media (--desktop) {
+  .baris {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    padding: clamp(14px, 2.2vh, 20px) 24px;
+    align-items: start;
+  }
+}
+
+.kejadian {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--tinta);
+}
+
+@media (--hp) {
+  .kejadian {
+    font-size: 16px;
+  }
+}
+
+.solusi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.labelHp {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--biru);
+}
+
+@media (--desktop) {
+  .labelHp {
+    display: none;
+  }
+}
+
+.solusiTeks {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--tinta);
+}
+
+.linkContoh {
+  display: inline-block;
+  white-space: nowrap;
   font-size: 14px;
   font-weight: 600;
-  color: var(--tinta, #0F172A);
-  background: var(--kertas, #F8FAFC);
-  border: 1px solid var(--garis, #E2E8F0);
-  border-radius: 999px;
-  padding: 10px 18px;
-  cursor: pointer;
-  min-height: 44px;
-  transition: all 0.2s ease;
-  box-sizing: border-box;
+  color: var(--biru);
+  text-decoration: none;
 }
 
-.btnNextMoment:hover {
-  background: #ffffff;
-  border-color: var(--biru, #2563EB);
-  color: var(--biru, #2563EB);
+.linkContoh svg {
+  display: inline;
+  vertical-align: -2px;
+  margin-left: 3px;
 }
 
-.bottomLinkRow {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  margin-top: 4px;
-}
-
-.linkHitung {
-  font-size: 14px;
-  color: var(--abu, #64748B);
+.linkContoh:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
 }
 
-.linkHitung:hover {
-  color: var(--biru, #2563EB);
+.linkContoh:focus-visible {
+  outline: 2px solid var(--biru);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .disclaimerNote {
+  margin: 10px 0 0;
   font-size: 15px;
-  color: var(--abu, #64748B);
-  margin: 4px 0 0;
+  color: var(--abu);
   text-align: right;
-  line-height: 1.4;
 }
 
 @media (--hp) {
   .disclaimerNote {
+    text-align: left;
     font-size: 14px;
+  }
+}
+
+/* di HP target sentuh tautan dalam kalimat minimal 20px tinggi */
+@media (--hp) {
+  .linkContoh {
+    padding: 3px 0;
+  }
+}
+
+/* laptop pendek (tinggi layar 760px ke bawah): baris papan sedikit lebih rapat */
+@media (--desktop-pendek) {
+  .papanKepala {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .baris {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .chipRow {
+    margin-bottom: 12px;
   }
 }

@@ -1,0 +1,352 @@
+.sectionWrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 72px;
+  padding-bottom: 48px;
+  background: var(--putih, #ffffff);
+}
+
+@media (max-width: 767px) {
+  .sectionWrapper {
+    padding-top: 48px;
+    padding-bottom: 36px;
+  }
+}
+
+@media (--desktop) {
+  .sectionWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 900px) {
+  .sectionWrapper {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+}
+
+.headerWrap {
+  margin-bottom: clamp(16px, 2.5vh, 28px);
+}
+
+.pkgGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (--desktop) {
+  .pkgGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(14px, 2vw, 20px);
+  }
+}
+
+.pkgCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 2vw, 22px);
+  border-radius: 14px;
+  border: 1px solid var(--garis, #E2E8F0);
+  background: #ffffff;
+  transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.pkgCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 16px 36px -12px rgba(11, 23, 54, 0.18);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pkgCard:hover {
+    transform: translateY(-2px);
+  }
+  .pkgCard:hover::after {
+    opacity: 1;
+  }
+}
+
+.cardMain {
+  display: flex;
+  flex-direction: column;
+}
+
+.pkgCardMiddle {
+  border-color: var(--biru, #2563EB);
+  box-shadow: 0 12px 30px -8px rgba(37, 99, 235, 0.15);
+}
+
+.pkgTag {
+  position: absolute;
+  top: -11px;
+  left: 20px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--biru, #2563EB);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pkgName {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tinta, #0F172A);
+  margin: 0 0 8px;
+}
+
+.pkgDesc {
+  font-size: 15px;
+  color: var(--abu, #64748B);
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+@media (--hp) {
+  .pkgDesc {
+    font-size: 14px;
+  }
+}
+
+/* putaran 19: kapan paket ini cocok, supaya pengunjung bisa memilih sendiri */
+.pkgFit {
+  margin: -6px 0 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--kertas);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--tinta);
+}
+
+@media (--hp) {
+  .pkgFit {
+    font-size: 14px;
+  }
+}
+
+.featuresList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--tinta, #0F172A);
+  line-height: 1.45;
+}
+
+@media (--hp) {
+  .featureItem {
+    font-size: 14px;
+  }
+}
+
+.checkIcon {
+  color: var(--biru, #2563EB);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.actionBtnWrap {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.btnWaPaket {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--biru, #2563EB);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+@media (--hp) {
+  .btnWaPaket {
+    font-size: 14px;
+  }
+}
+
+.btnWaPaket:hover {
+  background: #1a44c2;
+}
+
+/* putaran 19: hanya kartu tengah yang tombolnya biru penuh, dua lainnya bergaris */
+.btnWaPaketGaris {
+  background: #ffffff;
+  color: var(--biru);
+  box-shadow: inset 0 0 0 1.5px var(--biru);
+}
+
+.btnWaPaketGaris:hover {
+  background: var(--biru-muda);
+  color: var(--biru);
+}
+
+/* Satu Baris Bawah: Cara Bayar & Klien Pertama */
+.bottomBannerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 14px 20px;
+  background: var(--kertas, #F8FAFC);
+  border: 1px solid var(--garis, #E2E8F0);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--tinta, #0F172A);
+  line-height: 1.5;
+}
+
+@media (--hp) {
+  .bottomBannerRow {
+    font-size: 13px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+}
+
+.bottomBannerItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.bottomBannerItem > svg {
+  margin-top: 2px;
+}
+
+.linkDetail {
+  color: var(--biru, #2563EB);
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 600;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+@media (--hp) {
+  .linkDetail {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 6px;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 600px) {
+  .sectionWrapper {
+    padding-top: 48px;
+    padding-bottom: 12px;
+  }
+  .headerWrap {
+    margin-bottom: 6px;
+  }
+  .pkgGrid {
+    gap: 6px;
+  }
+  .pkgCard {
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .pkgName {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .pkgDesc {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .featuresList {
+    gap: 2px;
+    margin-bottom: 6px;
+  }
+  .featureItem {
+    font-size: 14px;
+  }
+  .btnWaPaket {
+    padding: 8px 12px;
+    min-height: 44px;
+  }
+  .bottomBannerRow {
+    margin-top: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 900px) {
+  .sectionWrapper {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .headerWrap {
+    margin-bottom: 8px;
+  }
+  .pkgCard {
+    padding: 10px 14px;
+  }
+  .featuresList {
+    gap: 3px;
+    margin-bottom: 8px;
+  }
+}
+
+/* Putaran 19: di laptop pendek dan HP, jarak dalam kartu paket dirapatkan supaya bagian tetap muat */
+@media (--desktop-pendek) {
+  .pkgDesc { margin-bottom: 12px; }
+  .pkgFit { margin: -4px 0 12px; padding: 6px 10px; }
+  .featuresList { gap: 6px; margin-bottom: 12px; }
+  .actionBtnWrap { padding-top: 6px; }
+}
+
+@media (--hp) {
+  .pkgDesc { margin-bottom: 10px; }
+  .pkgFit { margin: -2px 0 10px; padding: 6px 10px; }
+  .featuresList { gap: 6px; margin-bottom: 12px; }
+  .actionBtnWrap { padding-top: 4px; }
+}

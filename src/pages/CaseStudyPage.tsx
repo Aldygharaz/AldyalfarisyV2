@@ -124,37 +124,36 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                   maxWidth: '720px',
                 }}
               >
-                {caseData.made[locale].split('.')[0] + '.'}
+                {caseData.metaDesc[locale]}
               </p>
 
-              {/* B7 & B8: Aksi Utama */}
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-                <div>
-                  <Button
-                    variant="utama"
-                    size="normal"
-                    href={caseData.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    icon={<ArrowUpRight size={16} />}
-                    iconPosition="right"
-                  >
-                    {isEn ? 'Open demo' : 'Buka demonya'}
-                  </Button>
-                  <small style={{ fontSize: '13px', color: 'var(--abu)', display: 'block', marginTop: '6px' }}>
-                    {isEn ? 'Opens in a new tab. Sample data, safe to try.' : 'Terbuka di tab baru. Data contoh, aman dicoba.'}
-                  </small>
-                </div>
-
+              {/* Putaran 19: dua tombol berdampingan rapat, keterangan di bawah keduanya.
+                  Coba demo jadi tombol utama, WhatsApp tombol bergaris. */}
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                <Button
+                  variant="utama"
+                  size="normal"
+                  href={caseData.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  icon={<ArrowUpRight size={16} />}
+                  iconPosition="right"
+                >
+                  {isEn ? 'Open demo' : 'Buka demonya'}
+                </Button>
                 <TombolWA
                   sumber={caseData.slug}
                   demo={caseData.title[locale]}
+                  variant="garis"
                   icon={<MessageCircle size={16} />}
                   iconPosition="left"
                 >
                   {isEn ? 'Ask about this system' : 'Tanya soal sistem seperti ini'}
                 </TombolWA>
               </div>
+              <small style={{ fontSize: '13px', color: 'var(--abu)', display: 'block', marginTop: '8px' }}>
+                {isEn ? 'The demo opens in a new tab. Sample data, safe to try.' : 'Demo terbuka di tab baru. Isinya data contoh, aman dicoba.'}
+              </small>
             </div>
           </Container>
         </Section>

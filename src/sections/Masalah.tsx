@@ -1,27 +1,11 @@
-import { useState, useSyncExternalStore } from 'react';
-import {
-  Store,
-  Utensils,
-  Sparkles,
-  Truck,
-  GraduationCap,
-  ShoppingBag,
-  ArrowRight,
-} from 'lucide-react';
+import { useSyncExternalStore } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Section, Container, SectionHeader, Chip } from '../ui';
 import { useLocale } from '../context/LocaleContext';
 import { content } from '../locales/content';
 import { useSegment, type SegmentId } from '../context/SegmentContext';
+import { getDemoById } from '../lib/demos';
 import styles from './Masalah.module.css';
-
-const SEGMENT_ICONS: Record<SegmentId, React.ComponentType<{ size?: number }>> = {
-  toko: Store,
-  fnb: Utensils,
-  klinik: Sparkles,
-  distributor: Truck,
-  sekolah: GraduationCap,
-  online: ShoppingBag,
-};
 
 export default function Masalah() {
   const { locale } = useLocale();
@@ -43,17 +27,18 @@ export default function Masalah() {
     () => 'toko' as SegmentId
   );
 
-  const [activeMoment, setActiveMoment] = useState(0);
-
   const t = content[locale].masalah;
   const segContent = content[locale].segments;
 
   const currentSegment: SegmentId = segment || storedSegment;
-  const SegmentIcon = SEGMENT_ICONS[currentSegment] || Store;
-
   const activeSegmentData = segContent.items.find((item) => item.id === currentSegment) || segContent.items[0];
   const momentsData = t.moments[currentSegment] || t.moments.toko;
-  const times = t.times || ['08.00', '13.00', '21.00'];
+
+  // putaran 19: tautan menyebut nama contohnya, bukan "Lihat contohnya" tiga kali
+  const namaContoh = (target: string) => {
+    if (target === 'contoh-website') return isEn ? 'Business website' : 'Website usaha';
+    return getDemoById(target)?.name[locale] || '';
+  };
 
   const handleSeeExample = (target: string) => {
     if (target === 'contoh-website') {
@@ -69,134 +54,81 @@ export default function Masalah() {
       try {
         window.history.pushState(null, '', '#work');
       } catch {
-        window.location.hash = '#work';
+        /* riwayat browser tidak bisa diubah: guliran tetap jalan */
       }
     }
   };
-
-  const handleNextMoment = () => {
-    setActiveMoment((prev) => (prev + 1) % times.length);
-  };
-
-  const activeSituation = activeSegmentData.situations[activeMoment] || '';
-  const currentMomentData = momentsData[activeMoment] || momentsData[0];
 
   return (
     <Section id="masalah" tone="putih" className={styles.sectionWrapper} data-snap="true">
       <Container>
         <div className={styles.headerWrap}>
-          <SectionHeader
-            title={isEn ? 'Common headaches in daily business' : 'Kejadian yang sering bikin repot'}
-            lead={
-              isEn
-                ? 'Pick your business type, then see what usually happens from opening to closing.'
-                : 'Pilih jenis usaha Anda, lalu lihat apa yang biasanya terjadi dari pagi sampai tutup.'
-            }
-          />
+          <SectionHeader title={t.title} lead={t.lead} />
         </div>
 
-        <div className={styles.grid}>
-          {/* Kolom Kiri: 6 Chip Segmen & Papan Jam */}
-          <div className={styles.leftCol}>
-            {/* 6 Chip dibungkus rapi 2 baris di desktop */}
-            <div className={styles.chipRow} role="tablist" aria-label={t.lead}>
-              {segContent.items.map((item) => {
-                const isSelected = item.id === currentSegment;
-                return (
-                  <Chip
-                    key={item.id}
-                    selected={isSelected}
-                    onClick={() => {
-                      setSegment(item.id as SegmentId);
-                      try {
-                        sessionStorage.setItem('sokara_masalah_segment', item.id);
-                      } catch {
-                        /* ignore */
-                      }
-                      setActiveMoment(0);
-                    }}
-                    role="tab"
-                    aria-selected={isSelected}
-                  >
-                    {item.label}
-                  </Chip>
-                );
-              })}
-            </div>
-
-            {/* Papan Jam & 3 Tombol Jam (Jam hanya tampil sekali di kiri besar, G7) */}
-            <div className={styles.timeCard}>
-              <div className={styles.panelHeader}>
-                <div className={styles.segmentIconWrap}>
-                  <SegmentIcon size={20} />
-                </div>
-                <span className={styles.segmentLabel}>{activeSegmentData.label}</span>
-              </div>
-
-              <div className={styles.timeline} role="tablist" aria-label={isEn ? 'Daily hours' : 'Pilihan jam'}>
-                {times.map((time, idx) => (
-                  <button
-                    type="button"
-                    key={time}
-                    aria-label={`${isEn ? 'Time' : 'Pukul'} ${time}`}
-                    className={`${styles.timelinePoint} ${idx === activeMoment ? styles.timelinePointActive : ''}`}
-                    onClick={() => setActiveMoment(idx)}
-                    role="tab"
-                    aria-selected={idx === activeMoment}
-                  >
-                    <span className={styles.timelineDot} />
-                    <span className={styles.timelineTime}>{time}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Kolom Kanan: 1 Kartu Momen Aktif */}
-          <div className={styles.rightCol}>
-            <article className={styles.momentCard} aria-live="polite">
-              <p className={styles.situationLead}>
-                {isEn ? 'Common situation' : 'Yang sering terjadi'}
-              </p>
-
-              <h3 className={styles.cardSituation}>{activeSituation}</h3>
-
-              <div className={styles.solutionBox}>
-                <p className={styles.solutionLead}>
-                  {isEn ? 'With the right system' : 'Kalau pakai sistem yang pas'}
-                </p>
-                <p className={styles.solutionText}>{currentMomentData.fix}</p>
-              </div>
-
-              <div className={styles.cardFooter}>
-                <a
-                  href="#work"
-                  className={styles.linkExample}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleSeeExample(currentMomentData.target);
-                  }}
-                >
-                  <span>{isEn ? 'See sample system' : 'Lihat contohnya'}</span>
-                  <ArrowRight size={15} />
-                </a>
-
-                <button
-                  type="button"
-                  className={styles.btnNextMoment}
-                  onClick={handleNextMoment}
-                >
-                  <span>{isEn ? 'Next event' : 'Kejadian berikutnya'}</span>
-                  <ArrowRight size={14} />
-                </button>
-              </div>
-            </article>
-
-            <p className={styles.disclaimerNote}>
-              {isEn ? 'Typical situations, not client testimonials.' : 'Contoh situasi umum, bukan cerita klien.'}
-            </p>
-          </div>
+        {/* Putaran 19: satu papan. Pilih usaha di atas, tiga kejadian langsung terlihat berdampingan dengan perubahannya. */}
+        <div className={styles.chipRow} role="tablist" aria-label={isEn ? 'Type of business' : 'Jenis usaha'}>
+          {segContent.items.map((item) => {
+            const isSelected = item.id === currentSegment;
+            return (
+              <Chip
+                key={item.id}
+                selected={isSelected}
+                onClick={() => {
+                  setSegment(item.id as SegmentId);
+                  try {
+                    sessionStorage.setItem('sokara_masalah_segment', item.id);
+                  } catch {
+                    /* ignore */
+                  }
+                }}
+                role="tab"
+                aria-selected={isSelected}
+                aria-controls="masalah-papan"
+              >
+                {item.label}
+              </Chip>
+            );
+          })}
         </div>
+
+        <div id="masalah-papan" className={styles.papan} role="tabpanel" aria-live="polite" aria-label={activeSegmentData.label}>
+          <div className={styles.papanKepala} aria-hidden="true">
+            <span>{isEn ? 'What often happens' : 'Yang sering terjadi'}</span>
+            <span>{t.withSystem}</span>
+          </div>
+          <ul className={styles.daftar}>
+            {activeSegmentData.situations.map((situasi, idx) => {
+              const m = momentsData[idx] || momentsData[0];
+              return (
+                <li key={`${currentSegment}-${idx}`} className={styles.baris}>
+                  <p className={styles.kejadian}>{situasi}</p>
+                  <div className={styles.solusi}>
+                    <span className={styles.labelHp}>{t.withSystem}</span>
+                    <p className={styles.solusiTeks}>
+                      {m.fix}{' '}
+                      <a
+                      href="#work"
+                      className={styles.linkContoh}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSeeExample(m.target);
+                      }}
+                    >
+                        <span>{isEn ? 'See example' : 'Lihat contoh'}: {namaContoh(m.target)}</span>
+                        <ArrowRight size={14} />
+                      </a>
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <p className={styles.disclaimerNote}>
+          {isEn ? 'Typical situations, not client testimonials.' : 'Contoh situasi umum, bukan cerita klien.'}
+        </p>
       </Container>
     </Section>
   );

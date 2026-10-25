@@ -147,8 +147,10 @@
 
 @media (--hp) {
   .heroCtaGroup {
-    margin-top: 8px;
-    gap: 10px;
+    margin-top: 12px;
+    gap: 2px;
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
@@ -202,8 +204,9 @@
 }
 
 .heroFactsRow {
-  display: flex;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid var(--garis);
@@ -212,14 +215,20 @@
 }
 
 @media (--hp) {
+  /* putaran 19: di HP tiga fakta jadi daftar satu baris per fakta, bukan 3 kolom sempit 4 baris */
   .heroFactsRow {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 6px;
-    margin-top: 8px;
-    padding-top: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
     font-size: 13px;
-    line-height: 1.32;
+    line-height: 1.35;
+  }
+  .heroFactItem {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 6px;
+    align-items: baseline;
   }
 }
 
@@ -227,15 +236,16 @@
   display: block;
   color: var(--tinta);
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.25;
   font-weight: 700;
   margin-bottom: 2px;
 }
 
 @media (--hp) {
   .heroFactItem b {
-    font-size: 13px;
-    line-height: 1.25;
+    font-size: 13.5px;
+    margin-bottom: 0;
   }
 }
 
@@ -338,10 +348,7 @@
 
 @media (--hp) {
   .browserFooter {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    margin-top: 6px;
+    margin-top: 4px;
   }
 }
 
@@ -375,12 +382,14 @@
 .overlapCard {
   position: absolute;
   right: -14px;
-  bottom: -14px;
-  width: 136px;
+  top: -26px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
   background: #ffffff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+  box-shadow: 0 12px 28px -8px rgba(11, 23, 54, 0.28);
   border: 1px solid var(--garis);
   z-index: 10;
 }
@@ -392,16 +401,19 @@
 }
 
 .overlapPhoto {
-  width: 100%;
-  aspect-ratio: 3 / 4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 0%;
+  object-position: 50% 20%;
+  background: var(--biru-muda);
   display: block;
+  flex-shrink: 0;
 }
 
 .overlapInfo {
-  padding: 6px 10px;
-  background: #ffffff;
+  display: flex;
+  flex-direction: column;
 }
 
 .overlapName {
@@ -609,5 +621,31 @@
   }
   .browserFrame {
     max-height: 180px;
+  }
+}
+
+/* Putaran 19: aturan HP yang harus menang atas aturan dasar di atas (urutan berkas) */
+.heroFactItem b,
+.heroFactItem span {
+  text-wrap: balance;
+}
+
+@media (--hp) {
+  .heroBtnPrimary {
+    justify-content: center;
+  }
+  .heroLinkSamples {
+    align-self: center;
+    border-bottom: 0;
+    color: var(--biru);
+    min-height: 44px;
+  }
+  .browserFooter {
+    display: block;
+    line-height: 1.5;
+  }
+  /* di HP tautan "Lihat" disembunyikan: chip "Coba langsung" tepat di bawahnya sudah menuju halaman yang sama */
+  .captionLink {
+    display: none;
   }
 }

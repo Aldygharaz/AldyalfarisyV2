@@ -1,0 +1,1965 @@
+diff --git a/src/index.css b/src/index.css
+index c0429f8..c8e4b61 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -37,7 +37,7 @@
+     --malam-2: #14244D;
+     --malam-garis: #24365F;
+     --hijau: #22C55E;
+-    --wa: #15803D;
++    --wa: var(--biru);
+ 
+     /* Compatibility Mappings */
+     --bg: var(--kertas);
+@@ -94,6 +94,11 @@
+     line-height: 1.1;
+   }
+ 
++  /* putaran 19: cegah satu kata menggantung sendirian di baris terakhir paragraf */
++  p, li {
++    text-wrap: pretty;
++  }
++
+   ::selection {
+     background: var(--accent-blue);
+     color: #fff;
+diff --git a/src/lib/caseStudies.ts b/src/lib/caseStudies.ts
+index b02c4f6..726e8ba 100644
+--- a/src/lib/caseStudies.ts
++++ b/src/lib/caseStudies.ts
+@@ -72,7 +72,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
+       id: 'Kasir yang tetap jalan walau internet mati',
+       en: 'A POS that keeps working when the internet goes down',
+     },
+-    businessType: { id: 'Toko dan Minimarket', en: 'Shops and minimarkets' },
++    businessType: { id: 'Toko dan minimarket', en: 'Shops and minimarkets' },
+     videoWebm: posDemo.video.webm,
+     videoMp4: posDemo.video.mp4,
+     poster: posDemo.gambar.utama,
+@@ -142,7 +142,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
+       id: 'Toko online yang lengkap sampai pengiriman',
+       en: 'An online store that goes all the way to delivery',
+     },
+-    businessType: { id: 'Brand dan Toko Online', en: 'Brands and online stores' },
++    businessType: { id: 'Brand dan toko online', en: 'Brands and online stores' },
+     videoWebm: kavanaDemo.video.webm,
+     videoMp4: kavanaDemo.video.mp4,
+     poster: kavanaDemo.gambar.utama,
+@@ -212,7 +212,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
+       id: 'Pembukuan yang hitung sendiri dan tolak selisih',
+       en: 'Bookkeeping that adds up on its own and rejects mismatches',
+     },
+-    businessType: { id: 'Distributor dan Grosir', en: 'Distributors and wholesalers' },
++    businessType: { id: 'Distributor dan grosir', en: 'Distributors and wholesalers' },
+     videoWebm: accountingDemo.video.webm,
+     videoMp4: accountingDemo.video.mp4,
+     poster: accountingDemo.gambar.utama,
+@@ -282,7 +282,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
+       id: 'Jadwal karyawan yang menjaga mereka tetap sehat',
+       en: 'Staff schedules that keep your team from burning out',
+     },
+-    businessType: { id: 'Resto, Kafe, dan Klinik', en: 'Restaurants, cafes, and clinics' },
++    businessType: { id: 'Resto, kafe, dan klinik', en: 'Restaurants, cafes, and clinics' },
+     videoWebm: hrmsDemo.video.webm,
+     videoMp4: hrmsDemo.video.mp4,
+     poster: hrmsDemo.gambar.utama,
+@@ -352,7 +352,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
+       id: 'Pantau calon pelanggan tanpa ribet mengetik',
+       en: 'Track potential customers without tedious typing',
+     },
+-    businessType: { id: 'Distributor, Agensi, dan Jasa', en: 'Distributors, agencies, and services' },
++    businessType: { id: 'Distributor, agensi, dan jasa', en: 'Distributors, agencies, and services' },
+     videoWebm: crmDemo.video.webm,
+     videoMp4: crmDemo.video.mp4,
+     poster: crmDemo.gambar.utama,
+@@ -422,7 +422,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
+       id: 'Booking yang memeriksa terapis, ruangan, dan antrean',
+       en: 'Bookings that check therapists, rooms, and the waitlist',
+     },
+-    businessType: { id: 'Klinik, Salon, dan Spa', en: 'Clinics, salons, and spas' },
++    businessType: { id: 'Klinik, salon, dan spa', en: 'Clinics, salons, and spas' },
+     videoWebm: sanctuaryDemo.video.webm,
+     videoMp4: sanctuaryDemo.video.mp4,
+     poster: sanctuaryDemo.gambar.utama,
+@@ -492,7 +492,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
+       id: 'Kelas online dengan ujian yang aman saat koneksi putus',
+       en: 'Online classes where exams stay safe when the connection drops',
+     },
+-    businessType: { id: 'Sekolah dan Kursus', en: 'Schools and courses' },
++    businessType: { id: 'Sekolah dan kursus', en: 'Schools and courses' },
+     videoWebm: lmsDemo.video.webm,
+     videoMp4: lmsDemo.video.mp4,
+     poster: lmsDemo.gambar.utama,
+diff --git a/src/locales/content.ts b/src/locales/content.ts
+index 774b918..71dd4d4 100644
+--- a/src/locales/content.ts
++++ b/src/locales/content.ts
+@@ -75,14 +75,9 @@ export const content = {
+     },
+     "masalah": {
+       "title": "Kejadian yang sering bikin repot",
+-      "lead": "Pilih jenis usaha Anda, lalu lihat apa yang biasanya terjadi dari pagi sampai tutup.",
++      "lead": "Pilih jenis usaha Anda, lalu lihat kejadian yang sering bikin repot dan apa yang berubah kalau sistemnya pas.",
+       "withSystem": "Kalau pakai sistem yang pas",
+       "seeExample": "Lihat contohnya",
+-      "times": [
+-        "08.00",
+-        "13.00",
+-        "21.00"
+-      ],
+       "moments": {
+         "toko": [
+           {
+@@ -340,22 +335,26 @@ export const content = {
+         {
+           "num": "01",
+           "title": "Ngobrol dulu",
+-          "desc": "Ceritakan cara kerja usaha Anda dan bagian yang paling bikin capek. Nggak perlu siapkan apa-apa."
++          "desc": "Ceritakan cara kerja usaha Anda dan bagian yang paling bikin capek. Nggak perlu siapkan apa-apa.",
++          "note": "Gratis"
+         },
+         {
+           "num": "02",
+           "title": "Lihat rancangannya",
+-          "desc": "Saya tunjukkan dulu tampilan dan alurnya. Kalau cocok, harganya saya tulis dan Anda setujui. Setelah itu baru DP."
++          "desc": "Saya tunjukkan dulu tampilan dan alurnya. Kalau cocok, harganya saya tulis dan Anda setujui. Setelah itu baru DP.",
++          "note": "Harga tertulis sebelum DP"
+         },
+         {
+           "num": "03",
+           "title": "Sistem dibangun",
+-          "desc": "Versi pertama biasanya bisa dicoba dalam 1 sampai 2 minggu. Anda coba, saya perbaiki."
++          "desc": "Versi pertama biasanya bisa dicoba dalam 1 sampai 2 minggu. Anda coba, saya perbaiki.",
++          "note": "Versi pertama 1 sampai 2 minggu"
+         },
+         {
+           "num": "04",
+           "title": "Dipasang dan diajarkan",
+-          "desc": "Saya pasang dan ajari tim Anda sampai bisa. Sebulan pertama saya dampingi tanpa biaya tambahan."
++          "desc": "Saya pasang dan ajari tim Anda sampai bisa. Sebulan pertama saya dampingi tanpa biaya tambahan.",
++          "note": "Didampingi 30 hari"
+         }
+       ],
+       "deliverablesTitle": "Yang Anda terima",
+@@ -435,6 +434,11 @@ export const content = {
+               "a": "Versi awal yang bisa dicoba biasanya selesai 1 sampai 2 minggu. Sistem yang lebih besar dikerjakan bertahap, jadi hasilnya sudah bisa dilihat di tengah jalan.",
+               "id": "lama"
+             },
++            {
++              "q": "Usaha saya di luar Bandung, bisa?",
++              "a": "Bisa. Semua tahap bisa lewat video call: ngobrol awal, melihat rancangan, sampai pelatihan tim. Sistemnya dipasang dari jarak jauh, jadi lokasi usaha bukan halangan.",
++              "id": "luar-bandung"
++            },
+             {
+               "q": "Kalau sistemnya bermasalah dan saya nggak bisa apa-apa?",
+               "a": "Setelah sistem berjalan, saya mendampingi 30 hari tanpa biaya tambahan. Kirim pesan ke saya, biasanya saya balas dalam satu hari kerja. Setelah itu, perawatan dibahas terpisah dan harganya jelas di depan. Sistem juga diserahkan dengan catatan tertulis cara pakai dan cara kerjanya.",
+@@ -578,7 +582,7 @@ export const content = {
+           "situations": [
+             "Angka kasir, gudang, dan pembukuan jarang cocok.",
+             "Tutup buku makan waktu berhari-hari.",
+-            "Untung bersih baru ketahuan tanggal 10."
++            "Penawaran ke pelanggan besar nggak jelas sudah sampai mana."
+           ]
+         },
+         {
+@@ -633,7 +637,8 @@ export const content = {
+         {
+           "id": "website",
+           "name": "Website Usaha",
+-          "desc": "Profil usaha atau landing page satu halaman, supaya pembeli percaya dan gampang menghubungi Anda.",
++          "desc": "Profil usaha atau landing page satu halaman.",
++          "fit": "Cocok kalau pembeli sering tanya alamat, menu, atau jam buka lewat chat.",
+           "features": [
+             "Rapi di layar HP, ada tombol WhatsApp dan lokasi usaha",
+             "Satu putaran revisi besar sebelum diserahkan",
+@@ -644,7 +649,8 @@ export const content = {
+         {
+           "id": "aplikasi",
+           "name": "Aplikasi Usaha",
+-          "desc": "Satu sistem untuk operasional harian, misalnya kasir, pembukuan, booking, atau jadwal karyawan.",
++          "desc": "Satu sistem untuk pekerjaan harian: kasir, pembukuan, booking, atau jadwal karyawan.",
++          "fit": "Cocok kalau ada satu urusan yang paling makan waktu, misalnya ngitung kas tiap malam.",
+           "features": [
+             "Satu sistem inti sesuai cara kerja Anda",
+             "Lihat rancangannya dulu sebelum dibangun",
+@@ -656,7 +662,8 @@ export const content = {
+         {
+           "id": "lengkap",
+           "name": "Sistem Lengkap",
+-          "desc": "Beberapa sistem yang saling nyambung, untuk usaha dengan cabang atau tim yang lebih besar.",
++          "desc": "Beberapa sistem yang saling nyambung.",
++          "fit": "Cocok kalau usaha punya cabang, atau catatan kasir, gudang, dan keuangan masih terpisah-pisah.",
+           "features": [
+             "Beberapa bagian yang saling terhubung",
+             "Bisa untuk lebih dari satu cabang",
+@@ -873,14 +880,9 @@ export const content = {
+     },
+     "masalah": {
+       "title": "Things that often cause hassle",
+-      "lead": "Pick your type of business. This is a common picture, not a client story.",
++      "lead": "Pick your type of business to see the hassles that come up often, and what changes with the right system.",
+       "withSystem": "With the right system",
+       "seeExample": "See the example",
+-      "times": [
+-        "8:00 AM",
+-        "1:00 PM",
+-        "9:00 PM"
+-      ],
+       "moments": {
+         "toko": [
+           {
+@@ -1138,22 +1140,26 @@ export const content = {
+         {
+           "num": "01",
+           "title": "Talk first",
+-          "desc": "Tell me how your business runs and which part wears you out most. No need to prepare anything."
++          "desc": "Tell me how your business runs and which part wears you out most. No need to prepare anything.",
++          "note": "Free"
+         },
+         {
+           "num": "02",
+           "title": "See the design",
+-          "desc": "I show you the screens and the flow first. If it fits, I put the price in writing and you approve it. Only then comes the deposit."
++          "desc": "I show you the screens and the flow first. If it fits, I put the price in writing and you approve it. Only then comes the deposit.",
++          "note": "Written price before any deposit"
+         },
+         {
+           "num": "03",
+           "title": "The system gets built",
+-          "desc": "A first version you can try is usually ready in 1 to 2 weeks. You try it, I fix it."
++          "desc": "A first version you can try is usually ready in 1 to 2 weeks. You try it, I fix it.",
++          "note": "First version in 1 to 2 weeks"
+         },
+         {
+           "num": "04",
+           "title": "Installed and taught",
+-          "desc": "I install it and train your team until they are comfortable. For the first month I support you at no extra cost."
++          "desc": "I install it and train your team until they are comfortable. For the first month I support you at no extra cost.",
++          "note": "30 days of support"
+         }
+       ],
+       "deliverablesTitle": "What you get",
+@@ -1233,6 +1239,11 @@ export const content = {
+               "a": "A first version you can try is usually done in 1 to 2 weeks. For larger systems, the work is split into stages so you can see results along the way.",
+               "id": "lama"
+             },
++            {
++              "q": "My business isn't in Bandung. Can you still help?",
++              "a": "Yes. Every step can happen over video call: the first chat, the design review, and training your team. The system is set up remotely, so your location is not a barrier.",
++              "id": "luar-bandung"
++            },
+             {
+               "q": "What if the system has a problem and I can't do anything?",
+               "a": "Once the system is running, I support you for 30 days at no extra cost. Send me a message, and I usually reply within one working day. After that, maintenance is discussed separately with a clear price up front. The system is also handed over with written notes on how to use it and how it works.",
+@@ -1376,7 +1387,7 @@ export const content = {
+           "situations": [
+             "Register, warehouse, and books rarely show the same numbers.",
+             "Closing the books takes days.",
+-            "You only know your real profit around the 10th of next month."
++            "You lose track of where your quotes to big customers stand."
+           ]
+         },
+         {
+@@ -1431,7 +1442,8 @@ export const content = {
+         {
+           "id": "website",
+           "name": "Business Website",
+-          "desc": "A one-page business profile or landing page, so buyers trust you and can reach you easily.",
++          "desc": "A one-page business profile or landing page.",
++          "fit": "Good if customers keep asking for your address, menu, or opening hours in chat.",
+           "features": [
+             "Looks clean on phones, with a WhatsApp button and business location",
+             "One round of major revisions before handover",
+@@ -1442,7 +1454,8 @@ export const content = {
+         {
+           "id": "aplikasi",
+           "name": "Business App",
+-          "desc": "One system for daily operations, such as point of sale, bookkeeping, bookings, or staff schedules.",
++          "desc": "One system for daily work: point of sale, bookkeeping, bookings, or staff schedules.",
++          "fit": "Good if one task eats most of your time, like counting the cash every night.",
+           "features": [
+             "One core system built around how you work",
+             "See the design before anything is built",
+@@ -1454,7 +1467,8 @@ export const content = {
+         {
+           "id": "lengkap",
+           "name": "Complete System",
+-          "desc": "Several connected systems, for businesses with branches or bigger teams.",
++          "desc": "Several connected systems.",
++          "fit": "Good if you have branches, or your sales, stock, and finance records still live in separate places.",
+           "features": [
+             "Several connected parts",
+             "Works across more than one branch",
+diff --git a/src/pages/CaseStudyPage.tsx b/src/pages/CaseStudyPage.tsx
+index 8489b93..1ee96bb 100644
+--- a/src/pages/CaseStudyPage.tsx
++++ b/src/pages/CaseStudyPage.tsx
+@@ -124,37 +124,36 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
+                   maxWidth: '720px',
+                 }}
+               >
+-                {caseData.made[locale].split('.')[0] + '.'}
++                {caseData.metaDesc[locale]}
+               </p>
+ 
+-              {/* B7 & B8: Aksi Utama */}
+-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+-                <div>
+-                  <Button
+-                    variant="utama"
+-                    size="normal"
+-                    href={caseData.link}
+-                    target="_blank"
+-                    rel="noopener noreferrer"
+-                    icon={<ArrowUpRight size={16} />}
+-                    iconPosition="right"
+-                  >
+-                    {isEn ? 'Open demo' : 'Buka demonya'}
+-                  </Button>
+-                  <small style={{ fontSize: '13px', color: 'var(--abu)', display: 'block', marginTop: '6px' }}>
+-                    {isEn ? 'Opens in a new tab. Sample data, safe to try.' : 'Terbuka di tab baru. Data contoh, aman dicoba.'}
+-                  </small>
+-                </div>
+-
++              {/* Putaran 19: dua tombol berdampingan rapat, keterangan di bawah keduanya.
++                  Coba demo jadi tombol utama, WhatsApp tombol bergaris. */}
++              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
++                <Button
++                  variant="utama"
++                  size="normal"
++                  href={caseData.link}
++                  target="_blank"
++                  rel="noopener noreferrer"
++                  icon={<ArrowUpRight size={16} />}
++                  iconPosition="right"
++                >
++                  {isEn ? 'Open demo' : 'Buka demonya'}
++                </Button>
+                 <TombolWA
+                   sumber={caseData.slug}
+                   demo={caseData.title[locale]}
++                  variant="garis"
+                   icon={<MessageCircle size={16} />}
+                   iconPosition="left"
+                 >
+                   {isEn ? 'Ask about this system' : 'Tanya soal sistem seperti ini'}
+                 </TombolWA>
+               </div>
++              <small style={{ fontSize: '13px', color: 'var(--abu)', display: 'block', marginTop: '8px' }}>
++                {isEn ? 'The demo opens in a new tab. Sample data, safe to try.' : 'Demo terbuka di tab baru. Isinya data contoh, aman dicoba.'}
++              </small>
+             </div>
+           </Container>
+         </Section>
+diff --git a/src/sections/About.module.css b/src/sections/About.module.css
+index aa708fd..b483464 100644
+--- a/src/sections/About.module.css
++++ b/src/sections/About.module.css
+@@ -45,18 +45,21 @@
+   }
+ }
+ 
+-/* Kolom Kiri: Foto Aldy */
++/* Kolom Kiri: Foto Aldy.
++   Putaran 19: foto yang sama, dipotong setengah badan (portrait-about.webp, latar transparan),
++   supaya wajah terlihat jelas. Dulu foto seluruh badan kecil di tengah kotak putih yang luas. */
+ .photoPanel {
+   width: 100%;
+-  max-width: 240px;
+-  max-height: 360px;
+-  aspect-ratio: 681 / 1024;
++  max-width: 340px;
++  aspect-ratio: 480 / 560;
++  max-height: min(440px, 60svh);
+   margin: 0 auto;
+-  border-radius: 20px;
+-  background: linear-gradient(180deg, var(--biru-muda, #EBF3FF) 0%, #D8E6FC 100%);
++  border-radius: 24px;
++  background: linear-gradient(180deg, #E8EEFB 0%, var(--biru-muda, #DCE6FA) 100%);
+   overflow: hidden;
+-  box-shadow: 0 16px 40px -16px rgba(15, 27, 45, 0.12);
+-  border: 1px solid var(--garis, #E2E8F0);
++  display: flex;
++  align-items: flex-end;
++  justify-content: center;
+ }
+ 
+ .photoImg {
+@@ -119,35 +122,30 @@
+   color: var(--abu, #64748B);
+ }
+ 
+-/* Garis Waktu 4 Tahun Horizontal */
++/* Garis waktu. Putaran 19: daftar tegak tahun dan keterangan, satu baris per tahun.
++   Dulu 4 kolom sempit dengan teks terpotong jadi 5 baris di kolom 2023. */
+ .timelineRow {
+-  display: grid;
+-  grid-template-columns: repeat(2, 1fr);
+-  gap: 16px;
+-  margin-top: 12px;
+-  padding-top: 16px;
++  display: flex;
++  flex-direction: column;
++  margin-top: 4px;
+   border-top: 1px solid var(--garis, #E2E8F0);
+ }
+ 
+-@media (min-width: 768px) {
+-  .timelineRow {
+-    grid-template-columns: repeat(4, 1fr);
+-    gap: 16px;
+-  }
+-}
+-
+ .timelineItem {
+-  display: flex;
+-  flex-direction: column;
+-  gap: 4px;
++  display: grid;
++  grid-template-columns: 56px minmax(0, 1fr);
++  gap: 12px;
++  align-items: baseline;
++  padding: 8px 0;
++  border-bottom: 1px solid var(--garis, #E2E8F0);
+ }
+ 
+ .timelineYear {
+   font-family: var(--font-display);
+-  font-size: 20px;
++  font-size: 17px;
+   font-weight: 700;
+   color: var(--biru, #2563EB);
+-  line-height: 1;
++  line-height: 1.3;
+ }
+ 
+ .timelineDesc {
+@@ -158,7 +156,8 @@
+ 
+ @media (--hp) {
+   .photoPanel {
+-    max-width: 220px;
++    max-width: 260px;
++    aspect-ratio: 480 / 520;
+   }
+   .timelineDesc {
+     font-size: 14px;
+diff --git a/src/sections/About.tsx b/src/sections/About.tsx
+index c630641..422fba2 100644
+--- a/src/sections/About.tsx
++++ b/src/sections/About.tsx
+@@ -15,11 +15,11 @@ export default function About() {
+           {/* Kolom Kiri: Foto Aldy (5 Kolom) */}
+           <div className={styles.photoPanel} data-muncul="">
+             <img
+-              src="/portrait.webp"
++              src="/portrait-about.webp"
+               alt={isEn ? 'Aldy Alfarisy, maker of apps and websites for businesses' : 'Aldy Alfarisy, pembuat aplikasi'}
+               className={styles.photoImg}
+-              width="360"
+-              height="450"
++              width="480"
++              height="620"
+               loading="lazy"
+             />
+           </div>
+diff --git a/src/sections/FAQ.module.css b/src/sections/FAQ.module.css
+index e178474..5d0dd27 100644
+--- a/src/sections/FAQ.module.css
++++ b/src/sections/FAQ.module.css
+@@ -172,8 +172,13 @@
+   min-height: 0;
+ }
+ 
++/* putaran 19: jarak bawah ada di dalam paragraf, jadi saat tertutup tingginya benar-benar 0 */
++.faqAnswer > p {
++  padding-bottom: 16px;
++}
++
+ .faqAnswer {
+-  padding: 0 18px 16px;
++  padding: 0 18px;
+   color: var(--abu, #475569);
+   font-size: 15px;
+   line-height: 1.6;
+diff --git a/src/sections/Footer.module.css b/src/sections/Footer.module.css
+index 78c2ea2..2ead1aa 100644
+--- a/src/sections/Footer.module.css
++++ b/src/sections/Footer.module.css
+@@ -81,11 +81,11 @@
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+-  background: #2563EB;
++  background: var(--biru);
+   color: #ffffff;
+-  border-radius: 8px;
+-  padding: 10px 16px;
+-  font-size: 13px;
++  border-radius: 999px;
++  padding: 10px 18px;
++  font-size: 14px;
+   font-weight: 600;
+   text-decoration: none;
+   transition: all 0.2s ease;
+@@ -93,7 +93,7 @@
+ }
+ 
+ .btnWa:hover {
+-  background: #1D4ED8;
++  background: #1a44c2;
+ }
+ 
+ /* Kolom Menu, Demos, Kontak */
+diff --git a/src/sections/Footer.tsx b/src/sections/Footer.tsx
+index 13b4594..21146d5 100644
+--- a/src/sections/Footer.tsx
++++ b/src/sections/Footer.tsx
+@@ -96,7 +96,6 @@ export default function Footer() {
+                     className={styles.linkItem}
+                   >
+                     <span>{d.name[locale]}</span>
+-                    <ArrowUpRight size={11} style={{ opacity: 0.6 }} />
+                   </Link>
+                 ))}
+               </div>
+diff --git a/src/sections/IntroHero.module.css b/src/sections/IntroHero.module.css
+index 19e41e1..c1175ce 100644
+--- a/src/sections/IntroHero.module.css
++++ b/src/sections/IntroHero.module.css
+@@ -147,8 +147,10 @@
+ 
+ @media (--hp) {
+   .heroCtaGroup {
+-    margin-top: 8px;
+-    gap: 10px;
++    margin-top: 12px;
++    gap: 2px;
++    flex-direction: column;
++    align-items: stretch;
+   }
+ }
+ 
+@@ -202,8 +204,9 @@
+ }
+ 
+ .heroFactsRow {
+-  display: flex;
+-  gap: 24px;
++  display: grid;
++  grid-template-columns: repeat(3, minmax(0, 1fr));
++  gap: 20px;
+   margin-top: 16px;
+   padding-top: 14px;
+   border-top: 1px solid var(--garis);
+@@ -212,14 +215,20 @@
+ }
+ 
+ @media (--hp) {
++  /* putaran 19: di HP tiga fakta jadi daftar satu baris per fakta, bukan 3 kolom sempit 4 baris */
+   .heroFactsRow {
+-    display: grid;
+-    grid-template-columns: repeat(3, 1fr);
++    grid-template-columns: 1fr;
+     gap: 6px;
+-    margin-top: 8px;
+-    padding-top: 8px;
++    margin-top: 10px;
++    padding-top: 10px;
+     font-size: 13px;
+-    line-height: 1.32;
++    line-height: 1.35;
++  }
++  .heroFactItem {
++    display: flex;
++    flex-wrap: wrap;
++    column-gap: 6px;
++    align-items: baseline;
+   }
+ }
+ 
+@@ -227,15 +236,16 @@
+   display: block;
+   color: var(--tinta);
+   font-family: var(--font-display);
+-  font-size: 16px;
++  font-size: 15px;
++  line-height: 1.25;
+   font-weight: 700;
+   margin-bottom: 2px;
+ }
+ 
+ @media (--hp) {
+   .heroFactItem b {
+-    font-size: 13px;
+-    line-height: 1.25;
++    font-size: 13.5px;
++    margin-bottom: 0;
+   }
+ }
+ 
+@@ -338,10 +348,7 @@
+ 
+ @media (--hp) {
+   .browserFooter {
+-    flex-direction: column;
+-    align-items: flex-start;
+-    gap: 2px;
+-    margin-top: 6px;
++    margin-top: 4px;
+   }
+ }
+ 
+@@ -375,12 +382,14 @@
+ .overlapCard {
+   position: absolute;
+   right: -14px;
+-  bottom: -14px;
+-  width: 136px;
++  top: -26px;
++  display: flex;
++  align-items: center;
++  gap: 10px;
++  padding: 8px 14px 8px 8px;
+   background: #ffffff;
+-  border-radius: 12px;
+-  overflow: hidden;
+-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
++  border-radius: 999px;
++  box-shadow: 0 12px 28px -8px rgba(11, 23, 54, 0.28);
+   border: 1px solid var(--garis);
+   z-index: 10;
+ }
+@@ -392,16 +401,19 @@
+ }
+ 
+ .overlapPhoto {
+-  width: 100%;
+-  aspect-ratio: 3 / 4;
++  width: 44px;
++  height: 44px;
++  border-radius: 50%;
+   object-fit: cover;
+-  object-position: 50% 0%;
++  object-position: 50% 20%;
++  background: var(--biru-muda);
+   display: block;
++  flex-shrink: 0;
+ }
+ 
+ .overlapInfo {
+-  padding: 6px 10px;
+-  background: #ffffff;
++  display: flex;
++  flex-direction: column;
+ }
+ 
+ .overlapName {
+@@ -611,3 +623,29 @@
+     max-height: 180px;
+   }
+ }
++
++/* Putaran 19: aturan HP yang harus menang atas aturan dasar di atas (urutan berkas) */
++.heroFactItem b,
++.heroFactItem span {
++  text-wrap: balance;
++}
++
++@media (--hp) {
++  .heroBtnPrimary {
++    justify-content: center;
++  }
++  .heroLinkSamples {
++    align-self: center;
++    border-bottom: 0;
++    color: var(--biru);
++    min-height: 44px;
++  }
++  .browserFooter {
++    display: block;
++    line-height: 1.5;
++  }
++  /* di HP tautan "Lihat" disembunyikan: chip "Coba langsung" tepat di bawahnya sudah menuju halaman yang sama */
++  .captionLink {
++    display: none;
++  }
++}
+diff --git a/src/sections/IntroHero.tsx b/src/sections/IntroHero.tsx
+index a8dd4d8..43cecf9 100644
+--- a/src/sections/IntroHero.tsx
++++ b/src/sections/IntroHero.tsx
+@@ -49,42 +49,21 @@ export default function IntroHero() {
+     };
+   }, []);
+ 
+-  // Putaran 18: interval baru dimulai setelah event 'load' ditambah requestIdleCallback
++  // Putaran 19: slide baru mulai berganti setelah interaksi pertama pengunjung (gulir, sentuh, klik, atau tombol).
++  // Alasannya: browser berhenti mengukur LCP pada interaksi pertama. Kalau slide berganti sebelum itu,
++  // slide kedua bisa tercatat sebagai "konten terbesar" di detik ke-9 dan LCP HP melonjak (terukur 9,5 detik).
++  // Arahkan kursor ke chip "Coba langsung" tetap mengganti slide seperti biasa.
+   const [isCalm, setIsCalm] = useState(false);
+ 
+   useEffect(() => {
+     if (typeof window === 'undefined') return;
+-    let cancelIdle: (() => void) | null = null;
+-    let timerFallback: ReturnType<typeof setTimeout> | null = null;
+-
+-    const onCalm = () => {
++    const PEMICU = ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart'] as const;
++    const mulai = () => {
+       setIsCalm(true);
++      PEMICU.forEach((ev) => window.removeEventListener(ev, mulai));
+     };
+-
+-    const jalankanSaatIdle = () => {
+-      if ('requestIdleCallback' in window) {
+-        const id = (window as Window & {
+-          requestIdleCallback: (fn: () => void) => number;
+-          cancelIdleCallback: (id: number) => void;
+-        }).requestIdleCallback(onCalm);
+-        cancelIdle = () =>
+-          (window as Window & { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(id);
+-      } else {
+-        timerFallback = setTimeout(onCalm, 3000);
+-      }
+-    };
+-
+-    if (document.readyState === 'complete') {
+-      jalankanSaatIdle();
+-    } else {
+-      window.addEventListener('load', jalankanSaatIdle, { once: true });
+-    }
+-
+-    return () => {
+-      window.removeEventListener('load', jalankanSaatIdle);
+-      if (cancelIdle) cancelIdle();
+-      if (timerFallback) clearTimeout(timerFallback);
+-    };
++    PEMICU.forEach((ev) => window.addEventListener(ev, mulai, { passive: true, once: true }));
++    return () => PEMICU.forEach((ev) => window.removeEventListener(ev, mulai));
+   }, []);
+ 
+   // Auto crossfade demo slides every 5s unless hovered/focused or reduced-motion
+@@ -239,14 +218,14 @@ export default function IntroHero() {
+               </Link>
+             </div>
+ 
+-            {/* Kartu Foto Aldy Menumpuk di Sudut Kanan Bawah Bingkai */}
++            {/* Putaran 19: kartu nama kecil di tepi bawah bingkai, tidak menutupi isi demo */}
+             <div className={styles.overlapCard} aria-hidden="true">
+               <img
+-                src="/portrait.webp"
+-                alt="Aldy Alfarisy"
++                src="/portrait-avatar.webp"
++                alt=""
+                 className={styles.overlapPhoto}
+-                width="156"
+-                height="150"
++                width="44"
++                height="44"
+                 loading="lazy"
+               />
+               <div className={styles.overlapInfo}>
+diff --git a/src/sections/Masalah.module.css b/src/sections/Masalah.module.css
+index a6a2422..b94ef18 100644
+--- a/src/sections/Masalah.module.css
++++ b/src/sections/Masalah.module.css
+@@ -32,14 +32,15 @@
+ }
+ 
+ .headerWrap {
+-  margin-bottom: clamp(16px, 2.5vh, 28px);
++  margin-bottom: clamp(16px, 2.5vh, 24px);
+ }
+ 
++/* Pilihan jenis usaha: satu baris di laptop, geser di HP */
+ .chipRow {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+-  margin-bottom: 24px;
++  margin-bottom: 16px;
+   min-width: 0;
+   max-width: 100%;
+ }
+@@ -48,278 +49,168 @@
+   .chipRow {
+     flex-wrap: nowrap;
+     overflow-x: auto;
+-    scrollbar-width: thin;
+-    padding-bottom: 6px;
++    scrollbar-width: none;
++    padding-bottom: 4px;
+     -webkit-overflow-scrolling: touch;
+     mask-image: linear-gradient(to right, #000 85%, transparent);
+     -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+   }
+ }
+ 
+-.grid {
+-  display: grid;
+-  grid-template-columns: minmax(0, 1fr);
+-  gap: 24px;
+-  align-items: center;
+-  min-width: 0;
+-  max-width: 100%;
+-}
+-
+-@media (--desktop) {
+-  .grid {
+-    grid-template-columns: 5fr 7fr;
+-    gap: clamp(28px, 4vw, 56px);
+-  }
++/* Putaran 19: papan kejadian. Kiri yang sering terjadi, kanan yang berubah kalau sistemnya pas.
++   Garis putus-putus antarbaris meniru buku catatan atau nota, sesuai cerita "masih nyatet di buku". */
++.papan {
++  border: 1px solid var(--garis);
++  border-radius: var(--radius-card);
++  background: var(--putih);
++  overflow: hidden;
+ }
+ 
+-/* Kolom Kiri: Segmen & Jam */
+-.leftCol {
+-  display: flex;
+-  flex-direction: column;
+-  gap: 16px;
+-  min-width: 0;
+-  max-width: 100%;
++.papanKepala {
++  display: none;
+ }
+ 
+-.timeCard {
+-  background: var(--kertas, #F8FAFC);
+-  border: 1px solid var(--garis, #E2E8F0);
+-  border-radius: var(--radius-lg, 16px);
+-  padding: 24px;
+-  box-sizing: border-box;
+-}
+-
+-.panelHeader {
+-  display: flex;
+-  align-items: center;
+-  gap: 10px;
+-  margin-bottom: 16px;
+-}
+-
+-.segmentIconWrap {
+-  display: flex;
+-  align-items: center;
+-  justify-content: center;
+-  width: 38px;
+-  height: 38px;
+-  border-radius: 10px;
+-  background: var(--biru-muda, #EBF3FF);
+-  color: var(--biru, #2563EB);
++@media (--desktop) {
++  .papanKepala {
++    display: grid;
++    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++    gap: 32px;
++    padding: 12px 24px;
++    background: var(--kertas);
++    border-bottom: 1px solid var(--garis);
++    font-size: 13.5px;
++    font-weight: 600;
++    color: var(--abu);
++  }
++  .papanKepala span:last-child {
++    color: var(--biru);
++  }
+ }
+ 
+-.segmentLabel {
+-  font-family: var(--font-body);
+-  font-size: 15px;
+-  font-weight: 600;
+-  color: var(--tinta, #0F172A);
++.daftar {
++  list-style: none;
++  margin: 0;
++  padding: 0;
+ }
+ 
+-/* Timeline 3 tombol jam tanpa titik bertumpuk */
+-.timeline {
+-  display: flex;
++.baris {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr);
+   gap: 8px;
+-  position: relative;
+-}
+-
+-.timelinePoint {
+-  flex: 1;
+-  display: flex;
+-  align-items: center;
+-  justify-content: center;
+-  gap: 6px;
+-  background: #ffffff;
+-  border: 1px solid var(--garis, #E2E8F0);
+-  border-radius: 10px;
+-  padding: 10px 8px;
+-  cursor: pointer;
+-  text-align: center;
+-  transition: all 0.2s ease;
+-  font-family: var(--font-body);
+-  line-height: 1.4;
+-  white-space: nowrap;
+-  min-height: 44px;
+-  box-sizing: border-box;
++  padding: 16px 18px;
+ }
+ 
+-.timelinePoint:hover {
+-  border-color: var(--biru, #2563EB);
++.baris + .baris {
++  border-top: 1px dashed var(--garis);
+ }
+ 
+-.timelinePointActive {
+-  background: var(--biru-muda, #EBF3FF);
+-  border-color: var(--biru, #2563EB);
+-}
+-
+-.timelineDot {
+-  display: inline-block;
+-  width: 8px;
+-  height: 8px;
+-  border-radius: 50%;
+-  background: var(--abu, #94A3B8);
+-  transition: background 0.2s ease;
+-  flex-shrink: 0;
+-}
+-
+-.timelinePointActive .timelineDot {
+-  background: var(--biru, #2563EB);
++@media (--desktop) {
++  .baris {
++    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++    gap: 32px;
++    padding: clamp(14px, 2.2vh, 20px) 24px;
++    align-items: start;
++  }
+ }
+ 
+-.timelineTime {
+-  font-size: 14px;
++.kejadian {
++  margin: 0;
++  font-family: var(--font-display);
++  font-size: 17px;
+   font-weight: 600;
+-  color: var(--tinta, #0F172A);
+-  white-space: nowrap;
+-}
+-
+-.timelinePointActive .timelineTime {
+-  color: var(--biru, #2563EB);
++  line-height: 1.4;
++  color: var(--tinta);
+ }
+ 
+-/* Kolom Kanan: 1 Kartu Momen Aktif */
+-.rightCol {
+-  display: flex;
+-  flex-direction: column;
+-  gap: 12px;
+-  min-width: 0;
+-  max-width: 100%;
++@media (--hp) {
++  .kejadian {
++    font-size: 16px;
++  }
+ }
+ 
+-.momentCard {
+-  background: #ffffff;
+-  border: 1px solid var(--garis, #E2E8F0);
+-  border-radius: var(--radius-lg, 16px);
+-  padding: clamp(22px, 3.5vw, 32px);
+-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+-  box-sizing: border-box;
++.solusi {
+   display: flex;
+   flex-direction: column;
+-  gap: 14px;
+-  position: relative;
++  align-items: flex-start;
++  gap: 2px;
+ }
+ 
+-.situationLead {
+-  font-size: 13.5px;
++.labelHp {
++  font-size: 13px;
+   font-weight: 600;
+-  color: var(--abu, #64748B);
+-  margin: 0;
++  color: var(--biru);
+ }
+ 
+-.cardSituation {
+-  font-family: var(--font-display);
+-  font-size: clamp(17px, 2.2vw, 21px);
+-  font-weight: 600;
+-  color: var(--tinta, #0F172A);
+-  line-height: 1.4;
+-  margin: 0;
+-}
+-
+-.solutionBox {
+-  background: var(--kertas, #F8FAFC);
+-  border-left: 3px solid var(--biru, #2563EB);
+-  border-radius: 0 12px 12px 0;
+-  padding: 14px 18px;
+-}
+-
+-.solutionLead {
+-  font-size: 15px;
+-  font-weight: 600;
+-  color: var(--biru, #2563EB);
+-  margin: 0 0 6px;
+-  letter-spacing: normal;
++@media (--desktop) {
++  .labelHp {
++    display: none;
++  }
+ }
+ 
+-.solutionText {
+-  font-size: 15.5px;
+-  color: var(--tinta, #0F172A);
+-  line-height: 1.55;
++.solusiTeks {
+   margin: 0;
+-}
+-
+-.cardFooter {
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  flex-wrap: wrap;
+-  gap: 12px;
+-  margin-top: 6px;
+-  padding-top: 14px;
+-  border-top: 1px solid var(--garis, #E2E8F0);
+-}
+-
+-.linkExample {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 6px;
+   font-size: 15px;
+-  font-weight: 600;
+-  color: var(--biru, #2563EB);
+-  background: none;
+-  border: none;
+-  padding: 0;
+-  cursor: pointer;
+-  min-height: 44px;
+-}
+-
+-.linkExample:hover {
+-  text-decoration: underline;
++  line-height: 1.55;
++  color: var(--tinta);
+ }
+ 
+-.btnNextMoment {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 6px;
++.linkContoh {
++  display: inline-block;
++  white-space: nowrap;
+   font-size: 14px;
+   font-weight: 600;
+-  color: var(--tinta, #0F172A);
+-  background: var(--kertas, #F8FAFC);
+-  border: 1px solid var(--garis, #E2E8F0);
+-  border-radius: 999px;
+-  padding: 10px 18px;
+-  cursor: pointer;
+-  min-height: 44px;
+-  transition: all 0.2s ease;
+-  box-sizing: border-box;
+-}
+-
+-.btnNextMoment:hover {
+-  background: #ffffff;
+-  border-color: var(--biru, #2563EB);
+-  color: var(--biru, #2563EB);
++  color: var(--biru);
++  text-decoration: none;
+ }
+ 
+-.bottomLinkRow {
+-  display: flex;
+-  align-items: center;
+-  justify-content: flex-end;
+-  margin-top: 4px;
++.linkContoh svg {
++  display: inline;
++  vertical-align: -2px;
++  margin-left: 3px;
+ }
+ 
+-.linkHitung {
+-  font-size: 14px;
+-  color: var(--abu, #64748B);
++.linkContoh:hover {
+   text-decoration: underline;
+-  text-underline-offset: 3px;
+-  cursor: pointer;
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 6px;
+-  min-height: 44px;
+ }
+ 
+-.linkHitung:hover {
+-  color: var(--biru, #2563EB);
++.linkContoh:focus-visible {
++  outline: 2px solid var(--biru);
++  outline-offset: 2px;
++  border-radius: 4px;
+ }
+ 
+ .disclaimerNote {
++  margin: 10px 0 0;
+   font-size: 15px;
+-  color: var(--abu, #64748B);
+-  margin: 4px 0 0;
++  color: var(--abu);
+   text-align: right;
+-  line-height: 1.4;
+ }
+ 
+ @media (--hp) {
+   .disclaimerNote {
++    text-align: left;
+     font-size: 14px;
+   }
+ }
++
++/* di HP target sentuh tautan dalam kalimat minimal 20px tinggi */
++@media (--hp) {
++  .linkContoh {
++    padding: 3px 0;
++  }
++}
++
++/* laptop pendek (tinggi layar 760px ke bawah): baris papan sedikit lebih rapat */
++@media (--desktop-pendek) {
++  .papanKepala {
++    padding-top: 10px;
++    padding-bottom: 10px;
++  }
++  .baris {
++    padding-top: 12px;
++    padding-bottom: 12px;
++  }
++  .chipRow {
++    margin-bottom: 12px;
++  }
++}
+diff --git a/src/sections/Masalah.tsx b/src/sections/Masalah.tsx
+index 131ec53..b1d51c0 100644
+--- a/src/sections/Masalah.tsx
++++ b/src/sections/Masalah.tsx
+@@ -1,28 +1,12 @@
+-import { useState, useSyncExternalStore } from 'react';
+-import {
+-  Store,
+-  Utensils,
+-  Sparkles,
+-  Truck,
+-  GraduationCap,
+-  ShoppingBag,
+-  ArrowRight,
+-} from 'lucide-react';
++import { useSyncExternalStore } from 'react';
++import { ArrowRight } from 'lucide-react';
+ import { Section, Container, SectionHeader, Chip } from '../ui';
+ import { useLocale } from '../context/LocaleContext';
+ import { content } from '../locales/content';
+ import { useSegment, type SegmentId } from '../context/SegmentContext';
++import { getDemoById } from '../lib/demos';
+ import styles from './Masalah.module.css';
+ 
+-const SEGMENT_ICONS: Record<SegmentId, React.ComponentType<{ size?: number }>> = {
+-  toko: Store,
+-  fnb: Utensils,
+-  klinik: Sparkles,
+-  distributor: Truck,
+-  sekolah: GraduationCap,
+-  online: ShoppingBag,
+-};
+-
+ export default function Masalah() {
+   const { locale } = useLocale();
+   const isEn = locale === 'en';
+@@ -43,17 +27,18 @@ export default function Masalah() {
+     () => 'toko' as SegmentId
+   );
+ 
+-  const [activeMoment, setActiveMoment] = useState(0);
+-
+   const t = content[locale].masalah;
+   const segContent = content[locale].segments;
+ 
+   const currentSegment: SegmentId = segment || storedSegment;
+-  const SegmentIcon = SEGMENT_ICONS[currentSegment] || Store;
+-
+   const activeSegmentData = segContent.items.find((item) => item.id === currentSegment) || segContent.items[0];
+   const momentsData = t.moments[currentSegment] || t.moments.toko;
+-  const times = t.times || ['08.00', '13.00', '21.00'];
++
++  // putaran 19: tautan menyebut nama contohnya, bukan "Lihat contohnya" tiga kali
++  const namaContoh = (target: string) => {
++    if (target === 'contoh-website') return isEn ? 'Business website' : 'Website usaha';
++    return getDemoById(target)?.name[locale] || '';
++  };
+ 
+   const handleSeeExample = (target: string) => {
+     if (target === 'contoh-website') {
+@@ -69,134 +54,81 @@ export default function Masalah() {
+       try {
+         window.history.pushState(null, '', '#work');
+       } catch {
+-        window.location.hash = '#work';
++        /* riwayat browser tidak bisa diubah: guliran tetap jalan */
+       }
+     }
+   };
+ 
+-  const handleNextMoment = () => {
+-    setActiveMoment((prev) => (prev + 1) % times.length);
+-  };
+-
+-  const activeSituation = activeSegmentData.situations[activeMoment] || '';
+-  const currentMomentData = momentsData[activeMoment] || momentsData[0];
+-
+   return (
+     <Section id="masalah" tone="putih" className={styles.sectionWrapper} data-snap="true">
+       <Container>
+         <div className={styles.headerWrap}>
+-          <SectionHeader
+-            title={isEn ? 'Common headaches in daily business' : 'Kejadian yang sering bikin repot'}
+-            lead={
+-              isEn
+-                ? 'Pick your business type, then see what usually happens from opening to closing.'
+-                : 'Pilih jenis usaha Anda, lalu lihat apa yang biasanya terjadi dari pagi sampai tutup.'
+-            }
+-          />
++          <SectionHeader title={t.title} lead={t.lead} />
+         </div>
+ 
+-        <div className={styles.grid}>
+-          {/* Kolom Kiri: 6 Chip Segmen & Papan Jam */}
+-          <div className={styles.leftCol}>
+-            {/* 6 Chip dibungkus rapi 2 baris di desktop */}
+-            <div className={styles.chipRow} role="tablist" aria-label={t.lead}>
+-              {segContent.items.map((item) => {
+-                const isSelected = item.id === currentSegment;
+-                return (
+-                  <Chip
+-                    key={item.id}
+-                    selected={isSelected}
+-                    onClick={() => {
+-                      setSegment(item.id as SegmentId);
+-                      try {
+-                        sessionStorage.setItem('sokara_masalah_segment', item.id);
+-                      } catch {
+-                        /* ignore */
+-                      }
+-                      setActiveMoment(0);
+-                    }}
+-                    role="tab"
+-                    aria-selected={isSelected}
+-                  >
+-                    {item.label}
+-                  </Chip>
+-                );
+-              })}
+-            </div>
+-
+-            {/* Papan Jam & 3 Tombol Jam (Jam hanya tampil sekali di kiri besar, G7) */}
+-            <div className={styles.timeCard}>
+-              <div className={styles.panelHeader}>
+-                <div className={styles.segmentIconWrap}>
+-                  <SegmentIcon size={20} />
+-                </div>
+-                <span className={styles.segmentLabel}>{activeSegmentData.label}</span>
+-              </div>
+-
+-              <div className={styles.timeline} role="tablist" aria-label={isEn ? 'Daily hours' : 'Pilihan jam'}>
+-                {times.map((time, idx) => (
+-                  <button
+-                    type="button"
+-                    key={time}
+-                    aria-label={`${isEn ? 'Time' : 'Pukul'} ${time}`}
+-                    className={`${styles.timelinePoint} ${idx === activeMoment ? styles.timelinePointActive : ''}`}
+-                    onClick={() => setActiveMoment(idx)}
+-                    role="tab"
+-                    aria-selected={idx === activeMoment}
+-                  >
+-                    <span className={styles.timelineDot} />
+-                    <span className={styles.timelineTime}>{time}</span>
+-                  </button>
+-                ))}
+-              </div>
+-            </div>
+-          </div>
+-
+-          {/* Kolom Kanan: 1 Kartu Momen Aktif */}
+-          <div className={styles.rightCol}>
+-            <article className={styles.momentCard} aria-live="polite">
+-              <p className={styles.situationLead}>
+-                {isEn ? 'Common situation' : 'Yang sering terjadi'}
+-              </p>
+-
+-              <h3 className={styles.cardSituation}>{activeSituation}</h3>
+-
+-              <div className={styles.solutionBox}>
+-                <p className={styles.solutionLead}>
+-                  {isEn ? 'With the right system' : 'Kalau pakai sistem yang pas'}
+-                </p>
+-                <p className={styles.solutionText}>{currentMomentData.fix}</p>
+-              </div>
+-
+-              <div className={styles.cardFooter}>
+-                <a
+-                  href="#work"
+-                  className={styles.linkExample}
+-                  onClick={(e) => {
+-                    e.preventDefault();
+-                    handleSeeExample(currentMomentData.target);
+-                  }}
+-                >
+-                  <span>{isEn ? 'See sample system' : 'Lihat contohnya'}</span>
+-                  <ArrowRight size={15} />
+-                </a>
+-
+-                <button
+-                  type="button"
+-                  className={styles.btnNextMoment}
+-                  onClick={handleNextMoment}
+-                >
+-                  <span>{isEn ? 'Next event' : 'Kejadian berikutnya'}</span>
+-                  <ArrowRight size={14} />
+-                </button>
+-              </div>
+-            </article>
++        {/* Putaran 19: satu papan. Pilih usaha di atas, tiga kejadian langsung terlihat berdampingan dengan perubahannya. */}
++        <div className={styles.chipRow} role="tablist" aria-label={isEn ? 'Type of business' : 'Jenis usaha'}>
++          {segContent.items.map((item) => {
++            const isSelected = item.id === currentSegment;
++            return (
++              <Chip
++                key={item.id}
++                selected={isSelected}
++                onClick={() => {
++                  setSegment(item.id as SegmentId);
++                  try {
++                    sessionStorage.setItem('sokara_masalah_segment', item.id);
++                  } catch {
++                    /* ignore */
++                  }
++                }}
++                role="tab"
++                aria-selected={isSelected}
++                aria-controls="masalah-papan"
++              >
++                {item.label}
++              </Chip>
++            );
++          })}
++        </div>
+ 
+-            <p className={styles.disclaimerNote}>
+-              {isEn ? 'Typical situations, not client testimonials.' : 'Contoh situasi umum, bukan cerita klien.'}
+-            </p>
++        <div id="masalah-papan" className={styles.papan} role="tabpanel" aria-live="polite" aria-label={activeSegmentData.label}>
++          <div className={styles.papanKepala} aria-hidden="true">
++            <span>{isEn ? 'What often happens' : 'Yang sering terjadi'}</span>
++            <span>{t.withSystem}</span>
+           </div>
++          <ul className={styles.daftar}>
++            {activeSegmentData.situations.map((situasi, idx) => {
++              const m = momentsData[idx] || momentsData[0];
++              return (
++                <li key={`${currentSegment}-${idx}`} className={styles.baris}>
++                  <p className={styles.kejadian}>{situasi}</p>
++                  <div className={styles.solusi}>
++                    <span className={styles.labelHp}>{t.withSystem}</span>
++                    <p className={styles.solusiTeks}>
++                      {m.fix}{' '}
++                      <a
++                      href="#work"
++                      className={styles.linkContoh}
++                      onClick={(e) => {
++                        e.preventDefault();
++                        handleSeeExample(m.target);
++                      }}
++                    >
++                        <span>{isEn ? 'See example' : 'Lihat contoh'}: {namaContoh(m.target)}</span>
++                        <ArrowRight size={14} />
++                      </a>
++                    </p>
++                  </div>
++                </li>
++              );
++            })}
++          </ul>
+         </div>
++
++        <p className={styles.disclaimerNote}>
++          {isEn ? 'Typical situations, not client testimonials.' : 'Contoh situasi umum, bukan cerita klien.'}
++        </p>
+       </Container>
+     </Section>
+   );
+diff --git a/src/sections/Navigation.module.css b/src/sections/Navigation.module.css
+index b95922d..66a2290 100644
+--- a/src/sections/Navigation.module.css
++++ b/src/sections/Navigation.module.css
+@@ -268,3 +268,18 @@
+   .isLight { background: var(--kertas); backdrop-filter: none; -webkit-backdrop-filter: none; }
+   .isDark { background: var(--malam); backdrop-filter: none; -webkit-backdrop-filter: none; }
+ }
++
++/* Putaran 19: aturan layar sempit untuk tautan menu harus ditulis SETELAH aturan dasar .navItemLink.
++   Dulu ditulis sebelumnya sehingga kalah, dan di lebar 910 (laptop 1366 skala 150%) menu saling menumpuk. */
++@media (--desktop-sempit) {
++  .navItemLink {
++    padding: 6px 8px;
++    font-size: 13.5px;
++  }
++}
++
++@media (min-width: 900px) and (max-width: 1023px) {
++  .navBrandText {
++    display: none;
++  }
++}
+diff --git a/src/sections/OrderFlow.module.css b/src/sections/OrderFlow.module.css
+index ff5d220..228d961 100644
+--- a/src/sections/OrderFlow.module.css
++++ b/src/sections/OrderFlow.module.css
+@@ -256,8 +256,14 @@
+ }
+ 
+ .aldyAvatar {
++  width: 44px;
++  height: 44px;
+   border-radius: 50%;
+   object-fit: cover;
++  object-position: 50% 20%;
++  /* putaran 19: foto berlatar transparan diberi lingkaran terang supaya tidak tampak melayang di latar gelap */
++  background: var(--biru-muda);
++  flex-shrink: 0;
+ }
+ 
+ .aldyText {
+diff --git a/src/sections/OrderFlow.tsx b/src/sections/OrderFlow.tsx
+index cbaf164..fbae446 100644
+--- a/src/sections/OrderFlow.tsx
++++ b/src/sections/OrderFlow.tsx
+@@ -121,10 +121,6 @@ export default function OrderFlow() {
+ 
+             {/* 3 Butir Kepercayaan */}
+             <div className={styles.trustPillsRow}>
+-              <span className={styles.trustPill}>
+-                <ShieldCheck size={13} style={{ color: '#38BDF8' }} />
+-                {isEn ? 'Free to chat' : 'Gratis ngobrol'}
+-              </span>
+               <span className={styles.trustPill}>
+                 <ShieldCheck size={13} style={{ color: '#38BDF8' }} />
+                 {isEn ? 'No hidden costs' : 'Tanpa biaya tersembunyi'}
+@@ -136,8 +132,8 @@ export default function OrderFlow() {
+             </div>
+             <p className={styles.reassuranceNote}>
+               {isEn
+-                ? 'Chatting first is free. If I cannot help, I will tell you frankly.'
+-                : 'Ngobrol dulu gratis. Kalau saya nggak bisa bantu, saya bilang terus terang.'}
++                ? 'Chatting first is free, wherever you are. Businesses outside Bandung work with me over video call. If I cannot help, I will tell you frankly.'
++                : 'Ngobrol dulu gratis, dari mana saja. Usaha di luar Bandung bisa lewat video call. Kalau saya nggak bisa bantu, saya bilang terus terang.'}
+             </p>
+           </div>
+ 
+diff --git a/src/sections/Packages.module.css b/src/sections/Packages.module.css
+index c6b1abd..75ffcb1 100644
+--- a/src/sections/Packages.module.css
++++ b/src/sections/Packages.module.css
+@@ -127,6 +127,23 @@
+   }
+ }
+ 
++/* putaran 19: kapan paket ini cocok, supaya pengunjung bisa memilih sendiri */
++.pkgFit {
++  margin: -6px 0 14px;
++  padding: 8px 12px;
++  border-radius: 10px;
++  background: var(--kertas);
++  font-size: 15px;
++  line-height: 1.45;
++  color: var(--tinta);
++}
++
++@media (--hp) {
++  .pkgFit {
++    font-size: 14px;
++  }
++}
++
+ .featuresList {
+   list-style: none;
+   padding: 0;
+@@ -189,7 +206,19 @@
+ }
+ 
+ .btnWaPaket:hover {
+-  background: #1D4ED8;
++  background: #1a44c2;
++}
++
++/* putaran 19: hanya kartu tengah yang tombolnya biru penuh, dua lainnya bergaris */
++.btnWaPaketGaris {
++  background: #ffffff;
++  color: var(--biru);
++  box-shadow: inset 0 0 0 1.5px var(--biru);
++}
++
++.btnWaPaketGaris:hover {
++  background: var(--biru-muda);
++  color: var(--biru);
+ }
+ 
+ /* Satu Baris Bawah: Cara Bayar & Klien Pertama */
+@@ -219,10 +248,14 @@
+ 
+ .bottomBannerItem {
+   display: flex;
+-  align-items: center;
++  align-items: flex-start;
+   gap: 10px;
+ }
+ 
++.bottomBannerItem > svg {
++  margin-top: 2px;
++}
++
+ .linkDetail {
+   color: var(--biru, #2563EB);
+   text-decoration: underline;
+@@ -302,3 +335,18 @@
+     margin-bottom: 8px;
+   }
+ }
++
++/* Putaran 19: di laptop pendek dan HP, jarak dalam kartu paket dirapatkan supaya bagian tetap muat */
++@media (--desktop-pendek) {
++  .pkgDesc { margin-bottom: 12px; }
++  .pkgFit { margin: -4px 0 12px; padding: 6px 10px; }
++  .featuresList { gap: 6px; margin-bottom: 12px; }
++  .actionBtnWrap { padding-top: 6px; }
++}
++
++@media (--hp) {
++  .pkgDesc { margin-bottom: 10px; }
++  .pkgFit { margin: -2px 0 10px; padding: 6px 10px; }
++  .featuresList { gap: 6px; margin-bottom: 12px; }
++  .actionBtnWrap { padding-top: 4px; }
++}
+diff --git a/src/sections/Packages.tsx b/src/sections/Packages.tsx
+index 8aabcb2..becfcd4 100644
+--- a/src/sections/Packages.tsx
++++ b/src/sections/Packages.tsx
+@@ -47,6 +47,7 @@ export default function Packages() {
+                 <div className={styles.cardMain}>
+                   <h3 className={styles.pkgName}>{item.name}</h3>
+                   <p className={styles.pkgDesc}>{item.desc}</p>
++                  <p className={styles.pkgFit}>{item.fit}</p>
+ 
+                   <ul className={styles.featuresList}>
+                     {visibleFeatures.map((f) => (
+@@ -62,7 +63,7 @@ export default function Packages() {
+                   <TombolWA
+                     sumber={`paket-${item.id}`}
+                     paket={item.name}
+-                    className={styles.btnWaPaket}
++                    className={`${styles.btnWaPaket} ${isMiddle ? '' : styles.btnWaPaketGaris}`}
+                     onClick={() => {
+                       onPackageChosen(item.id as PackageId, segment !== null || otherBusiness);
+                       track('package_select', { package: item.id, location: 'packages' });
+diff --git a/src/sections/Process.module.css b/src/sections/Process.module.css
+index c18fcb7..d5328ee 100644
+--- a/src/sections/Process.module.css
++++ b/src/sections/Process.module.css
+@@ -35,68 +35,108 @@
+   margin-bottom: clamp(16px, 2.5vh, 28px);
+ }
+ 
+-/* 4 Langkah Horizontal di Desktop */
+-.stepsRow {
++/* Putaran 19: alur bersambung. Nomor dalam lingkaran di atas satu garis (desktop), garis tegak di kiri (HP). */
++.alur {
++  list-style: none;
++  margin: 0 0 clamp(20px, 3vh, 32px);
++  padding: 0;
+   display: grid;
+   grid-template-columns: 1fr;
+-  gap: 12px;
++  gap: 0;
+   position: relative;
+-  margin-bottom: clamp(20px, 3vh, 32px);
+ }
+ 
+ @media (--desktop) {
+-  .stepsRow {
+-    grid-template-columns: repeat(4, 1fr);
+-    gap: clamp(12px, 1.8vw, 20px);
++  .alur {
++    grid-template-columns: repeat(4, minmax(0, 1fr));
++    gap: clamp(16px, 2.4vw, 32px);
++  }
++  /* garis penghubung di belakang lingkaran nomor */
++  .alur::before {
++    content: '';
++    position: absolute;
++    top: 17px;
++    left: 18px;
++    right: 18px;
++    height: 2px;
++    background: linear-gradient(to right, var(--biru) 0%, var(--biru-muda) 100%);
+   }
+ }
+ 
+-.stepItem {
+-  display: flex;
+-  flex-direction: column;
+-  background: #ffffff;
+-  border: 1px solid var(--garis, #E2E8F0);
+-  border-radius: 14px;
+-  padding: clamp(14px, 2vw, 18px);
+-  box-sizing: border-box;
++.langkah {
+   position: relative;
+-  transition: transform 0.2s ease, border-color 0.2s ease;
++  display: grid;
++  grid-template-columns: 36px minmax(0, 1fr);
++  align-content: start;
++  gap: 14px;
++  padding-bottom: 20px;
+ }
+ 
+-.stepItem:hover {
+-  border-color: var(--biru, #2563EB);
+-  transform: translateY(-2px);
++/* garis tegak di HP, berhenti di langkah terakhir */
++.langkah:not(:last-child)::before {
++  content: '';
++  position: absolute;
++  left: 17px;
++  top: 36px;
++  bottom: 0;
++  width: 2px;
++  background: var(--biru-muda);
+ }
+ 
+-.stepTopRow {
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  margin-bottom: 12px;
++@media (--desktop) {
++  .langkah {
++    grid-template-columns: 1fr;
++    gap: 14px;
++    padding-bottom: 0;
++  }
++  .langkah:not(:last-child)::before {
++    display: none;
++  }
+ }
+ 
+-.stepNum {
++.nomor {
++  position: relative;
++  z-index: 1;
++  width: 36px;
++  height: 36px;
++  border-radius: 50%;
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  background: var(--biru);
++  color: #ffffff;
+   font-family: var(--font-display);
+-  font-size: 26px;
++  font-size: 16px;
+   font-weight: 700;
+-  color: var(--biru, #2563EB);
+-  line-height: 1;
++  box-shadow: 0 0 0 5px var(--kertas);
++}
++
++.isi {
++  display: flex;
++  flex-direction: column;
++  align-items: flex-start;
+ }
+ 
+ .stepTitle {
+   font-family: var(--font-display);
+-  font-size: 17px;
++  font-size: 18px;
+   font-weight: 700;
+   color: var(--tinta, #0F172A);
+-  margin: 0 0 8px;
++  margin: 6px 0 6px;
+   line-height: 1.3;
+ }
+ 
++@media (--desktop) {
++  .stepTitle {
++    margin-top: 0;
++  }
++}
++
+ .stepDesc {
+   font-size: 15px;
+   color: var(--abu, #475569);
+   line-height: 1.55;
+-  margin: 0;
++  margin: 0 0 10px;
+ }
+ 
+ @media (--hp) {
+@@ -105,39 +145,48 @@
+   }
+ }
+ 
+-/* Yang Anda Terima: 5 Butir dalam 2 Kolom Ringkas */
++.catatan {
++  display: inline-flex;
++  align-items: center;
++  padding: 4px 10px;
++  border-radius: 999px;
++  background: var(--biru-muda);
++  color: var(--biru);
++  font-size: 13px;
++  font-weight: 600;
++  line-height: 1.3;
++}
++
++/* Yang Anda terima: satu bilah putih, butir membungkus sendiri */
+ .deliverablesBox {
+   background: #ffffff;
+   border: 1px solid var(--garis, #E2E8F0);
+-  border-radius: 14px;
+-  padding: 24px;
++  border-radius: var(--radius-card);
++  padding: 18px 22px;
+   box-sizing: border-box;
+ }
+ 
+ .deliverablesTitle {
+   font-family: var(--font-display);
+-  font-size: 17px;
++  font-size: 16px;
+   font-weight: 700;
+   color: var(--tinta, #0F172A);
+-  margin: 0 0 16px;
++  margin: 0 0 12px;
+ }
+ 
+ .deliverablesGrid {
+-  display: grid;
+-  grid-template-columns: 1fr;
+-  gap: 12px 24px;
+-}
+-
+-@media (min-width: 768px) {
+-  .deliverablesGrid {
+-    grid-template-columns: repeat(2, 1fr);
+-  }
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: flex;
++  flex-wrap: wrap;
++  gap: 10px 28px;
+ }
+ 
+ .deliverableItem {
+   display: flex;
+   align-items: center;
+-  gap: 10px;
++  gap: 8px;
+   font-size: 15px;
+   color: var(--tinta, #0F172A);
+   line-height: 1.45;
+@@ -146,6 +195,7 @@
+ @media (--hp) {
+   .deliverableItem {
+     font-size: 14px;
++    align-items: flex-start;
+   }
+ }
+ 
+diff --git a/src/sections/Process.tsx b/src/sections/Process.tsx
+index c4bed0a..9bfbacb 100644
+--- a/src/sections/Process.tsx
++++ b/src/sections/Process.tsx
+@@ -15,35 +15,37 @@ export default function Process() {
+           <SectionHeader title={t.title} lead={t.subtitle} />
+         </div>
+ 
+-        {/* 4 Langkah dalam satu baris (Desktop) tanpa lencana */}
+-        <div className={styles.stepsRow}>
++        {/* Putaran 19: empat langkah sebagai satu alur bersambung (garis dan nomor), bukan empat kartu terpisah.
++            Tiap langkah punya keterangan singkat soal biaya atau waktu. */}
++        <ol className={styles.alur}>
+           {t.steps.map((step, idx) => (
+-            <div
++            <li
+               key={step.num}
+-              className={styles.stepItem}
++              className={styles.langkah}
+               data-muncul=""
+               style={{ '--urut': idx } as React.CSSProperties}
+             >
+-              <div className={styles.stepTopRow}>
+-                <span className={styles.stepNum}>{step.num}</span>
++              <span className={styles.nomor} aria-hidden="true">{idx + 1}</span>
++              <div className={styles.isi}>
++                <h3 className={styles.stepTitle}>{step.title}</h3>
++                <p className={styles.stepDesc}>{step.desc}</p>
++                <span className={styles.catatan}>{step.note}</span>
+               </div>
+-              <h3 className={styles.stepTitle}>{step.title}</h3>
+-              <p className={styles.stepDesc}>{step.desc}</p>
+-            </div>
++            </li>
+           ))}
+-        </div>
++        </ol>
+ 
+-        {/* Yang Anda terima (5 butir dua kolom) */}
++        {/* Yang Anda terima: satu baris rapi, membungkus sendiri */}
+         <div className={styles.deliverablesBox}>
+           <h3 className={styles.deliverablesTitle}>{t.deliverablesTitle}</h3>
+-          <div className={styles.deliverablesGrid}>
++          <ul className={styles.deliverablesGrid}>
+             {t.deliverables.map((item, idx) => (
+-              <div key={idx} className={styles.deliverableItem}>
+-                <Check className={styles.checkIcon} size={16} />
++              <li key={idx} className={styles.deliverableItem}>
++                <Check className={styles.checkIcon} size={16} aria-hidden="true" />
+                 <span>{item}</span>
+-              </div>
++              </li>
+             ))}
+-          </div>
++          </ul>
+         </div>
+       </Container>
+     </Section>
+diff --git a/src/ui/Button.module.css b/src/ui/Button.module.css
+index 1522ff7..c453ea8 100644
+--- a/src/ui/Button.module.css
++++ b/src/ui/Button.module.css
+@@ -113,7 +113,7 @@
+ }
+ 
+ .wa:hover:not(:disabled) {
+-  background-color: #17934b;
++  background-color: #1a44c2;
+ }
+ 
+ .teks {
+diff --git a/src/ui/Chip.module.css b/src/ui/Chip.module.css
+index deda23e..3b83a17 100644
+--- a/src/ui/Chip.module.css
++++ b/src/ui/Chip.module.css
+@@ -29,7 +29,9 @@
+   color: var(--tinta);
+ }
+ 
+-.chip[aria-pressed="true"] {
++/* putaran 19: chip yang berperan sebagai tab (aria-selected) juga tampil terpilih */
++.chip[aria-pressed="true"],
++.chip[aria-selected="true"] {
+   background-color: var(--tinta);
+   border-color: var(--tinta);
+   color: #FFFFFF;
+@@ -48,7 +50,8 @@
+   color: #FFFFFF;
+ }
+ 
+-.dark[aria-pressed="true"] {
++.dark[aria-pressed="true"],
++.dark[aria-selected="true"] {
+   background-color: var(--biru);
+   border-color: var(--biru);
+   color: #FFFFFF;
+diff --git a/src/ui/Chip.tsx b/src/ui/Chip.tsx
+index 4fe537a..93b883b 100644
+--- a/src/ui/Chip.tsx
++++ b/src/ui/Chip.tsx
+@@ -12,6 +12,7 @@ export interface ChipProps {
+   disabled?: boolean;
+   role?: string;
+   'aria-selected'?: boolean;
++  'aria-controls'?: string;
+ }
+ 
+ export function Chip({
+@@ -25,6 +26,7 @@ export function Chip({
+   disabled = false,
+   role,
+   'aria-selected': ariaSelected,
++  'aria-controls': ariaControls,
+ }: ChipProps) {
+   const isPressed = selected !== undefined ? selected : pressed;
+   const toneClass = tone === 'dark' ? styles.dark : '';
+@@ -36,6 +38,7 @@ export function Chip({
+       role={role}
+       aria-pressed={role === 'tab' ? undefined : isPressed}
+       aria-selected={role === 'tab' ? (ariaSelected !== undefined ? ariaSelected : isPressed) : ariaSelected}
++      aria-controls={ariaControls}
+       disabled={disabled}
+       onClick={onClick}
+       className={`${styles.chip} ${isPressed ? styles.pressed : ''} ${toneClass} ${className}`.trim()}
+diff --git a/src/ui/GelembungWA.module.css b/src/ui/GelembungWA.module.css
+index 74a841e..fbaac3e 100644
+--- a/src/ui/GelembungWA.module.css
++++ b/src/ui/GelembungWA.module.css
+@@ -20,6 +20,8 @@
+   height: 36px;
+   border-radius: 50%;
+   object-fit: cover;
++  object-position: 50% 20%;
++  background: var(--biru-muda);
+   flex-shrink: 0;
+   border: 1px solid rgba(255, 255, 255, 0.2);
+ }
+diff --git a/src/ui/tokens.css b/src/ui/tokens.css
+index cea5baf..eadbd7b 100644
+--- a/src/ui/tokens.css
++++ b/src/ui/tokens.css
+@@ -14,7 +14,7 @@
+   --malam-garis: #24365F;
+   --hijau: #22C55E;
+   --kuning: #F59E0B;
+-  --wa: #15803D;
++  --wa: var(--biru); /* putaran 19: tombol WhatsApp memakai biru merek, sama di semua halaman */
+ 
+   /* Huruf */
+   --font-display: 'Jost Variable', 'Jost', sans-serif;

@@ -1,0 +1,216 @@
+.sectionWrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 72px;
+  padding-bottom: 48px;
+  background: var(--putih, #ffffff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .sectionWrapper {
+    padding-top: 48px;
+    padding-bottom: 36px;
+  }
+}
+
+@media (--desktop) {
+  .sectionWrapper {
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 900px) {
+  .sectionWrapper {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+}
+
+.headerWrap {
+  margin-bottom: clamp(16px, 2.5vh, 24px);
+}
+
+/* Pilihan jenis usaha: satu baris di laptop, geser di HP */
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (--hp) {
+  .chipRow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+}
+
+/* Putaran 19: papan kejadian. Kiri yang sering terjadi, kanan yang berubah kalau sistemnya pas.
+   Garis putus-putus antarbaris meniru buku catatan atau nota, sesuai cerita "masih nyatet di buku". */
+.papan {
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-card);
+  background: var(--putih);
+  overflow: hidden;
+}
+
+.papanKepala {
+  display: none;
+}
+
+@media (--desktop) {
+  .papanKepala {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    padding: 12px 24px;
+    background: var(--kertas);
+    border-bottom: 1px solid var(--garis);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--abu);
+  }
+  .papanKepala span:last-child {
+    color: var(--biru);
+  }
+}
+
+.daftar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.baris {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 16px 18px;
+}
+
+.baris + .baris {
+  border-top: 1px dashed var(--garis);
+}
+
+@media (--desktop) {
+  .baris {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    padding: clamp(14px, 2.2vh, 20px) 24px;
+    align-items: start;
+  }
+}
+
+.kejadian {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--tinta);
+}
+
+@media (--hp) {
+  .kejadian {
+    font-size: 16px;
+  }
+}
+
+.solusi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.labelHp {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--biru);
+}
+
+@media (--desktop) {
+  .labelHp {
+    display: none;
+  }
+}
+
+.solusiTeks {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--tinta);
+}
+
+.linkContoh {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--biru);
+  text-decoration: none;
+}
+
+.linkContoh svg {
+  display: inline;
+  vertical-align: -2px;
+  margin-left: 3px;
+}
+
+.linkContoh:hover {
+  text-decoration: underline;
+}
+
+.linkContoh:focus-visible {
+  outline: 2px solid var(--biru);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.disclaimerNote {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--abu);
+  text-align: right;
+}
+
+@media (--hp) {
+  .disclaimerNote {
+    text-align: left;
+    font-size: 14px;
+  }
+}
+
+/* di HP target sentuh tautan dalam kalimat minimal 20px tinggi */
+@media (--hp) {
+  .linkContoh {
+    padding: 3px 0;
+  }
+}
+
+/* laptop pendek (tinggi layar 760px ke bawah): baris papan sedikit lebih rapat */
+@media (--desktop-pendek) {
+  .papanKepala {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .baris {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .chipRow {
+    margin-bottom: 12px;
+  }
+}

@@ -268,3 +268,18 @@
   .isLight { background: var(--kertas); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .isDark { background: var(--malam); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* Putaran 19: aturan layar sempit untuk tautan menu harus ditulis SETELAH aturan dasar .navItemLink.
+   Dulu ditulis sebelumnya sehingga kalah, dan di lebar 910 (laptop 1366 skala 150%) menu saling menumpuk. */
+@media (--desktop-sempit) {
+  .navItemLink {
+    padding: 6px 8px;
+    font-size: 13.5px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1023px) {
+  .navBrandText {
+    display: none;
+  }
+}

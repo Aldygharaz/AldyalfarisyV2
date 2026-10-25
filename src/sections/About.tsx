@@ -15,11 +15,11 @@ export default function About() {
           {/* Kolom Kiri: Foto Aldy (5 Kolom) */}
           <div className={styles.photoPanel} data-muncul="">
             <img
-              src="/portrait.webp"
+              src="/portrait-about.webp"
               alt={isEn ? 'Aldy Alfarisy, maker of apps and websites for businesses' : 'Aldy Alfarisy, pembuat aplikasi'}
               className={styles.photoImg}
-              width="360"
-              height="450"
+              width="480"
+              height="620"
               loading="lazy"
             />
           </div>

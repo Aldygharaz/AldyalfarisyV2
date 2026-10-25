@@ -1,0 +1,165 @@
+.sectionWrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 72px;
+  padding-bottom: 48px;
+  background: var(--putih, #ffffff);
+}
+
+@media (max-width: 767px) {
+  .sectionWrapper {
+    padding-top: 48px;
+    padding-bottom: 36px;
+  }
+}
+
+@media (--desktop) {
+  .sectionWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 900px) {
+  .sectionWrapper {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (--desktop) {
+  .aboutGrid {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(28px, 4vw, 56px);
+  }
+}
+
+/* Kolom Kiri: Foto Aldy.
+   Putaran 19: foto yang sama, dipotong setengah badan (portrait-about.webp, latar transparan),
+   supaya wajah terlihat jelas. Dulu foto seluruh badan kecil di tengah kotak putih yang luas. */
+.photoPanel {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 480 / 560;
+  max-height: min(440px, 60svh);
+  margin: 0 auto;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #E8EEFB 0%, var(--biru-muda, #DCE6FA) 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  display: block;
+}
+
+/* Kolom Kanan: Cerita Singkat & Garis Waktu */
+.storyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aboutTitle {
+  font-family: var(--font-display);
+  font-size: var(--judul-h2);
+  font-weight: 700;
+  color: var(--tinta, #0F172A);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.aboutStory {
+  font-size: 16px;
+  color: var(--abu, #475569);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.aboutStory + .aboutStory {
+  margin-top: 8px;
+}
+
+@media (--hp) {
+  .aboutStory {
+    font-size: 15px;
+  }
+}
+
+.signatureBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.signatureName {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tinta, #0F172A);
+}
+
+.signatureRole {
+  font-size: 13.5px;
+  color: var(--abu, #64748B);
+}
+
+/* Garis waktu. Putaran 19: daftar tegak tahun dan keterangan, satu baris per tahun.
+   Dulu 4 kolom sempit dengan teks terpotong jadi 5 baris di kolom 2023. */
+.timelineRow {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+  border-top: 1px solid var(--garis, #E2E8F0);
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--garis, #E2E8F0);
+}
+
+.timelineYear {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--biru, #2563EB);
+  line-height: 1.3;
+}
+
+.timelineDesc {
+  font-size: 15px;
+  color: var(--tinta, #0F172A);
+  line-height: 1.45;
+}
+
+@media (--hp) {
+  .photoPanel {
+    max-width: 260px;
+    aspect-ratio: 480 / 520;
+  }
+  .timelineDesc {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "_keterangan": "Putaran 19. Ditulis Claude. Teks baru dipasang PERSIS. tests/teks-p19.cjs memeriksa setiap \"baru\" ada dan setiap \"lama\" hilang.",
+  "ganti": [
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "lead Kejadian ID",
+      "lama": "Pilih jenis usaha Anda, lalu lihat apa yang biasanya terjadi dari pagi sampai tutup.",
+      "baru": "Pilih jenis usaha Anda, lalu lihat kejadian yang sering bikin repot dan apa yang berubah kalau sistemnya pas."
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "lead Kejadian EN",
+      "lama": "Pick your type of business. This is a common picture, not a client story.",
+      "baru": "Pick your type of business to see the hassles that come up often, and what changes with the right system."
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "pasangan distributor ke-3 ID (dulu masalah dan solusinya tidak nyambung)",
+      "lama": "Untung bersih baru ketahuan tanggal 10.",
+      "baru": "Penawaran ke pelanggan besar nggak jelas sudah sampai mana."
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "pasangan distributor ke-3 EN",
+      "lama": "You only know your real profit around the 10th of next month.",
+      "baru": "You lose track of where your quotes to big customers stand."
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "keterangan langkah Cara kerja",
+      "lama": null,
+      "baru": "\"note\": \"Gratis\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "keterangan langkah Cara kerja",
+      "lama": null,
+      "baru": "\"note\": \"Harga tertulis sebelum DP\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "keterangan langkah Cara kerja",
+      "lama": null,
+      "baru": "\"note\": \"Versi pertama 1 sampai 2 minggu\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "keterangan langkah Cara kerja",
+      "lama": null,
+      "baru": "\"note\": \"Didampingi 30 hari\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "keterangan langkah Cara kerja",
+      "lama": null,
+      "baru": "\"note\": \"Free\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "keterangan langkah Cara kerja",
+      "lama": null,
+      "baru": "\"note\": \"Written price before any deposit\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "keterangan langkah Cara kerja",
+      "lama": null,
+      "baru": "\"note\": \"First version in 1 to 2 weeks\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "keterangan langkah Cara kerja",
+      "lama": null,
+      "baru": "\"note\": \"30 days of support\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "deskripsi paket dipendekkan",
+      "lama": "Profil usaha atau landing page satu halaman, supaya pembeli percaya dan gampang menghubungi Anda.",
+      "baru": "\"desc\": \"Profil usaha atau landing page satu halaman.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "deskripsi paket dipendekkan",
+      "lama": "Satu sistem untuk operasional harian, misalnya kasir, pembukuan, booking, atau jadwal karyawan.",
+      "baru": "\"desc\": \"Satu sistem untuk pekerjaan harian: kasir, pembukuan, booking, atau jadwal karyawan.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "deskripsi paket dipendekkan",
+      "lama": "Beberapa sistem yang saling nyambung, untuk usaha dengan cabang atau tim yang lebih besar.",
+      "baru": "\"desc\": \"Beberapa sistem yang saling nyambung.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "deskripsi paket dipendekkan",
+      "lama": "A one-page business profile or landing page, so buyers trust you and can reach you easily.",
+      "baru": "\"desc\": \"A one-page business profile or landing page.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "deskripsi paket dipendekkan",
+      "lama": "One system for daily operations, such as point of sale, bookkeeping, bookings, or staff schedules.",
+      "baru": "\"desc\": \"One system for daily work: point of sale, bookkeeping, bookings, or staff schedules.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "deskripsi paket dipendekkan",
+      "lama": "Several connected systems, for businesses with branches or bigger teams.",
+      "baru": "\"desc\": \"Several connected systems.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "kalimat Cocok kalau di kartu paket",
+      "lama": null,
+      "baru": "\"fit\": \"Cocok kalau pembeli sering tanya alamat, menu, atau jam buka lewat chat.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "kalimat Cocok kalau di kartu paket",
+      "lama": null,
+      "baru": "\"fit\": \"Cocok kalau ada satu urusan yang paling makan waktu, misalnya ngitung kas tiap malam.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "kalimat Cocok kalau di kartu paket",
+      "lama": null,
+      "baru": "\"fit\": \"Cocok kalau usaha punya cabang, atau catatan kasir, gudang, dan keuangan masih terpisah-pisah.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "kalimat Cocok kalau di kartu paket",
+      "lama": null,
+      "baru": "\"fit\": \"Good if customers keep asking for your address, menu, or opening hours in chat.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "kalimat Cocok kalau di kartu paket",
+      "lama": null,
+      "baru": "\"fit\": \"Good if one task eats most of your time, like counting the cash every night.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "kalimat Cocok kalau di kartu paket",
+      "lama": null,
+      "baru": "\"fit\": \"Good if you have branches, or your sales, stock, and finance records still live in separate places.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "FAQ K3 ID",
+      "lama": null,
+      "baru": "Usaha saya di luar Bandung, bisa?"
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "FAQ K3 ID",
+      "lama": null,
+      "baru": "Bisa. Semua tahap bisa lewat video call: ngobrol awal, melihat rancangan, sampai pelatihan tim. Sistemnya dipasang dari jarak jauh, jadi lokasi usaha bukan halangan."
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "FAQ K3 EN",
+      "lama": null,
+      "baru": "My business isn't in Bandung. Can you still help?"
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "FAQ K3 EN",
+      "lama": null,
+      "baru": "Yes. Every step can happen over video call: the first chat, the design review, and training your team. The system is set up remotely, so your location is not a barrier."
+    },
+    {
+      "file": "src/locales/content.ts",
+      "keterangan": "kunci jam 08.00/13.00/21.00 dibuang karena tidak cocok dengan isi kejadian",
+      "lama": "\"times\": [",
+      "baru": null
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "keterangan": "K3 di bagian Mulai ID",
+      "lama": "Ngobrol dulu gratis. Kalau saya nggak bisa bantu, saya bilang terus terang.",
+      "baru": "Ngobrol dulu gratis, dari mana saja. Usaha di luar Bandung bisa lewat video call. Kalau saya nggak bisa bantu, saya bilang terus terang."
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "keterangan": "K3 di bagian Mulai EN",
+      "lama": "Chatting first is free. If I cannot help, I will tell you frankly.",
+      "baru": "Chatting first is free, wherever you are. Businesses outside Bandung work with me over video call. If I cannot help, I will tell you frankly."
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "keterangan": "butir Gratis ngobrol dibuang (sudah ada di kalimat bawahnya)",
+      "lama": "'Gratis ngobrol'",
+      "baru": null
+    },
+    {
+      "file": "src/pages/CaseStudyPage.tsx",
+      "keterangan": "kalimat pembuka halaman contoh tidak lagi terpotong",
+      "lama": "{caseData.made[locale].split('.')[0] + '.'}",
+      "baru": "{caseData.metaDesc[locale]}"
+    },
+    {
+      "file": "src/pages/CaseStudyPage.tsx",
+      "keterangan": "keterangan di bawah dua tombol",
+      "lama": "Terbuka di tab baru. Data contoh, aman dicoba.",
+      "baru": "Demo terbuka di tab baru. Isinya data contoh, aman dicoba."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "keterangan": "label jenis usaha huruf kecil (sentence case)",
+      "lama": "id: 'Toko dan Minimarket'",
+      "baru": "id: 'Toko dan minimarket'"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "keterangan": "label jenis usaha huruf kecil (sentence case)",
+      "lama": "id: 'Brand dan Toko Online'",
+      "baru": "id: 'Brand dan toko online'"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "keterangan": "label jenis usaha huruf kecil (sentence case)",
+      "lama": "id: 'Distributor dan Grosir'",
+      "baru": "id: 'Distributor dan grosir'"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "keterangan": "label jenis usaha huruf kecil (sentence case)",
+      "lama": "id: 'Resto, Kafe, dan Klinik'",
+      "baru": "id: 'Resto, kafe, dan klinik'"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "keterangan": "label jenis usaha huruf kecil (sentence case)",
+      "lama": "id: 'Klinik, Salon, dan Spa'",
+      "baru": "id: 'Klinik, salon, dan spa'"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "keterangan": "label jenis usaha huruf kecil (sentence case)",
+      "lama": "id: 'Sekolah dan Kursus'",
+      "baru": "id: 'Sekolah dan kursus'"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "keterangan": "label jenis usaha huruf kecil (sentence case)",
+      "lama": "id: 'Distributor, Agensi, dan Jasa'",
+      "baru": "id: 'Distributor, agensi, dan jasa'"
+    }
+  ]
+}

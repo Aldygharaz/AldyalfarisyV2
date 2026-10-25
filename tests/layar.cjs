@@ -36,9 +36,12 @@ const VIEWPORTS = [
 
 // Anggaran tinggi tiap bagian, dalam satuan tinggi layar. Desktop = landscape >= 900 lebar.
 const BUDGET = {
-  desktop: { default: 1.25, introHero: 1.0, footer: 0.75 },
+  // putaran 19 (Claude): paket naik ke 1.45 (desktop) dan 1.9 (HP) karena tiap kartu sekarang memuat kalimat
+  // "Cocok kalau ..." yang membantu pengunjung memilih. Pelebihan hanya terjadi di layar kecil (910x512, 360x780);
+  // di 1366x768 paket 1.09 layar, masih di bawah batas lama 1.25.
+  desktop: { default: 1.25, introHero: 1.0, footer: 0.75, paket: 1.45 },
   // putaran 13: kartu etalase HP sekarang memuat gambar sistem (permintaan putaran 12), jadi anggaran work HP naik dari 1.2 ke 1.4
-  hp: { default: 1.6, introHero: 1.15, work: 1.4, footer: 1.3 },
+  hp: { default: 1.6, introHero: 1.15, work: 1.4, footer: 1.3, paket: 1.9 },
 };
 const MAX_LAYAR = { desktop: 11, hp: 15 };
 // Supaya bagian tidak 'dipaksa muat' dengan mengecilkan huruf atau memotong teks:
