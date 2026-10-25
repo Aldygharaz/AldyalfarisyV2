@@ -1095,3 +1095,19 @@ Menunggu keputusan Bos untuk K1 sampai K7:
 - K7: Konfirmasi tautan GitHub untuk metadata `sameAs`.
 
 Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
+
+---
+
+## 36. Keputusan Bos Terkait K1–K7 (25 Oktober 2026)
+
+Tanggapan resmi dari Bos:
+- **K1 (Rilis ke Main & Deploy Vercel)**: **Jangan dulu**. Kode tetap berada di branch lokal `revamp/etalase-hidup`. Tidak ada git push ke remote git dan tidak ada deploy ke Vercel. Branch `main` tidak disentuh.
+- **K2 (Ulasan Upwork/Fiverr)**: **Tidak ada**. Sesuai aturan Master Plan, kartu ulasan tidak dibuat/ditiadakan.
+- **K3 (Klien di Luar Bandung)**: **Boleh** (melayani luar Bandung via video call). Disiapkan untuk materi lokasi & FAQ di Putaran 19.
+- **K4 (Program Klien Pertama)**: Belum ada spesifikasi slot baru dari Bos, mempertahankan format saat ini.
+- **K5 (Video Perkenalan 60 detik)**: **Tidak perlu**. Foto profil portrait yang ada saat ini dipertahankan.
+- **K6 (Tombol "Tanya Aldy" di 7 Demo Terpisah)**: **Tidak perlu**.
+- **K7 (Tautan GitHub di `sameAs`)**: **Tidak perlu cantumkan GitHub**. Metadata `sameAs` di `index.html` dan `entry-server.tsx` tetap seperti saat ini tanpa penambahan URL GitHub.
+
+Status saat ini: Putaran 18 selesai penuh dan terverifikasi ketat. Menunggu arahan draf master plan Putaran 19 dari Claude untuk implementasi materi K3 dan langkah lanjutan.
+
