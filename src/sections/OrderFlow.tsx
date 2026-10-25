@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useSyncExternalStore } from 'react';
 import {
   Check,
   ArrowLeft,
@@ -17,6 +17,10 @@ import { buildOrderWaText, buildOrderWaUrl } from '../lib/whatsapp';
 import { track } from '../lib/analytics';
 import { Section, Container, TombolWA } from '../ui';
 import GelembungWA from '../ui/GelembungWA';
+import { ambilSumber } from '../lib/sumber';
+
+// sessionStorage tidak berubah selama halaman terbuka, jadi tidak ada yang perlu didengarkan
+const berlanggananKosong = () => () => {};
 import StatusJamKerja from '../ui/StatusJamKerja';
 import styles from './OrderFlow.module.css';
 
@@ -30,6 +34,8 @@ export default function OrderFlow() {
   const seg = content[locale].segments;
   const [customProblem, setCustomProblem] = useState('');
   const [mobileBubbleOpen, setMobileBubbleOpen] = useState(false);
+  // sumber pengunjung dibaca setelah halaman hidup, supaya render pertama sama dengan HTML prerender
+  const sumber = useSyncExternalStore(berlanggananKosong, ambilSumber, () => '');
 
   const chooseBusiness = (id: SegmentId | 'lain') => {
     if (id === 'lain') {
@@ -50,8 +56,9 @@ export default function OrderFlow() {
       pkg,
       problem: customProblem.trim(),
       timing,
+      sumber,
     });
-  }, [locale, segment, needs, pkg, timing, customProblem]);
+  }, [locale, segment, needs, pkg, timing, customProblem, sumber]);
 
   const waUrl = useMemo(() => {
     return buildOrderWaUrl({
@@ -61,8 +68,9 @@ export default function OrderFlow() {
       pkg,
       problem: customProblem.trim(),
       timing,
+      sumber,
     });
-  }, [locale, segment, needs, pkg, timing, customProblem]);
+  }, [locale, segment, needs, pkg, timing, customProblem, sumber]);
 
   return (
     <Section tone="malam" className={styles.orderSection} id="pesan" data-snap="true" aria-labelledby="order-title">
@@ -100,7 +108,7 @@ export default function OrderFlow() {
             </div>
 
             <div className={styles.directLinksRow}>
-              <TombolWA sumber="orderflow_direct" className={styles.btnDirectWa}>
+              <TombolWA sumber="pesan-langsung" className={styles.btnDirectWa}>
                 <MessageCircle size={14} />
                 <span>{isEn ? 'WhatsApp directly' : 'WhatsApp langsung'}</span>
               </TombolWA>

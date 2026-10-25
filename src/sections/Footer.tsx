@@ -86,8 +86,8 @@ export default function Footer() {
           {/* Kolom 3: Contoh Sistem */}
           <div>
             <details className={styles.demosDetails} open={isDesktop}>
-              <summary className={styles.demosSummary}>{isEn ? 'Sample systems' : 'Contoh'}</summary>
-              <h3 className={`${styles.colTitle} footer-desktop-title`}>{isEn ? 'Sample systems' : 'Contoh'}</h3>
+              <summary className={styles.demosSummary}>{isEn ? 'Sample systems' : 'Contoh sistem'}</summary>
+              <h3 className={`${styles.colTitle} footer-desktop-title`}>{isEn ? 'Sample systems' : 'Contoh sistem'}</h3>
               <div className={styles.linksList} style={{ marginTop: '8px' }}>
                 {DEMOS.map((d) => (
                   <Link

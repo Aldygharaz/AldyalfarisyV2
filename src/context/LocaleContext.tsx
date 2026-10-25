@@ -64,31 +64,7 @@ export function LocaleProvider({
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    if (locale === 'en') {
-      document.title = 'Aldy Alfarisy | Apps and Websites for Businesses';
-      const desc = document.querySelector('meta[name="description"]');
-      if (desc) desc.setAttribute('content', 'I build apps and websites around how your business works: point of sale, bookkeeping, bookings, staff scheduling, and online stores. Talk first, with a clear price before you pay.');
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute('content', 'Aldy Alfarisy | Apps and Websites for Businesses');
-      const ogDesc = document.querySelector('meta[property="og:description"]');
-      if (ogDesc) ogDesc.setAttribute('content', 'I build apps and websites around how your business works: point of sale, bookkeeping, bookings, staff scheduling, and online stores. Talk first, with a clear price before you pay.');
-      const twTitle = document.querySelector('meta[property="twitter:title"]');
-      if (twTitle) twTitle.setAttribute('content', 'Aldy Alfarisy | Apps and Websites for Businesses');
-      const twDesc = document.querySelector('meta[property="twitter:description"]');
-      if (twDesc) twDesc.setAttribute('content', 'I build apps and websites around how your business works: point of sale, bookkeeping, bookings, staff scheduling, and online stores. Talk first, with a clear price before you pay.');
-    } else {
-      document.title = 'Aldy Alfarisy | Aplikasi dan Website untuk Usaha';
-      const desc = document.querySelector('meta[name="description"]');
-      if (desc) desc.setAttribute('content', 'Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda: kasir, pembukuan, booking, jadwal karyawan, sampai toko online. Ngobrol dulu, harga jelas sebelum bayar.');
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute('content', 'Aldy Alfarisy | Aplikasi dan Website untuk Usaha');
-      const ogDesc = document.querySelector('meta[property="og:description"]');
-      if (ogDesc) ogDesc.setAttribute('content', 'Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda: kasir, pembukuan, booking, jadwal karyawan, sampai toko online. Ngobrol dulu, harga jelas sebelum bayar.');
-      const twTitle = document.querySelector('meta[property="twitter:title"]');
-      if (twTitle) twTitle.setAttribute('content', 'Aldy Alfarisy | Aplikasi dan Website untuk Usaha');
-      const twDesc = document.querySelector('meta[property="twitter:description"]');
-      if (twDesc) twDesc.setAttribute('content', 'Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda: kasir, pembukuan, booking, jadwal karyawan, sampai toko online. Ngobrol dulu, harga jelas sebelum bayar.');
-    }
+    // judul tab dan deskripsi diatur di src/lib/metaHalaman.ts (putaran 18)
   }, [locale]);
 
   return (

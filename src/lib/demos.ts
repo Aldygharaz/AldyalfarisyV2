@@ -139,7 +139,7 @@ export const DEMOS: readonly DemoMeta[] = [
     embeddable: false,
     hasBridge: false,
     hasTour: false,
-    name: { id: 'Absensi dan gaji', en: 'HR & Payroll' },
+    name: { id: 'Absensi dan gaji', en: 'Attendance and payroll' },
     forWho: { id: 'Usaha dengan banyak karyawan dan shift', en: 'Businesses with shifts and staff' },
     title: {
       id: 'Absensi shift dan slip gaji otomatis',

@@ -8,10 +8,11 @@ export function useMuncul(rootRef: React.RefObject<HTMLElement | null>) {
     const root = rootRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.documentElement.dataset.gerak = '1';
+    const vh = window.innerHeight;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) {
+          if (e.isIntersecting || e.boundingClientRect.top < vh) {
             (e.target as HTMLElement).dataset.tampil = '1';
             io.unobserve(e.target);
           }
@@ -22,9 +23,7 @@ export function useMuncul(rootRef: React.RefObject<HTMLElement | null>) {
     const daftarkan = (el: HTMLElement) => {
       if (el.dataset.dipantau) return;
       el.dataset.dipantau = '1';
-      // yang sudah terlihat atau sudah terlewati langsung tampil, tanpa animasi
-      if (el.getBoundingClientRect().top < window.innerHeight) el.dataset.tampil = '1';
-      else io.observe(el);
+      io.observe(el);
     };
     const pindai = () => root.querySelectorAll<HTMLElement>('[data-muncul]:not([data-dipantau])').forEach(daftarkan);
     pindai();

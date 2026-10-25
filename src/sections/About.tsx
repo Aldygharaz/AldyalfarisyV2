@@ -16,7 +16,7 @@ export default function About() {
           <div className={styles.photoPanel} data-muncul="">
             <img
               src="/portrait.webp"
-              alt={isEn ? 'Aldy Alfarisy, software engineer' : 'Aldy Alfarisy, pembuat aplikasi'}
+              alt={isEn ? 'Aldy Alfarisy, maker of apps and websites for businesses' : 'Aldy Alfarisy, pembuat aplikasi'}
               className={styles.photoImg}
               width="360"
               height="450"
@@ -33,9 +33,10 @@ export default function About() {
           >
             <h2 id="about-title" className={styles.aboutTitle}>{t.title}</h2>
 
-            <p className={styles.aboutStory}>
-              {t.p1} {t.p2} {t.p3}
-            </p>
+            <div>
+              <p className={styles.aboutStory}>{t.p1} {t.p2}</p>
+              <p className={styles.aboutStory}>{t.p3}</p>
+            </div>
 
             <div className={styles.signatureBox}>
               <span className={styles.signatureName}>Aldy Alfarisy</span>

@@ -1,0 +1,1239 @@
+{
+  "_keterangan": "Putaran 18. Ditulis Claude. Sumber tunggal teks baru. Antigravity memasang teks \"baru\" PERSIS (tanpa parafrase). tests/teks-p18.cjs memeriksa setiap \"baru\" ada dan setiap \"lama\" sudah hilang. \"meta\" dipakai tests/routes.cjs untuk memeriksa judul tab dan deskripsi setelah JavaScript jalan.",
+  "meta": {
+    "beranda": {
+      "id": {
+        "path": "/",
+        "title": "Aldy Alfarisy | Aplikasi dan Website untuk Usaha",
+        "desc": "Saya buatkan kasir, pembukuan, jadwal karyawan, sampai toko online sesuai cara kerja usaha Anda. Ngobrol langsung dengan saya, tanpa perantara. Harga jelas sebelum bayar."
+      },
+      "en": {
+        "path": "/en",
+        "title": "Aldy Alfarisy | Apps and Websites for Businesses",
+        "desc": "I build POS systems, bookkeeping, staff schedules, and online stores that fit how your business runs. Talk to me directly, no middleman. Clear pricing before you pay."
+      }
+    },
+    "kasir": {
+      "id": {
+        "path": "/contoh/kasir",
+        "title": "Aplikasi Kasir Offline untuk Toko dan Kafe | Aldy Alfarisy",
+        "desc": "Contoh kasir yang tetap mencatat penjualan walau internet mati. Scan barcode langsung masuk. Coba demonya, lalu ngobrol soal versi untuk toko Anda."
+      },
+      "en": {
+        "path": "/en/contoh/kasir",
+        "title": "Offline POS App for Shops and Cafes | Aldy Alfarisy",
+        "desc": "A sample POS that keeps recording sales when the internet drops. Barcodes scan straight in. Try the demo, then talk to me about a version for your shop."
+      }
+    },
+    "toko-online": {
+      "id": {
+        "path": "/contoh/toko-online",
+        "title": "Website Toko Online untuk Brand Lokal | Aldy Alfarisy",
+        "desc": "Contoh toko online yang bisa dicoba dari daftar akun, kode promo, bayar, sampai nomor resi. Lihat cara kerjanya sebelum Anda memutuskan membangun."
+      },
+      "en": {
+        "path": "/en/contoh/toko-online",
+        "title": "Online Store Website for Local Brands | Aldy Alfarisy",
+        "desc": "A sample online store you can try end to end: sign up, promo code, payment, and a tracking number. See how it works before you decide to build one."
+      }
+    },
+    "pembukuan": {
+      "id": {
+        "path": "/contoh/pembukuan",
+        "title": "Aplikasi Pembukuan Distributor dan Grosir | Aldy Alfarisy",
+        "desc": "Contoh pembukuan yang langsung mencatat penjualan dan pembelian, dan menolak catatan yang nggak seimbang. Untung bersih bisa dilihat tanpa menunggu akhir bulan."
+      },
+      "en": {
+        "path": "/en/contoh/pembukuan",
+        "title": "Bookkeeping App for Distributors | Aldy Alfarisy",
+        "desc": "A sample bookkeeping system that records sales and purchases as they happen and rejects entries that don't balance. See net profit without waiting for month end."
+      }
+    },
+    "absensi-gaji": {
+      "id": {
+        "path": "/contoh/absensi-gaji",
+        "title": "Aplikasi Absensi, Jadwal Shift, dan Gaji | Aldy Alfarisy",
+        "desc": "Contoh sistem jadwal shift, absensi, dan gaji. Ada peringatan sebelum karyawan kebagian shift berat terus, dan tukar shift cukup satu klik."
+      },
+      "en": {
+        "path": "/en/contoh/absensi-gaji",
+        "title": "Attendance, Shift, and Payroll App | Aldy Alfarisy",
+        "desc": "A sample shift schedule, attendance, and payroll system. It warns you before someone gets too many hard shifts, and swapping a shift takes one click."
+      }
+    },
+    "pelanggan": {
+      "id": {
+        "path": "/contoh/pelanggan",
+        "title": "Aplikasi Catatan Pelanggan untuk Tim Sales | Aldy Alfarisy",
+        "desc": "Contoh catatan pelanggan untuk tim sales: kartu tinggal digeser dari tahap ke tahap, nominal diisi dengan tombol cepat. Anda tahu kesepakatan mana yang hampir jadi."
+      },
+      "en": {
+        "path": "/en/contoh/pelanggan",
+        "title": "Customer Records App for Sales Teams | Aldy Alfarisy",
+        "desc": "A sample customer tracker for sales teams: drag a card from stage to stage and fill in amounts with quick buttons. You can see which deals are close."
+      }
+    },
+    "booking-spa": {
+      "id": {
+        "path": "/contoh/booking-spa",
+        "title": "Aplikasi Booking Spa, Salon, dan Klinik | Aldy Alfarisy",
+        "desc": "Contoh sistem booking spa dan salon yang mengecek terapis, ruangan, dan alat sekaligus, jadi jadwal nggak bentrok. Ada daftar tunggu kalau tamu membatalkan."
+      },
+      "en": {
+        "path": "/en/contoh/booking-spa",
+        "title": "Booking App for Spas, Salons, and Clinics | Aldy Alfarisy",
+        "desc": "A sample spa and salon booking system that checks therapists, rooms, and equipment together, so bookings don't clash. A waitlist fills cancelled slots."
+      }
+    },
+    "kelas-online": {
+      "id": {
+        "path": "/contoh/kelas-online",
+        "title": "Aplikasi Kelas Online untuk Sekolah dan Kursus | Aldy Alfarisy",
+        "desc": "Contoh kelas online untuk sekolah dan kursus. Jawaban ujian tersimpan di perangkat siswa, jadi nggak hilang kalau internet putus di tengah jalan."
+      },
+      "en": {
+        "path": "/en/contoh/kelas-online",
+        "title": "Online Class App for Schools and Courses | Aldy Alfarisy",
+        "desc": "A sample online class platform for schools and courses. Exam answers are saved on the student's device, so they aren't lost if the internet drops midway."
+      }
+    }
+  },
+  "ganti": [
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "seoTitle",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Aplikasi Kasir Offline untuk Toko dan Kafe | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "seoTitle",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "Offline POS App for Shops and Cafes | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "metaDesc",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Contoh kasir yang tetap mencatat penjualan walau internet mati. Scan barcode langsung masuk. Coba demonya, lalu ngobrol soal versi untuk toko Anda."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "metaDesc",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "A sample POS that keeps recording sales when the internet drops. Barcodes scan straight in. Try the demo, then talk to me about a version for your shop."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "caseTitle",
+      "bahasa": "en",
+      "lama": "POS cashier that runs even when the internet dies",
+      "baru": "A POS that keeps working when the internet goes down"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "summary",
+      "bahasa": "en",
+      "lama": "POS that keeps operating even without internet",
+      "baru": "A POS that keeps working when the internet goes down"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "role",
+      "bahasa": "en",
+      "lama": "For retail stores, marts, cafes",
+      "baru": "For shops, minimarkets, cafes"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "situation",
+      "bahasa": "en",
+      "lama": "Lunch rush, line out the door, then internet dies. The cashier stares at a frozen screen while customers get impatient and you hope the connection returns.",
+      "baru": "Lunch rush, a long line. Then the internet drops. Your cashier can only stare at the screen, customers get restless, and you stand behind the counter hoping the signal comes back."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "made",
+      "bahasa": "en",
+      "lama": "A cashier running entirely on local device. Offline or online, transactions never halt. Barcodes scan straight into the cart without focusing search inputs.",
+      "baru": "A POS that runs fully on its own device. Internet or no internet, sales keep going. Scanned barcodes go straight in, no need to click the search box first. If stock runs short, one button fixes it."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "aftermath",
+      "bahasa": "en",
+      "lama": "Peak hours become calm. New cashiers learn in minutes because the interface guides rather than blames.",
+      "baru": "Rush hour gets calmer. New cashiers pick it up faster, because the system guides them instead of blaming them."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "suitable",
+      "bahasa": "en",
+      "lama": "Retail stores, supermarkets, cafes, restaurants.",
+      "baru": "Shops, minimarkets, cafes, small restaurants."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "tryIt[0]",
+      "bahasa": "en",
+      "lama": "Search or scan an item directly into the register cart.",
+      "baru": "Type or scan an item into the cart."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "tryIt[1]",
+      "bahasa": "en",
+      "lama": "Turn off your internet connection; transactions still complete smoothly.",
+      "baru": "Turn off the internet on your laptop or phone. The sale can still be paid."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kasir",
+      "kolom": "tryIt[2]",
+      "bahasa": "en",
+      "lama": "Complete the payment to see receipt generation.",
+      "baru": "Click the finish button to print the receipt."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "seoTitle",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Website Toko Online untuk Brand Lokal | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "seoTitle",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "Online Store Website for Local Brands | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "metaDesc",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Contoh toko online yang bisa dicoba dari daftar akun, kode promo, bayar, sampai nomor resi. Lihat cara kerjanya sebelum Anda memutuskan membangun."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "metaDesc",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "A sample online store you can try end to end: sign up, promo code, payment, and a tracking number. See how it works before you decide to build one."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "caseTitle",
+      "bahasa": "id",
+      "lama": "Toko online dengan harga pesanan yang terkunci",
+      "baru": "Toko online yang bisa dicoba sampai pesanan dikirim"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "caseTitle",
+      "bahasa": "en",
+      "lama": "Online store with immutable price order snapshots",
+      "baru": "An online store you can try all the way to delivery"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "summary",
+      "bahasa": "en",
+      "lama": "End-to-end commerce with realistic ordering & shipping",
+      "baru": "An online store that goes all the way to delivery"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "businessType",
+      "bahasa": "en",
+      "lama": "E-Commerce Brands",
+      "baru": "Brands and online stores"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "situation",
+      "bahasa": "en",
+      "lama": "Most demo stores stop at catalog browsing. Missing payments, discounts, and dispatch workflows make it hard to evaluate real operations.",
+      "baru": "Many sample online stores stop at the product page. You can pick items, but paying and shipping are missing. So it's hard to picture what running a real online store feels like."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "made",
+      "bahasa": "en",
+      "lama": "A full-cycle store: signup, promo validation, simulated payment gateway, automated confirmation emails, and delivery dispatch with tracking IDs.",
+      "baru": "An online store you can try from start to finish: create an account, use a promo code, pay (simulated), read the confirmation email, and see the order shipped with a tracking number."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "aftermath",
+      "bahasa": "en",
+      "lama": "You experience realistic store fulfillment firsthand before investing capital.",
+      "baru": "You can feel how an online store runs before you decide to build one. No guessing."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "suitable",
+      "bahasa": "id",
+      "lama": "Brand lokal, toko fashion, produk gaya hidup, distributor D2C.",
+      "baru": "Brand lokal, toko fashion, produk gaya hidup, brand yang jualan langsung ke pembeli."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "suitable",
+      "bahasa": "en",
+      "lama": "Lifestyle brands, apparel stores, boutique retailers, direct-to-consumer merchants.",
+      "baru": "Local brands, fashion stores, lifestyle products, brands that sell directly to buyers."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "metrics[2]",
+      "bahasa": "id",
+      "lama": "Bayar & resi disimulasikan",
+      "baru": "Bayar dan resi disimulasikan"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "metrics[0]",
+      "bahasa": "en",
+      "lama": "End-to-end order flow",
+      "baru": "From sign-up to shipping"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "metrics[1]",
+      "bahasa": "en",
+      "lama": "Accurate promo engine",
+      "baru": "Promo codes calculated right"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "metrics[2]",
+      "bahasa": "en",
+      "lama": "Simulated payments & tracking",
+      "baru": "Payment and tracking simulated"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "tryIt[0]",
+      "bahasa": "en",
+      "lama": "Add any lifestyle item to your cart.",
+      "baru": "Pick a product and add it to the cart."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "tryIt[1]",
+      "bahasa": "en",
+      "lama": "Apply promo coupon code KAVANA10 or GRATISONGKIR at payment.",
+      "baru": "Use promo code KAVANA10 or GRATISONGKIR on the payment page."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "toko-online",
+      "kolom": "tryIt[2]",
+      "bahasa": "en",
+      "lama": "Choose a simulated payment method (QRIS or Virtual Account) to complete order.",
+      "baru": "Choose a simulated payment method (QRIS or Virtual Account) to finish the order."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "seoTitle",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Aplikasi Pembukuan Distributor dan Grosir | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "seoTitle",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "Bookkeeping App for Distributors | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "metaDesc",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Contoh pembukuan yang langsung mencatat penjualan dan pembelian, dan menolak catatan yang nggak seimbang. Untung bersih bisa dilihat tanpa menunggu akhir bulan."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "metaDesc",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "A sample bookkeeping system that records sales and purchases as they happen and rejects entries that don't balance. See net profit without waiting for month end."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "caseTitle",
+      "bahasa": "en",
+      "lama": "Double-entry bookkeeping that rejects unbalanced ledgers",
+      "baru": "Bookkeeping that refuses entries that don't balance"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "summary",
+      "bahasa": "en",
+      "lama": "Rigorous balance tracking with automatic anomaly defense",
+      "baru": "Bookkeeping that adds up on its own and rejects mismatches"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "businessType",
+      "bahasa": "en",
+      "lama": "Distributors & Wholesalers",
+      "baru": "Distributors and wholesalers"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "situation",
+      "bahasa": "en",
+      "lama": "Month-end closing. Warehouse numbers, cashier totals, and accountant sheets disagree. Hunting discrepancies overnight causes endless anxiety.",
+      "baru": "Closing the books. The cashier, the warehouse, and the accountant all have different numbers. You spend the night hunting for the gap, and you start to worry about what you'll find."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "made",
+      "bahasa": "en",
+      "lama": "Sales and purchases route straight to ledger entries. Any unbalanced debit-credit is blocked at entry with clear diagnostics.",
+      "baru": "Every sale and purchase goes straight into the books. If an entry doesn't balance, it is rejected right away and the system shows where the mistake is, before it becomes a problem. Saved entries can't be changed quietly."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "aftermath",
+      "bahasa": "en",
+      "lama": "Net margins are visible daily without waiting until the 10th of next month.",
+      "baru": "You can see this month's net profit without waiting for the 10th of next month, so there's less guessing."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "suitable",
+      "bahasa": "en",
+      "lama": "Wholesale distributors, trading companies, retail businesses with warehouse inventories.",
+      "baru": "Distributors, wholesale shops, retailers with a separate warehouse."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "metrics[0]",
+      "bahasa": "en",
+      "lama": "Unbalanced journals blocked",
+      "baru": "Mismatches rejected instantly"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "metrics[1]",
+      "bahasa": "en",
+      "lama": "Tamper-evident ledger",
+      "baru": "Saved entries locked"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "metrics[2]",
+      "bahasa": "en",
+      "lama": "Unbalanced entries are rejected",
+      "baru": "Smooth with thousands of rows"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "tryIt[0]",
+      "bahasa": "en",
+      "lama": "Open General Journal and start a new transaction.",
+      "baru": "Open the General Journal menu and create a new transaction."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "tryIt[1]",
+      "bahasa": "en",
+      "lama": "Try typing unequal debit and credit numbers to see the balance defense in action.",
+      "baru": "Try entering debit and credit amounts that don't match to see how it stops you."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pembukuan",
+      "kolom": "tryIt[2]",
+      "bahasa": "en",
+      "lama": "Review the Profit & Loss statement to see live automated financial reports.",
+      "baru": "Open the Profit and Loss report to see the numbers update right away."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "seoTitle",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Aplikasi Absensi, Jadwal Shift, dan Gaji | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "seoTitle",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "Attendance, Shift, and Payroll App | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "metaDesc",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Contoh sistem jadwal shift, absensi, dan gaji. Ada peringatan sebelum karyawan kebagian shift berat terus, dan tukar shift cukup satu klik."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "metaDesc",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "A sample shift schedule, attendance, and payroll system. It warns you before someone gets too many hard shifts, and swapping a shift takes one click."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "title",
+      "bahasa": "en",
+      "lama": "HR & Payroll",
+      "baru": "Attendance and payroll"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "caseTitle",
+      "bahasa": "en",
+      "lama": "Attendance, shift schedules, and payroll in one clean hub",
+      "baru": "Attendance and payroll in one system"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "summary",
+      "bahasa": "en",
+      "lama": "Shift scheduling that prevents burnout and speeds up payroll",
+      "baru": "Staff schedules that keep your team from burning out"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "businessType",
+      "bahasa": "en",
+      "lama": "F&B, Clinics, Multi-shift Retail",
+      "baru": "Restaurants, cafes, and clinics"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "situation",
+      "bahasa": "en",
+      "lama": "Scheduling shifts is tedious. Key team members quit after weeks of grueling night shifts that slipped under management radar.",
+      "baru": "Building shift schedules is complicated, and someone always ends up unhappy. Then one day your best employee quits after three weeks of night shifts nobody noticed."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "made",
+      "bahasa": "en",
+      "lama": "Smart roster system that alerts before staff burnout and suggests 1-click swaps. Offline fallback keeps schedules safe during network drops.",
+      "baru": "A system that builds the schedule and warns you before anyone gets worn out, with one-click shift swap suggestions. Schedules are saved on the device, so they aren't lost when the connection drops."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "aftermath",
+      "bahasa": "id",
+      "lama": "Karyawan lebih merasa diperhatikan dan keluhan jadwal berkurang banyak.",
+      "baru": "Karyawan merasa lebih diperhatikan, dan jadwal yang berat ketahuan sebelum jadi masalah."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "aftermath",
+      "bahasa": "en",
+      "lama": "Employees feel valued, roster conflicts vanish, and payroll runs in minutes.",
+      "baru": "Your staff feel looked after, and heavy schedules get caught before they become a problem."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "suitable",
+      "bahasa": "en",
+      "lama": "Restaurants, hospitality, medical clinics, salons, manufacturing teams.",
+      "baru": "Restaurants, cafes, clinics, salons, minimarkets, factories."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "metrics[0]",
+      "bahasa": "en",
+      "lama": "1-click roster balancing",
+      "baru": "Fix the schedule in 1 click"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "metrics[1]",
+      "bahasa": "en",
+      "lama": "Fatigue warning system",
+      "baru": "Early burnout warning"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "metrics[2]",
+      "bahasa": "en",
+      "lama": "Offline resilient cache",
+      "baru": "Data safe when offline"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "tryIt[0]",
+      "bahasa": "en",
+      "lama": "Explore the Shift Roster matrix and drag an employee assignment.",
+      "baru": "Open the Shift Roster tab and try moving an employee's shift."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "tryIt[1]",
+      "bahasa": "en",
+      "lama": "Observe the automated workload warning if a staff member exceeds fair hours.",
+      "baru": "Watch for the warning when someone's hours go past a healthy limit."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "tryIt[2]",
+      "bahasa": "en",
+      "lama": "Check the Payroll section to review auto-calculated salary slips.",
+      "baru": "Open the Payroll tab to see payslips calculated automatically."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "seoTitle",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Aplikasi Catatan Pelanggan untuk Tim Sales | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "seoTitle",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "Customer Records App for Sales Teams | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "metaDesc",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Contoh catatan pelanggan untuk tim sales: kartu tinggal digeser dari tahap ke tahap, nominal diisi dengan tombol cepat. Anda tahu kesepakatan mana yang hampir jadi."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "metaDesc",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "A sample customer tracker for sales teams: drag a card from stage to stage and fill in amounts with quick buttons. You can see which deals are close."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "caseTitle",
+      "bahasa": "en",
+      "lama": "Pipeline sales tracking without tedious manual typing",
+      "baru": "Tidy customer records and sales follow-ups"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "summary",
+      "bahasa": "en",
+      "lama": "Visual sales pipeline cards with rapid milestone buttons",
+      "baru": "Track potential customers without tedious typing"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "businessType",
+      "bahasa": "id",
+      "lama": "Distributor, B2B, dan Jasa",
+      "baru": "Distributor, Agensi, dan Jasa"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "businessType",
+      "bahasa": "en",
+      "lama": "Distributors, B2B & Agencies",
+      "baru": "Distributors, agencies, and services"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "situation",
+      "bahasa": "en",
+      "lama": "Sales reps dislike updating software when entering numbers requires countless form fields. Deadlines stall and deal stages go unmonitored.",
+      "baru": "Your sales team avoids updating the data because they have to type large amounts one by one. The data goes stale, and you can't tell which deals are actually close to closing."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "made",
+      "bahasa": "en",
+      "lama": "Fluid Kanban pipeline board. Fast preset incremental buttons (+10M, +50M) let reps update deal values in seconds on mobile.",
+      "baru": "A board of cards you simply drag from stage to stage. Amounts are filled in with quick buttons (+10 million, +50 million), with follow-up actions right there."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "aftermath",
+      "bahasa": "id",
+      "lama": "Tim penjualan rajin mengupdate dan Anda melihat posisi transaksi bisnis secara nyata.",
+      "baru": "Tim penjualan lebih mau mengisi data, dan Anda bisa melihat kesepakatan mana yang sedang berjalan."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "aftermath",
+      "bahasa": "en",
+      "lama": "The sales team actively updates deal statuses, giving managers real visibility into cash forecast.",
+      "baru": "Your sales team is more willing to update the data, and you can see which deals are in progress."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "suitable",
+      "bahasa": "id",
+      "lama": "Perusahaan distributor, konsultan, agensi, penyedia jasa B2B.",
+      "baru": "Distributor, konsultan, agensi, penyedia jasa untuk perusahaan."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "suitable",
+      "bahasa": "en",
+      "lama": "B2B wholesalers, agencies, corporate consulting, project service teams.",
+      "baru": "Distributors, consultants, agencies, companies that sell to other businesses."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "metrics[0]",
+      "bahasa": "en",
+      "lama": "Quick-add value buttons",
+      "baru": "Quick amount buttons"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "metrics[1]",
+      "bahasa": "en",
+      "lama": "Direct drag updates",
+      "baru": "Drag cards directly"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "metrics[2]",
+      "bahasa": "en",
+      "lama": "Unified interaction history",
+      "baru": "Full history on one screen"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "tryIt[0]",
+      "bahasa": "en",
+      "lama": "Drag a prospective client card from \"Proposal\" to \"Negotiation\".",
+      "baru": "Drag a prospect card from the \"Proposal\" column to \"Negotiation\"."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "tryIt[1]",
+      "bahasa": "en",
+      "lama": "Open deal details and tap the quick value button to increment contract volume.",
+      "baru": "Open the prospect details and use the quick buttons to raise the deal value."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "pelanggan",
+      "kolom": "tryIt[2]",
+      "bahasa": "en",
+      "lama": "Watch the top column revenue tally recalibrate dynamically.",
+      "baru": "Watch the estimated sales total at the top of the column update right away."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "seoTitle",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Aplikasi Booking Spa, Salon, dan Klinik | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "seoTitle",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "Booking App for Spas, Salons, and Clinics | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "metaDesc",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Contoh sistem booking spa dan salon yang mengecek terapis, ruangan, dan alat sekaligus, jadi jadwal nggak bentrok. Ada daftar tunggu kalau tamu membatalkan."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "metaDesc",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "A sample spa and salon booking system that checks therapists, rooms, and equipment together, so bookings don't clash. A waitlist fills cancelled slots."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "caseTitle",
+      "bahasa": "en",
+      "lama": "Appointment booking verifying therapists, treatment rooms & waitlists",
+      "baru": "Bookings that check therapists, rooms, and the waitlist"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "summary",
+      "bahasa": "en",
+      "lama": "Conflict-free appointment scheduling for multi-resource services",
+      "baru": "Bookings that check therapists, rooms, and the waitlist"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "businessType",
+      "bahasa": "en",
+      "lama": "Clinics, Salons & Wellness Spas",
+      "baru": "Clinics, salons, and spas"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "situation",
+      "bahasa": "en",
+      "lama": "Room overlaps force guests to wait. Late client cancellations leave treatment suites empty while waitlisted patrons miss out.",
+      "baru": "A therapist or room gets double-booked and guests wait a long time. When someone cancels at the last minute, the empty slot goes to waste even though someone else wanted it."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "made",
+      "bahasa": "en",
+      "lama": "Multi-resource calendar engine that checks therapist, room, and equipment simultaneously. Cancelled bookings instantly offer open times to waitlisted guests.",
+      "baru": "A booking system that checks therapists, rooms, and equipment at the same time, so clashes are stopped at the start. When someone cancels, the next guest on the waitlist gets the slot automatically."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "aftermath",
+      "bahasa": "en",
+      "lama": "Treatment suites run smoothly and rooms and therapists are checked before a booking is saved.",
+      "baru": "Treatment rooms run smoothly, with no clashes and no guests waiting on each other at the front desk."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "suitable",
+      "bahasa": "id",
+      "lama": "Klinik kecantikan, spa, salon premium, studio yoga/fitness, pusat fisioterapi.",
+      "baru": "Klinik kecantikan, spa, salon, studio yoga dan kebugaran, tempat fisioterapi."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "suitable",
+      "bahasa": "en",
+      "lama": "Aesthetic clinics, wellness sanctuaries, luxury hair studios, sports rehab centers.",
+      "baru": "Beauty clinics, spas, salons, yoga and fitness studios, physiotherapy clinics."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "metrics[0]",
+      "bahasa": "en",
+      "lama": "Rooms and therapists checked",
+      "baru": "Clashes stopped early"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "metrics[1]",
+      "bahasa": "en",
+      "lama": "Automated waitlist fills",
+      "baru": "Waitlist fills gaps"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "metrics[2]",
+      "bahasa": "en",
+      "lama": "Streamlined staff shifts",
+      "baru": "Staff schedule in order"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "tryIt[0]",
+      "bahasa": "en",
+      "lama": "Select an available time on the therapist calendar.",
+      "baru": "Pick an available therapist slot on the calendar."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "tryIt[1]",
+      "bahasa": "en",
+      "lama": "Attempt to double-book an already occupied room to observe conflict prevention.",
+      "baru": "Try booking the same time in a room that's already taken to see the clash prevented."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "booking-spa",
+      "kolom": "tryIt[2]",
+      "bahasa": "en",
+      "lama": "View the confirmed booking summary.",
+      "baru": "See the tidy booking confirmation."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "seoTitle",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Aplikasi Kelas Online untuk Sekolah dan Kursus | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "seoTitle",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "Online Class App for Schools and Courses | Aldy Alfarisy"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "metaDesc",
+      "bahasa": "id",
+      "lama": null,
+      "baru": "Contoh kelas online untuk sekolah dan kursus. Jawaban ujian tersimpan di perangkat siswa, jadi nggak hilang kalau internet putus di tengah jalan."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "metaDesc",
+      "bahasa": "en",
+      "lama": null,
+      "baru": "A sample online class platform for schools and courses. Exam answers are saved on the student's device, so they aren't lost if the internet drops midway."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "caseTitle",
+      "bahasa": "en",
+      "lama": "Online learning platform with offline-resilient exam submissions",
+      "baru": "Online classes for schools, training, and courses"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "summary",
+      "bahasa": "en",
+      "lama": "E-learning system with client-side exam caching and multi-role portals",
+      "baru": "Online classes where exams stay safe when the connection drops"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "businessType",
+      "bahasa": "en",
+      "lama": "Schools, Tutors & Academies",
+      "baru": "Schools and courses"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "situation",
+      "bahasa": "en",
+      "lama": "During online quizzes, student connections drop and half-completed tests vanish. Students panic and teachers waste hours rescheduling.",
+      "baru": "During an online exam or quiz, a student's connection drops halfway and every answer is gone. Students panic, and teachers scramble to redo the exam."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "made",
+      "bahasa": "id",
+      "lama": "Platform kelas yang menyimpan progres jawaban ujian di perangkat siswa lewat PWA offline-first. Jika internet putus, siswa tetap bisa melanjutkan sampai selesai dan jawaban dikirim otomatis saat terhubung kembali.",
+      "baru": "Platform kelas yang menyimpan jawaban ujian di perangkat siswa. Kalau internet putus, siswa tetap bisa melanjutkan sampai selesai, dan jawabannya terkirim sendiri saat tersambung lagi."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "made",
+      "bahasa": "en",
+      "lama": "PWA learning hub that auto-saves student quiz answers in local storage. Students finish exams without panic, syncing scores upon reconnection.",
+      "baru": "A class platform that saves exam answers on the student's device. If the internet drops, students can keep going to the end, and the answers send themselves once they're back online."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "aftermath",
+      "bahasa": "en",
+      "lama": "Exam sessions run smoothly and answers are saved on the device as you go.",
+      "baru": "Exams run in an orderly way, without connection drama."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "suitable",
+      "bahasa": "id",
+      "lama": "Sekolah swasta, bimbingan belajar, kursus keterampilan, corporate training.",
+      "baru": "Sekolah swasta, bimbingan belajar, kursus keterampilan, pelatihan karyawan."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "suitable",
+      "bahasa": "en",
+      "lama": "Private schools, tutoring academies, vocational training, corporate education.",
+      "baru": "Private schools, tutoring centers, skills courses, staff training."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "metrics[0]",
+      "bahasa": "en",
+      "lama": "Answers saved on device",
+      "baru": "Exam answers aren't lost"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "metrics[1]",
+      "bahasa": "en",
+      "lama": "Four clean role tiers",
+      "baru": "Four separate roles"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "metrics[2]",
+      "bahasa": "en",
+      "lama": "Smooth lesson playback",
+      "baru": "Smooth video lessons"
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "tryIt[0]",
+      "bahasa": "en",
+      "lama": "Open any available study course lesson.",
+      "baru": "Open one of the available course lessons."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "tryIt[1]",
+      "bahasa": "en",
+      "lama": "Launch the interactive quiz and submit multiple choice answers.",
+      "baru": "Start the interactive quiz and choose multiple-choice answers."
+    },
+    {
+      "file": "src/lib/caseStudies.ts",
+      "kasus": "kelas-online",
+      "kolom": "tryIt[2]",
+      "bahasa": "en",
+      "lama": "Notice the local auto-save status keeping your progress safe.",
+      "baru": "Look for the auto-save indicator keeping your answers safe."
+    },
+    {
+      "file": "src/lib/demos.ts",
+      "kasus": "absensi-gaji",
+      "kolom": "name.en",
+      "bahasa": "en",
+      "lama": "HR & Payroll",
+      "baru": "Attendance and payroll"
+    },
+    {
+      "file": "src/pages/CaseStudyPage.tsx",
+      "kasus": null,
+      "kolom": "label EN",
+      "bahasa": "en",
+      "lama": "'Live Systems'",
+      "baru": "'Sample systems'"
+    },
+    {
+      "file": "src/pages/CaseStudyPage.tsx",
+      "kasus": null,
+      "kolom": "label EN",
+      "bahasa": "en",
+      "lama": "'Live System'",
+      "baru": "'Ready to try'"
+    },
+    {
+      "file": "src/pages/CaseStudyPage.tsx",
+      "kasus": null,
+      "kolom": "label EN",
+      "bahasa": "en",
+      "lama": "'The Situation'",
+      "baru": "'The situation'"
+    },
+    {
+      "file": "src/pages/CaseStudyPage.tsx",
+      "kasus": null,
+      "kolom": "label EN",
+      "bahasa": "en",
+      "lama": "'What Was Built'",
+      "baru": "'What I built'"
+    },
+    {
+      "file": "src/pages/CaseStudyPage.tsx",
+      "kasus": null,
+      "kolom": "label EN",
+      "bahasa": "en",
+      "lama": "'The Result'",
+      "baru": "'After'"
+    },
+    {
+      "file": "src/pages/CaseStudyPage.tsx",
+      "kasus": null,
+      "kolom": "label EN",
+      "bahasa": "en",
+      "lama": "'How to test this demo'",
+      "baru": "'How to try the demo'"
+    },
+    {
+      "file": "src/pages/CaseStudyPage.tsx",
+      "kasus": null,
+      "kolom": "label EN",
+      "bahasa": "en",
+      "lama": "'Suitable for'",
+      "baru": "'Good for'"
+    },
+    {
+      "file": "src/pages/CaseStudyPage.tsx",
+      "kasus": null,
+      "kolom": "label EN",
+      "bahasa": "en",
+      "lama": "'Want a similar system?'",
+      "baru": "'Need something similar for your business?'"
+    },
+    {
+      "file": "src/sections/About.tsx",
+      "kasus": null,
+      "kolom": "lain",
+      "bahasa": null,
+      "lama": "'Aldy Alfarisy, software engineer'",
+      "baru": "'Aldy Alfarisy, maker of apps and websites for businesses'"
+    },
+    {
+      "file": "src/sections/Footer.tsx",
+      "kasus": null,
+      "kolom": "lain",
+      "bahasa": null,
+      "lama": "{isEn ? 'Sample systems' : 'Contoh'}",
+      "baru": "{isEn ? 'Sample systems' : 'Contoh sistem'}"
+    },
+    {
+      "file": "src/lib/whatsapp.ts",
+      "kasus": null,
+      "kolom": "lain",
+      "bahasa": null,
+      "lama": "pkg ?? 'belum'",
+      "baru": null
+    },
+    {
+      "file": "src/context/LocaleContext.tsx",
+      "kasus": null,
+      "kolom": "lain",
+      "bahasa": null,
+      "lama": "Saya bikin aplikasi dan website yang mengikuti cara kerja usaha Anda",
+      "baru": null
+    },
+    {
+      "file": "src/context/LocaleContext.tsx",
+      "kasus": null,
+      "kolom": "lain",
+      "bahasa": null,
+      "lama": "I build apps and websites around how your business works",
+      "baru": null
+    },
+    {
+      "file": "src/lib/whatsapp.ts",
+      "kasus": null,
+      "kolom": "lain",
+      "bahasa": null,
+      "lama": "w.va(",
+      "baru": null
+    }
+  ]
+}

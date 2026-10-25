@@ -1,4 +1,6 @@
 import { renderToString } from 'react-dom/server';
+import { metaHalaman } from './lib/metaHalaman';
+import { content } from './locales/content';
 import { ThemeProvider } from './context/ThemeContext';
 import { LocaleProvider } from './context/LocaleContext';
 import { SegmentProvider } from './context/SegmentContext';
@@ -16,21 +18,26 @@ export interface RenderResult {
   lang: string;
 }
 
+// sama dengan daftar di src/sections/FAQ.tsx
+const FAQ_TERATAS = ['biaya', 'harga-tidak-ditulis', 'lama', 'bermasalah', 'data'];
+function faqTeratas(locale: 'id' | 'en') {
+  const semua = content[locale].faq.groups.flatMap((g) => g.items as ReadonlyArray<{ id?: string; q: string; a: string }>);
+  return FAQ_TERATAS.map((id) => semua.find((it) => it.id === id)).filter((it): it is { id?: string; q: string; a: string } => !!it);
+}
+
+const escHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
   const route = parsePath(url);
   const locale = forcedLocale || route.locale;
 
-  let pageTitle = 'Aldy Alfarisy | Aplikasi dan Website untuk Usaha';
-  let pageDesc =
-    'Saya buatkan kasir, pembukuan, jadwal karyawan, sampai toko online sesuai cara kerja usaha Anda. Ngobrol langsung dengan saya, tanpa perantara. Harga jelas sebelum bayar.';
-  let ogImage = 'https://www.aldyalfarisy.my.id/og/beranda.png';
+  // putaran 18: judul, deskripsi, dan gambar pratinjau dari satu sumber (src/lib/metaHalaman.ts)
+  const meta = metaHalaman({ ...route, locale });
+  const pageTitle = escHtml(meta.title);
+  const pageDesc = escHtml(meta.desc);
+  const ogImage = meta.ogImage;
   const canonicalUrl = `https://www.aldyalfarisy.my.id${url.replace(/\/+$/, '') || '/'}`;
 
-  if (locale === 'en') {
-    pageTitle = 'Aldy Alfarisy | Apps and Websites for Business';
-    pageDesc =
-      'I build POS systems, bookkeeping, staff schedules, and online stores that fit how your business runs. Talk to me directly, no middleman. Clear pricing before you pay.';
-  }
 
   let hrefId = 'https://www.aldyalfarisy.my.id/';
   let hrefEn = 'https://www.aldyalfarisy.my.id/en';
@@ -57,35 +64,21 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
       name: 'Aldy Alfarisy | Sokara',
       url: 'https://www.aldyalfarisy.my.id/',
     },
+    // putaran 18: diambil dari pertanyaan yang benar-benar tampil di bagian FAQ (5 teratas),
+    // supaya isi untuk Google sama dengan isi halaman. Dulu jawabannya berbeda (2 sampai 4 minggu).
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: locale === 'en' ? 'How long does it take to build a system?' : 'Berapa lama pengerjaan satu sistem?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: locale === 'en' ? 'Usually 2 to 4 weeks depending on your operational workflow complexity.' : 'Rata-rata 2 sampai 4 minggu tergantung kompleksitas alur usaha Anda.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: locale === 'en' ? 'Can the system run without internet?' : 'Apakah sistem bisa jalan tanpa internet?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: locale === 'en' ? 'Yes. For cashiers and daily records, data commits locally first and syncs whenever connectivity returns.' : 'Bisa. Untuk kasir dan pencatatan harian, data disimpan di perangkat dulu lalu disinkronkan saat ada internet.',
-          },
-        },
-      ],
+      mainEntity: faqTeratas(locale).map((it) => ({
+        '@type': 'Question',
+        name: it.q,
+        acceptedAnswer: { '@type': 'Answer', text: it.a },
+      })),
     },
   ];
 
   if (route.name === 'case-study') {
     const caseData = getCaseStudy(route.slug);
     if (caseData) {
-      pageTitle = `${caseData.caseTitle[locale]} | Aldy Alfarisy`;
-      pageDesc = caseData.summary[locale];
-      ogImage = `https://www.aldyalfarisy.my.id/og/${caseData.slug}.png`;
       hrefId = `https://www.aldyalfarisy.my.id/contoh/${caseData.slug}`;
       hrefEn = `https://www.aldyalfarisy.my.id/en/contoh/${caseData.slug}`;
       hrefDefault = hrefId;

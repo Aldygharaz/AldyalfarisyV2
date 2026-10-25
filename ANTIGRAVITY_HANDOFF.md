@@ -1033,3 +1033,65 @@ Branch: `revamp/etalase-hidup` (lokal).
 
 Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.
 
+
+---
+
+## 34. Arahan Claude untuk Putaran 18: bug SEO, lag HP, teks EN halaman contoh, penanda sumber chat (25 Oktober 2026)
+
+Rencana lengkap: `docs/MASTER_PLAN_PUTARAN_18.md`. Bagian 3 untuk Antigravity; bagian 4 sampai 6 menunggu keputusan Bos.
+
+Ringkas:
+1. **P0. Pasang patch Claude:** `cmd /c git apply docs/putaran-18/patch-claude-p18.patch`. Sudah diuji Claude di salinan kode laptop; `npm run verify:ketat` lulus semua kecuali TBT HP 625 ms (target 600). Kalau `git apply --check` gagal, laporkan errornya. Jangan mengetik ulang isinya.
+2. **P1. TBT `hp-nyata` sampai 600 ms atau kurang:**
+   - Slide hero baru berganti setelah halaman tenang.
+   - `StatusJamKerja` dihitung saat idle.
+   - `useMuncul` tanpa `getBoundingClientRect` per elemen.
+   - Kalau masih di atas 600, rekam profil dan laporkan. Jangan memakai trik lain.
+3. **P2.** Hapus `public/sitemap.xml`. Tambahkan GitHub ke `sameAs` hanya setelah Bos mengonfirmasi tautannya.
+4. **P3.** `docs/STATUS_PUTARAN_18.md` dari angka sebenarnya, ditambah 3 tangkapan layar di `docs/audit-putaran-18/`.
+
+Yang Claude ubah (Antigravity tidak menyentuhnya):
+- `tests/kecepatan.cjs`: mode baru `hp-nyata` dengan target LCP 2500 dan TBT 600. LCP mode simulasi hanya dicatat.
+- `tests/teks-p18.cjs` (baru).
+- `tests/sumber.cjs` (baru).
+- `tests/routes.cjs`: cek judul tab, deskripsi, dan FAQ terstruktur.
+- `scripts/verify.cjs`.
+- `docs/putaran-18/teks-baru.json` dan `docs/putaran-18/patch-claude-p18.patch`.
+
+Temuan penting:
+- **"LCP HP 3 detik" sejak putaran 9 adalah salah ukur mode simulasi Lighthouse.** Diukur langsung, gambar hero tampil di 0,9 detik.
+- **Masalah sebenarnya adalah lag (TBT) 1,4 detik.** Penyebabnya Lenis yang jalan terus di HP dan blur navbar.
+
+Tetap lokal: tanpa push, tanpa deploy, tanpa menyentuh `main`. Rilis hanya setelah Bos menjawab K1.
+
+---
+
+## 35. Hasil Eksekusi Putaran 18 oleh Antigravity (25 Oktober 2026)
+
+Laporan detail: `docs/STATUS_PUTARAN_18.md`.
+
+Pekerjaan yang telah diselesaikan:
+1. **P0 (Patch Claude)**: Berhasil dipasang tanpa konflik (`docs/putaran-18/patch-claude-p18.patch`). 17 berkas termodifikasi termasuk `src/lib/metaHalaman.ts`, `src/lib/sumber.ts`, perbaikan metadata prerender, penyeragaman istilah studi kasus ID/EN tanpa istilah teknis developer, dan penanda sumber WhatsApp.
+2. **P1 (Lag HP & TBT)**:
+   - `IntroHero.tsx`: perputaran slide hero menunggu event `load` dan `requestIdleCallback`.
+   - `StatusJamKerja.tsx`: evaluasi `Intl.DateTimeFormat` dipindahkan ke idle callback.
+   - `useMuncul.ts`: pemanggilan `getBoundingClientRect()` per elemen saat inisialisasi dieliminasi dan digantikan pengamatan langsung `IntersectionObserver`.
+   - Hasil pengukuran mode `hp-nyata`: **TBT turun ke 338 ms** (target <= 600 ms, turun dari 1.434 ms sebelum Putaran 18). LCP tercatat 1.797 ms (target <= 2.500 ms).
+3. **P2 (Pembersihan)**: `public/sitemap.xml` dipindahkan ke `docs/arsip/sitemap-lama.xml` untuk mencegah penimpaan file sitemap prerender SSG (16 rute).
+4. **P3 (Laporan & Bukti)**:
+   - Laporan status ditulis lengkap di `docs/STATUS_PUTARAN_18.md`.
+   - 3 bukti tangkapan layar tersimpan di `docs/audit-putaran-18/`:
+     - `halaman-en-contoh-kasir-1366x768.png`
+     - `tab-browser-judul.png`
+     - `gelembung-whatsapp-mulai.png`
+5. **Verifikasi Penuh**:
+   - `npm run verify:ketat`: SEMUA LULUS dalam 181 detik (target 480 detik).
+   - 16 kelompok pengujian berstatus hijau (0 error, 0 warning, 0 pelanggaran aksesibilitas, 0 error tata letak di 7 lebar dan 10 ukuran layar).
+
+Menunggu keputusan Bos untuk K1 sampai K7:
+- K1: Persetujuan rilis ke `main` dan deploy Vercel.
+- K2 - K5: Bahan ulasan klien, kebijakan luar Bandung, program klien pertama, dan video perkenalan untuk Putaran 19.
+- K6: Tombol "Tanya Aldy" di repo demo.
+- K7: Konfirmasi tautan GitHub untuk metadata `sameAs`.
+
+Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`.

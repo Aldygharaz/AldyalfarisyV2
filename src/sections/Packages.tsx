@@ -60,7 +60,7 @@ export default function Packages() {
 
                 <div className={styles.actionBtnWrap}>
                   <TombolWA
-                    sumber={`package_${item.id}`}
+                    sumber={`paket-${item.id}`}
                     paket={item.name}
                     className={styles.btnWaPaket}
                     onClick={() => {

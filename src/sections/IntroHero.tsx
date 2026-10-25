@@ -49,9 +49,47 @@ export default function IntroHero() {
     };
   }, []);
 
-  // Auto crossfade demo slides every 5s unless hovered/focused or reduced-motion
+  // Putaran 18: interval baru dimulai setelah event 'load' ditambah requestIdleCallback
+  const [isCalm, setIsCalm] = useState(false);
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    let cancelIdle: (() => void) | null = null;
+    let timerFallback: ReturnType<typeof setTimeout> | null = null;
+
+    const onCalm = () => {
+      setIsCalm(true);
+    };
+
+    const jalankanSaatIdle = () => {
+      if ('requestIdleCallback' in window) {
+        const id = (window as Window & {
+          requestIdleCallback: (fn: () => void) => number;
+          cancelIdleCallback: (id: number) => void;
+        }).requestIdleCallback(onCalm);
+        cancelIdle = () =>
+          (window as Window & { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(id);
+      } else {
+        timerFallback = setTimeout(onCalm, 3000);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      jalankanSaatIdle();
+    } else {
+      window.addEventListener('load', jalankanSaatIdle, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener('load', jalankanSaatIdle);
+      if (cancelIdle) cancelIdle();
+      if (timerFallback) clearTimeout(timerFallback);
+    };
+  }, []);
+
+  // Auto crossfade demo slides every 5s unless hovered/focused or reduced-motion
+  useEffect(() => {
+    if (typeof window === 'undefined' || !isCalm) return;
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mediaQuery.matches) return;
 
@@ -64,7 +102,7 @@ export default function IntroHero() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPaused, caseStudies.length]);
+  }, [isCalm, isPaused, caseStudies.length]);
 
   const currentCase = caseStudies[activeSlide] || caseStudies[0];
 

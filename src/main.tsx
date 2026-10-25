@@ -13,6 +13,8 @@ import { LocaleProvider } from './context/LocaleContext.tsx';
 import { SegmentProvider } from './context/SegmentContext.tsx';
 import { OrderProvider } from './context/OrderContext.tsx';
 import { initAnalytics } from './lib/analytics';
+import { pasangPenandaSumber } from './lib/sumber';
+import { metaHalaman, terapkanMeta } from './lib/metaHalaman';
 import { RouterProvider, useRouter, getRutePasangan } from './lib/router';
 import NotFoundPage from './pages/NotFoundPage.tsx';
 
@@ -36,6 +38,7 @@ const LazyCaseStudy = lazy(() =>
 );
 
 initAnalytics();
+pasangPenandaSumber();
 
 function RootRouter() {
   const { route } = useRouter();
@@ -65,6 +68,12 @@ function RootApp() {
   useEffect(() => {
     document.documentElement.dataset.siap = '1';
   }, []);
+
+  // Putaran 18: judul tab dan deskripsi diatur di satu tempat, setiap rute berganti.
+  // Efek induk berjalan setelah efek anak, jadi tidak ada komponen lain yang bisa menimpanya.
+  useEffect(() => {
+    terapkanMeta(metaHalaman(route));
+  }, [route]);
 
   const handleToggleLocale = (targetLocale?: 'id' | 'en') => {
     const nextLocale = targetLocale || (route.locale === 'id' ? 'en' : 'id');

@@ -2,6 +2,7 @@ import { content, type Locale } from '../locales/content';
 import type { SegmentId } from '../context/SegmentContext';
 import type { PackageId } from '../context/OrderContext';
 import { WA_PHONE, EMAIL, waUrl } from './kontak';
+import { tempelSumber } from './sumber';
 
 export { WA_PHONE, EMAIL, waUrl };
 
@@ -54,6 +55,7 @@ interface OrderMessageInput {
   pkg: PackageId | null;
   problem: string;
   timing?: string | null;
+  sumber?: string;
 }
 
 export interface SmartWaOptions {
@@ -113,18 +115,7 @@ export function susunPesanWa(opts: SmartWaOptions): string {
 
 // Buka WhatsApp pintar (QR modal di desktop, direct link di HP)
 export function bukaWhatsApp(opts: SmartWaOptions) {
-  const text = susunPesanWa(opts);
-
-  // Catat analitik Vercel jika tersedia
-  try {
-    const w = window as unknown as { va?: (type: string, data: { name: string; data: Record<string, string> }) => void };
-    if (typeof w.va === 'function') {
-      w.va('event', { name: 'wa_klik', data: { sumber: opts.sumber } });
-    }
-  } catch {
-    // abaikan analitik error
-  }
-
+  const text = tempelSumber(susunPesanWa(opts));
   const url = `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(text)}`;
   if (typeof window !== 'undefined') {
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -144,7 +135,7 @@ export function buildPackageWaUrl(locale: Locale, packageId: PackageId, segment:
 }
 
 // Pesan WhatsApp berisi ringkasan alur pesan, sesuai template di plan.
-export function buildOrderWaText({ locale, segment, needs, pkg, problem, timing }: OrderMessageInput): string {
+export function buildOrderWaText({ locale, segment, needs, pkg, problem, timing, sumber = '' }: OrderMessageInput): string {
   const c = content[locale];
   const wa = c.orderFlow.wa;
   const lines: string[] = [];
@@ -170,7 +161,7 @@ export function buildOrderWaText({ locale, segment, needs, pkg, problem, timing 
   const trimmed = problem.trim().slice(0, 300);
   if (trimmed) lines.push(wa.problem.replace('{masalah}', trimmed));
 
-  lines.push(`(web-${segment ?? 'lain'}-${pkg ?? 'belum'})`);
+  lines.push(tempelSumber(`(web-pesan-${segment ?? 'umum'}${pkg ? '-' + pkg : ''})`, sumber));
   return lines.join('\n');
 }
 

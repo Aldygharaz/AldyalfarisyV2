@@ -11,18 +11,11 @@ type EventProps = Record<string, string | number | boolean>;
 export type TrackEvent =
   | 'wa_click'
   | 'email_click'
-  | 'hero_price_link'
-  | 'segment_select'
   | 'demo_open'
-  | 'story_open'
   | 'package_select'
-  | 'order_step'
   | 'order_submit'
   | 'slide_change'
-  | 'menu_open'
-  | 'demo_embed'
-  | 'demo_tour_done'
-  | 'view_as_change';
+  | 'menu_open';
 
 const isLocalHost = () =>
   ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) ||

@@ -6,6 +6,9 @@ export const useLenisScroll = () => {
 
   useEffect(() => {
     let rafId: number;
+    // Putaran 18: HP dan tablet memakai guliran bawaan browser. Lenis menjalankan requestAnimationFrame
+    // setiap frame tanpa henti, dan di HP murah itu ikut membuat halaman terasa berat.
+    if (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       const lenisInstance = new Lenis({
         duration: 1.1,

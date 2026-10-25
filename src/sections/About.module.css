@@ -91,6 +91,10 @@
   margin: 0;
 }
 
+.aboutStory + .aboutStory {
+  margin-top: 8px;
+}
+
 @media (--hp) {
   .aboutStory {
     font-size: 15px;

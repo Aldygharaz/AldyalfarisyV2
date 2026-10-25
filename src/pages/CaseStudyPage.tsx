@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,16 +26,6 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
   const caseData: CaseStudyData | undefined = getCaseStudy(slug);
   const isEn = locale === 'en';
 
-  useEffect(() => {
-    if (caseData) {
-      const pageTitle = `${caseData.caseTitle[locale]} | Aldy Alfarisy`;
-      document.title = pageTitle;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute('content', caseData.summary[locale]);
-      }
-    }
-  }, [caseData, locale]);
 
   if (!caseData) {
     return (
@@ -80,7 +69,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
               </Link>
               <ChevronRight size={14} style={{ opacity: 0.6, flexShrink: 0 }} />
               <Link href={isEn ? '/en#work' : '/#work'} style={{ color: 'var(--abu)', textDecoration: 'none', padding: '10px 8px', minHeight: '44px', minWidth: '44px', display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }}>
-                {isEn ? 'Live Systems' : 'Contoh sistem'}
+                {isEn ? 'Sample systems' : 'Contoh sistem'}
               </Link>
               <ChevronRight size={14} style={{ opacity: 0.6, flexShrink: 0 }} />
               <span style={{ color: 'var(--tinta)', fontWeight: 500, padding: '10px 4px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }} aria-current="page">
@@ -158,7 +147,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 </div>
 
                 <TombolWA
-                  sumber={`kasus_${caseData.slug}`}
+                  sumber={caseData.slug}
                   demo={caseData.title[locale]}
                   icon={<MessageCircle size={16} />}
                   iconPosition="left"
@@ -182,7 +171,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 videoMp4={caseData.videoMp4}
                 isActive={true}
                 isSectionVisible={true}
-                liveBadge={isEn ? 'Live System' : 'Bisa dicoba'}
+                liveBadge={isEn ? 'Ready to try' : 'Bisa dicoba'}
                 title={caseData.title[locale]}
                 isOnline={true}
                 eager={true}
@@ -200,7 +189,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 {/* 1. Situasi */}
                 <div>
                   <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
-                    1. {isEn ? 'The Situation' : 'Situasinya'}
+                    1. {isEn ? 'The situation' : 'Situasinya'}
                   </h2>
                   <p style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--abu)', margin: 0 }}>
                     {caseData.situation[locale]}
@@ -210,7 +199,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 {/* 2. Yang Saya Buat */}
                 <div>
                   <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
-                    2. {isEn ? 'What Was Built' : 'Yang saya buat'}
+                    2. {isEn ? 'What I built' : 'Yang saya buat'}
                   </h2>
                   <p style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--abu)', margin: 0 }}>
                     {caseData.made[locale]}
@@ -296,7 +285,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 {/* Setelahnya */}
                 <div>
                   <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
-                    {caseData.screens && caseData.screens.length >= 2 ? '4. ' : '3. '}{isEn ? 'The Result' : 'Setelahnya'}
+                    {caseData.screens && caseData.screens.length >= 2 ? '4. ' : '3. '}{isEn ? 'After' : 'Setelahnya'}
                   </h2>
                   <p style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--abu)', margin: 0 }}>
                     {caseData.aftermath[locale]}
@@ -307,7 +296,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 <div style={{ background: 'var(--kertas)', border: '1px solid var(--garis)', borderRadius: '12px', padding: '24px' }}>
                   <h3 style={{ fontSize: '17px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Info size={18} style={{ color: 'var(--biru)' }} />
-                    <span>{isEn ? 'How to test this demo' : 'Cara mencobanya di demo'}</span>
+                    <span>{isEn ? 'How to try the demo' : 'Cara mencobanya di demo'}</span>
                   </h3>
                   <ol style={{ paddingLeft: '20px', margin: 0, display: 'grid', gap: '10px', fontSize: '14.5px', color: 'var(--tinta)', lineHeight: 1.5 }}>
                     {caseData.tryIt[locale].map((step, idx) => (
@@ -352,7 +341,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 {/* Cocok Untuk */}
                 <div style={{ background: 'var(--kertas)', border: '1px solid var(--garis)', borderRadius: '12px', padding: '20px' }}>
                   <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 10px' }}>
-                    {isEn ? 'Suitable for' : 'Cocok untuk'}
+                    {isEn ? 'Good for' : 'Cocok untuk'}
                   </h3>
                   <p style={{ fontSize: '14px', color: 'var(--abu)', margin: 0, lineHeight: 1.5 }}>
                     {caseData.suitable[locale]}
@@ -372,7 +361,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                   }}
                 >
                   <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--biru)', margin: 0 }}>
-                    {isEn ? 'Want a similar system?' : 'Usaha Anda butuh yang mirip?'}
+                    {isEn ? 'Need something similar for your business?' : 'Usaha Anda butuh yang mirip?'}
                   </h3>
                   <p style={{ fontSize: '14px', color: 'var(--tinta)', margin: 0, lineHeight: 1.5 }}>
                     {isEn
@@ -380,7 +369,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                       : 'Ceritakan cara kerja usaha Anda lewat WhatsApp.'}
                   </p>
                   <TombolWA
-                    sumber={`kasus_bawah_${caseData.slug}`}
+                    sumber={`${caseData.slug}-bawah`}
                     demo={caseData.title[locale]}
                     size="normal"
                     icon={<MessageCircle size={15} />}

@@ -3,6 +3,13 @@ const http = require('node:http');
 const puppeteer = require('puppeteer');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
+// Putaran 18: judul tab dan deskripsi tiap halaman (sumber tunggal, ditulis Claude)
+const META = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'docs/putaran-18/teks-baru.json'), 'utf8')).meta;
+const META_LIST = Object.values(META).flatMap((m) => [m.id, m.en]);
+const ambilMeta = (html) => ({
+  title: ((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '').replace(/&amp;/g, '&'),
+  desc: ((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'"),
+});
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = [];
 const check = (name, ok, detail = '') => {
@@ -118,7 +125,7 @@ function fetchRawHtml(urlPath) {
   let clickedBreadcrumb = false;
   for (const bLink of breadcrumbLinks) {
     const text = await page.evaluate((el) => el.textContent.trim(), bLink);
-    if (/Contoh sistem|Live Systems/i.test(text)) {
+    if (/Contoh sistem|Live Systems|Sample systems/i.test(text)) {
       await bLink.click();
       clickedBreadcrumb = true;
       break;
@@ -127,6 +134,43 @@ function fetchRawHtml(urlPath) {
   await sleep(800);
   const landingH1 = await page.$eval('h1', (el) => el.innerText).catch(() => '');
   check('Klik remah roti dari /contoh/kasir mendarat di beranda (h1 bukan 404)', clickedBreadcrumb && !/404/i.test(landingH1), landingH1);
+
+  // Putaran 18: judul tab dan deskripsi. HTML mentah (dibaca Google tanpa JavaScript) dan setelah JavaScript jalan
+  // harus sama persis dengan docs/putaran-18/teks-baru.json. Dulu LocaleContext menimpa judul halaman contoh.
+  console.log('--- 3. Uji judul tab dan deskripsi (putaran 18) ---');
+  for (const m of META_LIST) {
+    const raw = ambilMeta((await fetchRawHtml(m.path)).html);
+    check(`HTML mentah ${m.path}: judul dan deskripsi sesuai`, raw.title === m.title && raw.desc === m.desc, raw.title === m.title ? (raw.desc === m.desc ? '' : 'deskripsi: ' + raw.desc.slice(0, 70)) : 'judul: ' + raw.title);
+  }
+  const rawBeranda = (await fetchRawHtml('/')).html;
+  const ldFaq = (rawBeranda.match(/"@type":"FAQPage"[\s\S]*?\]\}/) || [''])[0];
+  check('data terstruktur FAQ beranda sama dengan FAQ yang tampil (bukan jawaban lama "2 sampai 4 minggu")', ldFaq.includes('Berapa biayanya? Takut mahal.') && !/2 sampai 4 minggu/.test(rawBeranda), ldFaq.slice(0, 90));
+  const contohJalan = [META.beranda.id, META.beranda.en, META.kasir.id, META['booking-spa'].en];
+  for (const m of contohJalan) {
+    await page.goto(`${BASE}${m.path}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
+    await sleep(700);
+    const r = await page.evaluate(() => ({ title: document.title, desc: document.querySelector('meta[name="description"]')?.content || '' }));
+    check(`setelah JavaScript jalan ${m.path}: judul dan deskripsi tetap sesuai`, r.title === m.title && r.desc === m.desc, r.title === m.title ? (r.desc === m.desc ? '' : 'deskripsi: ' + r.desc.slice(0, 70)) : 'judul: ' + r.title);
+  }
+  // pindah halaman tanpa memuat ulang: beranda -> contoh kasir -> kembali
+  await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
+  await sleep(500);
+  const linkKasir = await page.$('#work a[href="/contoh/kasir"]');
+  if (linkKasir) {
+    await page.evaluate((el) => el.click(), linkKasir);
+    await page.waitForFunction(() => location.pathname === '/contoh/kasir', { timeout: 5000 }).catch(() => {});
+    await sleep(700);
+    const tKasus = await page.evaluate(() => document.title);
+    check('pindah ke /contoh/kasir lewat klik: judul tab ikut berganti', tKasus === META.kasir.id.title, tKasus);
+    await page.goBack();
+    await sleep(700);
+    const tBalik = await page.evaluate(() => document.title);
+    check('kembali ke beranda: judul tab kembali ke judul beranda', tBalik === META.beranda.id.title, tBalik);
+  } else {
+    check('tautan /contoh/kasir ada di Etalase', false);
+  }
 
   check('Tidak ada console error selama navigasi', consoleErrors.length === 0, consoleErrors.join(' | '));
 

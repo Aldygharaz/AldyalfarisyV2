@@ -5,9 +5,10 @@
 //   node scripts/verify.cjs --ketat   (npm run verify:ketat) target 8 menit dipakai SEKALI di akhir putaran
 //
 // Isi tiap tingkat:
-//   cepat : cek-aset, tsc, eslint, build, smoke, alur pesan, gerak
+//   cepat : cek-aset, teks-p18, tsc, eslint, build, smoke, alur pesan, gerak, sumber
 //   biasa : cepat + rute, embed, a11y, layar (4 ukuran), audit tata letak (3 lebar), klik-semua (mode cepat)
-//   ketat : biasa + layar 10 ukuran, audit tata letak 7 lebar (mode ketat), klik-semua lengkap, kecepatan (Lighthouse beranda)
+//   ketat : biasa + layar 10 ukuran, audit tata letak 7 lebar (mode ketat), klik-semua lengkap, kecepatan (Lighthouse beranda:
+//           HP simulasi, HP nyata dengan TBT, desktop)
 // Opsi: --regresi menambahkan tests/visual-regression.cjs (baru dipakai setelah Bos menyetujui tampilan akhir dan baseline dibuat).
 //
 // Build dilewati kalau dist/ lebih baru dari semua berkas di src/, public/, index.html, dan scripts/prerender.mjs.
@@ -113,6 +114,7 @@ function buildMasihBaru() {
 
 (async () => {
   run('Cek aset, slug, nomor WA, teks terlarang (cek-aset)', 'node', ['scripts/cek-aset.cjs']);
+  run('Teks putaran 18 terpasang persis (teks-p18)', 'node', ['tests/teks-p18.cjs']);
   run('Typecheck (tsc -b)', npx, ['tsc', '-b']);
   run('Lint (eslint, peringatan dihitung gagal)', npx, ['eslint', '.', '--max-warnings=0']);
   if (buildMasihBaru() && !process.argv.includes('--build')) results.push({ label: 'Build SSG (dilewati, dist/ masih baru; pakai --build untuk memaksa)', ok: true, ms: 0 });
@@ -130,6 +132,8 @@ function buildMasihBaru() {
     { label: 'Tes alur pesan', args: ['tests/orderflow.cjs'], env },
     // putaran 15: satu-satunya tes yang memakai gerak normal (tes lain memakai "kurangi gerak"), jadi dijalankan di semua tingkat
     { label: 'Tes gerak dan interaksi', args: ['tests/gerak.cjs'], env },
+    // putaran 18: penanda sumber chat WhatsApp (?dari=tiktok -> (web-hero-tiktok))
+    { label: 'Tes penanda sumber WhatsApp', args: ['tests/sumber.cjs'], env },
   ];
   if (!CEPAT) {
     jobs.push(
@@ -151,7 +155,7 @@ function buildMasihBaru() {
   // Lighthouse dijalankan sendirian supaya angkanya tidak terganggu tes lain
   if (KETAT) {
     const t0 = Date.now();
-    process.stdout.write('\n>>> Tes kecepatan (Lighthouse, beranda, HP dan desktop)\n');
+    process.stdout.write('\n>>> Tes kecepatan (Lighthouse, beranda: HP simulasi, HP nyata, desktop)\n');
     const r = spawnSync('node', ['tests/kecepatan.cjs'], { cwd: ROOT, stdio: 'inherit', shell: isWin, env: { ...process.env, ...env, KECEPATAN_ROUTES: '/' } });
     results.push({ label: 'Tes kecepatan (Lighthouse, beranda)', ok: r.status === 0, ms: Date.now() - t0 });
   }

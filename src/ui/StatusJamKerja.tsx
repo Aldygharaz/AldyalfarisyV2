@@ -16,15 +16,36 @@ export function StatusJamKerja({ className = '' }: StatusJamKerjaProps) {
   const [status, setStatus] = useState<StatusKerja | null>(null);
 
   useEffect(() => {
-    // Hitung setelah hidrasi di browser
+    // Putaran 18: perhitungan pertama dipindahkan ke requestIdleCallback
     const update = () => {
       setStatus(statusJamKerja(new Date()));
     };
-    update();
 
-    // Hitung ulang setiap 5 menit
-    const interval = setInterval(update, 5 * 60 * 1000);
-    return () => clearInterval(interval);
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+    let idleId: number | null = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+    const mulai = () => {
+      update();
+      // Hitung ulang setiap 5 menit
+      intervalId = setInterval(update, 5 * 60 * 1000);
+    };
+
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      idleId = (window as Window & {
+        requestIdleCallback: (fn: () => void) => number;
+      }).requestIdleCallback(mulai);
+    } else {
+      timeoutId = setTimeout(mulai, 1000);
+    }
+
+    return () => {
+      if (idleId !== null && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+        (window as Window & { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) clearTimeout(timeoutId);
+      if (intervalId !== null) clearInterval(intervalId);
+    };
   }, []);
 
   const isBuka = status === 'buka';
