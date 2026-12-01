@@ -32,7 +32,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
       <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--kertas)' }}>
         <Navigation />
         <Container style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '80px 20px', textAlign: 'center' }}>
-          <h1 style={{ fontSize: '32px', fontWeight: 700, margin: '0 0 16px' }}>
+          <h1 style={{ fontSize: '32px', fontWeight: 500, letterSpacing: '-0.028em', margin: '0 0 16px' }}>
             {isEn ? 'Case Study Not Found' : 'Studi Kasus Tidak Ditemukan'}
           </h1>
           <p style={{ color: 'var(--abu)', maxWidth: '440px', margin: '0 0 28px', lineHeight: 1.6 }}>
@@ -104,11 +104,11 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: 'clamp(28px, 4.4vw, 44px)',
-                  fontWeight: 700,
+                  fontWeight: 500,
                   color: 'var(--tinta)',
                   lineHeight: 1.2,
                   margin: '0 0 20px',
-                  letterSpacing: '-0.02em',
+                  letterSpacing: '-0.028em',
                 }}
               >
                 {caseData.caseTitle[locale]}
@@ -187,7 +187,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
               <div className="case-study-main-col" style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
                 {/* 1. Situasi */}
                 <div>
-                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
+                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--tinta)', margin: '0 0 14px' }}>
                     1. {isEn ? 'The situation' : 'Situasinya'}
                   </h2>
                   <p style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--abu)', margin: 0 }}>
@@ -197,7 +197,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
 
                 {/* 2. Yang Saya Buat */}
                 <div>
-                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
+                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--tinta)', margin: '0 0 14px' }}>
                     2. {isEn ? 'What I built' : 'Yang saya buat'}
                   </h2>
                   <p style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--abu)', margin: 0 }}>
@@ -208,7 +208,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 {/* 3. Layar Beranotasi (hanya tampil jika minimal ada 2 gambar berbeda, V33) */}
                 {caseData.screens && caseData.screens.length >= 2 && (
                   <div>
-                    <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 20px' }}>
+                    <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--tinta)', margin: '0 0 20px' }}>
                       3. {isEn ? 'Interface Walkthrough' : 'Tangkapan layar sistem'}
                     </h2>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
@@ -283,7 +283,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
 
                 {/* Setelahnya */}
                 <div>
-                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
+                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--tinta)', margin: '0 0 14px' }}>
                     {caseData.screens && caseData.screens.length >= 2 ? '4. ' : '3. '}{isEn ? 'After' : 'Setelahnya'}
                   </h2>
                   <p style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--abu)', margin: 0 }}>
@@ -292,7 +292,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 </div>
 
                 {/* Cara Mencobanya */}
-                <div style={{ background: 'var(--kertas)', border: '1px solid var(--garis)', borderRadius: '12px', padding: '24px' }}>
+                <div style={{ background: 'transparent', border: 'none', borderTop: '1px solid var(--tinta)', borderRadius: 0, padding: '16px 0 0' }}>
                   <h3 style={{ fontSize: '17px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Info size={18} style={{ color: 'var(--biru)' }} />
                     <span>{isEn ? 'How to try the demo' : 'Cara mencobanya di demo'}</span>
@@ -323,7 +323,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
               {/* Kolom Kanan: 4 Kolom Detail Teknis & Spesifikasi */}
               <div className="case-study-side-col" style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
                 {/* Yang bisa Anda coba */}
-                <div style={{ background: 'var(--kertas)', border: '1px solid var(--garis)', borderRadius: '12px', padding: '20px' }}>
+                <div style={{ background: 'transparent', border: 'none', borderTop: '1px solid var(--tinta)', borderRadius: 0, padding: '16px 0 0' }}>
                   <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 14px' }}>
                     {isEn ? 'What you can try' : 'Yang bisa Anda coba'}
                   </h3>
@@ -338,7 +338,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
                 </div>
 
                 {/* Cocok Untuk */}
-                <div style={{ background: 'var(--kertas)', border: '1px solid var(--garis)', borderRadius: '12px', padding: '20px' }}>
+                <div style={{ background: 'transparent', border: 'none', borderTop: '1px solid var(--tinta)', borderRadius: 0, padding: '16px 0 0' }}>
                   <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 10px' }}>
                     {isEn ? 'Good for' : 'Cocok untuk'}
                   </h3>
@@ -423,7 +423,7 @@ export default function CaseStudyPage({ slug, locale }: CaseStudyPageProps) {
         {relatedDemos.length > 0 && (
           <Section tone="kertas" style={{ padding: 'max(76px, var(--ruang-bagian, 96px)) 0', borderTop: '1px solid var(--garis)' }}>
             <Container>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 600, color: 'var(--tinta)', margin: '0 0 24px' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--tinta)', margin: '0 0 24px' }}>
                 {isEn ? 'Other Systems You Might Explore' : 'Contoh sistem lain yang mirip'}
               </h2>
               <div className="case-study-related-grid">
