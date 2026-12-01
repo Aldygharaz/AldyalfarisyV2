@@ -33,7 +33,7 @@
 
   .heroContainer {
     flex: none;
-    padding-top: 0;
+    padding-top: 16px;
     padding-bottom: 0;
   }
 }
