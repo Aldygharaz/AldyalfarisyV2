@@ -74,6 +74,9 @@ function runPar(jobs, n = 3) {
         p.on('close', (code) => {
           jalan--;
           const ms = Date.now() - t0;
+          const LOG_DIR = path.join(ROOT, 'docs', 'verify-log', process.env.VERIFY_LOG_TAG || 'terakhir');
+          fs.mkdirSync(LOG_DIR, { recursive: true });
+          fs.writeFileSync(path.join(LOG_DIR, j.label.replace(/[^\w-]+/g, '_') + '.txt'), out);
           process.stdout.write(`\n>>> ${j.label} (${(ms / 1000).toFixed(1)} detik)\n${out.split('\n').slice(-40).join('\n')}\n`);
           results.push({ label: j.label, ok: code === 0, ms });
           next();
@@ -159,8 +162,14 @@ function buildMasihBaru() {
   // Lighthouse dijalankan sendirian supaya angkanya tidak terganggu tes lain
   if (KETAT) {
     const t0 = Date.now();
-    process.stdout.write('\n>>> Tes kecepatan (Lighthouse, beranda: HP simulasi, HP nyata, desktop)\n');
-    const r = spawnSync('node', ['tests/kecepatan.cjs'], { cwd: ROOT, stdio: 'inherit', shell: isWin, env: { ...process.env, ...env, KECEPATAN_ROUTES: '/' } });
+    const label = 'Tes kecepatan (Lighthouse, beranda: HP simulasi, HP nyata, desktop)';
+    process.stdout.write(`\n>>> ${label}\n`);
+    const r = spawnSync('node', ['tests/kecepatan.cjs'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', shell: isWin, env: { ...process.env, ...env, KECEPATAN_ROUTES: '/' } });
+    const out = (r.stdout || '') + (r.stderr || '');
+    process.stdout.write(out);
+    const LOG_DIR = path.join(ROOT, 'docs', 'verify-log', process.env.VERIFY_LOG_TAG || 'terakhir');
+    fs.mkdirSync(LOG_DIR, { recursive: true });
+    fs.writeFileSync(path.join(LOG_DIR, label.replace(/[^\w-]+/g, '_') + '.txt'), out);
     results.push({ label: 'Tes kecepatan (Lighthouse, beranda)', ok: r.status === 0, ms: Date.now() - t0 });
   }
   finish(results.every((r) => r.ok) ? 0 : 1);

@@ -29,6 +29,7 @@ dist-ssr
 
 # Visual audit screenshots
 docs/visual-audit/
+docs/verify-log/
 
 # Temporary test and archive files
 test-lh*.json
