@@ -1221,3 +1221,14 @@ Isi singkat:
 - **Verifikasi:** target ketat 150 detik atau kurang (dari 193), cek 40 detik atau kurang, mode baru `--berubah`.
 
 Tetap lokal di `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`. Penghambat SEO terbesar tetap: situs baru belum tayang (K1).
+
+## 40. Hasil Eksekusi Putaran 20 oleh Antigravity (2 Desember 2026)
+
+Laporan lengkap: `docs/STATUS_PUTARAN_20.md`, screenshot audit: `docs/audit-putaran-20/` (12 berkas).
+
+1. **Pemasangan Referensi & Perbaikan Pendukung**: 25 berkas referensi Claude terpasang (`pasang.cjs`, commit `117f945`). Dua penemuan diperbaiki: `src/hooks/useMuncul.ts` (tambah sapuan scroll `requestAnimationFrame` agar elemen `[data-muncul]` pendek seperti `Masalah` tidak terkunci `opacity: 0` saat guliran cepat melewati IO) dan CLS mobile `0.083 -> 0.000` lewat `@font-face` `'Inter Fallback'` (`size-adjust: 107%`), preload `inter-latin-wght-normal`, `min-height: 40px` di `.heroReassuranceNote` HP, plus `padding-top: 16px` hero HP agar avatar/teks pembuka tidak mepet navbar `60px`.
+2. **Kerapian C3 & Audit 19 Butir**: Semua 19 butir periksa mata terverifikasi lulus. Halaman contoh (`src/pages/CaseStudyPage.tsx`) dan `Footer.module.css` diseragamkan ke `fontWeight: 500` dengan garis rambut pada kotak keterangan samping (`Navigation.module.css` baris 67 `.navBrandText b` sudah `600`, sedangkan baris 187 `.navLangPill span.isActive` dibiarkan `700`).
+3. **Percepatan Verifikasi (`scripts/verify.cjs` & `tests/`)**: Terpasang `docs/verify-log/`, `scripts/banding-cek.cjs` (`220 -> 220`, hilang `0`), `--cache` ESLint (`2.3 detik`), `tests/_browser.cjs` (1 Chrome bersama, `VERIFY_PARALEL=3` longest-job-first), tab paralel pada `visual-audit.cjs`/`layar.cjs`/`a11y.cjs`, `klik-semua` & Lighthouse dijalankan terakhir sendirian (lulus 3 kali berturut-turut), serta mode `npm run cek:berubah`. Waktu turun: `cek` `25 detik`, `cek:berubah` `30 detik`, `verify` `68 detik`, `verify:ketat` `145 detik` (`156 detik` dengan fresh build).
+4. **Tes Akhir `verify:ketat`**: 19/19 kelompok lulus penuh (`teks-p20` 430/430, `smoke` 66/66, `gerak` 16/16, `routes` 78/78, `a11y` 8/8, `layar` 0 pelanggaran, `visual-audit` 0 error/0 peringatan, `klik-semua` 0 masalah). Lighthouse: `mobile` Perf 92 / A11y 100 / BP 100 / SEO 100 (LCP `3161 ms`, TBT `8 ms`, CLS `0.000`); `hp-nyata` LCP `2043 ms`, TBT `528 ms`, CLS `0.000`; `desktop` skor 100 semua (LCP `672 ms`, TBT `0 ms`, CLS `0.000`).
+
+Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main` (K1). Menunggu tinjauan Claude dan arahan Bos berikutnya.

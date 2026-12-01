@@ -1,4 +1,55 @@
 {
+ "1920x1080": {
+  "nama": "monitor 1080p",
+  "jenis": "desktop",
+  "layar": 5.8,
+  "bagian": [
+   "introHero:1.00",
+   "masalah:0.63",
+   "work:0.79",
+   "about:0.55",
+   "process:0.49",
+   "paket:0.79",
+   "faq:0.53",
+   "pesan:0.60",
+   "footer:0.39"
+  ],
+  "masalah": []
+ },
+ "1536x864": {
+  "nama": "laptop 1920 skala 125%",
+  "jenis": "desktop",
+  "layar": 6.8,
+  "bagian": [
+   "introHero:1.00",
+   "masalah:0.77",
+   "work:0.98",
+   "about:0.68",
+   "process:0.60",
+   "paket:0.94",
+   "faq:0.66",
+   "pesan:0.74",
+   "footer:0.47"
+  ],
+  "masalah": []
+ },
+ "1440x900": {
+  "nama": "macbook",
+  "jenis": "desktop",
+  "layar": 6.6,
+  "bagian": [
+   "introHero:1.00",
+   "masalah:0.75",
+   "work:0.94",
+   "about:0.66",
+   "process:0.58",
+   "paket:0.91",
+   "faq:0.64",
+   "pesan:0.71",
+   "footer:0.45"
+  ],
+  "masalah": []
+ },
  "1366x768": {
   "nama": "laptop 1366",
   "jenis": "desktop",
@@ -16,6 +67,23 @@
   ],
   "masalah": []
  },
+ "1280x720": {
+  "nama": "laptop 1920 skala 150%",
+  "jenis": "desktop",
+  "layar": 7.7,
+  "bagian": [
+   "introHero:1.00",
+   "masalah:0.81",
+   "work:1.13",
+   "about:0.81",
+   "process:0.70",
+   "paket:1.08",
+   "faq:0.80",
+   "pesan:0.89",
+   "footer:0.52"
+  ],
+  "masalah": []
+ },
  "1093x614": {
   "nama": "laptop 1366 skala 125%",
   "jenis": "desktop",
@@ -30,6 +98,40 @@
    "faq:0.80",
    "pesan:0.86",
    "footer:0.60"
+  ],
+  "masalah": []
+ },
+ "1024x576": {
+  "nama": "laptop 1280 skala 125%",
+  "jenis": "desktop",
+  "layar": 8.5,
+  "bagian": [
+   "introHero:1.00",
+   "masalah:1.00",
+   "work:1.09",
+   "about:0.94",
+   "process:0.77",
+   "paket:1.22",
+   "faq:0.90",
+   "pesan:0.92",
+   "footer:0.64"
+  ],
+  "masalah": []
+ },
+ "910x512": {
+  "nama": "laptop 1366 skala 150% atau zoom",
+  "jenis": "desktop",
+  "layar": 9.4,
+  "bagian": [
+   "introHero:1.00",
+   "masalah:1.11",
+   "work:1.22",
+   "about:1.05",
+   "process:0.90",
+   "paket:1.37",
+   "faq:1.01",
+   "pesan:0.98",
+   "footer:0.72"
   ],
   "masalah": []
  },
