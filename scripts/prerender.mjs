@@ -45,7 +45,9 @@ const { render } = await import(serverEntryUrl);
 
 const assetFiles = fs.readdirSync(path.join(root, 'dist/assets'));
 const jostFont = assetFiles.find((f) => f.startsWith('jost-latin-wght-normal-') && f.endsWith('.woff2'));
+const interFont = assetFiles.find((f) => f.startsWith('inter-latin-wght-normal-') && f.endsWith('.woff2'));
 const jostFontPreload = jostFont ? `<link rel="preload" href="/assets/${jostFont}" as="font" type="font/woff2" crossorigin>` : '';
+const interFontPreload = interFont ? `<link rel="preload" href="/assets/${interFont}" as="font" type="font/woff2" crossorigin>` : '';
 
 const vendorCssFile = assetFiles.find((f) => f.startsWith('vendor-') && f.endsWith('.css'));
 const vendorCssContent = vendorCssFile ? fs.readFileSync(path.join(root, 'dist/assets', vendorCssFile), 'utf-8') : '';
@@ -82,7 +84,7 @@ for (const url of ROUTES) {
     pageHtml = pageHtml.replace('</head>', `    <style id="font-definitions">${vendorCssContent}</style>\n  </head>`);
   }
 
-  const topHeadPreloads = [lcpImagePreload, jostFontPreload].filter(Boolean).join('\n    ');
+  const topHeadPreloads = [lcpImagePreload, jostFontPreload, interFontPreload].filter(Boolean).join('\n    ');
   if (topHeadPreloads) {
     pageHtml = pageHtml.replace(
       '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',

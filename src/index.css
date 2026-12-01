@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Roboto'), local('Segoe UI');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -61,7 +70,7 @@
     --intro-line: var(--garis);
 
     --font-display: 'Jost Variable', 'Jost', system-ui, sans-serif;
-    --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter Variable', 'Inter', 'Inter Fallback', system-ui, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 

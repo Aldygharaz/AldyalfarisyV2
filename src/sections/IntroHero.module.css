@@ -200,6 +200,7 @@
   .heroReassuranceNote {
     font-size: 14px;
     margin-top: 6px;
+    min-height: 40px;
   }
 }
 
