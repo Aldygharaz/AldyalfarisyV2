@@ -6,12 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && node scripts/prerender.mjs",
-    "lint": "eslint .",
+    "lint": "eslint . --cache --cache-location node_modules/.cache/eslint/",
     "preview": "vite preview",
     "test:e2e": "node tests/smoke.cjs && node tests/orderflow.cjs",
     "audit:layout": "node tests/visual-audit.cjs",
     "verify": "node scripts/verify.cjs",
     "cek": "node scripts/verify.cjs --cepat",
+    "cek:berubah": "node scripts/verify.cjs --cepat --berubah",
     "verify:ketat": "node scripts/verify.cjs --ketat"
   },
   "dependencies": {

@@ -8,7 +8,7 @@
 // Aturan format: hanya huruf kecil a-z dan tanda minus, tanpa garis bawah, tanpa kata "belum".
 // Jalankan setelah preview menyala: BASE_URL=http://127.0.0.1:4173 node tests/sumber.cjs
 
-const puppeteer = require('puppeteer');
+const { bukaBrowser } = require('./_browser.cjs');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -21,7 +21,7 @@ const POLA = /^\(web-[a-z]+(-[a-z]+)*\)$/;
 
 async function siap(page) {
   await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 8000 }).catch(() => {});
-  await sleep(400);
+  await sleep(100);
 }
 const ambilTag = (href) => (decodeURIComponent((href || '').split('text=')[1] || '').match(/\(web-[^)]*\)/) || [''])[0];
 
@@ -31,11 +31,7 @@ async function semuaTag(page) {
 }
 
 (async () => {
-  const browser = await puppeteer.launch({
-    executablePath: process.env.CHROME_PATH || undefined,
-    headless: 'new',
-    args: ['--no-sandbox', '--disable-gpu'],
-  });
+  const browser = await bukaBrowser();
   const ctx = await browser.createBrowserContext();
   const page = await ctx.newPage();
   await page.setViewport({ width: 1366, height: 768 });

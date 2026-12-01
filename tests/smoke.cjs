@@ -2,7 +2,7 @@
 // Jalankan:  npm run build && npm run preview   (terminal 1)
 //            npm run test:e2e                    (terminal 2)
 // Opsi: BASE_URL (default http://127.0.0.1:4173), CHROME_PATH (jalur Chrome/Chromium).
-const puppeteer = require('puppeteer');
+const { bukaBrowser } = require('./_browser.cjs');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -23,7 +23,8 @@ async function open(browser, { w, h, mobile }) {
   page.on('requestfailed', (r) => problems.push('requestfailed: ' + r.url()));
   page.on('response', (r) => r.status() >= 400 && problems.push(`http ${r.status()}: ${r.url()}`));
   await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
-  await sleep(800);
+  await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
+  await sleep(100);
   // gulir sekali supaya section lazy dan animasi muncul
   const total = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < total; y += 500) {
@@ -168,11 +169,7 @@ async function videoAutoplay(browser) {
 }
 
 (async () => {
-  const browser = await puppeteer.launch({
-    executablePath: process.env.CHROME_PATH || undefined,
-    headless: 'new',
-    args: ['--no-sandbox', '--disable-gpu', '--autoplay-policy=no-user-gesture-required'],
-  });
+  const browser = await bukaBrowser(['--autoplay-policy=no-user-gesture-required']);
 
   for (const [tag, vp] of [['desktop', { w: 1440, h: 900, mobile: false }], ['hp', { w: 390, h: 844, mobile: true }]]) {
     const { page, problems } = await open(browser, vp);

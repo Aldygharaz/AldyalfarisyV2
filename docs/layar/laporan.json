@@ -1,10 +1,44 @@
 {
+ "1366x768": {
+  "nama": "laptop 1366",
+  "jenis": "desktop",
+  "layar": 7.5,
+  "bagian": [
+   "introHero:1.00",
+   "masalah:0.84",
+   "work:1.09",
+   "about:0.76",
+   "process:0.66",
+   "paket:1.03",
+   "faq:0.75",
+   "pesan:0.84",
+   "footer:0.51"
+  ],
+  "masalah": []
+ },
+ "1093x614": {
+  "nama": "laptop 1366 skala 125%",
+  "jenis": "desktop",
+  "layar": 7.9,
+  "bagian": [
+   "introHero:1.00",
+   "masalah:0.90",
+   "work:1.03",
+   "about:0.89",
+   "process:0.72",
+   "paket:1.08",
+   "faq:0.80",
+   "pesan:0.86",
+   "footer:0.60"
+  ],
+  "masalah": []
+ },
  "390x844": {
   "nama": "hp",
   "jenis": "hp",
   "layar": 9.9,
   "bagian": [
-   "introHero:0.95",
+   "introHero:0.97",
    "masalah:0.94",
    "work:1.13",
    "about:1.12",

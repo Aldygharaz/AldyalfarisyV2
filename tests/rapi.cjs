@@ -10,7 +10,7 @@
 //  7. Foto kecil berlatar transparan (avatar) punya latar, tidak melayang di latar gelap.
 //  8. Hero laptop: kartu nama tidak menutupi bagian tengah bingkai demo.
 
-const puppeteer = require('puppeteer');
+const { bukaBrowser } = require('./_browser.cjs');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -31,7 +31,7 @@ async function buka(browser, w, h, path = '/') {
 }
 
 (async () => {
-  const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || undefined, headless: 'new', args: ['--no-sandbox', '--disable-gpu'] });
+  const browser = await bukaBrowser();
 
   for (const [w, h, tag] of [[1366, 768, 'laptop'], [390, 844, 'hp']]) {
     const p = await buka(browser, w, h);

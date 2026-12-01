@@ -1,7 +1,7 @@
 // Tes alur pesan 3 langkah sampai tautan WhatsApp (awalnya ditulis Antigravity, dirapikan Claude).
 // Jalankan setelah `npm run build && npm run preview`: node tests/orderflow.cjs
 // Opsi: BASE_URL (default http://127.0.0.1:4173), CHROME_PATH.
-const puppeteer = require('puppeteer');
+const { bukaBrowser } = require('./_browser.cjs');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -12,11 +12,7 @@ const check = (name, ok, detail = '') => {
 };
 
 (async () => {
-  const browser = await puppeteer.launch({
-    executablePath: process.env.CHROME_PATH || undefined,
-    headless: 'new',
-    args: ['--no-sandbox', '--disable-gpu'],
-  });
+  const browser = await bukaBrowser();
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 900 });
   const problems = [];
@@ -28,31 +24,31 @@ const check = (name, ok, detail = '') => {
   await page.waitForSelector('.order-opt', { timeout: 10000 });
 
   const label = () => page.$eval('.order-progress-label', (el) => el.innerText);
+  const tungguLangkah = (t) => page.waitForFunction((x) => document.querySelector('.order-progress-label')?.innerText.includes(x), { timeout: 3000 }, t).catch(() => {});
   const l1 = await label();
   check('langkah 1 tampil', /1/.test(l1), l1);
 
   const biz = await page.$$('.order-opt');
   check('ada pilihan jenis usaha', biz.length >= 6, `${biz.length} pilihan`);
   await biz[1].click(); // Kafe, resto, F&B
-  await sleep(500);
+  await tungguLangkah('1 dari 3 selesai');
   const l2 = await label();
   check('pilih jenis usaha membawa ke langkah 2 ("Langkah 1 dari 3 selesai")', /1 dari 3 selesai/i.test(l2), l2);
 
   const needs = await page.$$('.order-opt');
   check('ada pilihan kebutuhan', needs.length >= 2, `${needs.length} pilihan`);
   await needs[0].click();
-  await sleep(150);
+  await page.waitForSelector('.order-next', { visible: true, timeout: 3000 }).catch(() => {});
   await needs[1].click();
-  await sleep(150);
   await (await page.$('.order-next')).click();
-  await sleep(500);
+  await tungguLangkah('2 dari 3 selesai');
   const l3 = await label();
   check('lanjut membawa ke langkah 3 ("Langkah 2 dari 3 selesai")', /2 dari 3 selesai/i.test(l3), l3);
 
   const pkgs = await page.$$('.order-pkg');
   check('ada 3 pilihan waktu mulai', pkgs.length === 3, `${pkgs.length} pilihan`);
   await pkgs[1].click(); // Bulan ini
-  await sleep(500);
+  await page.waitForSelector('.order-summary', { visible: true, timeout: 3000 }).catch(() => {});
 
   const summary = await page.$eval('.order-summary', (el) => el.innerText);
   check('ringkasan tampil', summary.length > 20);
@@ -70,7 +66,7 @@ const check = (name, ok, detail = '') => {
   const edit = await page.$('.order-row-edit');
   if (edit) {
     await edit.click();
-    await sleep(400);
+    await page.waitForSelector('.order-pkg, .order-opt', { visible: true, timeout: 3000 }).catch(() => {});
     const afterEdit = await label();
     check('tombol Ubah kembali ke langkah sebelumnya', !!afterEdit, afterEdit);
   } else {
@@ -82,18 +78,18 @@ const check = (name, ok, detail = '') => {
   await page.evaluate(() => document.getElementById('pesan')?.scrollIntoView());
   await page.waitForSelector('.order-opt');
   await (await page.$$('.order-opt'))[0].click();
-  await sleep(500);
+  await tungguLangkah('1 dari 3 selesai');
   await (await page.$$('.order-opt'))[0].click();
-  await sleep(300);
+  await page.waitForSelector('.order-next', { visible: true, timeout: 3000 }).catch(() => {});
   await (await page.$('.order-next')).click();
-  await sleep(500);
+  await tungguLangkah('2 dari 3 selesai');
   await (await page.$$('.order-pkg'))[0].click();
-  await sleep(500);
+  await page.waitForSelector('.order-restart', { visible: true, timeout: 3000 }).catch(() => {});
   const restart = await page.$('.order-restart');
   check('tombol Ulangi dari awal tersedia', !!restart);
   if (restart) {
     await restart.click();
-    await sleep(400);
+    await tungguLangkah('Langkah 1 dari 3');
     const afterReset = await label();
     check('Ulangi dari awal kembali ke langkah 1', /1/.test(afterReset), afterReset);
   }

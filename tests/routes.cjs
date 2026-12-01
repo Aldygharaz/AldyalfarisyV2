@@ -1,6 +1,6 @@
 // tests/routes.cjs - Tes integritas SSG, HTTP raw markup, dan navigasi studi kasus
 const http = require('node:http');
-const puppeteer = require('puppeteer');
+const { bukaBrowser } = require('./_browser.cjs');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 // Putaran 18: judul tab dan deskripsi tiap halaman (sumber tunggal, ditulis Claude)
@@ -70,11 +70,7 @@ function fetchRawHtml(urlPath) {
   }
 
   console.log('\n--- 2. Uji Browser Client-Side Navigation & View Transitions ---');
-  const browser = await puppeteer.launch({
-    executablePath: process.env.CHROME_PATH || undefined,
-    headless: 'new',
-    args: ['--no-sandbox', '--disable-gpu'],
-  });
+  const browser = await bukaBrowser();
 
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
@@ -88,7 +84,7 @@ function fetchRawHtml(urlPath) {
   // Uji rute 404 di browser
   await page.goto(`${BASE}/contoh/tidak-ada`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
-  await sleep(600);
+  await page.waitForSelector('h1', { timeout: 3000 }).catch(() => {});
   const notFoundHeading = await page.$eval('h1', (el) => el.innerText).catch(() => '');
   const hasBackHomeBtn = await page.evaluate(() => {
     const btns = [...document.querySelectorAll('button, a')].map((el) => el.textContent.trim());
@@ -99,7 +95,7 @@ function fetchRawHtml(urlPath) {
   // Navigasi ke beranda
   await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
-  await sleep(1000);
+  await page.waitForSelector('#work .btn-read-case-study', { visible: true, timeout: 3000 }).catch(() => {});
 
   // Klik link baca studi kasus di etalase
   const caseStudyLink = await page.$('#work .btn-read-case-study');
@@ -120,14 +116,14 @@ function fetchRawHtml(urlPath) {
 
     // Navigasi Back
     await page.goBack();
-    await sleep(600);
+    await page.waitForFunction(() => location.pathname === '/' || location.pathname === '/en', { timeout: 3000 }).catch(() => {});
     check('Tombol Back kembali ke beranda', page.url().endsWith('/') || page.url().includes('4173'), page.url());
   }
 
   // Uji klik remah roti dari /contoh/kasir (R2)
   await page.goto(`${BASE}/contoh/kasir`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
-  await sleep(600);
+  await page.waitForSelector('nav[aria-label="Breadcrumb"] a', { visible: true, timeout: 3000 }).catch(() => {});
   const breadcrumbLinks = await page.$$('nav[aria-label="Breadcrumb"] a');
   let clickedBreadcrumb = false;
   for (const bLink of breadcrumbLinks) {
@@ -138,7 +134,8 @@ function fetchRawHtml(urlPath) {
       break;
     }
   }
-  await sleep(800);
+  await page.waitForFunction(() => location.pathname === '/' || location.pathname === '/en', { timeout: 3000 }).catch(() => {});
+  await page.waitForSelector('h1', { timeout: 3000 }).catch(() => {});
   const landingH1 = await page.$eval('h1', (el) => el.innerText).catch(() => '');
   check('Klik remah roti dari /contoh/kasir mendarat di beranda (h1 bukan 404)', clickedBreadcrumb && !/404/i.test(landingH1), landingH1);
 
@@ -156,23 +153,23 @@ function fetchRawHtml(urlPath) {
   for (const m of contohJalan) {
     await page.goto(`${BASE}${m.path}`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
-    await sleep(700);
+    await page.waitForFunction((t) => document.title === t, { timeout: 3000 }, m.title).catch(() => {});
     const r = await page.evaluate(() => ({ title: document.title, desc: document.querySelector('meta[name="description"]')?.content || '' }));
     check(`setelah JavaScript jalan ${m.path}: judul dan deskripsi tetap sesuai`, r.title === m.title && r.desc === m.desc, r.title === m.title ? (r.desc === m.desc ? '' : 'deskripsi: ' + r.desc.slice(0, 70)) : 'judul: ' + r.title);
   }
   // pindah halaman tanpa memuat ulang: beranda -> contoh kasir -> kembali
   await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
-  await sleep(500);
+  await page.waitForSelector('#work a[href="/contoh/kasir"]', { timeout: 3000 }).catch(() => {});
   const linkKasir = await page.$('#work a[href="/contoh/kasir"]');
   if (linkKasir) {
     await page.evaluate((el) => el.click(), linkKasir);
     await page.waitForFunction(() => location.pathname === '/contoh/kasir', { timeout: 5000 }).catch(() => {});
-    await sleep(700);
+    await page.waitForFunction((t) => document.title === t, { timeout: 3000 }, META.kasir.id.title).catch(() => {});
     const tKasus = await page.evaluate(() => document.title);
     check('pindah ke /contoh/kasir lewat klik: judul tab ikut berganti', tKasus === META.kasir.id.title, tKasus);
     await page.goBack();
-    await sleep(700);
+    await page.waitForFunction((t) => document.title === t, { timeout: 3000 }, META.beranda.id.title).catch(() => {});
     const tBalik = await page.evaluate(() => document.title);
     check('kembali ke beranda: judul tab kembali ke judul beranda', tBalik === META.beranda.id.title, tBalik);
   } else {

@@ -14,7 +14,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const puppeteer = require('puppeteer');
+const { bukaBrowser } = require('./_browser.cjs');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -60,7 +60,7 @@ const tersembunyi = (page) => page.evaluate(() => {
 });
 
 (async () => {
-  const browser = await puppeteer.launch({ headless: 'new', executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] });
+  const browser = await bukaBrowser();
 
   // 1. tanpa JavaScript
   {

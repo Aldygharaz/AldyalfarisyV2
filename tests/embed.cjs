@@ -1,5 +1,5 @@
 // tests/embed.cjs - Tes reliabilitas embed demo dan fallback
-const puppeteer = require('puppeteer');
+const { bukaBrowser } = require('./_browser.cjs');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -10,11 +10,7 @@ const check = (name, ok, detail = '') => {
 };
 
 (async () => {
-  const browser = await puppeteer.launch({
-    executablePath: process.env.CHROME_PATH || undefined,
-    headless: 'new',
-    args: ['--no-sandbox', '--disable-gpu'],
-  });
+  const browser = await bukaBrowser();
 
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });

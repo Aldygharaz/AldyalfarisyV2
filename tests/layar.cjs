@@ -12,7 +12,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const puppeteer = require('puppeteer');
+const { bukaBrowser } = require('./_browser.cjs');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const OUT = process.env.OUT_DIR || path.join(__dirname, '..', 'docs', 'layar');
@@ -48,10 +48,9 @@ const MAX_LAYAR = { desktop: 11, hp: 15 };
 const MIN_TEKS = { desktop: 15, hp: 14 }; // ukuran minimal paragraf dan butir daftar (px)
 
 (async () => {
-  const browser = await puppeteer.launch({ headless: 'new', executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] });
-  let fail = 0;
+  const browser = await bukaBrowser();
   const report = {};
-  for (const v of VIEWPORTS) {
+  const periksaLayar = async (v) => {
     const desktop = v.w > v.h && v.w >= 900;
     const kind = desktop ? 'desktop' : 'hp';
     const page = await browser.newPage();
@@ -61,7 +60,8 @@ const MIN_TEKS = { desktop: 15, hp: 14 }; // ukuran minimal paragraf dan butir d
     await page.evaluateOnNewDocument(() => { try { localStorage.setItem('sokara_lang', 'id'); } catch (e) {} });
     await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 6000 }).catch(() => {});
-    await sleep(800);
+    await page.evaluate(() => document.fonts.ready).catch(() => {});
+    await sleep(150);
     // ukur hero sebelum menggulir
     const hero = await page.evaluate(() => {
       const vh = innerHeight;
@@ -81,8 +81,8 @@ const MIN_TEKS = { desktop: 15, hp: 14 }; // ukuran minimal paragraf dan butir d
       };
     });
     const H = await page.evaluate(() => document.documentElement.scrollHeight);
-    for (let y = 0; y < H; y += 500) { await page.evaluate((y) => scrollTo(0, y), y); await sleep(50); }
-    await page.evaluate(() => scrollTo(0, 0)); await sleep(400);
+    for (let y = 0; y < H; y += 600) { await page.evaluate((yy) => scrollTo(0, yy), y); await sleep(30); }
+    await page.evaluate(() => scrollTo(0, 0)); await sleep(100);
     const m = await page.evaluate(() => {
       const vis = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden'; };
       const burger = [...document.querySelectorAll('header button, nav button')].some((b) => /menu/i.test(b.innerText + (b.getAttribute('aria-label') || '')) && vis(b));
@@ -139,11 +139,24 @@ const MIN_TEKS = { desktop: 15, hp: 14 }; // ukuran minimal paragraf dan butir d
     for (const t of m.potong.slice(0, 4)) probs.push(`teks dipotong (ellipsis/line-clamp): ${t}`);
     await page.screenshot({ path: path.join(OUT, `${v.w}x${v.h}.png`) });
     await page.close();
-    report[`${v.w}x${v.h}`] = { nama: v.nama, jenis: kind, layar, bagian: m.secs.map((s) => `${s.id}:${(s.h / v.h).toFixed(2)}`), masalah: probs };
-    fail += probs.length;
-    console.log(`\n== ${v.w}x${v.h} (${v.nama}, tata letak ${kind}): halaman ${layar} layar`);
-    console.log('   ' + m.secs.map((s) => `${s.id}:${(s.h / v.h).toFixed(2)}`).join('  '));
-    for (const p of probs) console.log('   GAGAL ' + p);
+    return { key: `${v.w}x${v.h}`, v, kind, layar, secs: m.secs, probs };
+  };
+  const out = new Array(VIEWPORTS.length);
+  const antre = VIEWPORTS.map((v, idx) => ({ v, idx }));
+  const par = Math.max(1, Number(process.env.LAYAR_PARALEL || 2));
+  await Promise.all(Array.from({ length: par }, async () => {
+    while (antre.length) {
+      const { v, idx } = antre.shift();
+      out[idx] = await periksaLayar(v);
+    }
+  }));
+  let fail = 0;
+  for (const r of out) {
+    report[r.key] = { nama: r.v.nama, jenis: r.kind, layar: r.layar, bagian: r.secs.map((s) => `${s.id}:${(s.h / r.v.h).toFixed(2)}`), masalah: r.probs };
+    fail += r.probs.length;
+    console.log(`\n== ${r.key} (${r.v.nama}, tata letak ${r.kind}): halaman ${r.layar} layar`);
+    console.log('   ' + r.secs.map((s) => `${s.id}:${(s.h / r.v.h).toFixed(2)}`).join('  '));
+    for (const p of r.probs) console.log('   GAGAL ' + p);
   }
   fs.writeFileSync(path.join(OUT, 'laporan.json'), JSON.stringify(report, null, 1));
   console.log(`\nlayar: ${fail} pelanggaran. Laporan: ${path.join(OUT, 'laporan.json')}`);

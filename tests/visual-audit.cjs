@@ -21,24 +21,10 @@
 
 const fs = require('fs');
 const path = require('path');
-const puppeteer = require('puppeteer');
+const { bukaBrowser } = require('./_browser.cjs');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const OUT = process.env.OUT_DIR || path.join(__dirname, '..', 'docs', 'visual-audit');
-function findChrome() {
-  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
-  const c = [
-    'C:/Program Files/Google/Chrome/Application/chrome.exe',
-    'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-    '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-  ];
-  for (const p of c) if (fs.existsSync(p)) return p;
-  if (fs.existsSync('/opt/pw-browsers')) {
-    const d = fs.readdirSync('/opt/pw-browsers').find((x) => x.startsWith('chromium-'));
-    if (d) return `/opt/pw-browsers/${d}/chrome-linux/chrome`;
-  }
-  return undefined; // pakai Chrome bawaan puppeteer
-}
 // AUDIT_WIDTHS memilih lebar beranda (bawaan 7 lebar; verify biasa memakai 390,1366,1920)
 const WIDTHS = (process.env.AUDIT_WIDTHS || '360,390,768,1024,1280,1440,1920').split(',').map(Number);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -262,11 +248,15 @@ async function mediaCheck(page) {
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const browser = await puppeteer.launch({ executablePath: findChrome(), headless: 'new', args: ['--no-sandbox'] });
+  const browser = await bukaBrowser();
   const report = {};
   let errors = 0;
   const ROUTES = (process.env.AUDIT_ROUTES || '/,/contoh/kasir,/contoh/booking-spa,/en,/en/contoh/kasir').split(',');
+  const pairs = [];
   for (const route of ROUTES) for (const w of (route === '/' ? WIDTHS : [390, WIDTHS.includes(1440) ? 1440 : 1366])) {
+    pairs.push({ route, w });
+  }
+  const periksaSatu = async ({ route, w }) => {
     const page = await browser.newPage();
     await page.setBypassServiceWorker(true);
     await page.evaluateOnNewDocument(() => { try { localStorage.setItem('sokara_lang', 'id'); } catch (e) {} });
@@ -275,11 +265,13 @@ async function mediaCheck(page) {
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForFunction(() => document.documentElement.dataset.siap === '1', { timeout: 4000 }).catch(() => {});
-    await sleep(300);
+    await sleep(120);
     // muat semua section lazy
     const H = await page.evaluate(() => document.documentElement.scrollHeight);
-    for (let y = 0; y < H; y += 400) { await page.evaluate((y) => window.scrollTo(0, y), y); await sleep(60); }
-    await page.evaluate(() => window.scrollTo(0, 0)); await sleep(500);
+    for (let y = 0; y < H; y += 500) { await page.evaluate((yy) => window.scrollTo(0, yy), y); await sleep(40); }
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForFunction(() => !document.querySelector('[data-bilah-wa]'), { timeout: 1000 }).catch(() => {});
+    await sleep(150);
     let items = await audit(page, w);
     if (w < 1024) items = items.concat(await overlapFloating(page));
     if (w === 390 || w === 1440 || (w === 1366 && !WIDTHS.includes(1440))) items = items.concat(await mediaCheck(page));
@@ -294,8 +286,6 @@ async function mediaCheck(page) {
       if (kecil.length > 5) for (const i of kecil) i.level = 'error';
     }
     const tag = `${route}@${w}`;
-    report[tag] = uniq;
-    errors += uniq.filter((i) => i.level === 'error').length;
     // screenshot dengan kotak merah
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.evaluate((list) => {
@@ -308,6 +298,20 @@ async function mediaCheck(page) {
     }, uniq.filter((i) => i.level === 'error' || i.rule === 'gambar-dipotong-cover'));
     await page.screenshot({ path: path.join(OUT, `${(route.replace(/\//g, '_') || '_')}-${w}.png`), fullPage: true });
     await page.close();
+    return { tag, uniq };
+  };
+  const hasilPairs = new Array(pairs.length);
+  const antre = pairs.map((p, idx) => ({ p, idx }));
+  const par = Math.max(1, Number(process.env.AUDIT_PARALEL || 3));
+  await Promise.all(Array.from({ length: par }, async () => {
+    while (antre.length) {
+      const { p, idx } = antre.shift();
+      hasilPairs[idx] = await periksaSatu(p);
+    }
+  }));
+  for (const { tag, uniq } of hasilPairs) {
+    report[tag] = uniq;
+    errors += uniq.filter((i) => i.level === 'error').length;
     const e = uniq.filter((i) => i.level === 'error'), wn = uniq.filter((i) => i.level === 'warn');
     console.log(`\n== ${tag}: ${e.length} error, ${wn.length} peringatan`);
     for (const i of e) console.log('  ERROR', i.rule, i.el || i.msg || '', i.left !== undefined ? `(x=${i.left}, seharusnya ${i.seharusnya})` : '', i.gap !== undefined ? `(jarak ${i.gap}px, minimal ${i.minimal})` : '', i.lines ? `(${i.lines} baris)` : '', i.cutPx ? `(terpotong ${i.cutPx}px)` : '', i.floating ? `<- ${i.floating} @y${i.y}` : '');

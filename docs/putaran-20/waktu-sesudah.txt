@@ -1,0 +1,345 @@
+
+> my-app@0.0.0 verify:ketat
+> node scripts/verify.cjs --ketat
+
+
+>>> Cek aset, slug, nomor WA, teks terlarang (cek-aset)
+
+cek-aset: 0 error, 0 peringatan
+(node:15816) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+>>> Teks putaran 18 terpasang persis (teks-p18)
+
+teks-p18: 261 lulus, 0 gagal (dari 142 penggantian teks, 0 sudah diganti di putaran lebih baru + cek istilah teknis)
+
+>>> Teks putaran 19 terpasang persis (teks-p19)
+
+teks-p19: 36 lulus, 0 gagal (dari 41 penggantian teks, 16 sudah diganti di putaran lebih baru)
+
+>>> Teks putaran 20 terpasang persis dan sesuai aturan gaya (teks-p20)
+
+teks-p20: 430 lulus, 0 gagal (dari 135 penggantian teks)
+
+>>> Typecheck (tsc -b)
+
+>>> Lint (eslint, peringatan dihitung gagal)
+
+>>> Menyalakan preview di http://127.0.0.1:4173
+
+>>> Tes layar (10 ukuran) (5.7 detik)
+
+== 1920x1080 (monitor 1080p, tata letak desktop): halaman 5.8 layar
+   introHero:1.00  masalah:0.63  work:0.79  about:0.55  process:0.49  paket:0.79  faq:0.53  pesan:0.60  footer:0.39
+
+== 1536x864 (laptop 1920 skala 125%, tata letak desktop): halaman 6.8 layar
+   introHero:1.00  masalah:0.77  work:0.98  about:0.68  process:0.60  paket:0.94  faq:0.66  pesan:0.74  footer:0.47
+
+== 1440x900 (macbook, tata letak desktop): halaman 6.6 layar
+   introHero:1.00  masalah:0.75  work:0.94  about:0.66  process:0.58  paket:0.91  faq:0.64  pesan:0.71  footer:0.45
+
+== 1366x768 (laptop 1366, tata letak desktop): halaman 7.5 layar
+   introHero:1.00  masalah:0.84  work:1.09  about:0.76  process:0.66  paket:1.03  faq:0.75  pesan:0.84  footer:0.51
+
+== 1280x720 (laptop 1920 skala 150%, tata letak desktop): halaman 7.7 layar
+   introHero:1.00  masalah:0.81  work:1.13  about:0.81  process:0.70  paket:1.08  faq:0.80  pesan:0.89  footer:0.52
+
+== 1093x614 (laptop 1366 skala 125%, tata letak desktop): halaman 7.9 layar
+   introHero:1.00  masalah:0.90  work:1.03  about:0.89  process:0.72  paket:1.08  faq:0.80  pesan:0.86  footer:0.60
+
+== 1024x576 (laptop 1280 skala 125%, tata letak desktop): halaman 8.5 layar
+   introHero:1.00  masalah:1.00  work:1.09  about:0.94  process:0.77  paket:1.22  faq:0.90  pesan:0.92  footer:0.64
+
+== 910x512 (laptop 1366 skala 150% atau zoom, tata letak desktop): halaman 9.4 layar
+   introHero:1.00  masalah:1.11  work:1.22  about:1.05  process:0.90  paket:1.37  faq:1.01  pesan:0.98  footer:0.72
+
+== 390x844 (hp, tata letak hp): halaman 9.9 layar
+   introHero:0.97  masalah:0.94  work:1.13  about:1.12  process:1.04  paket:1.45  faq:0.92  pesan:1.23  footer:1.10
+
+== 360x780 (hp kecil, tata letak hp): halaman 11.3 layar
+   introHero:1.09  masalah:1.11  work:1.31  about:1.34  process:1.18  paket:1.68  faq:1.03  pesan:1.35  footer:1.18
+
+layar: 0 pelanggaran. Laporan: C:\Users\RDZ\Documents\KerjaanAI\Portfolio Aldy Alfarisy\app\docs\layar\laporan.json
+
+
+>>> Tes aksesibilitas (6.4 detik)
+
+================ TES AKSESIBILITAS (AXE-CORE) ================
+Target: http://127.0.0.1:4173
+Rute: /, /en, /contoh/kasir, /contoh/toko-online
+LULUS  / (mobile (390px)) -> 0 pelanggaran serius/kritis
+LULUS  / (desktop (1440px)) -> 0 pelanggaran serius/kritis
+LULUS  /en (mobile (390px)) -> 0 pelanggaran serius/kritis
+LULUS  /en (desktop (1440px)) -> 0 pelanggaran serius/kritis
+LULUS  /contoh/kasir (mobile (390px)) -> 0 pelanggaran serius/kritis
+LULUS  /contoh/kasir (desktop (1440px)) -> 0 pelanggaran serius/kritis
+LULUS  /contoh/toko-online (mobile (390px)) -> 0 pelanggaran serius/kritis
+LULUS  /contoh/toko-online (desktop (1440px)) -> 0 pelanggaran serius/kritis
+
+================ HASIL AKHIR A11Y ================
+Total pengujian: 8
+Pelanggaran serius/kritis: 0
+SEMUA TES AKSESIBILITAS LULUS 100%!
+
+
+>>> Tes smoke (15.1 detik)
+LULUS  desktop EN: tanpa error konsol atau permintaan gagal
+LULUS  hp ID: bahasa halaman benar-benar id  -> id
+LULUS  hp ID: semua section ada
+LULUS  hp ID: satu main, satu h1, satu footer, ada skip link
+LULUS  hp ID: tidak ada scroll horizontal
+LULUS  hp ID: hero tanpa angka harga, ada tautan ke etalase/paket
+LULUS  hp ID: tanpa tanda pisah panjang (em/en dash) dan emoji
+LULUS  hp ID: tidak ada tautan keluar dengan href "#"
+LULUS  hp ID: font self-host termuat
+LULUS  hp ID: ada tautan WhatsApp dan semuanya punya penanda (web-...)  -> 9 tautan
+LULUS  hp ID: FAQ pertama terbuka, klik membuka satu saja, jawaban tidak terpotong  -> 5 pertanyaan
+LULUS  hp ID: 3 kartu paket dan tidak ada angka harga di seluruh halaman
+LULUS  hp ID: bagian yang sudah dibuang (keahlian, segments, dst.) tidak ada sama sekali, termasuk yang disembunyikan
+LULUS  hp ID: 7 contoh sistem tampil di grid/etalase  -> 7 proyek
+LULUS  hp ID: IPK tidak tampil di bagian Tentang
+LULUS  hp ID: program klien pertama punya tautan WhatsApp bertanda
+LULUS  hp ID: footer hanya memuat tautan sosial yang nyata  -> 3 tautan
+LULUS  hp ID: pilih Kafe di bagian Kejadian menandai pilihan dan mengganti kejadian yang tampil  -> {"ok":true,"berubah":true,"aktif":true}
+LULUS  hp ID: target sentuh utama minimal 44px tinggi
+LULUS  hp ID: tanpa error konsol atau permintaan gagal
+LULUS  hp EN: bahasa dan judul berganti  -> Still counting cash by hand every night? Let a system handle it.
+LULUS  hp EN: bahasa halaman benar-benar en  -> en
+LULUS  hp EN: semua section ada
+LULUS  hp EN: satu main, satu h1, satu footer, ada skip link
+LULUS  hp EN: tidak ada scroll horizontal
+LULUS  hp EN: hero tanpa angka harga, ada tautan ke etalase/paket
+LULUS  hp EN: tanpa tanda pisah panjang (em/en dash) dan emoji
+LULUS  hp EN: tidak ada tautan keluar dengan href "#"
+LULUS  hp EN: font self-host termuat
+LULUS  hp EN: ada tautan WhatsApp dan semuanya punya penanda (web-...)  -> 9 tautan
+LULUS  hp EN: tanpa error konsol atau permintaan gagal
+LULUS  hp: video kartu diputar otomatis saat terlihat, satu sekaligus  -> 0 video diputar
+LULUS  hp: gerak dikurangi, video kartu tidak diputar otomatis  -> 0 video diputar
+LULUS  meta: og:image absolut (og-image.jpg atau og/beranda.png), canonical, JSON-LD
+LULUS  meta: deskripsi tanpa angka harga
+LULUS  meta: gambar og bisa diunduh  -> 200
+LULUS  contoh website: terbuka (200) dan berlabel noindex  -> 200 noindex
+
+66/66 lulus
+
+
+>>> Tes gerak dan interaksi (16.9 detik)
+LULUS  tanpa JavaScript: semua judul, paragraf, dan kartu terlihat
+LULUS  H3: html punya data-gerak="1" setelah siap  -> data-gerak=1
+LULUS  H3: elemen [data-muncul] ada di beranda  -> 18 elemen
+LULUS  H3: setelah digulir, elemen [data-muncul] ditandai tampil (efek benar-benar jalan)  -> 18 dari 18 ditandai tampil
+LULUS  H3: setelah digulir sampai bawah, tidak ada isi yang tertinggal tak terlihat
+LULUS  kurangi gerak: tidak ada transisi atau animasi lebih dari 20 ms
+LULUS  kurangi gerak: semua isi terlihat
+LULUS  H1: hover chip ke-3 menampilkan slide ke-3 di frame hero  -> slide terlihat: 3 dari 7
+LULUS  H2: hover baris sistem ke-3 mengganti alamat di panel etalase  -> pos.aldyalfarisy.my.id -> sokaraaccountingdemo.netlify.app
+LULUS  H5 ID: gelembung pesan ada di langkah 4
+LULUS  H5 ID: teks gelembung sama persis dengan isi tautan WhatsApp  -> gelembung: "Aldy Alfarisy WhatsApp Pratinjau Halo Aldy, saya pemilik kaf" | tautan: "Halo Aldy, saya pemilik kafe/resto. Saya butuh: website prof"
+LULUS  H5 EN: gelembung pesan ada di langkah 4
+LULUS  H5 EN: teks gelembung sama persis dengan isi tautan WhatsApp  -> gelembung: "Aldy Alfarisy WhatsApp Preview Hi Aldy, I run a cafe/restaur" | tautan: "Hi Aldy, I run a cafe/restaurant business. I need: business "
+LULUS  H9 ID: penanda jam kerja ada di hero dan bagian Mulai
+LULUS  H9 EN: penanda jam kerja ada di hero dan bagian Mulai
+LULUS  token CSS: semua var(--...) tanpa nilai cadangan sudah didefinisikan
+
+gerak: 16/16 lulus
+
+
+>>> Audit tata letak (7 lebar, mode ketat) (23.8 detik)
+
+== /@360: 0 error, 0 peringatan
+
+== /@390: 0 error, 0 peringatan
+
+== /@768: 0 error, 0 peringatan
+
+== /@1024: 0 error, 0 peringatan
+
+== /@1280: 0 error, 0 peringatan
+
+== /@1440: 0 error, 0 peringatan
+
+== /@1920: 0 error, 0 peringatan
+
+== /contoh/kasir@390: 0 error, 0 peringatan
+
+== /contoh/kasir@1440: 0 error, 0 peringatan
+
+== /contoh/booking-spa@390: 0 error, 0 peringatan
+
+== /contoh/booking-spa@1440: 0 error, 0 peringatan
+
+== /en@390: 0 error, 0 peringatan
+
+== /en@1440: 0 error, 0 peringatan
+
+== /en/contoh/kasir@390: 0 error, 0 peringatan
+
+== /en/contoh/kasir@1440: 0 error, 0 peringatan
+
+Total error: 0. Laporan: C:\Users\RDZ\Documents\KerjaanAI\Portfolio Aldy Alfarisy\app\docs\visual-audit\laporan.json
+
+
+>>> Tes alur pesan (2.9 detik)
+LULUS  langkah 1 tampil  -> Langkah 1 dari 3
+LULUS  ada pilihan jenis usaha  -> 7 pilihan
+LULUS  pilih jenis usaha membawa ke langkah 2 ("Langkah 1 dari 3 selesai")  -> Langkah 2 dari 3 (Langkah 1 dari 3 selesai)
+LULUS  ada pilihan kebutuhan  -> 10 pilihan
+LULUS  lanjut membawa ke langkah 3 ("Langkah 2 dari 3 selesai")  -> Langkah 3 dari 3 (Langkah 2 dari 3 selesai)
+LULUS  ada 3 pilihan waktu mulai  -> 3 pilihan
+LULUS  ringkasan tampil
+LULUS  tautan WhatsApp memakai nomor yang benar
+LULUS  pesan memuat isi masalah dari pengunjung
+LULUS  pesan WhatsApp tidak memuat angka harga
+LULUS  pesan memuat waktu mulai
+LULUS  pesan memuat penanda (web-<segmen>-<paket>)  -> (web-pesan-fnb)
+LULUS  tombol Ubah kembali ke langkah sebelumnya  -> Langkah 3 dari 3 (Langkah 2 dari 3 selesai)
+LULUS  tombol Ulangi dari awal tersedia
+LULUS  Ulangi dari awal kembali ke langkah 1  -> Langkah 1 dari 3
+LULUS  tanpa error konsol
+
+Semua lulus
+
+
+>>> Tes penanda sumber WhatsApp (7.1 detik)
+LULUS  beranda: semua penanda WhatsApp berformat rapi (a-z dan minus saja)  -> 9 tautan
+LULUS  beranda: setiap lokasi tombol punya penanda sendiri  -> (web-nav) (web-hero) (web-paket-website) (web-paket-aplikasi) (web-paket-lengkap) (web-klien-pertama) (web-faq) (web-pesan-langsung) (web-footer)
+LULUS  halaman contoh: penanda (web-kasus-kasir) dan (web-kasus-kasir-bawah)  -> (web-nav) (web-kasus-kasir) (web-kasus-kasir-bawah) (web-footer)
+LULUS  halaman contoh: semua penanda berformat rapi
+LULUS  ?dari=tiktok disimpan di sessionStorage "sokara_dari"  -> tiktok
+LULUS  klik tombol hero membawa akhiran sumber -> (web-hero-tiktok)  -> (web-hero-tiktok)
+LULUS  klik kedua kali tidak menggandakan akhiran  -> (web-hero-tiktok)
+LULUS  gelembung langkah 1 tidak memuat kata "belum" atau "lain-belum"  -> (web-pesan-umum-tiktok)
+LULUS  alur pesan: penanda (web-pesan-<usaha>[-<paket>]-tiktok)  -> (web-pesan-fnb-tiktok)
+LULUS  alur pesan: gelembung memuat penanda yang sama dengan tautan kirim  -> (web-pesan-fnb-tiktok)
+LULUS  utm_source diterima dan dibersihkan (hanya a-z dan minus, maksimal 20 huruf)  -> instagramb
+LULUS  tanpa ?dari, penanda tetap (web-hero)  -> (web-hero)
+LULUS  tanpa error konsol atau hydration mismatch
+
+sumber: semua lulus
+
+
+>>> Tes embed (2.4 detik)
+LULUS  dengan DEMOS hasTour: false, teks "Coba 2 menit" tidak tampil
+LULUS  ada tombol coba demo di Etalase
+LULUS  buka dialog demo: aksi tab baru langsung terpasang (Putaran 8 B7 tanpa jalan buntu)
+LULUS  bilah atau aksi "buka di tab baru" tersedia untuk pengunjung
+LULUS  tombol Escape menutup dialog demo (tidak ada dialog tertinggal)
+
+5/5 lulus tes embed
+
+
+>>> Tes kerapian tampilan (6.7 detik)
+LULUS  laptop: jawaban FAQ yang tertutup setinggi 0  -> 5 pertanyaan
+LULUS  laptop: chip jenis usaha yang dipilih tampil beda dari yang lain  -> rgb(15, 27, 45) vs rgb(255, 255, 255)
+LULUS  laptop: tiga kejadian tampil sekaligus  -> 3 baris
+LULUS  laptop: tiap tautan kejadian menyebut nama contohnya  -> Lihat contoh: Kasir offline | Lihat contoh: Kasir offline | Lihat contoh: Pembukuan
+LULUS  laptop: tidak ada tombol WhatsApp hijau
+LULUS  laptop: tautan Contoh sistem di footer tanpa ikon panah keluar  -> 0 tautan berpanah
+LULUS  laptop: foto kecil berlatar transparan punya latar  -> 0 foto tanpa latar
+LULUS  laptop: kartu nama hero menutupi paling banyak 3% isi bingkai demo  -> 1%
+LULUS  hp: jawaban FAQ yang tertutup setinggi 0  -> 5 pertanyaan
+LULUS  hp: chip jenis usaha yang dipilih tampil beda dari yang lain  -> rgb(15, 27, 45) vs rgb(255, 255, 255)
+LULUS  hp: tiga kejadian tampil sekaligus  -> 3 baris
+LULUS  hp: tiap tautan kejadian menyebut nama contohnya  -> Lihat contoh: Kasir offline | Lihat contoh: Kasir offline | Lihat contoh: Pembukuan
+LULUS  hp: tidak ada tombol WhatsApp hijau
+LULUS  hp: tautan Contoh sistem di footer tanpa ikon panah keluar  -> 0 tautan berpanah
+LULUS  hp: foto kecil berlatar transparan punya latar  -> 0 foto tanpa latar
+LULUS  halaman contoh: tidak ada tombol WhatsApp hijau
+LULUS  910x512: menu atas tidak saling menumpuk
+LULUS  1024x576: menu atas tidak saling menumpuk
+
+rapi: semua lulus
+
+
+>>> Tes rute (1.5 detik)
+LULUS  HTTP 200 untuk rute /en/contoh/kelas-online  -> 200
+LULUS  HTML mentah /en/contoh/kelas-online memuat <h1>
+LULUS  HTML mentah /en/contoh/kelas-online memuat og:title, og:image, canonical
+
+--- 2. Uji Browser Client-Side Navigation & View Transitions ---
+LULUS  Rute /contoh/tidak-ada di browser menampilkan 404 dengan tautan kembali  -> 404
+LULUS  Tautan baca studi kasus ada di Etalase
+LULUS  Klik tautan studi kasus mengarahkan ke /contoh/{slug}  -> http://127.0.0.1:4173/contoh/kasir
+LULUS  Halaman studi kasus memuat judul h1 spesifik karya  -> Kasir yang tetap jalan walau internet mati
+LULUS  Tombol Back kembali ke beranda  -> http://127.0.0.1:4173/
+LULUS  Klik remah roti dari /contoh/kasir mendarat di beranda (h1 bukan 404)  -> Masih nyatet di buku dan ngitung kas tiap malam?
+Biar sistem yang kerjain.
+--- 3. Uji judul tab dan deskripsi (putaran 18) ---
+LULUS  HTML mentah /: judul dan deskripsi sesuai
+LULUS  HTML mentah /en: judul dan deskripsi sesuai
+LULUS  HTML mentah /contoh/kasir: judul dan deskripsi sesuai
+LULUS  HTML mentah /en/contoh/kasir: judul dan deskripsi sesuai
+LULUS  HTML mentah /contoh/toko-online: judul dan deskripsi sesuai
+LULUS  HTML mentah /en/contoh/toko-online: judul dan deskripsi sesuai
+LULUS  HTML mentah /contoh/pembukuan: judul dan deskripsi sesuai
+LULUS  HTML mentah /en/contoh/pembukuan: judul dan deskripsi sesuai
+LULUS  HTML mentah /contoh/absensi-gaji: judul dan deskripsi sesuai
+LULUS  HTML mentah /en/contoh/absensi-gaji: judul dan deskripsi sesuai
+LULUS  HTML mentah /contoh/pelanggan: judul dan deskripsi sesuai
+LULUS  HTML mentah /en/contoh/pelanggan: judul dan deskripsi sesuai
+LULUS  HTML mentah /contoh/booking-spa: judul dan deskripsi sesuai
+LULUS  HTML mentah /en/contoh/booking-spa: judul dan deskripsi sesuai
+LULUS  HTML mentah /contoh/kelas-online: judul dan deskripsi sesuai
+LULUS  HTML mentah /en/contoh/kelas-online: judul dan deskripsi sesuai
+LULUS  data terstruktur FAQ beranda sama dengan FAQ yang tampil (bukan jawaban lama "2 sampai 4 minggu")  -> "@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Berapa biayanya? Takut mahal."
+LULUS  setelah JavaScript jalan /: judul dan deskripsi tetap sesuai
+LULUS  setelah JavaScript jalan /en: judul dan deskripsi tetap sesuai
+LULUS  setelah JavaScript jalan /contoh/kasir: judul dan deskripsi tetap sesuai
+LULUS  setelah JavaScript jalan /en/contoh/booking-spa: judul dan deskripsi tetap sesuai
+LULUS  pindah ke /contoh/kasir lewat klik: judul tab ikut berganti  -> Aplikasi Kasir Offline untuk Toko dan Kafe | Aldy Alfarisy
+LULUS  kembali ke beranda: judul tab kembali ke judul beranda  -> Jasa Pembuatan Aplikasi dan Website Usaha | Aldy Alfarisy
+LULUS  Tidak ada console error selama navigasi
+
+78/78 lulus uji rute
+
+
+>>> Tes klik semua (lengkap)
+
+== /@1366: 76 kontrol (42 diuji langsung), 0 bermasalah, 0 error JS
+
+== /@390: 83 kontrol (47 diuji langsung), 0 bermasalah, 0 error JS
+
+== /contoh/kasir@1366: 35 kontrol (24 diuji langsung), 0 bermasalah, 0 error JS
+
+== /contoh/kasir@390: 30 kontrol (22 diuji langsung), 0 bermasalah, 0 error JS
+
+== /en@1366: 76 kontrol (42 diuji langsung), 0 bermasalah, 0 error JS
+
+== /en@390: 83 kontrol (47 diuji langsung), 0 bermasalah, 0 error JS
+
+klik-semua: 0 masalah, 53 detik. Laporan: C:\Users\RDZ\Documents\KerjaanAI\Portfolio Aldy Alfarisy\app\docs\klik-semua\laporan.json
+
+
+>>> Tes kecepatan (Lighthouse, beranda: HP simulasi, HP nyata, desktop)
+
+== / mobile: {"performance":92,"accessibility":100,"best-practices":100,"seo":100} LCP 3160ms TBT 7ms CLS 0.000
+
+== / hp-nyata: {"performance":86} LCP 2049ms TBT 512ms CLS 0.000
+
+== / desktop: {"performance":100,"accessibility":100,"best-practices":100,"seo":100} LCP 672ms TBT 0ms CLS 0.000
+
+kecepatan: 0 di bawah target. Laporan JSON di C:\Users\RDZ\Documents\KerjaanAI\Portfolio Aldy Alfarisy\app\docs\kecepatan
+
+================ RINGKASAN VERIFY (ketat) ================
+LULUS  Cek aset, slug, nomor WA, teks terlarang (cek-aset)  (0.1 detik)
+LULUS  Teks putaran 18 terpasang persis (teks-p18)  (0.1 detik)
+LULUS  Teks putaran 19 terpasang persis (teks-p19)  (0.1 detik)
+LULUS  Teks putaran 20 terpasang persis dan sesuai aturan gaya (teks-p20)  (0.1 detik)
+LULUS  Typecheck (tsc -b)  (3.0 detik)
+LULUS  Lint (eslint, peringatan dihitung gagal)  (2.4 detik)
+LULUS  Build SSG (dilewati, dist/ masih baru; pakai --build untuk memaksa)  (0.0 detik)
+LULUS  Tes layar (10 ukuran)  (5.7 detik)
+LULUS  Tes aksesibilitas  (6.4 detik)
+LULUS  Tes smoke  (15.1 detik)
+LULUS  Tes gerak dan interaksi  (16.9 detik)
+LULUS  Audit tata letak (7 lebar, mode ketat)  (23.8 detik)
+LULUS  Tes alur pesan  (2.9 detik)
+LULUS  Tes penanda sumber WhatsApp  (7.1 detik)
+LULUS  Tes embed  (2.4 detik)
+LULUS  Tes kerapian tampilan  (6.7 detik)
+LULUS  Tes rute  (1.5 detik)
+LULUS  Tes klik semua (lengkap)  (53.0 detik)
+LULUS  Tes kecepatan (Lighthouse, beranda: HP simulasi, HP nyata, desktop)  (54.1 detik)
+Total waktu: 145 detik (target 150 detik)
+SEMUA LULUS
