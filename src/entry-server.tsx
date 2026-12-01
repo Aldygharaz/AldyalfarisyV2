@@ -43,27 +43,81 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
   let hrefEn = 'https://www.aldyalfarisy.my.id/en';
   let hrefDefault = 'https://www.aldyalfarisy.my.id/';
 
+  // Putaran 20: data terstruktur dirapikan.
+  // - Satu Person dan satu ProfessionalService dengan @id tetap, dipakai ulang di semua halaman (dulu
+  //   ProfessionalService ditulis statis di index.html, berbahasa Indonesia juga di halaman EN).
+  // - Halaman contoh memakai WebPage + CreativeWork, bukan SoftwareApplication (Google menandai
+  //   SoftwareApplication tanpa harga dan rating sebagai data tidak valid).
+  // - Tanpa harga, tanpa rating, tanpa ulasan: semuanya belum ada, jadi tidak ditulis.
+  const SITUS = 'https://www.aldyalfarisy.my.id';
+  const isEn = locale === 'en';
+  const ORANG_ID = `${SITUS}/#aldy`;
+  const LAYANAN_ID = `${SITUS}/#sokara`;
+  const SITUS_ID = `${SITUS}/#situs`;
+
+  const orang = {
+    '@type': 'Person',
+    '@id': ORANG_ID,
+    name: 'Aldy Alfarisy',
+    url: `${SITUS}/`,
+    image: `${SITUS}/portrait-avatar.webp`,
+    jobTitle: isEn ? 'Builder of apps and websites for businesses' : 'Pembuat aplikasi dan website untuk usaha',
+    worksFor: { '@id': LAYANAN_ID },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Bandung',
+      addressRegion: 'Jawa Barat',
+      addressCountry: 'ID',
+    },
+    sameAs: [
+      'https://www.linkedin.com/in/aldyalfarisy/',
+      'https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w',
+    ],
+  };
+
+  const layanan = {
+    '@type': 'ProfessionalService',
+    '@id': LAYANAN_ID,
+    name: 'Sokara',
+    url: isEn ? `${SITUS}/en` : `${SITUS}/`,
+    image: `${SITUS}/og/beranda.png`,
+    description: isEn
+      ? 'Custom POS, bookkeeping, booking, staff scheduling apps, and websites for small and medium businesses.'
+      : 'Jasa pembuatan aplikasi kasir, pembukuan, booking, jadwal karyawan, dan website untuk usaha kecil dan menengah.',
+    email: 'aldyalfarisy24@gmail.com',
+    telephone: '+6281410538887',
+    founder: { '@id': ORANG_ID },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Bandung',
+      addressRegion: 'Jawa Barat',
+      addressCountry: 'ID',
+    },
+    areaServed: { '@type': 'Country', name: 'Indonesia' },
+    knowsLanguage: ['id', 'en'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: isEn ? 'Services' : 'Layanan',
+      itemListElement: content[locale].packages.items.map((it) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: it.name, description: it.desc },
+      })),
+    },
+  };
+
+  const situs = {
+    '@type': 'WebSite',
+    '@id': SITUS_ID,
+    name: 'Aldy Alfarisy | Sokara',
+    url: `${SITUS}/`,
+    inLanguage: ['id-ID', 'en'],
+    publisher: { '@id': LAYANAN_ID },
+  };
+
   let jsonLdGraph: Record<string, unknown>[] = [
-    {
-      '@type': 'Person',
-      name: 'Aldy Alfarisy',
-      jobTitle: locale === 'en' ? 'Builder of apps and websites for businesses' : 'Pembuat aplikasi dan website untuk usaha',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Bandung',
-        addressRegion: 'Jawa Barat',
-        addressCountry: 'ID',
-      },
-      sameAs: [
-        'https://www.linkedin.com/in/aldyalfarisy/',
-        'https://www.youtube.com/channel/UCiIKlj45e1euRR1Y-wxMz1w',
-      ],
-    },
-    {
-      '@type': 'WebSite',
-      name: 'Aldy Alfarisy | Sokara',
-      url: 'https://www.aldyalfarisy.my.id/',
-    },
+    orang,
+    layanan,
+    situs,
     // putaran 18: diambil dari pertanyaan yang benar-benar tampil di bagian FAQ (5 teratas),
     // supaya isi untuk Google sama dengan isi halaman. Dulu jawabannya berbeda (2 sampai 4 minggu).
     {
@@ -79,21 +133,29 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
   if (route.name === 'case-study') {
     const caseData = getCaseStudy(route.slug);
     if (caseData) {
-      hrefId = `https://www.aldyalfarisy.my.id/contoh/${caseData.slug}`;
-      hrefEn = `https://www.aldyalfarisy.my.id/en/contoh/${caseData.slug}`;
+      hrefId = `${SITUS}/contoh/${caseData.slug}`;
+      hrefEn = `${SITUS}/en/contoh/${caseData.slug}`;
       hrefDefault = hrefId;
 
       jsonLdGraph = [
+        orang,
+        layanan,
+        situs,
         {
-          '@type': 'SoftwareApplication',
-          name: caseData.title[locale],
-          description: caseData.summary[locale],
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'Web',
-          url: caseData.link,
-          author: {
-            '@type': 'Person',
-            name: 'Aldy Alfarisy',
+          '@type': 'WebPage',
+          '@id': `${canonicalUrl}#halaman`,
+          url: canonicalUrl,
+          name: meta.title,
+          description: meta.desc,
+          inLanguage: isEn ? 'en' : 'id-ID',
+          isPartOf: { '@id': SITUS_ID },
+          primaryImageOfPage: ogImage,
+          mainEntity: {
+            '@type': 'CreativeWork',
+            name: caseData.title[locale],
+            description: caseData.summary[locale],
+            url: caseData.link,
+            creator: { '@id': ORANG_ID },
           },
         },
         {
@@ -102,8 +164,8 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
             {
               '@type': 'ListItem',
               position: 1,
-              name: locale === 'en' ? 'Home' : 'Beranda',
-              item: 'https://www.aldyalfarisy.my.id/',
+              name: isEn ? 'Home' : 'Beranda',
+              item: isEn ? `${SITUS}/en` : `${SITUS}/`,
             },
             {
               '@type': 'ListItem',
@@ -135,6 +197,10 @@ export function render(url: string, forcedLocale?: 'id' | 'en'): RenderResult {
     <meta property="twitter:title" content="${pageTitle}" />
     <meta property="twitter:description" content="${pageDesc}" />
     <meta property="twitter:image" content="${ogImage}" />
+    <meta property="twitter:url" content="${canonicalUrl}" />
+    <meta property="og:image:alt" content="${pageTitle}" />
+    <meta property="og:locale" content="${locale === 'en' ? 'en_US' : 'id_ID'}" />
+    <meta property="og:locale:alternate" content="${locale === 'en' ? 'id_ID' : 'en_US'}" />
     <script type="application/ld+json">${jsonLdString}</script>
   `.trim();
 

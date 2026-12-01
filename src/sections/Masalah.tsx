@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Section, Container, SectionHeader, Chip } from '../ui';
 import { useLocale } from '../context/LocaleContext';
@@ -33,6 +33,9 @@ export default function Masalah() {
   const currentSegment: SegmentId = segment || storedSegment;
   const activeSegmentData = segContent.items.find((item) => item.id === currentSegment) || segContent.items[0];
   const momentsData = t.moments[currentSegment] || t.moments.toko;
+  // Putaran 20: animasi baris hanya setelah pengunjung mengganti jenis usaha, bukan saat halaman dibuka
+  const [segmenAwal] = useState(currentSegment);
+  const sudahGanti = currentSegment !== segmenAwal;
 
   // putaran 19: tautan menyebut nama contohnya, bukan "Lihat contohnya" tiga kali
   const namaContoh = (target: string) => {
@@ -97,11 +100,11 @@ export default function Masalah() {
             <span>{isEn ? 'What often happens' : 'Yang sering terjadi'}</span>
             <span>{t.withSystem}</span>
           </div>
-          <ul className={styles.daftar}>
+          <ul className={styles.daftar} data-ganti={sudahGanti ? '1' : undefined}>
             {activeSegmentData.situations.map((situasi, idx) => {
               const m = momentsData[idx] || momentsData[0];
               return (
-                <li key={`${currentSegment}-${idx}`} className={styles.baris}>
+                <li key={`${currentSegment}-${idx}`} className={styles.baris} style={{ '--i': idx } as React.CSSProperties}>
                   <p className={styles.kejadian}>{situasi}</p>
                   <div className={styles.solusi}>
                     <span className={styles.labelHp}>{t.withSystem}</span>

@@ -5,7 +5,7 @@
 //   node scripts/verify.cjs --ketat   (npm run verify:ketat) target 8 menit dipakai SEKALI di akhir putaran
 //
 // Isi tiap tingkat:
-//   cepat : cek-aset, teks-p18, teks-p19, tsc, eslint, build, smoke, alur pesan, gerak, sumber, rapi
+//   cepat : cek-aset, teks-p18, teks-p19, teks-p20, tsc, eslint, build, smoke, alur pesan, gerak, sumber, rapi
 //   biasa : cepat + rute, embed, a11y, layar (4 ukuran), audit tata letak (3 lebar), klik-semua (mode cepat)
 //   ketat : biasa + layar 10 ukuran, audit tata letak 7 lebar (mode ketat), klik-semua lengkap, kecepatan (Lighthouse beranda:
 //           HP simulasi, HP nyata dengan TBT, desktop)
@@ -116,6 +116,7 @@ function buildMasihBaru() {
   run('Cek aset, slug, nomor WA, teks terlarang (cek-aset)', 'node', ['scripts/cek-aset.cjs']);
   run('Teks putaran 18 terpasang persis (teks-p18)', 'node', ['tests/teks-p18.cjs']);
   run('Teks putaran 19 terpasang persis (teks-p19)', 'node', ['tests/teks-p19.cjs']);
+  run('Teks putaran 20 terpasang persis dan sesuai aturan gaya (teks-p20)', 'node', ['tests/teks-p20.cjs']);
   run('Typecheck (tsc -b)', npx, ['tsc', '-b']);
   run('Lint (eslint, peringatan dihitung gagal)', npx, ['eslint', '.', '--max-warnings=0']);
   if (buildMasihBaru() && !process.argv.includes('--build')) results.push({ label: 'Build SSG (dilewati, dist/ masih baru; pakai --build untuk memaksa)', ok: true, ms: 0 });

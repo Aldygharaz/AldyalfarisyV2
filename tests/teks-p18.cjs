@@ -18,8 +18,12 @@ const baca = (f) => {
 
 let gagal = 0;
 let lulus = 0;
+let dilewati = 0;
 const salah = [];
+// putaran 20: entri yang sengaja diganti di putaran lebih baru dilewati (lihat tests/_teks-diganti.cjs)
+const diganti = require('./_teks-diganti.cjs').sudahDiganti(18);
 for (const g of data.ganti) {
+  if (diganti(g.baru)) { dilewati++; continue; }
   const isi = baca(g.file);
   const nama = `${g.file}${g.kasus ? ' [' + g.kasus + ']' : ''} ${g.kolom}${g.bahasa ? ' (' + g.bahasa + ')' : ''}`;
   if (g.baru != null) {
@@ -45,5 +49,5 @@ for (const kata of ['PWA', 'offline-first', 'Kanban', 'D2C', 'B2B', 'local stora
 }
 
 for (const s of salah) console.log('GAGAL  ' + s);
-console.log(`\nteks-p18: ${lulus} lulus, ${gagal} gagal (dari ${data.ganti.length} penggantian teks + cek istilah teknis)`);
+console.log(`\nteks-p18: ${lulus} lulus, ${gagal} gagal (dari ${data.ganti.length} penggantian teks, ${dilewati} sudah diganti di putaran lebih baru + cek istilah teknis)`);
 process.exit(gagal ? 1 : 0);

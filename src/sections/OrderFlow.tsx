@@ -84,8 +84,8 @@ export default function OrderFlow() {
               </h2>
               <p className={styles.lead}>
                 {isEn
-                  ? 'Keep it brief. I will reply with a few questions and a sketch of the solution.'
-                  : 'Ceritakan singkat saja. Saya balas dengan beberapa pertanyaan dan gambaran solusinya.'}
+                  ? 'Keep it brief. I reply with a sketch of the solution.'
+                  : 'Ceritakan singkat. Saya balas dengan gambaran solusinya.'}
               </p>
             </div>
 
@@ -132,8 +132,8 @@ export default function OrderFlow() {
             </div>
             <p className={styles.reassuranceNote}>
               {isEn
-                ? 'Chatting first is free, wherever you are. Businesses outside Bandung work with me over video call. If I cannot help, I will tell you frankly.'
-                : 'Ngobrol dulu gratis, dari mana saja. Usaha di luar Bandung bisa lewat video call. Kalau saya nggak bisa bantu, saya bilang terus terang.'}
+                ? 'Chatting first is free. Businesses outside Bandung work with me over video call.'
+                : 'Ngobrol dulu gratis. Usaha di luar Bandung bisa lewat video call.'}
             </p>
           </div>
 

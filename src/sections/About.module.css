@@ -80,10 +80,10 @@
 .aboutTitle {
   font-family: var(--font-display);
   font-size: var(--judul-h2);
-  font-weight: 700;
+  font-weight: var(--berat-judul);
   color: var(--tinta, #0F172A);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: var(--rapat-judul);
   margin: 0;
 }
 

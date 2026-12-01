@@ -43,7 +43,7 @@ export const content = {
     "hero": {
       "headline1": "Masih nyatet di buku dan ngitung kas tiap malam?",
       "headline2": "Biar sistem yang kerjain.",
-      "offer": "Saya buatkan kasir, pembukuan, jadwal karyawan, sampai toko online. Dibuat sesuai cara kerja usaha Anda, bukan template. Anda ngobrol langsung dengan saya, tanpa perantara.",
+      "offer": "Saya buatkan kasir, pembukuan, jadwal karyawan, sampai toko online, sesuai cara kerja usaha Anda. Langsung dengan saya, tanpa perantara.",
       "ctaPrimary": "Ngobrol di WhatsApp",
       "ctaSecondary": "Lihat contohnya",
       "replyTime": "Biasanya saya balas dalam satu hari kerja.",
@@ -56,11 +56,11 @@ export const content = {
         },
         {
           "title": "Klien luar negeri sejak 2023",
-          "desc": "laporan dan dashboard lewat Upwork dan Fiverr"
+          "desc": "lewat Upwork dan Fiverr"
         },
         {
           "title": "7 sistem bisa dicoba",
-          "desc": "klik dan coba sendiri, tanpa daftar"
+          "desc": "coba sendiri, tanpa daftar"
         }
       ],
       "hello": {
@@ -75,7 +75,7 @@ export const content = {
     },
     "masalah": {
       "title": "Kejadian yang sering bikin repot",
-      "lead": "Pilih jenis usaha Anda, lalu lihat kejadian yang sering bikin repot dan apa yang berubah kalau sistemnya pas.",
+      "lead": "Pilih jenis usaha Anda, lalu lihat apa yang berubah kalau sistemnya pas.",
       "withSystem": "Kalau pakai sistem yang pas",
       "seeExample": "Lihat contohnya",
       "moments": {
@@ -335,43 +335,41 @@ export const content = {
         {
           "num": "01",
           "title": "Ngobrol dulu",
-          "desc": "Ceritakan cara kerja usaha Anda dan bagian yang paling bikin capek. Nggak perlu siapkan apa-apa.",
+          "desc": "Ceritakan bagian yang paling bikin capek. Nggak perlu siapkan apa-apa.",
           "note": "Gratis"
         },
         {
           "num": "02",
           "title": "Lihat rancangannya",
-          "desc": "Saya tunjukkan dulu tampilan dan alurnya. Kalau cocok, harganya saya tulis dan Anda setujui. Setelah itu baru DP.",
+          "desc": "Saya tunjukkan tampilan dan alurnya dulu. Kalau cocok, harga ditulis, baru DP.",
           "note": "Harga tertulis sebelum DP"
         },
         {
           "num": "03",
           "title": "Sistem dibangun",
-          "desc": "Versi pertama biasanya bisa dicoba dalam 1 sampai 2 minggu. Anda coba, saya perbaiki.",
+          "desc": "Anda coba versi pertamanya, saya perbaiki sampai pas.",
           "note": "Versi pertama 1 sampai 2 minggu"
         },
         {
           "num": "04",
           "title": "Dipasang dan diajarkan",
-          "desc": "Saya pasang dan ajari tim Anda sampai bisa. Sebulan pertama saya dampingi tanpa biaya tambahan.",
+          "desc": "Saya pasang dan ajari tim Anda sampai bisa, tanpa biaya tambahan.",
           "note": "Didampingi 30 hari"
         }
       ],
       "deliverablesTitle": "Yang Anda terima",
       "deliverables": [
-        "Sistem yang sudah terpasang dan dicoba bersama tim Anda",
-        "Pelatihan untuk tim",
-        "Pendampingan 30 hari setelah berjalan",
-        "Panduan cara pakai tertulis",
-        "Kode, hosting, dan domain jadi milik Anda setelah lunas"
+        "Sistem terpasang dan sudah dicoba tim Anda",
+        "Pelatihan dan panduan tertulis",
+        "Kode, hosting, dan domain milik Anda setelah lunas"
       ]
     },
     "about": {
       "eyebrow": "Tentang Saya",
       "title": "Saya pernah di posisi Anda.",
-      "p1": "Tahun 2019 saya buka usaha F&B sendiri. Tiap malam ngitung kas, dan selisihnya sering nggak ketemu. Nyusun jadwal karyawan juga bikin pusing.",
-      "p2": "Setelah lulus Ekonomi, sejak 2023 saya bikin laporan dan dashboard untuk klien luar negeri. Usahanya beda-beda, polanya sama: orangnya sudah rajin, alatnya yang bikin repot.",
-      "p3": "Sekarang saya yang bikin alatnya. Kodenya saya tulis dengan bantuan AI supaya lebih cepat dan lebih terjangkau. Rancangan, aturan bisnis, dan pengujiannya tetap saya pegang sendiri.",
+      "p1": "Tahun 2019 saya buka usaha F&B sendiri. Tiap malam ngitung kas, dan selisihnya sering nggak ketemu.",
+      "p2": "Sejak 2023 saya mengerjakan laporan untuk klien luar negeri. Polanya selalu sama: orangnya sudah rajin, alatnya yang bikin repot.",
+      "p3": "Sekarang saya yang bikin alatnya. Kodenya saya tulis dengan bantuan AI supaya cepat dan terjangkau. Rancangan dan pengujiannya tetap saya pegang sendiri.",
       "signature": "Aldy Alfarisy",
       "signatureRole": "Pembuat Sokara",
       "timelineHeading": "PERJALANAN",
@@ -406,7 +404,7 @@ export const content = {
           "items": [
             {
               "q": "Berapa biayanya? Takut mahal.",
-              "a": "Tergantung yang Anda butuhkan. Ceritakan usaha Anda di WhatsApp, saya tanya beberapa hal, lalu saya kirim gambaran biayanya. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan biayanya saya sebut di depan. Harga final selalu tertulis sebelum DP.",
+              "a": "Tergantung kebutuhan Anda. Ceritakan usaha Anda di WhatsApp, lalu saya kirim gambaran biayanya. Bisa mulai dari versi kecil dulu. Domain dan hosting dihitung terpisah dan saya sebut di depan. Harga final tertulis sebelum DP.",
               "id": "biaya"
             },
             {
@@ -618,8 +616,8 @@ export const content = {
     },
     "packages": {
       "eyebrow": "Paket",
-      "title": "Pilih titik mulainya",
-      "subtitle": "Harga saya kirim lewat WhatsApp setelah tahu kebutuhan Anda. Harganya tertulis, jadi nggak ada biaya kejutan.",
+      "title": "Tiga cara mulai",
+      "subtitle": "Harga saya kirim tertulis lewat WhatsApp, setelah saya tahu kebutuhan Anda.",
       "contactPrice": "Tanya harga",
       "contactPriceShort": "harga dibahas di chat",
       "askPrice": "Tanya harga",
@@ -629,7 +627,7 @@ export const content = {
       "example": "Lihat contoh website",
       "seeAll": "Lihat semua yang termasuk",
       "middleTag": "Untuk satu masalah utama",
-      "payLine": "DP dibayar setelah harga disepakati. Kalau berhenti di tengah jalan, uang untuk bagian yang belum dikerjakan saya kembalikan. Detail",
+      "payLine": "DP baru diminta setelah harga disepakati. Kalau berhenti di tengah jalan, bagian yang belum dikerjakan saya kembalikan.",
       "payDetail": "Detail cara bayar",
       "payTitle": "Cara bayar",
       "payText": "DP dulu. DP baru diminta setelah gambaran solusi, ruang lingkup, dan harga final disepakati. Besaran DP dan pelunasannya saya jelaskan di chat. Kalau di tengah jalan Anda memutuskan berhenti, bagian yang belum dikerjakan dikembalikan dan yang sudah dikerjakan dihitung apa adanya. Aturannya ditulis di kesepakatan.",
@@ -637,39 +635,31 @@ export const content = {
         {
           "id": "website",
           "name": "Website Usaha",
-          "desc": "Profil usaha atau landing page satu halaman.",
-          "fit": "Cocok kalau pembeli sering tanya alamat, menu, atau jam buka lewat chat.",
+          "desc": "Satu halaman profil usaha yang rapi di HP, supaya pembeli nggak perlu tanya alamat dan jam buka lewat chat.",
           "features": [
-            "Rapi di layar HP, ada tombol WhatsApp dan lokasi usaha",
-            "Satu putaran revisi besar sebelum diserahkan",
-            "Biasanya selesai dalam beberapa hari kerja",
-            "Bisa dikembangkan jadi toko online nanti"
+            "Tombol WhatsApp dan lokasi usaha",
+            "Selesai dalam beberapa hari kerja",
+            "Bisa jadi toko online nanti"
           ]
         },
         {
           "id": "aplikasi",
           "name": "Aplikasi Usaha",
-          "desc": "Satu sistem untuk pekerjaan harian: kasir, pembukuan, booking, atau jadwal karyawan.",
-          "fit": "Cocok kalau ada satu urusan yang paling makan waktu, misalnya ngitung kas tiap malam.",
+          "desc": "Satu sistem untuk urusan yang paling makan waktu: kasir, pembukuan, booking, atau jadwal karyawan.",
           "features": [
-            "Satu sistem inti sesuai cara kerja Anda",
             "Lihat rancangannya dulu sebelum dibangun",
-            "Versi awal yang bisa dicoba biasanya 1 sampai 2 minggu",
-            "Tim Anda dilatih, lalu saya dampingi 30 hari setelah berjalan",
-            "Harga final tertulis sebelum DP"
+            "Versi pertama 1 sampai 2 minggu",
+            "Didampingi 30 hari setelah berjalan"
           ]
         },
         {
           "id": "lengkap",
           "name": "Sistem Lengkap",
-          "desc": "Beberapa sistem yang saling nyambung.",
-          "fit": "Cocok kalau usaha punya cabang, atau catatan kasir, gudang, dan keuangan masih terpisah-pisah.",
+          "desc": "Kasir, gudang, dan keuangan jadi satu, untuk usaha yang punya cabang atau catatan yang masih terpisah.",
           "features": [
-            "Beberapa bagian yang saling terhubung",
             "Bisa untuk lebih dari satu cabang",
             "Nyambung ke pembayaran dan aplikasi lain",
-            "Dikerjakan bertahap, hasilnya terlihat di tengah jalan",
-            "Harga final tertulis sebelum DP"
+            "Dikerjakan bertahap, hasilnya kelihatan"
           ]
         }
       ],
@@ -681,7 +671,7 @@ export const content = {
       ],
       "driversNote": "Saya hitung bersama Anda di chat. Harga finalnya tertulis sebelum DP.",
       "firstClient": {
-        "title": "Program klien pertama",
+        "title": "Klien pertama dapat potongan khusus.",
         "text": "Saya sedang membuka kesempatan untuk klien pertama. Anda mendapat potongan harga khusus, dan sebagai gantinya saya minta testimoni jujur serta izin menampilkan hasilnya di sini. Testimoni hanya tampil kalau Anda setuju. Besaran potongan dan syaratnya saya jelaskan di chat.",
         "button": "Tanya programnya",
         "waText": "Halo Aldy, saya tertarik dengan program klien pertama untuk usaha saya. (web-klien-pertama)"
@@ -690,7 +680,7 @@ export const content = {
     "orderFlow": {
       "eyebrow": "Pesan dalam 3 Langkah",
       "title": "Apa yang paling bikin capek di usaha Anda?",
-      "subtitle": "Ceritakan singkat saja. Saya balas dengan beberapa pertanyaan dan gambaran solusinya.",
+      "subtitle": "Ceritakan singkat. Saya balas dengan gambaran solusinya.",
       "stepOf": "Langkah {n} dari 3",
       "stepDone": "Langkah {n} dari 3 selesai",
       "usahaPicked": "Usaha: {label}",
@@ -848,7 +838,7 @@ export const content = {
     "hero": {
       "headline1": "Still counting cash by hand every night?",
       "headline2": "Let a system handle it.",
-      "offer": "I build POS systems, bookkeeping, staff schedules, and online stores. Made to fit how your business runs, not a template. You talk to me directly, no middleman.",
+      "offer": "I build POS systems, bookkeeping, staff schedules, and online stores, made to fit how your business runs. Directly with me, no middleman.",
       "ctaPrimary": "Chat on WhatsApp",
       "ctaSecondary": "See examples",
       "replyTime": "I usually reply within one working day.",
@@ -861,11 +851,11 @@ export const content = {
         },
         {
           "title": "Overseas clients since 2023",
-          "desc": "reports and dashboards via Upwork and Fiverr"
+          "desc": "via Upwork and Fiverr"
         },
         {
           "title": "7 systems to try",
-          "desc": "click and try them yourself, no sign-up"
+          "desc": "try them yourself, no sign-up"
         }
       ],
       "hello": {
@@ -880,7 +870,7 @@ export const content = {
     },
     "masalah": {
       "title": "Things that often cause hassle",
-      "lead": "Pick your type of business to see the hassles that come up often, and what changes with the right system.",
+      "lead": "Pick your type of business and see what changes with the right system.",
       "withSystem": "With the right system",
       "seeExample": "See the example",
       "moments": {
@@ -1140,43 +1130,41 @@ export const content = {
         {
           "num": "01",
           "title": "Talk first",
-          "desc": "Tell me how your business runs and which part wears you out most. No need to prepare anything.",
+          "desc": "Tell me which part wears you out most. No need to prepare anything.",
           "note": "Free"
         },
         {
           "num": "02",
           "title": "See the design",
-          "desc": "I show you the screens and the flow first. If it fits, I put the price in writing and you approve it. Only then comes the deposit.",
+          "desc": "I show you the screens and the flow first. If it fits, the price goes in writing, then the deposit.",
           "note": "Written price before any deposit"
         },
         {
           "num": "03",
           "title": "The system gets built",
-          "desc": "A first version you can try is usually ready in 1 to 2 weeks. You try it, I fix it.",
+          "desc": "You try the first version, I refine it until it fits.",
           "note": "First version in 1 to 2 weeks"
         },
         {
           "num": "04",
           "title": "Installed and taught",
-          "desc": "I install it and train your team until they are comfortable. For the first month I support you at no extra cost.",
+          "desc": "I install it and train your team until they are comfortable, at no extra cost.",
           "note": "30 days of support"
         }
       ],
       "deliverablesTitle": "What you get",
       "deliverables": [
         "A system installed and tested with your team",
-        "Training for your team",
-        "30 days of support after launch",
-        "A written guide on how to use it",
+        "Training and a written guide",
         "Code, hosting, and domain are yours after full payment"
       ]
     },
     "about": {
       "eyebrow": "About Me",
       "title": "I've been where you are.",
-      "p1": "In 2019 I opened my own F&B business. Every night I counted the cash, and the numbers often didn't add up. Building staff schedules was a headache too.",
-      "p2": "After my economics degree, I started building reports and dashboards for overseas clients in 2023. Different businesses, same pattern: the people work hard, the tools get in the way.",
-      "p3": "Now I build the tools. I write the code with help from AI, so it's faster and more affordable. The design, the business rules, and the testing stay with me.",
+      "p1": "In 2019 I opened my own F&B business. Every night I counted the cash, and the numbers often didn't add up.",
+      "p2": "Since 2023 I have built reports for overseas clients. The pattern is always the same: the people work hard, the tools get in the way.",
+      "p3": "Now I build the tools. I write the code with help from AI, so it's faster and more affordable. The design and the testing stay with me.",
       "signature": "Aldy Alfarisy",
       "signatureRole": "Founder of Sokara",
       "timelineHeading": "CAREER TIMELINE",
@@ -1211,7 +1199,7 @@ export const content = {
           "items": [
             {
               "q": "How much does it cost? I'm afraid it's expensive.",
-              "a": "It depends on what you need. Tell me about your business on WhatsApp, I will ask a few questions, then send you an estimate. You can start with a small version, no big commitment up front. Domain and hosting are billed separately, and I tell you that cost up front. The final price is always in writing before any deposit.",
+              "a": "It depends on what you need. Tell me about your business on WhatsApp and I send you an estimate. You can start with a small version. Domain and hosting are billed separately, and I tell you that cost up front. The final price is in writing before any deposit.",
               "id": "biaya"
             },
             {
@@ -1423,18 +1411,18 @@ export const content = {
     },
     "packages": {
       "eyebrow": "Packages",
-      "title": "Start with what you need most",
-      "subtitle": "Pricing is discussed on WhatsApp after I hear how your business works. The final price is in writing before any deposit.",
+      "title": "Three ways to start",
+      "subtitle": "I send a written price on WhatsApp once I know what you need.",
       "contactPrice": "Contact me for pricing",
       "contactPriceShort": "price discussed in chat",
-      "askPrice": "Ask the price for this package",
+      "askPrice": "Ask for price",
       "priceNote": "Price via WhatsApp",
       "priceSub": "Answered with a written estimate",
       "choose": "Choose this package",
       "example": "See a sample website",
       "seeAll": "See everything included",
       "middleTag": "For one main problem",
-      "payLine": "Payment: the deposit is only requested after the proposed solution and final price are agreed. If you stop midway, the unfinished part is refunded.",
+      "payLine": "The deposit comes only after the price is agreed. If you stop midway, I refund the unfinished part.",
       "payDetail": "Payment details",
       "payTitle": "How payment works",
       "payText": "Deposit first. I only ask for the deposit after the solution sketch, the scope, and the final price are agreed. I explain the deposit amount and the remaining payment in chat. If you decide to stop partway, the part not yet done is refunded and the part already done is counted as it is. The rules are written into the agreement.",
@@ -1442,39 +1430,31 @@ export const content = {
         {
           "id": "website",
           "name": "Business Website",
-          "desc": "A one-page business profile or landing page.",
-          "fit": "Good if customers keep asking for your address, menu, or opening hours in chat.",
+          "desc": "A one-page business profile that looks clean on phones, so customers stop asking for your address and hours in chat.",
           "features": [
-            "Looks clean on phones, with a WhatsApp button and business location",
-            "One round of major revisions before handover",
-            "Usually done within a few working days",
+            "WhatsApp button and business location",
+            "Done within a few working days",
             "Can grow into an online store later"
           ]
         },
         {
           "id": "aplikasi",
           "name": "Business App",
-          "desc": "One system for daily work: point of sale, bookkeeping, bookings, or staff schedules.",
-          "fit": "Good if one task eats most of your time, like counting the cash every night.",
+          "desc": "One system for the task that eats most of your time: point of sale, bookkeeping, bookings, or staff schedules.",
           "features": [
-            "One core system built around how you work",
             "See the design before anything is built",
-            "A first version to try usually takes 1 to 2 weeks",
-            "Your team is trained, then I support you for 30 days after launch",
-            "The final price is written down before the deposit"
+            "First version in 1 to 2 weeks",
+            "30 days of support after launch"
           ]
         },
         {
           "id": "lengkap",
           "name": "Complete System",
-          "desc": "Several connected systems.",
-          "fit": "Good if you have branches, or your sales, stock, and finance records still live in separate places.",
+          "desc": "Sales, stock, and finance in one place, for businesses with branches or records that still live apart.",
           "features": [
-            "Several connected parts",
             "Works across more than one branch",
             "Connects to payments and other apps",
-            "Built in stages, with progress you can see along the way",
-            "The final price is written down before the deposit"
+            "Built in stages, with visible progress"
           ]
         }
       ],
@@ -1486,7 +1466,7 @@ export const content = {
       ],
       "driversNote": "I work it out with you in chat. The final price is written down before the deposit.",
       "firstClient": {
-        "title": "First client program",
+        "title": "First clients get a special discount.",
         "text": "I'm opening this program for my first clients. You get a special discount, and in return I ask for an honest testimonial and permission to show the result here. A testimonial is only shown if you agree. I explain the discount and the terms in chat.",
         "button": "Ask about this program",
         "waText": "Hi Aldy, I'm interested in the first client program for my business. (web-first-client)"

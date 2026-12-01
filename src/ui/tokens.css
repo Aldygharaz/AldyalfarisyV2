@@ -63,7 +63,10 @@
   --ruang-judul-isi: clamp(20px, 3.5svh, 48px);       /* judul ke isi */
   --ruang-kartu: 20px;
   --judul-h1: clamp(34px, min(4.6vw, 7.2svh), 64px);
-  --judul-h2: clamp(26px, min(3vw, 5svh), 44px);
+  --judul-h2: clamp(28px, min(3.4vw, 5.6svh), 50px);
+  /* Putaran 20: judul lebih ringan dan rapat, rasa editorial */
+  --berat-judul: 500;
+  --rapat-judul: -0.028em;
   --teks-lead: clamp(16px, min(1.25vw, 2.4svh), 19px);
   --tinggi-bingkai: min(58svh, 560px);                /* bingkai demo di hero dan etalase */
 }

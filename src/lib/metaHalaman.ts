@@ -12,13 +12,14 @@ export interface MetaHalaman {
 
 const SITUS = 'https://www.aldyalfarisy.my.id';
 const BERANDA: Record<Locale, { title: string; desc: string }> = {
+  // Putaran 20: kata yang dicari orang di depan ("jasa pembuatan aplikasi", "custom POS"), nama di belakang.
   id: {
-    title: 'Aldy Alfarisy | Aplikasi dan Website untuk Usaha',
-    desc: 'Saya buatkan kasir, pembukuan, jadwal karyawan, sampai toko online sesuai cara kerja usaha Anda. Ngobrol langsung dengan saya, tanpa perantara. Harga jelas sebelum bayar.',
+    title: 'Jasa Pembuatan Aplikasi dan Website Usaha | Aldy Alfarisy',
+    desc: 'Jasa pembuatan aplikasi kasir, pembukuan, booking, dan website usaha dari Bandung. Dibuat sesuai cara kerja Anda, harga tertulis sebelum DP. Coba 7 contohnya.',
   },
   en: {
-    title: 'Aldy Alfarisy | Apps and Websites for Businesses',
-    desc: 'I build POS systems, bookkeeping, staff schedules, and online stores that fit how your business runs. Talk to me directly, no middleman. Clear pricing before you pay.',
+    title: 'Custom POS, Business Apps and Websites | Aldy Alfarisy',
+    desc: 'Custom POS, bookkeeping, booking apps, and websites for small businesses, built in Bandung. Written price before any deposit. Try 7 live demos.',
   },
 };
 

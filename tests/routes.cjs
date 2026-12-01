@@ -4,7 +4,14 @@ const puppeteer = require('puppeteer');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 // Putaran 18: judul tab dan deskripsi tiap halaman (sumber tunggal, ditulis Claude)
-const META = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'docs/putaran-18/teks-baru.json'), 'utf8')).meta;
+// putaran 20: meta beranda diganti (kata kunci di depan). Meta putaran 20 menimpa meta putaran 18, sisanya tetap.
+const META = (() => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const baca = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', p), 'utf8')).meta || {};
+  const p20 = path.join(__dirname, '..', 'docs/putaran-20/teks-baru.json');
+  return { ...baca('docs/putaran-18/teks-baru.json'), ...(fs.existsSync(p20) ? baca('docs/putaran-20/teks-baru.json') : {}) };
+})();
 const META_LIST = Object.values(META).flatMap((m) => [m.id, m.en]);
 const ambilMeta = (html) => ({
   title: ((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '').replace(/&amp;/g, '&'),

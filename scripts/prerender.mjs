@@ -177,10 +177,10 @@ const today = new Date().toISOString().split('T')[0];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${ROUTES.map((r) => {
-  const loc = `https://www.aldyalfarisy.my.id${r === '/' ? '' : r}`;
+  const loc = `https://www.aldyalfarisy.my.id${r}`; // putaran 20: beranda pakai garis miring akhir, sama dengan canonical
   const slug = r.replace(/^\/(en\/)?contoh\//, '');
   const isCaseStudy = r.includes('/contoh/');
-  const locId = isCaseStudy ? `https://www.aldyalfarisy.my.id/contoh/${slug}` : 'https://www.aldyalfarisy.my.id';
+  const locId = isCaseStudy ? `https://www.aldyalfarisy.my.id/contoh/${slug}` : 'https://www.aldyalfarisy.my.id/';
   const locEn = isCaseStudy ? `https://www.aldyalfarisy.my.id/en/contoh/${slug}` : 'https://www.aldyalfarisy.my.id/en';
   return `  <url>
     <loc>${loc}</loc>

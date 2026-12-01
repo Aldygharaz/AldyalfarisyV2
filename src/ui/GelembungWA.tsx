@@ -35,6 +35,7 @@ export function GelembungWA({ teks, className = '', isEn = false }: GelembungWAP
             <span
               key={`${idx}-${line}`}
               className={`${styles.baris} ${isMarker ? styles.barisPenanda : ''}`}
+              title={isMarker ? (isEn ? 'A small tag so I know which part of the site you came from' : 'Penanda kecil supaya saya tahu Anda datang dari bagian mana') : undefined}
             >
               {line}
             </span>

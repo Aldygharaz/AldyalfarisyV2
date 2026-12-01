@@ -17,7 +17,7 @@
 
 .title {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: var(--berat-judul);
   margin: 0;
   text-wrap: balance;
   width: 100%;
@@ -30,9 +30,9 @@
 }
 
 .h2 {
-  font-size: clamp(28px, 2.2vw + 16px, 44px);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-size: clamp(30px, 2.4vw + 16px, 50px);
+  line-height: 1.08;
+  letter-spacing: var(--rapat-judul);
 }
 
 .h3 {

@@ -55,10 +55,10 @@
 .title {
   font-family: var(--font-display);
   font-size: var(--judul-h2);
-  font-weight: 700;
+  font-weight: var(--berat-judul);
   color: var(--tinta, #0F172A);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: var(--rapat-judul);
   margin: 0;
 }
 
@@ -91,23 +91,21 @@
 }
 
 /* Kolom Kanan: 5 Pertanyaan Utama */
+/* Putaran 20: daftar bergaris rambut, tanpa kotak per pertanyaan */
 .rightCol {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
+  border-top: 1px solid var(--tinta);
 }
 
 .faqItem {
-  border-radius: 12px;
-  border: 1px solid var(--garis, #E2E8F0);
-  background: #ffffff;
+  border-bottom: 1px solid var(--garis, #E2E8F0);
   overflow: hidden;
-  transition: border-color 0.18s ease;
 }
 
 .faqItemOpen {
-  border-color: var(--biru, #2563EB);
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+  border-bottom-color: var(--tinta);
 }
 
 .faqBtn {
@@ -116,12 +114,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
+  padding: 18px 0;
   background: none;
   border: none;
   text-align: left;
-  font-size: 16px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--tinta, #0F172A);
   cursor: pointer;
   line-height: 1.4;
@@ -131,10 +131,10 @@
 
 @media (--hp) {
   .faqBtn {
-    padding: 12px 12px;
-    gap: 6px;
-    font-size: 13.5px;
-    letter-spacing: -0.01em;
+    padding: 14px 0;
+    gap: 10px;
+    font-size: 15.5px;
+    letter-spacing: -0.005em;
     min-height: 44px;
   }
 }
@@ -178,7 +178,7 @@
 }
 
 .faqAnswer {
-  padding: 0 18px;
+  padding: 0 40px 0 0;
   color: var(--abu, #475569);
   font-size: 15px;
   line-height: 1.6;
@@ -195,15 +195,18 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1px solid var(--garis, #E2E8F0);
-  background: #ffffff;
-  color: var(--biru, #2563EB);
-  font-size: 14px;
-  font-weight: 600;
+  padding: 10px 0;
+  border-radius: 0;
+  border: none;
+  background: none;
+  color: var(--tinta);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--garis);
+  text-underline-offset: 5px;
   cursor: pointer;
-  margin-top: 6px;
+  margin-top: 10px;
   transition: all 0.18s ease;
   width: fit-content;
   min-height: 44px;
@@ -211,8 +214,8 @@
 }
 
 .showAllBtn:hover {
-  border-color: var(--biru, #2563EB);
-  background: var(--biru-muda, #EBF3FF);
+  color: var(--biru, #2563EB);
+  text-decoration-color: currentColor;
 }
 
 /* Dialog Modal Semua Pertanyaan */
