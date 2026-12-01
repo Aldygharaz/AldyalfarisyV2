@@ -1,0 +1,694 @@
+{
+  "_keterangan": "Putaran 20. Ditulis Claude. Teks baru dipasang PERSIS. tests/teks-p20.cjs memeriksa setiap \"baru\" ada dan setiap \"lama\" hilang. Entri p18/p19 yang sengaja diganti di sini otomatis dilewati oleh teks-p18/teks-p19. meta menimpa meta putaran 18 untuk tests/routes.cjs.",
+  "meta": {
+    "beranda": {
+      "id": {
+        "path": "/",
+        "title": "Jasa Pembuatan Aplikasi dan Website Usaha | Aldy Alfarisy",
+        "desc": "Jasa pembuatan aplikasi kasir, pembukuan, booking, dan website usaha dari Bandung. Dibuat sesuai cara kerja Anda, harga tertulis sebelum DP. Coba 7 contohnya."
+      },
+      "en": {
+        "path": "/en",
+        "title": "Custom POS, Business Apps and Websites | Aldy Alfarisy",
+        "desc": "Custom POS, bookkeeping, booking apps, and websites for small businesses, built in Bandung. Written price before any deposit. Try 7 live demos."
+      }
+    }
+  },
+  "ganti": [
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"title\": \"Pilih titik mulainya\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"subtitle\": \"Harga saya kirim lewat WhatsApp setelah tahu kebutuhan Anda. Harganya tertulis, jadi nggak ada biaya kejutan.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"title\": \"Tiga cara mulai\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"subtitle\": \"Harga saya kirim tertulis lewat WhatsApp, setelah saya tahu kebutuhan Anda.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"payLine\": \"DP dibayar setelah harga disepakati. Kalau berhenti di tengah jalan, uang untuk bagian yang belum dikerjakan saya kembalikan. Detail\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"payLine\": \"DP baru diminta setelah harga disepakati. Kalau berhenti di tengah jalan, bagian yang belum dikerjakan saya kembalikan.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"Profil usaha atau landing page satu halaman.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"fit\": \"Cocok kalau pembeli sering tanya alamat, menu, atau jam buka lewat chat.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Rapi di layar HP, ada tombol WhatsApp dan lokasi usaha\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Satu putaran revisi besar sebelum diserahkan\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Biasanya selesai dalam beberapa hari kerja\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Bisa dikembangkan jadi toko online nanti\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"Satu halaman profil usaha yang rapi di HP, supaya pembeli nggak perlu tanya alamat dan jam buka lewat chat.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Tombol WhatsApp dan lokasi usaha\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Selesai dalam beberapa hari kerja\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Bisa jadi toko online nanti\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"Satu sistem untuk pekerjaan harian: kasir, pembukuan, booking, atau jadwal karyawan.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"fit\": \"Cocok kalau ada satu urusan yang paling makan waktu, misalnya ngitung kas tiap malam.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Satu sistem inti sesuai cara kerja Anda\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Versi awal yang bisa dicoba biasanya 1 sampai 2 minggu\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Tim Anda dilatih, lalu saya dampingi 30 hari setelah berjalan\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Harga final tertulis sebelum DP\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"Satu sistem untuk urusan yang paling makan waktu: kasir, pembukuan, booking, atau jadwal karyawan.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Versi pertama 1 sampai 2 minggu\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Didampingi 30 hari setelah berjalan\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"Beberapa sistem yang saling nyambung.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"fit\": \"Cocok kalau usaha punya cabang, atau catatan kasir, gudang, dan keuangan masih terpisah-pisah.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Beberapa bagian yang saling terhubung\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Dikerjakan bertahap, hasilnya terlihat di tengah jalan\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"Kasir, gudang, dan keuangan jadi satu, untuk usaha yang punya cabang atau catatan yang masih terpisah.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Dikerjakan bertahap, hasilnya kelihatan\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"title\": \"Program klien pertama\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"title\": \"Klien pertama dapat potongan khusus.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"title\": \"Start with what you need most\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"subtitle\": \"Pricing is discussed on WhatsApp after I hear how your business works. The final price is in writing before any deposit.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"title\": \"Three ways to start\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"subtitle\": \"I send a written price on WhatsApp once I know what you need.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"askPrice\": \"Ask the price for this package\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"askPrice\": \"Ask for price\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"payLine\": \"Payment: the deposit is only requested after the proposed solution and final price are agreed. If you stop midway, the unfinished part is refunded.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"payLine\": \"The deposit comes only after the price is agreed. If you stop midway, I refund the unfinished part.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"A one-page business profile or landing page.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"fit\": \"Good if customers keep asking for your address, menu, or opening hours in chat.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Looks clean on phones, with a WhatsApp button and business location\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"One round of major revisions before handover\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Usually done within a few working days\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"A one-page business profile that looks clean on phones, so customers stop asking for your address and hours in chat.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"WhatsApp button and business location\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Done within a few working days\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"One system for daily work: point of sale, bookkeeping, bookings, or staff schedules.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"fit\": \"Good if one task eats most of your time, like counting the cash every night.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"One core system built around how you work\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"A first version to try usually takes 1 to 2 weeks\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Your team is trained, then I support you for 30 days after launch\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"The final price is written down before the deposit\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"One system for the task that eats most of your time: point of sale, bookkeeping, bookings, or staff schedules.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"First version in 1 to 2 weeks\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"30 days of support after launch\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"Several connected systems.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"fit\": \"Good if you have branches, or your sales, stock, and finance records still live in separate places.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Several connected parts\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Built in stages, with progress you can see along the way\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"Sales, stock, and finance in one place, for businesses with branches or records that still live apart.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Built in stages, with visible progress\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"title\": \"First client program\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"title\": \"First clients get a special discount.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"offer\": \"Saya buatkan kasir, pembukuan, jadwal karyawan, sampai toko online. Dibuat sesuai cara kerja usaha Anda, bukan template. Anda ngobrol langsung dengan saya, tanpa perantara.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"offer\": \"Saya buatkan kasir, pembukuan, jadwal karyawan, sampai toko online, sesuai cara kerja usaha Anda. Langsung dengan saya, tanpa perantara.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"offer\": \"I build POS systems, bookkeeping, staff schedules, and online stores. Made to fit how your business runs, not a template. You talk to me directly, no middleman.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"offer\": \"I build POS systems, bookkeeping, staff schedules, and online stores, made to fit how your business runs. Directly with me, no middleman.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"laporan dan dashboard lewat Upwork dan Fiverr\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"lewat Upwork dan Fiverr\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"reports and dashboards via Upwork and Fiverr\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"via Upwork and Fiverr\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"klik dan coba sendiri, tanpa daftar\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"coba sendiri, tanpa daftar\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"click and try them yourself, no sign-up\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"try them yourself, no sign-up\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"Ceritakan cara kerja usaha Anda dan bagian yang paling bikin capek. Nggak perlu siapkan apa-apa.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"Ceritakan bagian yang paling bikin capek. Nggak perlu siapkan apa-apa.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"Saya tunjukkan dulu tampilan dan alurnya. Kalau cocok, harganya saya tulis dan Anda setujui. Setelah itu baru DP.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"Saya tunjukkan tampilan dan alurnya dulu. Kalau cocok, harga ditulis, baru DP.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"Versi pertama biasanya bisa dicoba dalam 1 sampai 2 minggu. Anda coba, saya perbaiki.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"Anda coba versi pertamanya, saya perbaiki sampai pas.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"Saya pasang dan ajari tim Anda sampai bisa. Sebulan pertama saya dampingi tanpa biaya tambahan.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"Saya pasang dan ajari tim Anda sampai bisa, tanpa biaya tambahan.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Sistem yang sudah terpasang dan dicoba bersama tim Anda\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Pelatihan untuk tim\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Pendampingan 30 hari setelah berjalan\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Panduan cara pakai tertulis\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Kode, hosting, dan domain jadi milik Anda setelah lunas\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Sistem terpasang dan sudah dicoba tim Anda\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Pelatihan dan panduan tertulis\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Kode, hosting, dan domain milik Anda setelah lunas\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"Tell me how your business runs and which part wears you out most. No need to prepare anything.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"Tell me which part wears you out most. No need to prepare anything.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"I show you the screens and the flow first. If it fits, I put the price in writing and you approve it. Only then comes the deposit.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"I show you the screens and the flow first. If it fits, the price goes in writing, then the deposit.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"A first version you can try is usually ready in 1 to 2 weeks. You try it, I fix it.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"You try the first version, I refine it until it fits.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"desc\": \"I install it and train your team until they are comfortable. For the first month I support you at no extra cost.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"desc\": \"I install it and train your team until they are comfortable, at no extra cost.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"Training for your team\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"A written guide on how to use it\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"Training and a written guide\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"p1\": \"Tahun 2019 saya buka usaha F&B sendiri. Tiap malam ngitung kas, dan selisihnya sering nggak ketemu. Nyusun jadwal karyawan juga bikin pusing.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"p1\": \"Tahun 2019 saya buka usaha F&B sendiri. Tiap malam ngitung kas, dan selisihnya sering nggak ketemu.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"p2\": \"Setelah lulus Ekonomi, sejak 2023 saya bikin laporan dan dashboard untuk klien luar negeri. Usahanya beda-beda, polanya sama: orangnya sudah rajin, alatnya yang bikin repot.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"p2\": \"Sejak 2023 saya mengerjakan laporan untuk klien luar negeri. Polanya selalu sama: orangnya sudah rajin, alatnya yang bikin repot.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"p3\": \"Sekarang saya yang bikin alatnya. Kodenya saya tulis dengan bantuan AI supaya lebih cepat dan lebih terjangkau. Rancangan, aturan bisnis, dan pengujiannya tetap saya pegang sendiri.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"p3\": \"Sekarang saya yang bikin alatnya. Kodenya saya tulis dengan bantuan AI supaya cepat dan terjangkau. Rancangan dan pengujiannya tetap saya pegang sendiri.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"p1\": \"In 2019 I opened my own F&B business. Every night I counted the cash, and the numbers often didn't add up. Building staff schedules was a headache too.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"p1\": \"In 2019 I opened my own F&B business. Every night I counted the cash, and the numbers often didn't add up.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"p2\": \"After my economics degree, I started building reports and dashboards for overseas clients in 2023. Different businesses, same pattern: the people work hard, the tools get in the way.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"p2\": \"Since 2023 I have built reports for overseas clients. The pattern is always the same: the people work hard, the tools get in the way.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"p3\": \"Now I build the tools. I write the code with help from AI, so it's faster and more affordable. The design, the business rules, and the testing stay with me.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"p3\": \"Now I build the tools. I write the code with help from AI, so it's faster and more affordable. The design and the testing stay with me.\""
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "lama": "'Keep it brief. I will reply with a few questions and a sketch of the solution.'",
+      "baru": null
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "lama": null,
+      "baru": "'Keep it brief. I reply with a sketch of the solution.'"
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "lama": "'Ceritakan singkat saja. Saya balas dengan beberapa pertanyaan dan gambaran solusinya.'",
+      "baru": null
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "lama": null,
+      "baru": "'Ceritakan singkat. Saya balas dengan gambaran solusinya.'"
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "lama": "'Chatting first is free, wherever you are. Businesses outside Bandung work with me over video call. If I cannot help, I will tell you frankly.'",
+      "baru": null
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "lama": null,
+      "baru": "'Chatting first is free. Businesses outside Bandung work with me over video call.'"
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "lama": "'Ngobrol dulu gratis, dari mana saja. Usaha di luar Bandung bisa lewat video call. Kalau saya nggak bisa bantu, saya bilang terus terang.'",
+      "baru": null
+    },
+    {
+      "file": "src/sections/OrderFlow.tsx",
+      "lama": null,
+      "baru": "'Ngobrol dulu gratis. Usaha di luar Bandung bisa lewat video call.'"
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"subtitle\": \"Ceritakan singkat saja. Saya balas dengan beberapa pertanyaan dan gambaran solusinya.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"subtitle\": \"Ceritakan singkat. Saya balas dengan gambaran solusinya.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"lead\": \"Pilih jenis usaha Anda, lalu lihat kejadian yang sering bikin repot dan apa yang berubah kalau sistemnya pas.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"lead\": \"Pilih jenis usaha Anda, lalu lihat apa yang berubah kalau sistemnya pas.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"lead\": \"Pick your type of business to see the hassles that come up often, and what changes with the right system.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"lead\": \"Pick your type of business and see what changes with the right system.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"a\": \"Tergantung yang Anda butuhkan. Ceritakan usaha Anda di WhatsApp, saya tanya beberapa hal, lalu saya kirim gambaran biayanya. Bisa mulai dari versi kecil dulu, nggak perlu langsung komit besar. Domain dan hosting dihitung terpisah, dan biayanya saya sebut di depan. Harga final selalu tertulis sebelum DP.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"a\": \"Tergantung kebutuhan Anda. Ceritakan usaha Anda di WhatsApp, lalu saya kirim gambaran biayanya. Bisa mulai dari versi kecil dulu. Domain dan hosting dihitung terpisah dan saya sebut di depan. Harga final tertulis sebelum DP.\""
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": "\"a\": \"It depends on what you need. Tell me about your business on WhatsApp, I will ask a few questions, then send you an estimate. You can start with a small version, no big commitment up front. Domain and hosting are billed separately, and I tell you that cost up front. The final price is always in writing before any deposit.\"",
+      "baru": null
+    },
+    {
+      "file": "src/locales/content.ts",
+      "lama": null,
+      "baru": "\"a\": \"It depends on what you need. Tell me about your business on WhatsApp and I send you an estimate. You can start with a small version. Domain and hosting are billed separately, and I tell you that cost up front. The final price is in writing before any deposit.\""
+    }
+  ]
+}

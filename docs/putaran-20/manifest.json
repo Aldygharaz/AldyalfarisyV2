@@ -1,0 +1,135 @@
+{
+  "_keterangan": "Putaran 20. Ditulis Claude. sebelum = SHA-256 berkas di laptop (hasil putaran 19, 2 Desember 2026). sebelum null = berkas baru, belum boleh ada.",
+  "berkas": [
+    {
+      "berkas": "src/entry-server.tsx",
+      "sebelum": "46556912f596ddadf812bcb6b9b2d52ade12c6d70d094bdc3c06b430aecc729b",
+      "sesudah": "690bba9f17c72a64a8dc5c541a3b6398edd2f3d46ae3f8b17ced111e5915f0b2"
+    },
+    {
+      "berkas": "src/lib/metaHalaman.ts",
+      "sebelum": "6b3aec93c0c35ac38edbb84c0cdc2c9a0bc3d77ae29254f18984dd2d6949ab6b",
+      "sesudah": "213fc2d238ed4e3d8f5fbe0f4068bb3e006f6f85e37ee5c24237960ba187ac3c"
+    },
+    {
+      "berkas": "src/locales/content.ts",
+      "sebelum": "ddcfb0c1d6fe8da8e4becde0821a0b235e476722f37a5a0bb2c28d92c423b2bd",
+      "sesudah": "47daacdb230d3013eb8f1daccbc5e345e41715ca17e71118f3dadaf50c174aab"
+    },
+    {
+      "berkas": "src/sections/About.module.css",
+      "sebelum": "ef36e2222be63749485fa1b95a9dc09927e1fa573c8fda165d9221be2893f705",
+      "sesudah": "2576b72f4192dbd4031ab6e7202775c83b779015246835d4908466fb75a1f851"
+    },
+    {
+      "berkas": "src/sections/FAQ.module.css",
+      "sebelum": "4effa229cfb1b273c93833962ba4bad20027c4eee7ed24afe86069948166365b",
+      "sesudah": "ae961ac218b61d94b6ddaab1b8198c2b7b528d71ec97bbef49df1b8e1248648e"
+    },
+    {
+      "berkas": "src/sections/IntroHero.module.css",
+      "sebelum": "a6e84741904c1a624a9c45aa1ccd0f891cdbdc3a7d4a1b405f75b4723be7f846",
+      "sesudah": "38d420ac7e584c574823cd6af90c3a57f55b16d127298f7b7a011ecfe1963ae0"
+    },
+    {
+      "berkas": "src/sections/Masalah.module.css",
+      "sebelum": "0cecad1264e13946e8886316a3c530398793664cb122686abecdee0248e09d9c",
+      "sesudah": "07d062cd85d0f560ebdbc096d4781a90c6a59c0671e0cc91ab5a6f72e840f95d"
+    },
+    {
+      "berkas": "src/sections/Masalah.tsx",
+      "sebelum": "9d0e4af857697e308763309b0b196aad0812384721574ba43977d7aa9b478b39",
+      "sesudah": "2716d199ed7ef7767d565f8103e22fd6789542d96e42fdefbed6bb3c0acc1633"
+    },
+    {
+      "berkas": "src/sections/OrderFlow.module.css",
+      "sebelum": "475489d82aa10577593731fe04e2788bdbdb7495b28492f52a08659d80070485",
+      "sesudah": "a0f2c2fa8a12814676c556957f9d65f576afb753459868ca64b6307b91a9c9ec"
+    },
+    {
+      "berkas": "src/sections/OrderFlow.tsx",
+      "sebelum": "b2464d446f1f55c57460d3f6b53dbc21d268a56051f8c0888d71612d98d9eefa",
+      "sesudah": "e5e7883b352491de518a782f8f805aa045000e0b74375e80c4ed5e5da44eac93"
+    },
+    {
+      "berkas": "src/sections/Packages.module.css",
+      "sebelum": "46f1934d97e48e81a232068086ab122e6ac05f6faed6196cd3a2ddbca41cde8b",
+      "sesudah": "ebce76c0c7c165d30e38b359ea3b9285e9aae7a1ac1aaea17af878410804a0d0"
+    },
+    {
+      "berkas": "src/sections/Packages.tsx",
+      "sebelum": "38612153b8791ae70df1510c5b07e0c0420fc93e0e75ae6fa75ad451a8ca7f51",
+      "sesudah": "b316878bf1606a48030d729c56c0d332cdb4922456d5cec20de7f8d7c3d54e85"
+    },
+    {
+      "berkas": "src/sections/Process.module.css",
+      "sebelum": "a42ad6023d483fcbbe6ce34a9e4cb710e82191c18d3f25797283a51704b06dc5",
+      "sesudah": "aabca6fd2d8e26b175d92fd2fd90439458a0ff2a308c21b08dc4780149d6ba1d"
+    },
+    {
+      "berkas": "src/ui/GelembungWA.module.css",
+      "sebelum": "a47e06f92dcd89b2a6f7271a0126e09f57f8bea436a2bbac0d9665c4b373782e",
+      "sesudah": "09cf395def7ebb9a9fe846bf299d1aacafcfea3e7b3c97c7da36b861fe792146"
+    },
+    {
+      "berkas": "src/ui/GelembungWA.tsx",
+      "sebelum": "7c51fa50616333a3d341b2ac08e6a7f50679fb9dcd260bc522885a99f8c40111",
+      "sesudah": "569c4724db3ffed9131c71b008fbd13d273da557a1d1582a287f901f56b3f3cc"
+    },
+    {
+      "berkas": "src/ui/SectionHeader.module.css",
+      "sebelum": "f94baa9076b6c4682143f75173924d31dab68b4605002538dc3bc3e8c9a4b77f",
+      "sesudah": "d04d8df63fe74a0b771e850b1acb9c7b65a3c6093f9e1e861b2fca767ca709c8"
+    },
+    {
+      "berkas": "src/ui/tokens.css",
+      "sebelum": "dc9e66b7e812cd84ccc98d480fa1fb9e22d14c42e19e32c0846b7c0a5b29a132",
+      "sesudah": "d1626264cd6d509d8080b2ffcf36ae047d4c7c378d22548bf176461cbfc8e931"
+    },
+    {
+      "berkas": "index.html",
+      "sebelum": "cf9f889544d082ec8275da60dadc682d06506fa18f96161e73577f29b201945c",
+      "sesudah": "1a9ebb1fd76f3759b81aa1754172d309513113a7dfd97eaf74b33fc28287733b"
+    },
+    {
+      "berkas": "scripts/prerender.mjs",
+      "sebelum": "f44fc00b269682bcfdd5f6e0af2461ebe03bc44ffe41f94d0a30e22ea7df5fa5",
+      "sesudah": "fcb76f894776e46ecb1bb412eefa4bceccd830f88775aac8e29fd0cc9f63be3f"
+    },
+    {
+      "berkas": "scripts/verify.cjs",
+      "sebelum": "a383623d39d308b8cb78922de59094669601a4899cb450697441139bbbdaf660",
+      "sesudah": "2b74ff3a3c4348727722b7803c4b30c0fd8f07e9a5290b0c2c20787b609e4929"
+    },
+    {
+      "berkas": "tests/routes.cjs",
+      "sebelum": "dfff010b74a9b9e0a1b935729839b94c182c8bc9cbac8869310ef59250bb0b51",
+      "sesudah": "d139d71f139d4537fa229bd8457f4811579d469635edcd9dcc8caf7737c99b6e"
+    },
+    {
+      "berkas": "tests/teks-p18.cjs",
+      "sebelum": "673d404b14e9ab638756451ebc0a4659ec65bd704fd21168c7f8a5d194fb8dc8",
+      "sesudah": "20ddd94367f4c1bb3c0eebd33cf1c7edc800cb760525b106e56b51e3100d2da3"
+    },
+    {
+      "berkas": "tests/teks-p19.cjs",
+      "sebelum": "df012f85b0f28fb2151673f786f3af4bf9582bce5f584c4c5a341a58115baa28",
+      "sesudah": "a4625da88478265a67c935d0dc78fddaea608952b6008101516fade6f90d8e7a"
+    },
+    {
+      "berkas": "tests/_teks-diganti.cjs",
+      "sebelum": null,
+      "sesudah": "43f69934d7063a5bc25c31534e9cce0c6438f0571e4b3728c3afeb352267abd4"
+    },
+    {
+      "berkas": "tests/teks-p20.cjs",
+      "sebelum": null,
+      "sesudah": "53d85e20145ee194464ee866159afb88903fbe0f7c4ae6faa103315972b9a747"
+    },
+    {
+      "berkas": "docs/putaran-20/teks-baru.json",
+      "sebelum": null,
+      "sesudah": "bbe16d3d927d0ab5c145bd6e9fed4a5442cfabba9da5cf21379503fef57dd94b"
+    }
+  ]
+}

@@ -1196,3 +1196,28 @@ Pekerjaan yang telah diselesaikan:
 
 Tetap lokal di branch `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`. Menunggu keputusan Bos kapan siap rilis (K1) atau menambah materi halaman contoh (Putaran 20).
 
+## 39. Arahan Claude untuk Putaran 20: Paket, tampilan mewah sederhana, animasi, SEO, verifikasi lebih cepat (2 Desember 2026)
+
+Rencana lengkap: `docs/MASTER_PLAN_PUTARAN_20.md`. Ringkasan untuk Bos: `docs/putaran-20/Plan Putaran 20 - Paket, Tampilan, SEO.pdf`.
+
+**Peran baru (arahan Bos):** Claude merencanakan dan meninjau, Antigravity (Gemini) yang mengerjakan dan menjalankan tes. Claude nggak lagi menjalankan `verify:ketat` berulang. Angka resmi datang dari laptop.
+
+**Perubahan aturan:** untuk bagian G (percepat verifikasi), Antigravity boleh mengubah `scripts/verify.cjs` dan bagian kecepatan di `tests/`. Isi cek dan batas angka nggak boleh diubah. Pengamannya: `cek-sebelum.txt` + `scripts/banding-cek.cjs`.
+
+Langkah Antigravity:
+1. `cmd /c node docs/putaran-20/pasang.cjs`. Skrip ini memasang 26 berkas referensi buatan Claude (dicocokkan SHA-256 dengan berkas laptop per 2 Desember). Kalau BERHENTI, laporkan. Jangan menyalin manual.
+2. `npm run cek`.
+3. Periksa tampilan dengan mata (bagian H), kerjakan C3 (halaman contoh, footer, menu: tipografi dan garis rambut).
+4. Kerjakan G (G0 dulu: simpan daftar cek dan waktu sebelum).
+5. `npm run verify:ketat` sekali di akhir. Tes yang gagal diulang sendirian.
+6. `docs/STATUS_PUTARAN_20.md` (angka sebenarnya, waktu sebelum/sesudah G), tangkapan layar di `docs/audit-putaran-20/`, bagian 40 di berkas ini.
+
+Isi singkat:
+- **Paket:** kartu berkotak diganti daftar layanan bergaris tipis. Seluruh baris bisa diklik, "Tanya harga" + panah, hover bergerak. Kolom "Cocok kalau" dilebur ke deskripsi, 3 poin pendek.
+- **Tampilan:** judul Jost 500 lebih besar dan rapat. Kejadian, FAQ, dan Cara kerja tanpa kotak, cukup garis rambut. Penanda WA jadi keterangan kecil.
+- **Teks:** hero, Kejadian, Cara kerja, Tentang, Pesan, dan FAQ pertama dipangkas (135 penggantian di `docs/putaran-20/teks-baru.json`, diperiksa `tests/teks-p20.cjs` + aturan gaya).
+- **Animasi:** hero masuk berurutan (transform saja untuk teks), garis Cara kerja tergambar, baris Paket berurutan dan bergerak saat disorot, baris Kejadian masuk berurutan saat jenis usaha diganti.
+- **SEO:** judul berkata kunci, data terstruktur satu sumber per bahasa (Person + ProfessionalService + katalog layanan tanpa harga), SoftwareApplication diganti WebPage/CreativeWork, `og:locale` per bahasa, sitemap beranda pakai "/".
+- **Verifikasi:** target ketat 150 detik atau kurang (dari 193), cek 40 detik atau kurang, mode baru `--berubah`.
+
+Tetap lokal di `revamp/etalase-hidup`: tanpa push, tanpa deploy, tanpa menyentuh `main`. Penghambat SEO terbesar tetap: situs baru belum tayang (K1).

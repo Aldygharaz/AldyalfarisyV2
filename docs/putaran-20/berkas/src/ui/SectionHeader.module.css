@@ -1,0 +1,73 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: var(--ruang-judul-isi);
+}
+
+.left {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.center {
+  text-align: center;
+  align-items: center;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--berat-judul);
+  margin: 0;
+  text-wrap: balance;
+  width: 100%;
+}
+
+.h1 {
+  font-size: clamp(36px, 3vw + 16px, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.h2 {
+  font-size: clamp(30px, 2.4vw + 16px, 50px);
+  line-height: 1.08;
+  letter-spacing: var(--rapat-judul);
+}
+
+.h3 {
+  font-size: clamp(20px, 1.2vw + 14px, 24px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--abu);
+  margin-top: 12px;
+  margin-bottom: 0;
+  text-wrap: pretty;
+  max-width: 680px;
+}
+
+.dark .lead {
+  color: #C6D3EC;
+}
+
+.dark .title {
+  color: #FFFFFF;
+}
+
+@media (min-width: 768px) {
+  .lead {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lead {
+    font-size: 19px;
+  }
+}

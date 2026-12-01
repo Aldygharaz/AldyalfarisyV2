@@ -1,0 +1,233 @@
+.sectionWrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 72px;
+  padding-bottom: 48px;
+  background: var(--kertas, #F8FAFC);
+}
+
+@media (max-width: 767px) {
+  .sectionWrapper {
+    padding-top: 48px;
+    padding-bottom: 36px;
+  }
+}
+
+@media (--desktop) {
+  .sectionWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 900px) {
+  .sectionWrapper {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+}
+
+.headerWrap {
+  margin-bottom: clamp(16px, 2.5vh, 28px);
+}
+
+/* Putaran 19: alur bersambung. Nomor dalam lingkaran di atas satu garis (desktop), garis tegak di kiri (HP). */
+.alur {
+  list-style: none;
+  margin: 0 0 clamp(20px, 3vh, 32px);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  position: relative;
+}
+
+@media (--desktop) {
+  .alur {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 32px);
+  }
+  /* garis penghubung di belakang lingkaran nomor */
+  .alur::before {
+    content: '';
+    position: absolute;
+    top: 17px;
+    left: 18px;
+    right: 18px;
+    height: 1px;
+    background: var(--tinta);
+    opacity: 0.85;
+    transform-origin: left center;
+    transition: transform 1100ms var(--ease-in-out) 120ms;
+  }
+  /* Putaran 20: garis tergambar dari kiri ke kanan begitu langkah-langkahnya muncul */
+  html[data-gerak='1'] .alur:has(.langkah:not([data-tampil='1']))::before {
+    transform: scaleX(0);
+  }
+}
+
+.langkah {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  padding-bottom: 20px;
+}
+
+/* garis tegak di HP, berhenti di langkah terakhir */
+.langkah:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 36px;
+  bottom: 0;
+  width: 1px;
+  background: var(--garis);
+}
+
+@media (--desktop) {
+  .langkah {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-bottom: 0;
+  }
+  .langkah:not(:last-child)::before {
+    display: none;
+  }
+}
+
+.nomor {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--kertas);
+  border: 1px solid var(--tinta);
+  color: var(--tinta);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 0 0 6px var(--kertas);
+  box-sizing: border-box;
+  transition: background-color 400ms var(--ease-out), color 400ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .langkah:hover .nomor {
+    background: var(--tinta);
+    color: #fff;
+  }
+}
+
+.isi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--tinta, #0F172A);
+  margin: 6px 0 6px;
+  line-height: 1.3;
+}
+
+@media (--desktop) {
+  .stepTitle {
+    margin-top: 0;
+  }
+}
+
+.stepDesc {
+  font-size: 15px;
+  color: var(--abu, #475569);
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+
+@media (--hp) {
+  .stepDesc {
+    font-size: 14px;
+  }
+}
+
+.catatan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--biru);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.catatan::before {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Yang Anda terima: satu bilah putih, butir membungkus sendiri */
+.deliverablesBox {
+  border-top: 1px solid var(--garis, #E2E8F0);
+  padding: 18px 0 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 32px;
+}
+
+.deliverablesTitle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--abu);
+  margin: 0;
+}
+
+.deliverablesGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+
+.deliverableItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--tinta, #0F172A);
+  line-height: 1.45;
+}
+
+@media (--hp) {
+  .deliverableItem {
+    font-size: 14px;
+    align-items: flex-start;
+  }
+}
+
+.checkIcon {
+  color: var(--biru);
+  flex-shrink: 0;
+}
